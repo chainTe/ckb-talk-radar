@@ -1,408 +1,41 @@
 {
   "base_url": "https://talk.nervos.org",
-  "generated_at": "2026-11-28T22:40:27.294871+00:00",
-  "since": "2026-11-27T22:40:13.182355+00:00",
-  "until": "2026-11-28T22:40:13.182355+00:00",
+  "generated_at": "2026-11-29T22:58:54.154619+00:00",
+  "since": "2026-11-28T22:58:48.336620+00:00",
+  "until": "2026-11-29T22:58:48.336620+00:00",
   "window_hours": 24,
   "topics": [
     {
-      "topic_id": 11384,
-      "title": "Q-Day: A Worst-Case Analysis of Crypto Agility",
-      "slug": "q-day-a-worst-case-analysis-of-crypto-agility",
-      "url": "https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384",
-      "created_at": "2026-11-28T21:23:13.325000+00:00",
-      "last_posted_at": "2026-11-28T22:17:47.838000+00:00",
-      "category_id": 74,
-      "tags": [],
-      "posters": [
-        "Original Poster",
-        "Most Recent Poster"
-      ],
-      "recent_posts": [
-        {
-          "post_id": 27939,
-          "post_number": 1,
-          "topic_id": 11384,
-          "topic_title": "Q-Day: A Worst-Case Analysis of Crypto Agility",
-          "topic_slug": "q-day-a-worst-case-analysis-of-crypto-agility",
-          "author": "jm9k",
-          "created_at": "2026-11-28T21:23:13.400000+00:00",
-          "updated_at": "2026-11-28T21:23:13.400000+00:00",
-          "reply_to_post_number": null,
-          "url": "https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384/1",
-          "content_text": "Following up on my post on Twitter, we ran a drill at Sōnami to see how quickly we could deploy and test a new lock on CKB using AI if widely used signature schemes broke.\nQ-Day: A Worst-Case Analysis of Crypto Agility\nCryptography has a finite lifespan. Merkle-Hellman, DES, GGH, SFLASH, MD5, A5/1, RC4, SHA-1, Rainbow, and SIKE were all trusted, and all broken. This is normal. Now AI is speeding it up. Claude Mythos Preview found a new attack on HAWK, and the Ethereum Foundation calls AI “a more urgent risk” than quantum computers.\nA timeline shows when well-known ciphers and algorithms were broken. Caesar broke around 850. Vigenère broke in 1863. Enigma broke in 1932. Merkle-Hellman broke in 1982. MD4 broke in 1995. DES broke in 1998. RSA-512 broke in 1999. RC4 broke in 2001. HFE broke in 2003. SHA-0 broke in 2004. GGH signatures broke in 2006. SFLASH broke in 2007. MD5 broke in 2008. A5/1 broke in 2009. Logjam broke 512-bit Diffie-Hellman in 2015. SHA-1 broke in 2017. Rainbow and SIKE both broke in 2022. HAWK was withdrawn in 2026 after a new attack.1040×612 57.7 KB\nPicture the worst case. A whole class of algorithms breaks at once. Call it Q-Day, whether quantum computers or AI get there first. Reports of drained wallets pour in. You can do nothing, because blockchains all need a hard fork to change their cryptography. You are powerless, waiting for others to save you.\nCKB is the only blockchain that’s different. The lock that controls your address is just a smart contract. Anyone can deploy a new one and move their funds to it, with no fork and no vote.\nSo let’s run a drill. What can one person with an AI account do on Q-Day?\nThe Drill\nThe goal is simple: build a brand new lock, with signature schemes that no other blockchain uses, and prove it works on a live network.\nWe choose two post-quantum schemes from unrelated classes, HAETAE-5 and QR-UOV, then let AI take over. In only 1 hour, 8 minutes, and 48 seconds, it writes the lock, tests it, deploys it, and sends real transactions.\nIn about an hour, two brand new signature schemes are live on a public network.\nWe go one step further with formal verification of the lock’s core rules, which takes another 2 hours and 18 minutes. A panel of different models then reviews the code and signs off.\nWhy Two Signatures\nPost-quantum math is young, and many schemes have already fallen. Our lock opens only when both signatures are valid.\nPost-quantum signature schemes are grouped by the family of math they use. 20 schemes are broken: GGH, NTRUSign, EagleSign, EHT, HAWK, SFLASH, HFE, Rainbow, GeMSS, HPPC, DME-Sign, 3WISE, VOX, RaCoSS, pqsigRM, FuLeeca, WalnutDSA, KAZ-Sign, Xifrat, and eMLE-Sig. 31 schemes are still standing. Our lock uses HAETAE from the lattice family and QR-UOV from the multivariate family.1040×972 98.6 KB\nHAETAE-5 is a lattice scheme that won the Korean post-quantum competition (KpqC).\nQR-UOV is a multivariate scheme in round 3 of NIST’s additional signature process.\nIf one family falls, the other still guards the funds.\nThe Proof Is On-Chain\nThe lock is deployed on the CKB testnet, and the source code is public. These transactions come from four test wallets:\nExample\nTransaction\nWhat It Shows\nBasic Transfer\n0x566b9adc…ebba8d\nAlice pays 500 CKB to Carol.\nBasic Transfer\n0xe9820479…5b5951\nCarol spends the cell she received from Alice.\nSeveral Inputs, One Address\n0x81597bd4…0ffcca\nAlice spends 3 cells with one pair of signatures.\nSeveral Inputs, One Address\n0x1b417dcb…8dbd1f\nDave spends 3 cells with one pair of signatures.\nTwo Hybrid Addresses\n0xa1486b2b…1d1bb9\nBob and Carol sign together.\nTwo Hybrid Addresses\n0xc9788d7c…58c8b4\nAlice and Dave sign together.\nMixed with secp256k1\n0x85b47c2d…5c1b0e\nBob’s hybrid input pays with a secp256k1 input.\nMixed with secp256k1\n0x2dbf0ddf…2731b3\nThe same mix in the other order, with Carol.\nEach spend has a transaction fee of less than a millionth of a dollar at the current exchange rate.\nThis Is Only a Drill… For Now\nThe rate of AI discoveries is accelerating, and it’s rewriting our understanding of math and computing. Some of our major pillars will fall.\nThis is just a test. We would not use this lock on real funds today. It exists to prove what is possible.\nAI still makes mistakes. Human review matters for anything secure. However, the writing is on the wall.\nAI is quickly becoming the normal way to write code. Soon it will write code better than any human, and the formality of human code review will eventually disappear entirely.\nIf a crisis arises, the power to act for yourself and stand apart becomes your strongest asset. Attackers want the biggest payout, so they naturally take aim at the majority. Using your own custom lock moves you out of their crosshairs.\nToday, it’s a drill. On Q-Day, it’s how you save yourself.\nThis post was originally published on the Sōnami blog: Q-Day: A Worst-Case Analysis of Crypto Agility | Sōnami Blog",
-          "content_html": "<p>Following up on my <a href=\"https://x.com/jordan_mack/status/2126475949235741016\">post on Twitter</a>, we ran a drill at Sōnami to see how quickly we could deploy and test a new lock on CKB using AI if widely used signature schemes broke.</p>\n<hr>\n<h1><a name=\"p-27939-q-day-a-worst-case-analysis-of-crypto-agility-1\" class=\"anchor\" href=\"#p-27939-q-day-a-worst-case-analysis-of-crypto-agility-1\" aria-label=\"Heading link\"></a>Q-Day: A Worst-Case Analysis of Crypto Agility</h1>\n<p>Cryptography has a finite lifespan. <a href=\"https://iacr.org/cryptodb/data/paper.php?pubkey=1739\">Merkle-Hellman</a>, <a href=\"https://www.eff.org/press/releases/eff-des-cracker-machine-brings-honesty-crypto-debate\">DES</a>, <a href=\"https://cims.nyu.edu/~regev/papers/gghattack.pdf\">GGH</a>, <a href=\"https://eprint.iacr.org/2007/141\">SFLASH</a>, <a href=\"https://www.win.tue.nl/hashclash/rogue-ca/\">MD5</a>, <a href=\"https://arstechnica.com/information-technology/2009/12/one-leg-of-gsm-encryption-cracked-cell-industry-unimpressed/\">A5/1</a>, <a href=\"https://www.cs.cornell.edu/people/egs/615/rc4_ksaproc.pdf\">RC4</a>, <a href=\"https://security.googleblog.com/2017/02/announcing-first-sha1-collision.html\">SHA-1</a>, <a href=\"https://eprint.iacr.org/2022/214\">Rainbow</a>, and <a href=\"https://www.quantamagazine.org/post-quantum-cryptography-scheme-is-cracked-on-a-laptop-20220824/\">SIKE</a> were all trusted, and all broken. This is normal. Now AI is speeding it up. Claude Mythos Preview <a href=\"https://www.anthropic.com/research/discovering-cryptographic-weaknesses\">found a new attack on HAWK</a>, and the Ethereum Foundation <a href=\"https://blog.ethereum.org/2026/11/23/pqai-0\">calls AI “a more urgent risk”</a> than quantum computers.</p>\n<p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://talk.nervos.org/uploads/default/original/2X/b/b300ba6ac1db32a071183d8ef07ada6b5a547cf8.png\" data-download-href=\"https://talk.nervos.org/uploads/default/b300ba6ac1db32a071183d8ef07ada6b5a547cf8\" title=\"A timeline shows when well-known ciphers and algorithms were broken. Caesar broke around 850. Vigenère broke in 1863. Enigma broke in 1932. Merkle-Hellman broke in 1982. MD4 broke in 1995. DES broke in 1998. RSA-512 broke in 1999. RC4 broke in 2001. HFE broke in 2003. SHA-0 broke in 2004. GGH signatures broke in 2006. SFLASH broke in 2007. MD5 broke in 2008. A5/1 broke in 2009. Logjam broke 512-bit Diffie-Hellman in 2015. SHA-1 broke in 2017. Rainbow and SIKE both broke in 2022. HAWK was withdrawn in 2026 after a new attack.\"><img src=\"https://talk.nervos.org/uploads/default/optimized/2X/b/b300ba6ac1db32a071183d8ef07ada6b5a547cf8_2_690x406.png\" alt=\"A timeline shows when well-known ciphers and algorithms were broken. Caesar broke around 850. Vigenère broke in 1863. Enigma broke in 1932. Merkle-Hellman broke in 1982. MD4 broke in 1995. DES broke in 1998. RSA-512 broke in 1999. RC4 broke in 2001. HFE broke in 2003. SHA-0 broke in 2004. GGH signatures broke in 2006. SFLASH broke in 2007. MD5 broke in 2008. A5/1 broke in 2009. Logjam broke 512-bit Diffie-Hellman in 2015. SHA-1 broke in 2017. Rainbow and SIKE both broke in 2022. HAWK was withdrawn in 2026 after a new attack.\" data-base62-sha1=\"pxx1H95GLLn7uzRdOTcAvjRI9Hq\" width=\"690\" height=\"406\" srcset=\"https://talk.nervos.org/uploads/default/optimized/2X/b/b300ba6ac1db32a071183d8ef07ada6b5a547cf8_2_690x406.png, https://talk.nervos.org/uploads/default/optimized/2X/b/b300ba6ac1db32a071183d8ef07ada6b5a547cf8_2_1035x609.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/b/b300ba6ac1db32a071183d8ef07ada6b5a547cf8.png 2x\" data-dominant-color=\"EDEFF2\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">A timeline shows when well-known ciphers and algorithms were broken. Caesar broke around 850. Vigenère broke in 1863. Enigma broke in 1932. Merkle-Hellman broke in 1982. MD4 broke in 1995. DES broke in 1998. RSA-512 broke in 1999. RC4 broke in 2001. HFE broke in 2003. SHA-0 broke in 2004. GGH signatures broke in 2006. SFLASH broke in 2007. MD5 broke in 2008. A5/1 broke in 2009. Logjam broke 512-bit Diffie-Hellman in 2015. SHA-1 broke in 2017. Rainbow and SIKE both broke in 2022. HAWK was withdrawn in 2026 after a new attack.</span><span class=\"informations\">1040×612 57.7 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div></p>\n<p>Picture the worst case. A whole class of algorithms breaks at once. Call it Q-Day, whether quantum computers or AI get there first. Reports of drained wallets pour in. You can do nothing, because blockchains all need a hard fork to change their cryptography. You are powerless, waiting for others to save you.</p>\n<p>CKB is the only blockchain that’s different. The lock that controls your address is just a smart contract. Anyone can deploy a new one and move their funds to it, with no fork and no vote.</p>\n<p>So let’s run a drill. What can one person with an AI account do on Q-Day?</p>\n<h2><a name=\"p-27939-the-drill-2\" class=\"anchor\" href=\"#p-27939-the-drill-2\" aria-label=\"Heading link\"></a>The Drill</h2>\n<p>The goal is simple: build a brand new lock, with signature schemes that no other blockchain uses, and prove it works on a live network.</p>\n<p>We choose two post-quantum schemes from unrelated classes, <strong>HAETAE-5</strong> and <strong>QR-UOV</strong>, then let AI take over. In only <strong>1 hour, 8 minutes, and 48 seconds</strong>, it writes the lock, tests it, deploys it, and sends real transactions.</p>\n<p>In about an hour, two brand new signature schemes are live on a public network.</p>\n<p>We go one step further with formal verification of the lock’s core rules, which takes another 2 hours and 18 minutes. A panel of different models then reviews the code and signs off.</p>\n<h2><a name=\"p-27939-why-two-signatures-3\" class=\"anchor\" href=\"#p-27939-why-two-signatures-3\" aria-label=\"Heading link\"></a>Why Two Signatures</h2>\n<p>Post-quantum math is young, and many schemes have already fallen. Our lock opens only when <strong>both</strong> signatures are valid.</p>\n<p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://talk.nervos.org/uploads/default/original/2X/5/59efdd439655779c1adca45a346c13f0ef647155.png\" data-download-href=\"https://talk.nervos.org/uploads/default/59efdd439655779c1adca45a346c13f0ef647155\" title=\"Post-quantum signature schemes are grouped by the family of math they use. 20 schemes are broken: GGH, NTRUSign, EagleSign, EHT, HAWK, SFLASH, HFE, Rainbow, GeMSS, HPPC, DME-Sign, 3WISE, VOX, RaCoSS, pqsigRM, FuLeeca, WalnutDSA, KAZ-Sign, Xifrat, and eMLE-Sig. 31 schemes are still standing. Our lock uses HAETAE from the lattice family and QR-UOV from the multivariate family.\"><img src=\"https://talk.nervos.org/uploads/default/optimized/2X/5/59efdd439655779c1adca45a346c13f0ef647155_2_534x500.png\" alt=\"Post-quantum signature schemes are grouped by the family of math they use. 20 schemes are broken: GGH, NTRUSign, EagleSign, EHT, HAWK, SFLASH, HFE, Rainbow, GeMSS, HPPC, DME-Sign, 3WISE, VOX, RaCoSS, pqsigRM, FuLeeca, WalnutDSA, KAZ-Sign, Xifrat, and eMLE-Sig. 31 schemes are still standing. Our lock uses HAETAE from the lattice family and QR-UOV from the multivariate family.\" data-base62-sha1=\"cPCoUtGv1qv04F66k7CQ9tav9Rj\" width=\"534\" height=\"500\" srcset=\"https://talk.nervos.org/uploads/default/optimized/2X/5/59efdd439655779c1adca45a346c13f0ef647155_2_534x500.png, https://talk.nervos.org/uploads/default/optimized/2X/5/59efdd439655779c1adca45a346c13f0ef647155_2_801x750.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/5/59efdd439655779c1adca45a346c13f0ef647155.png 2x\" data-dominant-color=\"E4E5ED\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">Post-quantum signature schemes are grouped by the family of math they use. 20 schemes are broken: GGH, NTRUSign, EagleSign, EHT, HAWK, SFLASH, HFE, Rainbow, GeMSS, HPPC, DME-Sign, 3WISE, VOX, RaCoSS, pqsigRM, FuLeeca, WalnutDSA, KAZ-Sign, Xifrat, and eMLE-Sig. 31 schemes are still standing. Our lock uses HAETAE from the lattice family and QR-UOV from the multivariate family.</span><span class=\"informations\">1040×972 98.6 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div></p>\n<ul>\n<li><strong>HAETAE-5</strong> is a lattice scheme that won the Korean post-quantum competition (KpqC).</li>\n<li><strong>QR-UOV</strong> is a multivariate scheme in round 3 of NIST’s additional signature process.</li>\n</ul>\n<p>If one family falls, the other still guards the funds.</p>\n<h2><a name=\"p-27939-the-proof-is-on-chain-4\" class=\"anchor\" href=\"#p-27939-the-proof-is-on-chain-4\" aria-label=\"Heading link\"></a>The Proof Is On-Chain</h2>\n<p>The lock is <a href=\"https://explorer.ckbdev.com/tx/0x8ace5598c3db2a59b0e3a831b28f545e20549c26b36414e278b46cd53b5a211d?network=Testnet%20Archive\">deployed on the CKB testnet</a>, and the <a href=\"https://github.com/jordanmack/ckb-hybrid-pq-lock\">source code</a> is public. These transactions come from four test wallets:</p>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th>Example</th>\n<th>Transaction</th>\n<th>What It Shows</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Basic Transfer</td>\n<td><a href=\"https://explorer.ckbdev.com/tx/0x566b9adc9db439fa2e5d537602edf5d037709bf8c2c0fa0a4d6901bf56ebba8d?network=Testnet%20Archive\"><code>0x566b9adc…ebba8d</code></a></td>\n<td>Alice pays 500 CKB to Carol.</td>\n</tr>\n<tr>\n<td>Basic Transfer</td>\n<td><a href=\"https://explorer.ckbdev.com/tx/0xe9820479547277b4b2c7a4a880141d0c80c9b8e5194420c84c54cdaf0b5b5951?network=Testnet%20Archive\"><code>0xe9820479…5b5951</code></a></td>\n<td>Carol spends the cell she received from Alice.</td>\n</tr>\n<tr>\n<td>Several Inputs, One Address</td>\n<td><a href=\"https://explorer.ckbdev.com/tx/0x81597bd4ab0e70edd01818aa4eb15c1cd02268443be7852bea6f958f300ffcca?network=Testnet%20Archive\"><code>0x81597bd4…0ffcca</code></a></td>\n<td>Alice spends 3 cells with one pair of signatures.</td>\n</tr>\n<tr>\n<td>Several Inputs, One Address</td>\n<td><a href=\"https://explorer.ckbdev.com/tx/0x1b417dcb8ba297d816fdf8fb29611ee2882d79fd07a312c54f1fe95b6c8dbd1f?network=Testnet%20Archive\"><code>0x1b417dcb…8dbd1f</code></a></td>\n<td>Dave spends 3 cells with one pair of signatures.</td>\n</tr>\n<tr>\n<td>Two Hybrid Addresses</td>\n<td><a href=\"https://explorer.ckbdev.com/tx/0xa1486b2bbb9f908219f3c5fd06a7b876fb9e719fda741e6565d4cf5b521d1bb9?network=Testnet%20Archive\"><code>0xa1486b2b…1d1bb9</code></a></td>\n<td>Bob and Carol sign together.</td>\n</tr>\n<tr>\n<td>Two Hybrid Addresses</td>\n<td><a href=\"https://explorer.ckbdev.com/tx/0xc9788d7c57087c4d383122346833150f6224f9bcae288f7cba9fd2bf0458c8b4?network=Testnet%20Archive\"><code>0xc9788d7c…58c8b4</code></a></td>\n<td>Alice and Dave sign together.</td>\n</tr>\n<tr>\n<td>Mixed with secp256k1</td>\n<td><a href=\"https://explorer.ckbdev.com/tx/0x85b47c2d981113250c788ffc693bc497b1a84e439cbe26134c8b5312725c1b0e?network=Testnet%20Archive\"><code>0x85b47c2d…5c1b0e</code></a></td>\n<td>Bob’s hybrid input pays with a secp256k1 input.</td>\n</tr>\n<tr>\n<td>Mixed with secp256k1</td>\n<td><a href=\"https://explorer.ckbdev.com/tx/0x2dbf0ddf7c1b806602356543a537b14e44ff15b414f658f0abca9da9ed2731b3?network=Testnet%20Archive\"><code>0x2dbf0ddf…2731b3</code></a></td>\n<td>The same mix in the other order, with Carol.</td>\n</tr>\n</tbody>\n</table>\n</div><p>Each spend has a transaction fee of less than a millionth of a dollar at the current exchange rate.</p>\n<h2><a name=\"p-27939-this-is-only-a-drill-for-now-5\" class=\"anchor\" href=\"#p-27939-this-is-only-a-drill-for-now-5\" aria-label=\"Heading link\"></a>This Is Only a Drill… For Now</h2>\n<p>The rate of AI discoveries is accelerating, and it’s rewriting our understanding of math and computing. Some of our major pillars will fall.</p>\n<p>This is just a test. We would not use this lock on real funds today. It exists to prove what is possible.</p>\n<p>AI still makes mistakes. Human review matters for anything secure. However, the writing is on the wall.</p>\n<p>AI is quickly becoming the normal way to write code. Soon it will write code better than any human, and the formality of human code review will eventually disappear entirely.</p>\n<p>If a crisis arises, the power to act for yourself and stand apart becomes your strongest asset. Attackers want the biggest payout, so they naturally take aim at the majority. Using your own custom lock moves you out of their crosshairs.</p>\n<p>Today, it’s a drill. On Q-Day, it’s how you save yourself.</p>\n<hr>\n<p>This post was originally published on the Sōnami blog: <a href=\"https://blog.sonami.cc/posts/post-quantum-hybrid-lock-ckb/\">Q-Day: A Worst-Case Analysis of Crypto Agility | Sōnami Blog</a></p>",
-          "like_count": 0,
-          "quote_count": 0
-        },
-        {
-          "post_id": 27940,
-          "post_number": 2,
-          "topic_id": 11384,
-          "topic_title": "Q-Day: A Worst-Case Analysis of Crypto Agility",
-          "topic_slug": "q-day-a-worst-case-analysis-of-crypto-agility",
-          "author": "hao_zhang",
-          "created_at": "2026-11-28T22:17:47.838000+00:00",
-          "updated_at": "2026-11-28T22:17:47.838000+00:00",
-          "reply_to_post_number": null,
-          "url": "https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384/2",
-          "content_text": "10000795041260×1017 181 KB\nckb能帮助到其他链吗？\n不过一个多小时内偷走所有钱怎么办？",
-          "content_html": "<p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://talk.nervos.org/uploads/default/original/2X/7/7f9511d240de4d1b5e2a875fc1ef3d936e56a529.jpeg\" data-download-href=\"https://talk.nervos.org/uploads/default/7f9511d240de4d1b5e2a875fc1ef3d936e56a529\" title=\"1000079504\"><img src=\"https://talk.nervos.org/uploads/default/optimized/2X/7/7f9511d240de4d1b5e2a875fc1ef3d936e56a529_2_619x500.jpeg\" alt=\"1000079504\" data-base62-sha1=\"icE1aJTkLAYTSZMe7rVZu1ididz\" width=\"619\" height=\"500\" srcset=\"https://talk.nervos.org/uploads/default/optimized/2X/7/7f9511d240de4d1b5e2a875fc1ef3d936e56a529_2_619x500.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/7/7f9511d240de4d1b5e2a875fc1ef3d936e56a529_2_928x750.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/7/7f9511d240de4d1b5e2a875fc1ef3d936e56a529_2_1238x1000.jpeg 2x\" data-dominant-color=\"E3E3E3\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">1000079504</span><span class=\"informations\">1260×1017 181 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div>ckb能帮助到其他链吗？</p>\n<p>不过一个多小时内偷走所有钱怎么办？</p>",
-          "like_count": 0,
-          "quote_count": 0
-        }
-      ]
-    },
-    {
-      "topic_id": 11215,
-      "title": "Spark Program | ServiceSeal: Prepaid Utility Passes on CKB",
-      "slug": "spark-program-serviceseal-prepaid-utility-passes-on-ckb",
-      "url": "https://talk.nervos.org/t/spark-program-serviceseal-prepaid-utility-passes-on-ckb/11215",
-      "created_at": "2026-11-14T17:06:34.090000+00:00",
-      "last_posted_at": "2026-11-28T19:20:46.922000+00:00",
-      "category_id": 77,
-      "tags": [
-        "CKB",
-        "Rejection",
-        "Spark-Program"
-      ],
-      "posters": [
-        "Original Poster, Most Recent Poster",
-        "Recent Poster"
-      ],
-      "recent_posts": [
-        {
-          "post_id": 27909,
-          "post_number": 4,
-          "topic_id": 11215,
-          "topic_title": "Spark Program | ServiceSeal: Prepaid Utility Passes on CKB",
-          "topic_slug": "spark-program-serviceseal-prepaid-utility-passes-on-ckb",
-          "author": "xingtianchunyan",
-          "created_at": "2026-11-28T04:55:31.245000+00:00",
-          "updated_at": "2026-11-28T04:55:31.245000+00:00",
-          "reply_to_post_number": 3,
-          "url": "https://talk.nervos.org/t/spark-program-serviceseal-prepaid-utility-passes-on-ckb/11215/4",
-          "content_text": "Hi @hardik,\nThank you for taking the time to revise the proposal based on our earlier feedback, and for the thought you’ve put into the operational workflow.\nThe committee has completed its review and, after careful discussion, regrets to reject ServiceSeal at this time.\nAbout the reasoning behind this decision:\nThe design lacks general reference value for the blockchain open-source community. While the operation-flow redesign works for your specific Lagos kiosk scenario, the committee does not see it as having broad applicability for CKB developers or users.\nThe proposed mechanism is less practical than simply using CKB directly. If the goal is to store a prepaid ledger on-chain and require the customer’s terminal to sign each debit, a direct CKB payment is simpler and more convenient for both parties than managing a signed prepaid pass.\nThank you very much for all the hard work your team has put in. Keep building, and feel free to reach out anytime!\nBest,\nxingtian\nOn behalf of the Spark Program Committee",
-          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/hardik\">@hardik</a>,</p>\n<p>Thank you for taking the time to revise the proposal based on our earlier feedback, and for the thought you’ve put into the operational workflow.</p>\n<p>The committee has completed its review and, after careful discussion, regrets to reject ServiceSeal at this time.</p>\n<p>About the reasoning behind this decision:</p>\n<ol>\n<li><strong>The design lacks general reference value for the blockchain open-source community.</strong> While the operation-flow redesign works for your specific Lagos kiosk scenario, the committee does not see it as having broad applicability for CKB developers or users.</li>\n<li><strong>The proposed mechanism is less practical than simply using CKB directly.</strong> If the goal is to store a prepaid ledger on-chain and require the customer’s terminal to sign each debit, a direct CKB payment is simpler and more convenient for both parties than managing a signed prepaid pass.</li>\n</ol>\n<p>Thank you very much for all the hard work your team has put in. Keep building, and feel free to reach out anytime!</p>\n<p>Best,<br>\nxingtian<br>\nOn behalf of the Spark Program Committee</p>",
-          "like_count": 0,
-          "quote_count": 0
-        },
-        {
-          "post_id": 27937,
-          "post_number": 5,
-          "topic_id": 11215,
-          "topic_title": "Spark Program | ServiceSeal: Prepaid Utility Passes on CKB",
-          "topic_slug": "spark-program-serviceseal-prepaid-utility-passes-on-ckb",
-          "author": "hardik",
-          "created_at": "2026-11-28T19:18:01.760000+00:00",
-          "updated_at": "2026-11-28T19:20:07.828000+00:00",
-          "reply_to_post_number": 4,
-          "url": "https://talk.nervos.org/t/spark-program-serviceseal-prepaid-utility-passes-on-ckb/11215/5",
-          "content_text": "(post deleted by author)",
-          "content_html": "<p>(post deleted by author)</p>",
-          "like_count": 0,
-          "quote_count": 0
-        },
-        {
-          "post_id": 27938,
-          "post_number": 6,
-          "topic_id": 11215,
-          "topic_title": "Spark Program | ServiceSeal: Prepaid Utility Passes on CKB",
-          "topic_slug": "spark-program-serviceseal-prepaid-utility-passes-on-ckb",
-          "author": "hardik",
-          "created_at": "2026-11-28T19:20:46.922000+00:00",
-          "updated_at": "2026-11-28T19:20:46.922000+00:00",
-          "reply_to_post_number": 4,
-          "url": "https://talk.nervos.org/t/spark-program-serviceseal-prepaid-utility-passes-on-ckb/11215/6",
-          "content_text": "Thanks @xingtianchunyan and the committee for taking the time to review the update and explain the reasoning clearly. The point about a direct CKB payment being simpler once the customer is already signing at the counter makes sense and I appreciate the honest feedback across both rounds. best of luck with the rest of the Spark cohort",
-          "content_html": "<p>Thanks <a class=\"mention\" href=\"/u/xingtianchunyan\">@xingtianchunyan</a> and the committee for taking the time to review the update and explain the reasoning clearly. The point about a direct CKB payment being simpler once the customer is already signing at the counter makes sense and I appreciate the honest feedback across both rounds. best of luck with the rest of the Spark cohort</p>",
-          "like_count": 0,
-          "quote_count": 0
-        }
-      ]
-    },
-    {
-      "topic_id": 11300,
-      "title": "Spark Program | FiberVPN: Pay-Per-Hour WireGuard Tunnels over Fiber",
-      "slug": "spark-program-fibervpn-pay-per-hour-wireguard-tunnels-over-fiber",
-      "url": "https://talk.nervos.org/t/spark-program-fibervpn-pay-per-hour-wireguard-tunnels-over-fiber/11300",
-      "created_at": "2026-11-22T11:13:29.316000+00:00",
-      "last_posted_at": "2026-11-28T19:10:21.081000+00:00",
-      "category_id": 77,
-      "tags": [
-        "Pending",
-        "Spark-Program"
-      ],
-      "posters": [
-        "Original Poster, Most Recent Poster",
-        "Recent Poster"
-      ],
-      "recent_posts": [
-        {
-          "post_id": 27923,
-          "post_number": 2,
-          "topic_id": 11300,
-          "topic_title": "Spark Program | FiberVPN: Pay-Per-Hour WireGuard Tunnels over Fiber",
-          "topic_slug": "spark-program-fibervpn-pay-per-hour-wireguard-tunnels-over-fiber",
-          "author": "xingtianchunyan",
-          "created_at": "2026-11-28T05:52:20.746000+00:00",
-          "updated_at": "2026-11-28T05:52:20.746000+00:00",
-          "reply_to_post_number": null,
-          "url": "https://talk.nervos.org/t/spark-program-fibervpn-pay-per-hour-wireguard-tunnels-over-fiber/11300/2",
-          "content_text": "Hi @akanjacson,\nThank you for your continued interest in the Spark Program and for submitting the FiberVPN proposal.\nAfter review by the Spark Program committee, your proposal has been assigned a status of Pending. This is not a rejection, but an invitation to revise.\nMain Revision Recommendations:\nClarify the goals of the public testnet trial: Your proposal mentions a two-week public testnet trial, but it does not specify what outcomes or metrics you hope to achieve from it. Compared to the Fiber Wifi (MeterNet) proposal, which includes a clear deliverable where an external host runs the service for trial and collects feedback, FiberVPN lacks this clarity. Please elaborate on what success looks like for the trial period.\nAddress the post-trial scenario: Please consider what happens if the testnet trial is completed but no users actually use the service. Do you have any plans for user acquisition, or a fallback approach to validate demand beyond just making the service available?\nThe committee sees potential in the project—pay-as-you-go WireGuard tunnels over Fiber is a practical use case. However, we would like to see clearer thinking on the testing methodology and how the results will inform next steps.\nPlease revise and resubmit based on the feedback above. We will arrange a new round of review as soon as possible.\nBest,\nxingtian\nOn behalf of the Spark Program Committee",
-          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/akanjacson\">@akanjacson</a>,</p>\n<p>Thank you for your continued interest in the Spark Program and for submitting the FiberVPN proposal.</p>\n<p>After review by the Spark Program committee, your proposal has been assigned a status of <strong>Pending</strong>. This is not a rejection, but an invitation to revise.</p>\n<p>Main Revision Recommendations:</p>\n<ol>\n<li>\n<p><strong>Clarify the goals of the public testnet trial</strong>: Your proposal mentions a two-week public testnet trial, but it does not specify what outcomes or metrics you hope to achieve from it. Compared to the Fiber Wifi (MeterNet) proposal, which includes a clear deliverable where an external host runs the service for trial and collects feedback, FiberVPN lacks this clarity. Please elaborate on what success looks like for the trial period.</p>\n</li>\n<li>\n<p><strong>Address the post-trial scenario</strong>: Please consider what happens if the testnet trial is completed but no users actually use the service. Do you have any plans for user acquisition, or a fallback approach to validate demand beyond just making the service available?</p>\n</li>\n</ol>\n<p>The committee sees potential in the project—pay-as-you-go WireGuard tunnels over Fiber is a practical use case. However, we would like to see clearer thinking on the testing methodology and how the results will inform next steps.</p>\n<p>Please revise and resubmit based on the feedback above. We will arrange a new round of review as soon as possible.</p>\n<p>Best,<br>\nxingtian<br>\nOn behalf of the Spark Program Committee</p>",
-          "like_count": 0,
-          "quote_count": 0
-        },
-        {
-          "post_id": 27936,
-          "post_number": 3,
-          "topic_id": 11300,
-          "topic_title": "Spark Program | FiberVPN: Pay-Per-Hour WireGuard Tunnels over Fiber",
-          "topic_slug": "spark-program-fibervpn-pay-per-hour-wireguard-tunnels-over-fiber",
-          "author": "akanjacson",
-          "created_at": "2026-11-28T19:10:21.081000+00:00",
-          "updated_at": "2026-11-28T19:10:21.081000+00:00",
-          "reply_to_post_number": 2,
-          "url": "https://talk.nervos.org/t/spark-program-fibervpn-pay-per-hour-wireguard-tunnels-over-fiber/11300/3",
-          "content_text": "Thanks @xingtianchunyan I’ve revised the proposal to add concrete trial goals and a clear post-trial plan:\nPre-registered hypotheses (H1-H4): 18/18 runs across a 6 x 3 failure lab, < 10s median payment-to-handshake, 0 leaked IPs with <= 15s cutoffs, an external-host docker compose + wg0 deployment (>= 5tunnels, <= 2 manual liquidity actions, confirmed on this thread before Week 4, or a labeled second-region self-operated fallback if no outside host volunteers by Week 3) and >= 10 multi-OS testers completing a paid session with structured 4-question usability feedback\nOutreach & low-demand fallback: Alongside posting a guide on Nervos Talk and X and shipping npx fibervpn connect, I will run a recruited 10-tester closed beta (no paid incentives). If unassisted organic usage is still near zero, I will report the organic vs closed-beta split honestly, run a 48-hour 50-cycle automated throughput/cutoff suite alongside H3 and document what a mainnet version would need only if H1-H4 pass (or publish the negative demand finding plainly and stop at the open-source reference)\nReproducible reporting & risks: Added append-only logs with npx fibervpn report logs/, FIBER_NOTES.md, a 4-part closing report structure, a Risks & Mitigations table and 30-day post-report uptime for the public MVP.\nBudget ($750) and timeline (5 weeks) are unchanged. changes are in the new “Testnet Trial Goals, Hypotheses & Post-Trial Plan” and “Risks & Mitigations” sections, Deliverables, Verification and Maintenance.",
-          "content_html": "<p>Thanks <a class=\"mention\" href=\"/u/xingtianchunyan\">@xingtianchunyan</a> I’ve revised the proposal to add concrete trial goals and a clear post-trial plan:</p>\n<ul>\n<li><strong>Pre-registered hypotheses (<code>H1-H4</code>):</strong> <code>18/18</code> runs across a <code>6 x 3</code> failure lab, <code>&lt; 10s</code> median payment-to-handshake, <code>0</code> leaked IPs with <code>&lt;= 15s</code> cutoffs, an external-host <code>docker compose</code> + <code>wg0</code> deployment (<code>&gt;= 5</code>tunnels, <code>&lt;= 2</code> manual liquidity actions, confirmed on this thread before Week 4, or a labeled second-region self-operated fallback if no outside host volunteers by Week 3) and <code>&gt;= 10</code> multi-OS testers completing a paid session with structured 4-question usability feedback</li>\n<li><strong>Outreach &amp; low-demand fallback:</strong> Alongside posting a guide on Nervos Talk and X and shipping <code>npx fibervpn connect</code>, I will run a recruited 10-tester closed beta (no paid incentives). If unassisted organic usage is still near zero, I will report the organic vs closed-beta split honestly, run a 48-hour 50-cycle automated throughput/cutoff suite alongside <code>H3</code> and document what a mainnet version would need only if <code>H1-H4</code> pass (or publish the negative demand finding plainly and stop at the open-source reference)</li>\n<li><strong>Reproducible reporting &amp; risks:</strong> Added append-only logs with <code>npx fibervpn report logs/</code>, <code>FIBER_NOTES.md</code>, a 4-part closing report structure, a Risks &amp; Mitigations table and 30-day post-report uptime for the public MVP.</li>\n</ul>\n<p>Budget ($750) and timeline (5 weeks) are unchanged. changes are in the new “Testnet Trial Goals, Hypotheses &amp; Post-Trial Plan” and “Risks &amp; Mitigations” sections, Deliverables, Verification and Maintenance.</p>",
-          "like_count": 0,
-          "quote_count": 0
-        }
-      ]
-    },
-    {
-      "topic_id": 11259,
-      "title": "Spark Program | CKB ClearSign: verify before you sign",
-      "slug": "spark-program-ckb-clearsign-verify-before-you-sign",
-      "url": "https://talk.nervos.org/t/spark-program-ckb-clearsign-verify-before-you-sign/11259",
-      "created_at": "2026-11-18T20:19:08.341000+00:00",
-      "last_posted_at": "2026-11-28T18:38:08.509000+00:00",
-      "category_id": 77,
-      "tags": [
-        "CKB",
-        "Rejection",
-        "Spark-Program",
-        "lang-en"
-      ],
-      "posters": [
-        "Original Poster, Most Recent Poster",
-        "Recent Poster"
-      ],
-      "recent_posts": [
-        {
-          "post_id": 27917,
-          "post_number": 2,
-          "topic_id": 11259,
-          "topic_title": "Spark Program | CKB ClearSign: verify before you sign",
-          "topic_slug": "spark-program-ckb-clearsign-verify-before-you-sign",
-          "author": "xingtianchunyan",
-          "created_at": "2026-11-28T05:41:56.863000+00:00",
-          "updated_at": "2026-11-28T05:41:56.863000+00:00",
-          "reply_to_post_number": null,
-          "url": "https://talk.nervos.org/t/spark-program-ckb-clearsign-verify-before-you-sign/11259/2",
-          "content_text": "Hi @Raceey,\nThank you for your interest in the Spark Program and for submitting CKB ClearSign.\nThe committee has completed its review and has determined that the proposal does not fall within the scope of the Spark Program. Therefore, we regret to inform you that the proposal has been rejected.\nThank you very much for all the hard work your team has put in. Keep building, and feel free to reach out anytime!\nBest,\nxingtian\nOn behalf of the Spark Program Committee",
-          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/raceey\">@Raceey</a>,</p>\n<p>Thank you for your interest in the Spark Program and for submitting CKB ClearSign.</p>\n<p>The committee has completed its review and has determined that the proposal does not fall within the scope of the Spark Program. Therefore, we regret to inform you that the proposal has been rejected.</p>\n<p>Thank you very much for all the hard work your team has put in. Keep building, and feel free to reach out anytime!</p>\n<p>Best,<br>\nxingtian<br>\nOn behalf of the Spark Program Committee</p>",
-          "like_count": 0,
-          "quote_count": 0
-        },
-        {
-          "post_id": 27935,
-          "post_number": 3,
-          "topic_id": 11259,
-          "topic_title": "Spark Program | CKB ClearSign: verify before you sign",
-          "topic_slug": "spark-program-ckb-clearsign-verify-before-you-sign",
-          "author": "Raceey",
-          "created_at": "2026-11-28T18:38:08.509000+00:00",
-          "updated_at": "2026-11-28T18:38:08.509000+00:00",
-          "reply_to_post_number": null,
-          "url": "https://talk.nervos.org/t/spark-program-ckb-clearsign-verify-before-you-sign/11259/3",
-          "content_text": "Thank you for reviewing it. Could you share which part fell outside Spark’s scope, and whether there’s a better route for it (CKBuilders, Community Fund DAO, or a contribution to CCC directly)? I’d like to keep developing it for the ecosystem.",
-          "content_html": "<p>Thank you for reviewing it. Could you share which part fell outside Spark’s scope, and whether there’s a better route for it (CKBuilders, Community Fund DAO, or a contribution to CCC directly)? I’d like to keep developing it for the ecosystem.</p>",
-          "like_count": 0,
-          "quote_count": 0
-        }
-      ]
-    },
-    {
-      "topic_id": 11355,
-      "title": "CKB x Kaze Unitour Phase 2 Kicks Off at Machakos University: 180+ Students, 95 New Wallets",
-      "slug": "ckb-x-kaze-unitour-phase-2-kicks-off-at-machakos-university-180-students-95-new-wallets",
-      "url": "https://talk.nervos.org/t/ckb-x-kaze-unitour-phase-2-kicks-off-at-machakos-university-180-students-95-new-wallets/11355",
-      "created_at": "2026-11-23T21:17:34.813000+00:00",
-      "last_posted_at": "2026-11-28T15:10:13.027000+00:00",
+      "topic_id": 10015,
+      "title": "[DIS] Decentralized privacy order-book appchain based on CKB L1 - 2026.phase-1",
+      "slug": "dis-decentralized-privacy-order-book-appchain-based-on-ckb-l1-2026-phase-1",
+      "url": "https://talk.nervos.org/t/dis-decentralized-privacy-order-book-appchain-based-on-ckb-l1-2026-phase-1/10015",
+      "created_at": "2026-02-28T04:17:08.724000+00:00",
+      "last_posted_at": "2026-11-29T14:26:41.205000+00:00",
       "category_id": 65,
-      "tags": [],
+      "tags": [
+        "appchain"
+      ],
       "posters": [
         "Original Poster, Most Recent Poster",
+        "Frequent Poster",
         "Recent Poster",
         "Recent Poster"
       ],
       "recent_posts": [
         {
-          "post_id": 27925,
-          "post_number": 3,
-          "topic_id": 11355,
-          "topic_title": "CKB x Kaze Unitour Phase 2 Kicks Off at Machakos University: 180+ Students, 95 New Wallets",
-          "topic_slug": "ckb-x-kaze-unitour-phase-2-kicks-off-at-machakos-university-180-students-95-new-wallets",
-          "author": "Hoseah_Werre",
-          "created_at": "2026-11-28T07:44:25.370000+00:00",
-          "updated_at": "2026-11-28T07:45:23.023000+00:00",
+          "post_id": 27949,
+          "post_number": 55,
+          "topic_id": 10015,
+          "topic_title": "[DIS] Decentralized privacy order-book appchain based on CKB L1 - 2026.phase-1",
+          "topic_slug": "dis-decentralized-privacy-order-book-appchain-based-on-ckb-l1-2026-phase-1",
+          "author": "Lawliet_Chan",
+          "created_at": "2026-11-29T14:26:41.205000+00:00",
+          "updated_at": "2026-11-29T14:26:41.205000+00:00",
           "reply_to_post_number": null,
-          "url": "https://talk.nervos.org/t/ckb-x-kaze-unitour-phase-2-kicks-off-at-machakos-university-180-students-95-new-wallets/11355/3",
-          "content_text": "Machakos University was something else to be honest the turnout was first of all hugely remarkable the desire to learn and the engagement from the students all the developers and Bitcoin enthusiasts was something quietly phenomenal.\nOne interesting part is how they took Kaze hands on and made the session not only a learning session but also an interactive platform where they could also tell how flawless and user-friendly the Kaze app is.\nBeing part of the Kaze x CKB unitour at Machakos University was nothing short of brilliance and a huge shoutout to the lecturers the students leaders and not forgetting also the chefs who also did a great job.\nAs someone who was on the Kaze caravan on that fruitful day my only question is where to next?",
-          "content_html": "<p>Machakos University was something else to be honest the turnout was first of all hugely remarkable the desire to learn and the engagement from the students all the developers and Bitcoin enthusiasts was something quietly phenomenal.</p>\n<p>One interesting part is how they took Kaze hands on and made the session not only a learning session but also an interactive platform where they could also tell how flawless and user-friendly the Kaze app is.</p>\n<p>Being part of the Kaze x CKB unitour at Machakos University was nothing short of brilliance and a huge shoutout to the lecturers the students leaders and not forgetting also the chefs who also did a great job.</p>\n<p>As someone who was on the Kaze caravan on that fruitful day my only question is where to next?</p>",
-          "like_count": 0,
-          "quote_count": 0
-        },
-        {
-          "post_id": 27934,
-          "post_number": 4,
-          "topic_id": 11355,
-          "topic_title": "CKB x Kaze Unitour Phase 2 Kicks Off at Machakos University: 180+ Students, 95 New Wallets",
-          "topic_slug": "ckb-x-kaze-unitour-phase-2-kicks-off-at-machakos-university-180-students-95-new-wallets",
-          "author": "Dorex45",
-          "created_at": "2026-11-28T15:10:13.027000+00:00",
-          "updated_at": "2026-11-28T15:10:13.027000+00:00",
-          "reply_to_post_number": 2,
-          "url": "https://talk.nervos.org/t/ckb-x-kaze-unitour-phase-2-kicks-off-at-machakos-university-180-students-95-new-wallets/11355/4",
-          "content_text": "Hello Scott thanks for the great feedback ,what’s the best way to reach out to you ,do you mind sending an email to\ncommunity@usekaze.app\ncc:\nwycliffe@usekaze.app\nHappy to be in touch and to align further in regards.",
-          "content_html": "<p>Hello Scott thanks for the great feedback ,what’s the best way to reach out to you ,do you mind sending an email to</p>\n<p>community@usekaze.app<br>\ncc:<br>\nwycliffe@usekaze.app</p>\n<p>Happy to be in touch and to align further in regards.</p>",
-          "like_count": 0,
-          "quote_count": 0
-        }
-      ]
-    },
-    {
-      "topic_id": 11041,
-      "title": "Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments",
-      "slug": "spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments",
-      "url": "https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041",
-      "created_at": "2026-10-24T09:20:12.046000+00:00",
-      "last_posted_at": "2026-11-28T14:06:48.045000+00:00",
-      "category_id": 77,
-      "tags": [
-        "In-Progress"
-      ],
-      "posters": [
-        "Original Poster, Most Recent Poster",
-        "Recent Poster"
-      ],
-      "recent_posts": [
-        {
-          "post_id": 27926,
-          "post_number": 13,
-          "topic_id": 11041,
-          "topic_title": "Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments",
-          "topic_slug": "spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments",
-          "author": "xingtianchunyan",
-          "created_at": "2026-11-28T08:06:42.648000+00:00",
-          "updated_at": "2026-11-28T08:06:42.648000+00:00",
-          "reply_to_post_number": 12,
-          "url": "https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041/13",
-          "content_text": "Hi, @Timilehin_Olowu,\nThank you for providing an update on the project’s progress and for sharing the supporting documentation for M1–M3. Given that it is difficult for the committee and community members to independently verify M3, please include a short demonstration video with your submission that shows how M3 works and how you verified it. The committee is prepared to approve the request for a 40% interim payment after reviewing the video you submit.\nBest,\nxingtian\nOn behalf of the Spark Program Committee",
-          "content_html": "<p>Hi, <a class=\"mention\" href=\"/u/timilehin_olowu\">@Timilehin_Olowu</a>,</p>\n<p>Thank you for providing an update on the project’s progress and for sharing the supporting documentation for M1–M3. Given that it is difficult for the committee and community members to independently verify M3, please include a short demonstration video with your submission that shows how M3 works and how you verified it. The committee is prepared to approve the request for a 40% interim payment after reviewing the video you submit.</p>\n<p>Best,<br>\nxingtian<br>\nOn behalf of the Spark Program Committee</p>",
-          "like_count": 0,
-          "quote_count": 0
-        },
-        {
-          "post_id": 27933,
-          "post_number": 14,
-          "topic_id": 11041,
-          "topic_title": "Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments",
-          "topic_slug": "spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments",
-          "author": "Timilehin_Olowu",
-          "created_at": "2026-11-28T14:06:48.045000+00:00",
-          "updated_at": "2026-11-28T14:06:48.045000+00:00",
-          "reply_to_post_number": 13,
-          "url": "https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041/14",
-          "content_text": "Hi @xingtianchunyan,\nThank you. Here is the M3 demonstration video: https://drive.google.com/file/d/1ydGtpZFTZydXo-nkiecvQazVO1-2QDEO/view?usp=sharing\nIt is one live session, recorded on 28 November on CKB testnet, plus a check of the published evidence:\nThe box: openNDS 11.0.0, meterd, and the box’s own FNN v0.9.1 node.\nA phone joins the hotspot, gets its address from the box’s DHCP, and has no internet before paying (it can reach only the box’s portal).\nIt pays the box’s invoice over Fiber (187 ms). meterd sees Paid, runs ndsctl auth, and openNDS shows the phone as Authenticated. It is online.\nIt browses while paying for each next 2 MB (4 payments).\nIt stops paying: a countdown, then cut 13.0 s after the paid data ran out (limit 15 s). The phone is blocked again.\nThe box’s own log: every payment hash with its preimage (sha256 matches), and the cut.\nThe failure lab, re-checked from the published evidence: node evidence/week-3/verify.mjs checks 94 preimages, both channel funding transactions on-chain, and every cut in the 6 scenarios × 3 runs (all within 15 s).\nHow it was verified: the phone in the video is a Linux network namespace on the box’s hotspot interface; openNDS, meterd, FNN, the payments and the cut are all real. Anyone can reproduce it: the demo is box/sim/demo.mjs, and the recording script is box/sim/m3-demo.tape.\nBest,\nTimilehin",
-          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/xingtianchunyan\">@xingtianchunyan</a>,</p>\n<p>Thank you. Here is the M3 demonstration video: <a href=\"https://drive.google.com/file/d/1ydGtpZFTZydXo-nkiecvQazVO1-2QDEO/view?usp=sharing\" rel=\"noopener nofollow ugc\">https://drive.google.com/file/d/1ydGtpZFTZydXo-nkiecvQazVO1-2QDEO/view?usp=sharing</a></p>\n<p>It is one live session, recorded on 28 November on CKB testnet, plus a check of the published evidence:</p>\n<ol>\n<li><strong>The box:</strong> openNDS 11.0.0, meterd, and the box’s own FNN v0.9.1 node.</li>\n<li><strong>A phone joins the hotspot</strong>, gets its address from the box’s DHCP, and has <strong>no internet</strong> before paying (it can reach only the box’s portal).</li>\n<li><strong>It pays the box’s invoice over Fiber</strong> (187 ms). meterd sees <code>Paid</code>, runs <code>ndsctl auth</code>, and openNDS shows the phone as Authenticated. <strong>It is online.</strong></li>\n<li><strong>It browses while paying</strong> for each next 2 MB (4 payments).</li>\n<li><strong>It stops paying:</strong> a countdown, then <strong>cut 13.0 s after the paid data ran out</strong> (limit 15 s). The phone is blocked again.</li>\n<li><strong>The box’s own log:</strong> every payment hash with its preimage (sha256 matches), and the cut.</li>\n<li><strong>The failure lab, re-checked from the published evidence:</strong> <code>node evidence/week-3/verify.mjs</code> checks 94 preimages, both channel funding transactions on-chain, and every cut in the 6 scenarios × 3 runs (all within 15 s).</li>\n</ol>\n<p>How it was verified: the phone in the video is a Linux network namespace on the box’s hotspot interface; openNDS, meterd, FNN, the payments and the cut are all real. Anyone can reproduce it: the demo is <code>box/sim/demo.mjs</code>, and the recording script is <code>box/sim/m3-demo.tape</code>.</p>\n<p>Best,<br>\nTimilehin</p>",
-          "like_count": 0,
-          "quote_count": 0
-        }
-      ]
-    },
-    {
-      "topic_id": 11142,
-      "title": "Spark Program | ckb-adversary: generic attacks on real CKB transactions, before you deploy",
-      "slug": "spark-program-ckb-adversary-generic-attacks-on-real-ckb-transactions-before-you-deploy",
-      "url": "https://talk.nervos.org/t/spark-program-ckb-adversary-generic-attacks-on-real-ckb-transactions-before-you-deploy/11142",
-      "created_at": "2026-11-07T02:57:39.387000+00:00",
-      "last_posted_at": "2026-11-28T12:38:45.973000+00:00",
-      "category_id": 77,
-      "tags": [
-        "Rejection"
-      ],
-      "posters": [
-        "Original Poster, Most Recent Poster",
-        "Recent Poster"
-      ],
-      "recent_posts": [
-        {
-          "post_id": 27911,
-          "post_number": 4,
-          "topic_id": 11142,
-          "topic_title": "Spark Program | ckb-adversary: generic attacks on real CKB transactions, before you deploy",
-          "topic_slug": "spark-program-ckb-adversary-generic-attacks-on-real-ckb-transactions-before-you-deploy",
-          "author": "xingtianchunyan",
-          "created_at": "2026-11-28T04:57:41.585000+00:00",
-          "updated_at": "2026-11-28T04:57:41.585000+00:00",
-          "reply_to_post_number": 3,
-          "url": "https://talk.nervos.org/t/spark-program-ckb-adversary-generic-attacks-on-real-ckb-transactions-before-you-deploy/11142/4",
-          "content_text": "Hi @T_Silva,\nThank you for taking the time to revise the proposal based on our earlier feedback.\nThe committee has completed its review and has determined that the proposal does not fall within the scope of the Spark Program. Therefore, we regret to inform you that the proposal has been rejected.\nThank you very much for all the hard work your team has put in. Keep building, and feel free to reach out anytime!\nBest,\nxingtian\nOn behalf of the Spark Program Committee",
-          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/t_silva\">@T_Silva</a>,</p>\n<p>Thank you for taking the time to revise the proposal based on our earlier feedback.</p>\n<p>The committee has completed its review and has determined that the proposal does not fall within the scope of the Spark Program. Therefore, we regret to inform you that the proposal has been rejected.</p>\n<p>Thank you very much for all the hard work your team has put in. Keep building, and feel free to reach out anytime!</p>\n<p>Best,<br>\nxingtian<br>\nOn behalf of the Spark Program Committee</p>",
-          "like_count": 0,
-          "quote_count": 0
-        },
-        {
-          "post_id": 27932,
-          "post_number": 5,
-          "topic_id": 11142,
-          "topic_title": "Spark Program | ckb-adversary: generic attacks on real CKB transactions, before you deploy",
-          "topic_slug": "spark-program-ckb-adversary-generic-attacks-on-real-ckb-transactions-before-you-deploy",
-          "author": "T_Silva",
-          "created_at": "2026-11-28T12:38:45.973000+00:00",
-          "updated_at": "2026-11-28T12:43:30.020000+00:00",
-          "reply_to_post_number": 4,
-          "url": "https://talk.nervos.org/t/spark-program-ckb-adversary-generic-attacks-on-real-ckb-transactions-before-you-deploy/11142/5",
-          "content_text": "Hi @xingtianchunyan , thank you for the review of ckb-adversary.\nCould you tell me the concrete reason it was out of scope? It would help me understand how the committee sees this kind of tool, and what I should do differently next time.",
-          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/xingtianchunyan\">@xingtianchunyan</a> , thank you for the review of ckb-adversary.</p>\n<p>Could you tell me the concrete reason it was out of scope? It would help me understand how the committee sees this kind of tool, and what I should do differently next time.</p>",
-          "like_count": 0,
-          "quote_count": 0
-        }
-      ]
-    },
-    {
-      "topic_id": 11381,
-      "title": "Spark Program | CKB 资助追踪器：给 Spark 和社区基金 DAO 建一本公开账 (CKB Funding Tracker)",
-      "slug": "spark-program-ckb-spark-dao-ckb-funding-tracker",
-      "url": "https://talk.nervos.org/t/spark-program-ckb-spark-dao-ckb-funding-tracker/11381",
-      "created_at": "2026-11-28T08:18:48.673000+00:00",
-      "last_posted_at": "2026-11-28T08:18:48.822000+00:00",
-      "category_id": 77,
-      "tags": [
-        "CKB",
-        "Spark-Program"
-      ],
-      "posters": [
-        "Original Poster, Most Recent Poster"
-      ],
-      "recent_posts": [
-        {
-          "post_id": 27928,
-          "post_number": 1,
-          "topic_id": 11381,
-          "topic_title": "Spark Program | CKB 资助追踪器：给 Spark 和社区基金 DAO 建一本公开账 (CKB Funding Tracker)",
-          "topic_slug": "spark-program-ckb-spark-dao-ckb-funding-tracker",
-          "author": "The_Notes_Publisher",
-          "created_at": "2026-11-28T08:18:48.822000+00:00",
-          "updated_at": "2026-11-28T08:18:48.822000+00:00",
-          "reply_to_post_number": null,
-          "url": "https://talk.nervos.org/t/spark-program-ckb-spark-dao-ckb-funding-tracker/11381/1",
-          "content_text": "Spark Program 和 Community Fund DAO 加起来已经有三年的资助历史，但今天想把它读明白，只能一个帖子一个帖子地翻。提案、公示、结项报告、终止公告——全都在 talk.nervos.org 上，散落在 260 多个帖子里。想知道 Spark 在 2025 年到底资助了什么，或者三月提的 DAO 提案现在什么状态，你得开二十个标签页，耗掉一个下午。\n所以我做了这个索引。\n已经上线： CKB Funding Tracker\n两个资助板块的全部帖子，从 Discourse API 拉取、脚本自动分类（提案 / 公示 / 结项报告 / 终止 / 治理），可搜索、可筛选。一条命令就能从论坛实况重建整本账——没有任何人工维护，分类规则就是三十行正则，任何人都能读、都能来挑毛病。\n目前索引里的数字：Spark 提案 88 条、公示 12 条、结项报告 7 份、终止 1 条；DAO 提案 83 条，最早到 2023 年 1 月。其中 2026 年就占了 153 条——资助不但没停，反而在加速，只是从来没有人把它汇编成一本账。\n这次提案想做的，是把它维护下去，做成两个基金都配得上的账本：\n- 按社区意见修正分类错漏\n- 给每个有仓库的受资助项目补上 GitHub 链接\n- 每日 CI 刷新 + \"本周变化\"视图，评审和社区一眼看到动向\n- 开一个所有人可消费的 JSON 接口\n关于前人工作，先说清楚，因为功课我做足了：Build-Union 在 2025 年 8 月拿到 Spark 资助做了 Grant-Tracking-Platform（t/8952，结项报告 t/9725）。那个仓库从 2025 年 12 月起就停更了，vercel 部署也停在旧状态。我不打算装作它不存在——我更愿意公开把这条线捡起来，做成一个静态、零后端、可复跑的账本，哪天我不干了，社区自己就能接手维护。\n为什么是我：独立开发者，全程用 AI coding agent 交付——这个追踪器（抓取脚本、分类、站点）就是这么做出来的，这恰好是 agent 最擅长的那类流水线。此前在 Neo N3 生态维护工具链（neo-mamba，NEO3 的 Python SDK；neofs-python-sdk，NeoFS 存储 SDK——都是活仓库）。第一次申请 CKB 资助，我更愿意带着能跑的东西来，而不是一张承诺。\n为什么是现在：透明度的问题一再被提起（DAO 投票数据 t/11246、公平性讨论、Spark 自己的 Q1/Q2 复盘）。在下一波提案到来之前，一个常设索引是两个基金的基本盘。\n预算：$700，一个月：\n- 第 1 周 — 修正分类 + 补受资助项目的 GitHub 链接\n- 第 2 周 — 每日 CI 刷新 + 周度变化视图\n- 第 3 周 — JSON 接口 + 文档\n- 第 4 周 — 结项报告，把账本移交 给愿意接手的社区成员\n仓库：https://github.com/thenotespublisher/ckb-funding-tracker（MIT，第一天起就公开）\n联系：站内 DM 即可，中文/英文都行。\n================================================================\nThe Spark Program and the Community Fund DAO have three years of funding history between them, and the only way to read it today is one forum thread at a time. Proposals, funding announcements, completion reports, terminations — all of it on talk.nervos.org, scattered across 260+ topics.\nSo I built the index. Live now: CKB Funding Tracker\nEvery topic from both funding categories, pulled from the Discourse API, classified by script (proposal / funded / report / terminated / governance), searchable, filterable. One command rebuilds the whole ledger — nothing hand-maintained, classification is thirty lines of regex anyone can argue with.\nNumbers so far: 88 Spark proposals, 12 funded announcements, 7 completion reports, 1 termination; 83 DAO proposals back to January 2023. 153 of those topics are from 2026 alone — funding isn’t slowing down; it’s accelerating, and nobody had put it in one ledger.\nThis proposal is to keep it alive:\n- Fix classification where the community says the tags are wrong\n- Add GitHub links for every funded project that has a repo\n- Daily CI refresh + a “changed this week” view\n- A JSON endpoint anyone can consume\nPrior work, stated plainly: Build-Union received Spark funding in Aug 2025 for a Grant-Tracking-Platform (t/8952, completion report t/9725). The repo has been dormant since Dec 2025. I’d rather pick that thread back up in public — as a static, zero-backend, re-runnable ledger the community can maintain if I get hit by a bus.\nWhy me: independent builder, shipping with AI coding agents end-to-end — this tracker was built that way. I maintain tooling in the Neo N3 ecosystem (neo-mamba, a Python SDK for NEO3; neofs-python-sdk). First CKB grant; I’d rather show up with a working product than a promise.\nWhy now: the transparency question keeps coming up (DAO voting in numbers t/11246, the fairness threads, Spark’s own retrospectives). A standing index is table stakes before the next wave of proposals.\nBudget: $700, one month:\n- week 1: classification fixes + GitHub links\n- week 2: daily CI refresh + weekly diff view\n- week 3: JSON endpoint + docs\n- week 4: closing report, handover to the community\nRepo: GitHub - thenotespublisher/ckb-funding-tracker · GitHub (MIT, public from day one)\nContact: DM here on Nervos Talk.",
-          "content_html": "<p>Spark Program 和 Community Fund DAO 加起来已经有三年的资助历史，但今天想把它读明白，只能一个帖子一个帖子地翻。提案、公示、结项报告、终止公告——全都在 <a href=\"http://talk.nervos.org\">talk.nervos.org</a> 上，散落在 260 多个帖子里。想知道 Spark 在 2025 年到底资助了什么，或者三月提的 DAO 提案现在什么状态，你得开二十个标签页，耗掉一个下午。</p>\n<p>所以我做了这个索引。</p>\n<p>已经上线： <a href=\"https://thenotespublisher.github.io/ckb-funding-tracker/\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">CKB Funding Tracker</a></p>\n<p>两个资助板块的全部帖子，从 Discourse API 拉取、脚本自动分类（提案 / 公示 / 结项报告 / 终止 / 治理），可搜索、可筛选。一条命令就能从论坛实况重建整本账——没有任何人工维护，分类规则就是三十行正则，任何人都能读、都能来挑毛病。</p>\n<p>目前索引里的数字：Spark 提案 88 条、公示 12 条、结项报告 7 份、终止 1 条；DAO 提案 83 条，最早到 2023 年 1 月。其中 2026 年就占了 153 条——资助不但没停，反而在加速，只是从来没有人把它汇编成一本账。</p>\n<p>这次提案想做的，是把它维护下去，做成两个基金都配得上的账本：</p>\n<p>- 按社区意见修正分类错漏</p>\n<p>- 给每个有仓库的受资助项目补上 GitHub 链接</p>\n<p>- 每日 CI 刷新 + \"本周变化\"视图，评审和社区一眼看到动向</p>\n<p>- 开一个所有人可消费的 JSON 接口</p>\n<p>关于前人工作，先说清楚，因为功课我做足了：Build-Union 在 2025 年 8 月拿到 Spark 资助做了 Grant-Tracking-Platform（t/8952，结项报告 t/9725）。那个仓库从 2025 年 12 月起就停更了，vercel 部署也停在旧状态。我不打算装作它不存在——我更愿意公开把这条线捡起来，做成一个静态、零后端、可复跑的账本，哪天我不干了，社区自己就能接手维护。</p>\n<p>为什么是我：独立开发者，全程用 AI coding agent 交付——这个追踪器（抓取脚本、分类、站点）就是这么做出来的，这恰好是 agent 最擅长的那类流水线。此前在 Neo N3 生态维护工具链（neo-mamba，NEO3 的 Python SDK；neofs-python-sdk，NeoFS 存储 SDK——都是活仓库）。第一次申请 CKB 资助，我更愿意带着能跑的东西来，而不是一张承诺。</p>\n<p>为什么是现在：透明度的问题一再被提起（DAO 投票数据 t/11246、公平性讨论、Spark 自己的 Q1/Q2 复盘）。在下一波提案到来之前，一个常设索引是两个基金的基本盘。</p>\n<p>预算：$700，一个月：</p>\n<p>- 第 1 周 — 修正分类 + 补受资助项目的 GitHub 链接</p>\n<p>- 第 2 周 — 每日 CI 刷新 + 周度变化视图</p>\n<p>- 第 3 周 — JSON 接口 + 文档</p>\n<p>- 第 4 周 — 结项报告，把账本移交 给愿意接手的社区成员</p>\n<p>仓库：<a href=\"https://github.com/thenotespublisher/ckb-funding-tracker%EF%BC%88MIT%EF%BC%8C%E7%AC%AC%E4%B8%80%E5%A4%A9%E8%B5%B7%E5%B0%B1%E5%85%AC%E5%BC%80%EF%BC%89\" rel=\"noopener nofollow ugc\">https://github.com/thenotespublisher/ckb-funding-tracker（MIT，第一天起就公开）</a></p>\n<p>联系：站内 DM 即可，中文/英文都行。</p>\n<p>================================================================<br>\nThe Spark Program and the Community Fund DAO have three years of funding history between them, and the only way to read it today is one forum thread at a time. Proposals, funding announcements, completion reports, terminations — all of it on <a href=\"http://talk.nervos.org\">talk.nervos.org</a>, scattered across 260+ topics.</p>\n<p>So I built the index. Live now: <a href=\"https://thenotespublisher.github.io/ckb-funding-tracker/\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">CKB Funding Tracker</a></p>\n<p>Every topic from both funding categories, pulled from the Discourse API, classified by script (proposal / funded / report / terminated / governance), searchable, filterable. One command rebuilds the whole ledger — nothing hand-maintained, classification is thirty lines of regex anyone can argue with.</p>\n<p>Numbers so far: 88 Spark proposals, 12 funded announcements, 7 completion reports, 1 termination; 83 DAO proposals back to January 2023. 153 of those topics are from 2026 alone — funding isn’t slowing down; it’s accelerating, and nobody had put it in one ledger.</p>\n<p>This proposal is to keep it alive:</p>\n<p>- Fix classification where the community says the tags are wrong</p>\n<p>- Add GitHub links for every funded project that has a repo</p>\n<p>- Daily CI refresh + a “changed this week” view</p>\n<p>- A JSON endpoint anyone can consume</p>\n<p>Prior work, stated plainly: Build-Union received Spark funding in Aug 2025 for a Grant-Tracking-Platform (t/8952, completion report t/9725). The repo has been dormant since Dec 2025. I’d rather pick that thread back up in public — as a static, zero-backend, re-runnable ledger the community can maintain if I get hit by a bus.</p>\n<p>Why me: independent builder, shipping with AI coding agents end-to-end — this tracker was built that way. I maintain tooling in the Neo N3 ecosystem (neo-mamba, a Python SDK for NEO3; neofs-python-sdk). First CKB grant; I’d rather show up with a working product than a promise.</p>\n<p>Why now: the transparency question keeps coming up (DAO voting in numbers t/11246, the fairness threads, Spark’s own retrospectives). A standing index is table stakes before the next wave of proposals.</p>\n<p>Budget: $700, one month:</p>\n<p>- week 1: classification fixes + GitHub links</p>\n<p>- week 2: daily CI refresh + weekly diff view</p>\n<p>- week 3: JSON endpoint + docs</p>\n<p>- week 4: closing report, handover to the community</p>\n<p>Repo: <a href=\"https://github.com/thenotespublisher/ckb-funding-tracker\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">GitHub - thenotespublisher/ckb-funding-tracker · GitHub</a> (MIT, public from day one)</p>\n<p>Contact: DM here on Nervos Talk.</p>",
+          "url": "https://talk.nervos.org/t/dis-decentralized-privacy-order-book-appchain-based-on-ckb-l1-2026-phase-1/10015/55",
+          "content_text": "周报\n2026.11.29\n继续上周的事情",
+          "content_html": "<p>周报</p>\n<p>2026.11.29</p>\n<ul>\n<li>继续上周的事情</li>\n</ul>",
           "like_count": 0,
           "quote_count": 0
         }
@@ -414,441 +47,63 @@
       "slug": "spark-program-cellcat-ckb",
       "url": "https://talk.nervos.org/t/spark-program-cellcat-ckb/11308",
       "created_at": "2026-11-23T08:15:25.967000+00:00",
-      "last_posted_at": "2026-11-28T05:59:02.731000+00:00",
+      "last_posted_at": "2026-11-29T14:12:29.301000+00:00",
       "category_id": 77,
       "tags": [
         "Pending",
         "Spark-Program"
       ],
       "posters": [
-        "Original Poster",
+        "Original Poster, Most Recent Poster",
         "Frequent Poster",
         "Frequent Poster",
         "Recent Poster",
-        "Most Recent Poster"
+        "Recent Poster"
       ],
       "recent_posts": [
         {
-          "post_id": 27924,
-          "post_number": 5,
+          "post_id": 27947,
+          "post_number": 6,
           "topic_id": 11308,
           "topic_title": "Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫",
           "topic_slug": "spark-program-cellcat-ckb",
-          "author": "xingtianchunyan",
-          "created_at": "2026-11-28T05:59:02.731000+00:00",
-          "updated_at": "2026-11-28T05:59:02.731000+00:00",
-          "reply_to_post_number": null,
-          "url": "https://talk.nervos.org/t/spark-program-cellcat-ckb/11308/5",
-          "content_text": "你好 @cool007zqw，\n感谢你持续关注 Spark Program，并提交 CellCat 提案。委员会认为，暖暖猫舍的玩法有潜力吸引社区成员上手体验。\n经委员会讨论，提案目前为 Pending（待处理）。结合一休哥在楼上的反馈，请在修订稿中说明以下两点：\n资产与交易：请评估 cat-type 和 egg-type 中哪些资产功能可以采用 Spore 协议，以及繁育、孵化等玩法规则中哪些仍需自定义合约。交易部分也可评估与 Omiga 等现有市场兼容的可行性。\n钱包接入：建议考虑通过 CCC 接入 JoyID 及其他受支持的钱包，让更多社区成员能用自己熟悉的钱包体验游戏。\n请根据以上反馈修改并重新提交。收到修订稿后，委员会将安排下一轮评审。\n此致\nxingtian\n谨代表 Spark Program 委员会",
-          "content_html": "<p>你好 <a class=\"mention\" href=\"/u/cool007zqw\">@cool007zqw</a>，</p>\n<p>感谢你持续关注 Spark Program，并提交 CellCat 提案。委员会认为，暖暖猫舍的玩法有潜力吸引社区成员上手体验。</p>\n<p>经委员会讨论，提案目前为 <strong>Pending（待处理）</strong>。结合一休哥在楼上的反馈，请在修订稿中说明以下两点：</p>\n<ol>\n<li><strong>资产与交易</strong>：请评估 <code>cat-type</code> 和 <code>egg-type</code> 中哪些资产功能可以采用 Spore 协议，以及繁育、孵化等玩法规则中哪些仍需自定义合约。交易部分也可评估与 Omiga 等现有市场兼容的可行性。</li>\n<li><strong>钱包接入</strong>：建议考虑通过 CCC 接入 JoyID 及其他受支持的钱包，让更多社区成员能用自己熟悉的钱包体验游戏。</li>\n</ol>\n<p>请根据以上反馈修改并重新提交。收到修订稿后，委员会将安排下一轮评审。</p>\n<p>此致<br>\nxingtian<br>\n谨代表 Spark Program 委员会</p>",
+          "author": "cool007zqw",
+          "created_at": "2026-11-29T14:09:29.955000+00:00",
+          "updated_at": "2026-11-29T14:09:29.955000+00:00",
+          "reply_to_post_number": 5,
+          "url": "https://talk.nervos.org/t/spark-program-cellcat-ckb/11308/6",
+          "content_text": "你好，感谢回复。回答你和一休的提问：\n无法采用 Spore，原因是：\negg-type 虽然数据全不可变，但并不适合直接做成标准 Spore：标准 Spore 允许任意 (1, 1) 转移，而当前孵化安全强依赖蛋 UTXO 不可转移；开放转移会导致免费重随基因的漏洞。\ncat-type 若硬改成“Spore + 伴生状态 Cell”并用 Mutant 强绑定同进同出，会反向破坏 Spore 通用市场/钱包的兼容性，抵消接入 Spore 的主要收益。\n可以接入CCC，难度很小\n另外项目规划上有一些改动，经过小范围的调研我发现对非币圈用户来说游戏的趣味性和娱乐性都不足以支撑一次有意义的内测，因此我决定不做内测。这样我申请的经费减少 100 美元，也就是总计 580 美元。",
+          "content_html": "<p>你好，感谢回复。回答你和一休的提问：</p>\n<ol>\n<li>无法采用 Spore，原因是：\n<ul>\n<li><strong><code>egg-type</code> 虽然数据全不可变，但并不适合直接做成标准 Spore</strong>：标准 Spore 允许任意 <code>(1, 1)</code> 转移，而当前孵化安全强依赖蛋 UTXO 不可转移；开放转移会导致免费重随基因的漏洞。</li>\n<li><strong><code>cat-type</code> 若硬改成“Spore + 伴生状态 Cell”并用 Mutant 强绑定同进同出，会反向破坏 Spore 通用市场/钱包的兼容性</strong>，抵消接入 Spore 的主要收益。</li>\n</ul>\n</li>\n<li>可以接入CCC，难度很小</li>\n</ol>\n<p>另外项目规划上有一些改动，经过小范围的调研我发现对非币圈用户来说游戏的趣味性和娱乐性都不足以支撑一次有意义的内测，因此我决定<strong>不做内测</strong>。这样我申请的经费减少 100 美元，也就是总计 580 美元。</p>",
           "like_count": 0,
           "quote_count": 0
-        }
-      ]
-    },
-    {
-      "topic_id": 11346,
-      "title": "Spark Program | ckb-whitehat",
-      "slug": "spark-program-ckb-whitehat",
-      "url": "https://talk.nervos.org/t/spark-program-ckb-whitehat/11346",
-      "created_at": "2026-11-23T14:10:29.072000+00:00",
-      "last_posted_at": "2026-11-28T05:51:12.377000+00:00",
-      "category_id": 77,
-      "tags": [
-        "Rejection",
-        "testnet"
-      ],
-      "posters": [
-        "Original Poster",
-        "Most Recent Poster"
-      ],
-      "recent_posts": [
+        },
         {
-          "post_id": 27922,
-          "post_number": 2,
-          "topic_id": 11346,
-          "topic_title": "Spark Program | ckb-whitehat",
-          "topic_slug": "spark-program-ckb-whitehat",
-          "author": "xingtianchunyan",
-          "created_at": "2026-11-28T05:51:12.377000+00:00",
-          "updated_at": "2026-11-28T05:51:12.377000+00:00",
-          "reply_to_post_number": null,
-          "url": "https://talk.nervos.org/t/spark-program-ckb-whitehat/11346/2",
-          "content_text": "Hi @nghiadang391,\nThank you for submitting the ckb-whitehat proposal and for the detailed application.\nThe committee has completed its review and has determined that the proposal does not fall within the scope of the Spark Program. Therefore, we regret to inform you that the proposal has been rejected.\nKeep building, and feel free to reach out anytime!\nBest,\nxingtian\nOn behalf of the Spark Program Committee",
-          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/nghiadang391\">@nghiadang391</a>,</p>\n<p>Thank you for submitting the ckb-whitehat proposal and for the detailed application.</p>\n<p>The committee has completed its review and has determined that the proposal does not fall within the scope of the Spark Program. Therefore, we regret to inform you that the proposal has been rejected.</p>\n<p>Keep building, and feel free to reach out anytime!</p>\n<p>Best,<br>\nxingtian<br>\nOn behalf of the Spark Program Committee</p>",
-          "like_count": 0,
-          "quote_count": 0
-        }
-      ]
-    },
-    {
-      "topic_id": 11297,
-      "title": "Unlinked for CKB: Tor-Routed RPC and Browser Privacy Extension",
-      "slug": "unlinked-for-ckb-tor-routed-rpc-and-browser-privacy-extension",
-      "url": "https://talk.nervos.org/t/unlinked-for-ckb-tor-routed-rpc-and-browser-privacy-extension/11297",
-      "created_at": "2026-11-20T18:53:24.219000+00:00",
-      "last_posted_at": "2026-11-28T05:49:44.766000+00:00",
-      "category_id": 77,
-      "tags": [
-        "Rejection"
-      ],
-      "posters": [
-        "Original Poster",
-        "Most Recent Poster"
-      ],
-      "recent_posts": [
-        {
-          "post_id": 27921,
-          "post_number": 2,
-          "topic_id": 11297,
-          "topic_title": "Unlinked for CKB: Tor-Routed RPC and Browser Privacy Extension",
-          "topic_slug": "unlinked-for-ckb-tor-routed-rpc-and-browser-privacy-extension",
-          "author": "xingtianchunyan",
-          "created_at": "2026-11-28T05:49:44.766000+00:00",
-          "updated_at": "2026-11-28T05:49:44.766000+00:00",
-          "reply_to_post_number": null,
-          "url": "https://talk.nervos.org/t/unlinked-for-ckb-tor-routed-rpc-and-browser-privacy-extension/11297/2",
-          "content_text": "Hi @Owais,\nThank you for taking the time to prepare and submit the proposal.\nThe committee has completed its review and has determined that the proposal does not fall within the scope of the Spark Program. Therefore, we regret to inform you that the proposal has been rejected.\nThank you very much for all the hard work your team has put in. Keep building, and feel free to reach out anytime!\nBest,\nxingtian\nOn behalf of the Spark Program Committee",
-          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/owais\">@Owais</a>,</p>\n<p>Thank you for taking the time to prepare and submit the proposal.</p>\n<p>The committee has completed its review and has determined that the proposal does not fall within the scope of the Spark Program. Therefore, we regret to inform you that the proposal has been rejected.</p>\n<p>Thank you very much for all the hard work your team has put in. Keep building, and feel free to reach out anytime!</p>\n<p>Best,<br>\nxingtian<br>\nOn behalf of the Spark Program Committee</p>",
-          "like_count": 0,
-          "quote_count": 0
-        }
-      ]
-    },
-    {
-      "topic_id": 11277,
-      "title": "Spark Program | MoniMkt: CKB Lending Validation Toolkit and Product Field Test",
-      "slug": "spark-program-monimkt-ckb-lending-validation-toolkit-and-product-field-test",
-      "url": "https://talk.nervos.org/t/spark-program-monimkt-ckb-lending-validation-toolkit-and-product-field-test/11277",
-      "created_at": "2026-11-20T14:33:52.637000+00:00",
-      "last_posted_at": "2026-11-28T05:49:10.134000+00:00",
-      "category_id": 77,
-      "tags": [
-        "Rejection"
-      ],
-      "posters": [
-        "Original Poster",
-        "Most Recent Poster"
-      ],
-      "recent_posts": [
-        {
-          "post_id": 27920,
-          "post_number": 2,
-          "topic_id": 11277,
-          "topic_title": "Spark Program | MoniMkt: CKB Lending Validation Toolkit and Product Field Test",
-          "topic_slug": "spark-program-monimkt-ckb-lending-validation-toolkit-and-product-field-test",
-          "author": "xingtianchunyan",
-          "created_at": "2026-11-28T05:49:10.134000+00:00",
-          "updated_at": "2026-11-28T05:49:10.134000+00:00",
-          "reply_to_post_number": null,
-          "url": "https://talk.nervos.org/t/spark-program-monimkt-ckb-lending-validation-toolkit-and-product-field-test/11277/2",
-          "content_text": "Hi @NOrththebear,\nThank you for taking the time to revise the proposal based on our earlier feedback.\nAfter reviewing the new submission, the committee has decided to reject it. Our earlier feedback was to focus the work on a standalone testing or validation tool. The revised proposal still includes rebuilding the MoniMkt frontend, which goes beyond that testing scope.\nThank you very much for all the hard work your team has put in. Keep building, and feel free to reach out anytime!\nBest,\nxingtian\nOn behalf of the Spark Program Committee",
-          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/norththebear\">@NOrththebear</a>,</p>\n<p>Thank you for taking the time to revise the proposal based on our earlier feedback.</p>\n<p>After reviewing the new submission, the committee has decided to reject it. Our earlier feedback was to focus the work on a standalone testing or validation tool. The revised proposal still includes rebuilding the MoniMkt frontend, which goes beyond that testing scope.</p>\n<p>Thank you very much for all the hard work your team has put in. Keep building, and feel free to reach out anytime!</p>\n<p>Best,<br>\nxingtian<br>\nOn behalf of the Spark Program Committee</p>",
-          "like_count": 0,
-          "quote_count": 0
-        }
-      ]
-    },
-    {
-      "topic_id": 11271,
-      "title": "Spark Program | CapKey: Spend-Capped Sub-Key Covenants for Browser dApps and AI Agents",
-      "slug": "spark-program-capkey-spend-capped-sub-key-covenants-for-browser-dapps-and-ai-agents",
-      "url": "https://talk.nervos.org/t/spark-program-capkey-spend-capped-sub-key-covenants-for-browser-dapps-and-ai-agents/11271",
-      "created_at": "2026-11-19T22:35:44.462000+00:00",
-      "last_posted_at": "2026-11-28T05:46:46.845000+00:00",
-      "category_id": 77,
-      "tags": [
-        "Rejection"
-      ],
-      "posters": [
-        "Original Poster",
-        "Most Recent Poster"
-      ],
-      "recent_posts": [
-        {
-          "post_id": 27919,
-          "post_number": 2,
-          "topic_id": 11271,
-          "topic_title": "Spark Program | CapKey: Spend-Capped Sub-Key Covenants for Browser dApps and AI Agents",
-          "topic_slug": "spark-program-capkey-spend-capped-sub-key-covenants-for-browser-dapps-and-ai-agents",
-          "author": "xingtianchunyan",
-          "created_at": "2026-11-28T05:46:46.845000+00:00",
-          "updated_at": "2026-11-28T05:46:46.845000+00:00",
-          "reply_to_post_number": null,
-          "url": "https://talk.nervos.org/t/spark-program-capkey-spend-capped-sub-key-covenants-for-browser-dapps-and-ai-agents/11271/2",
-          "content_text": "Hi @teeyml,\nThank you for your proposal and for the thought you’ve put into addressing key management for browser dApps and AI agents.\nThe committee has completed its review and has determined that the proposal does not fall within the scope of the Spark Program. Therefore, we regret to inform you that the proposal has been rejected.\nThank you very much for all the hard work. Keep building, and feel free to reach out anytime!\nBest,\nxingtian\nOn behalf of the Spark Program Committee",
-          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/teeyml\">@teeyml</a>,</p>\n<p>Thank you for your proposal and for the thought you’ve put into addressing key management for browser dApps and AI agents.</p>\n<p>The committee has completed its review and has determined that the proposal does not fall within the scope of the Spark Program. Therefore, we regret to inform you that the proposal has been rejected.</p>\n<p>Thank you very much for all the hard work. Keep building, and feel free to reach out anytime!</p>\n<p>Best,<br>\nxingtian<br>\nOn behalf of the Spark Program Committee</p>",
-          "like_count": 0,
-          "quote_count": 0
-        }
-      ]
-    },
-    {
-      "topic_id": 11269,
-      "title": "Spark Program | CKB Script Bench: How Well Do AI Models Write CKB Scripts?",
-      "slug": "spark-program-ckb-script-bench-how-well-do-ai-models-write-ckb-scripts",
-      "url": "https://talk.nervos.org/t/spark-program-ckb-script-bench-how-well-do-ai-models-write-ckb-scripts/11269",
-      "created_at": "2026-11-19T22:35:38.682000+00:00",
-      "last_posted_at": "2026-11-28T05:46:06.427000+00:00",
-      "category_id": 77,
-      "tags": [
-        "CKB",
-        "Rejection"
-      ],
-      "posters": [
-        "Original Poster",
-        "Most Recent Poster"
-      ],
-      "recent_posts": [
-        {
-          "post_id": 27918,
-          "post_number": 2,
-          "topic_id": 11269,
-          "topic_title": "Spark Program | CKB Script Bench: How Well Do AI Models Write CKB Scripts?",
-          "topic_slug": "spark-program-ckb-script-bench-how-well-do-ai-models-write-ckb-scripts",
-          "author": "xingtianchunyan",
-          "created_at": "2026-11-28T05:46:06.427000+00:00",
-          "updated_at": "2026-11-28T05:46:06.427000+00:00",
-          "reply_to_post_number": null,
-          "url": "https://talk.nervos.org/t/spark-program-ckb-script-bench-how-well-do-ai-models-write-ckb-scripts/11269/2",
-          "content_text": "Hi @Shobiye_Abdulazeem,\nThank you for taking the time to submit the CKB Script Bench proposal.\nThe committee has completed its review and has determined that the proposal does not fall within the scope of the Spark Program. Therefore, we regret to inform you that the proposal has been rejected.\nThank you very much for all the hard work. Keep building, and feel free to reach out anytime!\nBest,\nxingtian\nOn behalf of the Spark Program Committee",
-          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/shobiye_abdulazeem\">@Shobiye_Abdulazeem</a>,</p>\n<p>Thank you for taking the time to submit the CKB Script Bench proposal.</p>\n<p>The committee has completed its review and has determined that the proposal does not fall within the scope of the Spark Program. Therefore, we regret to inform you that the proposal has been rejected.</p>\n<p>Thank you very much for all the hard work. Keep building, and feel free to reach out anytime!</p>\n<p>Best,<br>\nxingtian<br>\nOn behalf of the Spark Program Committee</p>",
-          "like_count": 0,
-          "quote_count": 0
-        }
-      ]
-    },
-    {
-      "topic_id": 11257,
-      "title": "Spark Program | Will On-Chain: Tamper-Evident, Private Digital Wills on CKB",
-      "slug": "spark-program-will-on-chain-tamper-evident-private-digital-wills-on-ckb",
-      "url": "https://talk.nervos.org/t/spark-program-will-on-chain-tamper-evident-private-digital-wills-on-ckb/11257",
-      "created_at": "2026-11-18T18:34:59.039000+00:00",
-      "last_posted_at": "2026-11-28T05:36:37.855000+00:00",
-      "category_id": 77,
-      "tags": [
-        "CKB",
-        "CKB-VM",
-        "Rejection"
-      ],
-      "posters": [
-        "Original Poster",
-        "Most Recent Poster"
-      ],
-      "recent_posts": [
-        {
-          "post_id": 27916,
-          "post_number": 2,
-          "topic_id": 11257,
-          "topic_title": "Spark Program | Will On-Chain: Tamper-Evident, Private Digital Wills on CKB",
-          "topic_slug": "spark-program-will-on-chain-tamper-evident-private-digital-wills-on-ckb",
-          "author": "xingtianchunyan",
-          "created_at": "2026-11-28T05:36:37.855000+00:00",
-          "updated_at": "2026-11-28T05:37:00.039000+00:00",
-          "reply_to_post_number": null,
-          "url": "https://talk.nervos.org/t/spark-program-will-on-chain-tamper-evident-private-digital-wills-on-ckb/11257/2",
-          "content_text": "Hi @Chaichamp,\nThank you for submitting the Will On-Chain proposal.\nAfter careful review, the committee has decided to reject the proposal.\nWe appreciate the distinction you drew between Will On-Chain’s encrypted document workflow and Tranfr’s asset recovery workflow. Our concern is the overlap in the underlying mechanism: in both designs, the owner can renew a deadline, and a designated party can act once it expires. The current proposal does not sufficiently explain why the document workflow requires a separate implementation of that mechanism.\nThank you very much for all the hard work your team has put in. Keep building, and feel free to reach out anytime!\nBest,\nxingtian\nOn behalf of the Spark Program Committee",
-          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/chaichamp\">@Chaichamp</a>,</p>\n<p>Thank you for submitting the Will On-Chain proposal.</p>\n<p>After careful review, the committee has decided to reject the proposal.</p>\n<p>We appreciate the distinction you drew between Will On-Chain’s encrypted document workflow and Tranfr’s asset recovery workflow. Our concern is the overlap in the underlying mechanism: in both designs, the owner can renew a deadline, and a designated party can act once it expires. The current proposal does not sufficiently explain why the document workflow requires a separate implementation of that mechanism.</p>\n<p>Thank you very much for all the hard work your team has put in. Keep building, and feel free to reach out anytime!</p>\n<p>Best,<br>\nxingtian<br>\nOn behalf of the Spark Program Committee</p>",
-          "like_count": 0,
-          "quote_count": 0
-        }
-      ]
-    },
-    {
-      "topic_id": 11255,
-      "title": "Spark Program | CKAutomata: Protocol Hardening, User Onboarding and Testnet Beta",
-      "slug": "spark-program-ckautomata-protocol-hardening-user-onboarding-and-testnet-beta",
-      "url": "https://talk.nervos.org/t/spark-program-ckautomata-protocol-hardening-user-onboarding-and-testnet-beta/11255",
-      "created_at": "2026-11-18T10:44:37.558000+00:00",
-      "last_posted_at": "2026-11-28T05:28:50.720000+00:00",
-      "category_id": 77,
-      "tags": [
-        "CKB",
-        "Rejection",
-        "dapp",
-        "lang-en",
-        "testnet"
-      ],
-      "posters": [
-        "Original Poster",
-        "Most Recent Poster"
-      ],
-      "recent_posts": [
-        {
-          "post_id": 27915,
-          "post_number": 2,
-          "topic_id": 11255,
-          "topic_title": "Spark Program | CKAutomata: Protocol Hardening, User Onboarding and Testnet Beta",
-          "topic_slug": "spark-program-ckautomata-protocol-hardening-user-onboarding-and-testnet-beta",
-          "author": "xingtianchunyan",
-          "created_at": "2026-11-28T05:28:50.720000+00:00",
-          "updated_at": "2026-11-28T05:28:50.720000+00:00",
-          "reply_to_post_number": null,
-          "url": "https://talk.nervos.org/t/spark-program-ckautomata-protocol-hardening-user-onboarding-and-testnet-beta/11255/2",
-          "content_text": "Hi @Hallab,\nThank you for your interest in the Spark Program and for submitting CKAutomata.\nThe committee has completed its review and has determined that the proposal does not fall within the scope of the Spark Program. Therefore, we regret to inform you that the proposal has been rejected.\nThank you very much for all the hard work your team has put in. Keep building, and feel free to reach out anytime!\nBest,\nxingtian\nOn behalf of the Spark Program Committee",
-          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/hallab\">@Hallab</a>,</p>\n<p>Thank you for your interest in the Spark Program and for submitting CKAutomata.</p>\n<p>The committee has completed its review and has determined that the proposal does not fall within the scope of the Spark Program. Therefore, we regret to inform you that the proposal has been rejected.</p>\n<p>Thank you very much for all the hard work your team has put in. Keep building, and feel free to reach out anytime!</p>\n<p>Best,<br>\nxingtian<br>\nOn behalf of the Spark Program Committee</p>",
-          "like_count": 0,
-          "quote_count": 0
-        }
-      ]
-    },
-    {
-      "topic_id": 11253,
-      "title": "Spark Program | SkillPass Care — Transferable Warranty Pilot for Second-Hand Products on CKB",
-      "slug": "spark-program-skillpass-care-transferable-warranty-pilot-for-second-hand-products-on-ckb",
-      "url": "https://talk.nervos.org/t/spark-program-skillpass-care-transferable-warranty-pilot-for-second-hand-products-on-ckb/11253",
-      "created_at": "2026-11-18T03:50:33.723000+00:00",
-      "last_posted_at": "2026-11-28T05:27:29.223000+00:00",
-      "category_id": 77,
-      "tags": [
-        "Rejection"
-      ],
-      "posters": [
-        "Original Poster",
-        "Most Recent Poster"
-      ],
-      "recent_posts": [
-        {
-          "post_id": 27914,
-          "post_number": 2,
-          "topic_id": 11253,
-          "topic_title": "Spark Program | SkillPass Care — Transferable Warranty Pilot for Second-Hand Products on CKB",
-          "topic_slug": "spark-program-skillpass-care-transferable-warranty-pilot-for-second-hand-products-on-ckb",
-          "author": "xingtianchunyan",
-          "created_at": "2026-11-28T05:27:29.223000+00:00",
-          "updated_at": "2026-11-28T05:27:29.223000+00:00",
-          "reply_to_post_number": null,
-          "url": "https://talk.nervos.org/t/spark-program-skillpass-care-transferable-warranty-pilot-for-second-hand-products-on-ckb/11253/2",
-          "content_text": "Hi @Dangbaty2004,\nThank you for taking the time to prepare and submit the SkillPass Care proposal.\nThe committee has completed its review and, after careful discussion, regrets to reject the SkillPass Care proposal at this time.\nNot currently directly usable: After review, the committee determined that the project, in its current form, is not yet a directly usable product. The proposal clearly identifies a use case: second-hand buyers want to use the remaining warranty period on a product. The proposed testnet pilot aims to demonstrate how that warranty period can be transferred and verified. It remains uncertain whether buyers will be able to receive service from participating service providers using the transferred warranty period.\nThank you again for the work you’ve put into the proposal. Please feel free to reach out if you have any questions.\nBest,\nxingtian\nOn behalf of the Spark Program Committee",
-          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/dangbaty2004\">@Dangbaty2004</a>,</p>\n<p>Thank you for taking the time to prepare and submit the SkillPass Care proposal.</p>\n<p>The committee has completed its review and, after careful discussion, regrets to reject the SkillPass Care proposal at this time.</p>\n<p><strong>Not currently directly usable</strong>: After review, the committee determined that the project, in its current form, is not yet a directly usable product. The proposal clearly identifies a use case: second-hand buyers want to use the remaining warranty period on a product. The proposed testnet pilot aims to demonstrate how that warranty period can be transferred and verified. It remains uncertain whether buyers will be able to receive service from participating service providers using the transferred warranty period.</p>\n<p>Thank you again for the work you’ve put into the proposal. Please feel free to reach out if you have any questions.</p>\n<p>Best,<br>\nxingtian<br>\nOn behalf of the Spark Program Committee</p>",
-          "like_count": 0,
-          "quote_count": 0
-        }
-      ]
-    },
-    {
-      "topic_id": 11252,
-      "title": "Spark Program | EasyO: Non-Custodial Pay-to-QR Bridge on CKB",
-      "slug": "spark-program-easyo-non-custodial-pay-to-qr-bridge-on-ckb",
-      "url": "https://talk.nervos.org/t/spark-program-easyo-non-custodial-pay-to-qr-bridge-on-ckb/11252",
-      "created_at": "2026-11-17T23:28:53.495000+00:00",
-      "last_posted_at": "2026-11-28T05:00:50.193000+00:00",
-      "category_id": 77,
-      "tags": [
-        "Rejection",
-        "Spark-Program"
-      ],
-      "posters": [
-        "Original Poster",
-        "Most Recent Poster"
-      ],
-      "recent_posts": [
-        {
-          "post_id": 27913,
-          "post_number": 2,
-          "topic_id": 11252,
-          "topic_title": "Spark Program | EasyO: Non-Custodial Pay-to-QR Bridge on CKB",
-          "topic_slug": "spark-program-easyo-non-custodial-pay-to-qr-bridge-on-ckb",
-          "author": "xingtianchunyan",
-          "created_at": "2026-11-28T05:00:50.193000+00:00",
-          "updated_at": "2026-11-28T05:00:50.193000+00:00",
-          "reply_to_post_number": null,
-          "url": "https://talk.nervos.org/t/spark-program-easyo-non-custodial-pay-to-qr-bridge-on-ckb/11252/2",
-          "content_text": "Hi @Owais,\nThank you for taking the time to submit your proposal for EasyO.\nThe committee has completed its review and has determined that the proposal does not fall within the scope of the Spark Program. Therefore, we regret to inform you that the proposal has been rejected.\nThank you very much for all the hard work your team has put in. Keep building, and feel free to reach out anytime!\nBest,\nxingtian\nOn behalf of the Spark Program Committee",
-          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/owais\">@Owais</a>,</p>\n<p>Thank you for taking the time to submit your proposal for EasyO.</p>\n<p>The committee has completed its review and has determined that the proposal does not fall within the scope of the Spark Program. Therefore, we regret to inform you that the proposal has been rejected.</p>\n<p>Thank you very much for all the hard work your team has put in. Keep building, and feel free to reach out anytime!</p>\n<p>Best,<br>\nxingtian<br>\nOn behalf of the Spark Program Committee</p>",
-          "like_count": 0,
-          "quote_count": 0
-        }
-      ]
-    },
-    {
-      "topic_id": 11239,
-      "title": "Spark Program | Lifeboat: see what an address owns on CKB, and get it out when the app is gone",
-      "slug": "spark-program-lifeboat-see-what-an-address-owns-on-ckb-and-get-it-out-when-the-app-is-gone",
-      "url": "https://talk.nervos.org/t/spark-program-lifeboat-see-what-an-address-owns-on-ckb-and-get-it-out-when-the-app-is-gone/11239",
-      "created_at": "2026-11-17T08:54:41.512000+00:00",
-      "last_posted_at": "2026-11-28T04:59:34.480000+00:00",
-      "category_id": 77,
-      "tags": [
-        "CKB",
-        "CKB-VM",
-        "Grant",
-        "Rejection",
-        "appchain",
-        "dapp",
-        "lang-en"
-      ],
-      "posters": [
-        "Original Poster",
-        "Recent Poster",
-        "Most Recent Poster"
-      ],
-      "recent_posts": [
-        {
-          "post_id": 27912,
-          "post_number": 6,
-          "topic_id": 11239,
-          "topic_title": "Spark Program | Lifeboat: see what an address owns on CKB, and get it out when the app is gone",
-          "topic_slug": "spark-program-lifeboat-see-what-an-address-owns-on-ckb-and-get-it-out-when-the-app-is-gone",
-          "author": "xingtianchunyan",
-          "created_at": "2026-11-28T04:59:34.480000+00:00",
-          "updated_at": "2026-11-28T04:59:34.480000+00:00",
-          "reply_to_post_number": null,
-          "url": "https://talk.nervos.org/t/spark-program-lifeboat-see-what-an-address-owns-on-ckb-and-get-it-out-when-the-app-is-gone/11239/6",
-          "content_text": "Hi @ding99bt,\nThank you for submitting Lifeboat and for outlining the issues that users face.\nAfter careful discussion, the committee has decided to reject the proposal. The issues you raised are real, but NervDAO already addresses the ones Lifeboat proposes to solve. The committee could not identify a distinct use case for Lifeboat in the current proposal.\nThank you very much for all the hard work your team has put in. Keep building, and feel free to reach out anytime!\nBest,\nxingtian\nOn behalf of the Spark Program Committee",
-          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/ding99bt\">@ding99bt</a>,</p>\n<p>Thank you for submitting Lifeboat and for outlining the issues that users face.</p>\n<p>After careful discussion, the committee has decided to reject the proposal. The issues you raised are real, but NervDAO already addresses the ones Lifeboat proposes to solve. The committee could not identify a distinct use case for Lifeboat in the current proposal.</p>\n<p>Thank you very much for all the hard work your team has put in. Keep building, and feel free to reach out anytime!</p>\n<p>Best,<br>\nxingtian<br>\nOn behalf of the Spark Program Committee</p>",
-          "like_count": 0,
-          "quote_count": 0
-        }
-      ]
-    },
-    {
-      "topic_id": 11218,
-      "title": "Spark Program | ShareCut: referral payouts for small shops over Fiber (testnet)",
-      "slug": "spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet",
-      "url": "https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218",
-      "created_at": "2026-11-15T09:19:31.179000+00:00",
-      "last_posted_at": "2026-11-28T04:57:05.171000+00:00",
-      "category_id": 77,
-      "tags": [
-        "Pending"
-      ],
-      "posters": [
-        "Original Poster",
-        "Recent Poster",
-        "Most Recent Poster"
-      ],
-      "recent_posts": [
-        {
-          "post_id": 27910,
+          "post_id": 27948,
           "post_number": 7,
-          "topic_id": 11218,
-          "topic_title": "Spark Program | ShareCut: referral payouts for small shops over Fiber (testnet)",
-          "topic_slug": "spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet",
-          "author": "xingtianchunyan",
-          "created_at": "2026-11-28T04:57:05.171000+00:00",
-          "updated_at": "2026-11-28T04:57:05.171000+00:00",
-          "reply_to_post_number": 6,
-          "url": "https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218/7",
-          "content_text": "Hi @abdul,\nThank you for taking the time to revise the proposal based on our earlier feedback.\nAfter review by the Spark Program committee, your proposal still assigned a status of Pending.\nMain Revision Recommendations:\nDeliverables: The current deliverables only contain the confirmation replies from the shop owner and promoter in the post. This falls short of the final report format the committee previously endorsed. Please clarify what constitutes the final deliverable and align it with the committee-recognized report structure.\nBudget Calculation: The current budget calculation method still has issues. Please review the cost breakdown and clearly distinguish the budget for technical milestones from direct costs to avoid double counting. The milestones in the current budget form are divided by timeline rather than by deliverables. As a result, the milestone budget and hard-cost budget partially overlap, making verification more complex. Please reorganize the current budget using either deliverable-based milestones or hard costs, rather than mixing the two approaches.\nPlease revise and resubmit based on the feedback above. We will arrange a new round of review as soon as possible.\nBest,\nxingtian\nOn behalf of the Spark Program Committee",
-          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/abdul\">@abdul</a>,</p>\n<p>Thank you for taking the time to revise the proposal based on our earlier feedback.</p>\n<p>After review by the Spark Program committee, your proposal still assigned a status of <strong>Pending</strong>.</p>\n<p>Main Revision Recommendations:</p>\n<ol>\n<li>\n<p><strong>Deliverables</strong>: The current deliverables only contain the confirmation replies from the shop owner and promoter in the post. This falls short of the final report format the committee previously endorsed. Please clarify what constitutes the final deliverable and align it with the committee-recognized report structure.</p>\n</li>\n<li>\n<p><strong>Budget Calculation</strong>: The current budget calculation method still has issues. Please review the cost breakdown and clearly distinguish the budget for technical milestones from direct costs to avoid double counting. The milestones in the current budget form are divided by timeline rather than by deliverables. As a result, the milestone budget and hard-cost budget partially overlap, making verification more complex. Please reorganize the current budget using either deliverable-based milestones or hard costs, rather than mixing the two approaches.</p>\n</li>\n</ol>\n<p>Please revise and resubmit based on the feedback above. We will arrange a new round of review as soon as possible.</p>\n<p>Best,<br>\nxingtian<br>\nOn behalf of the Spark Program Committee</p>",
+          "topic_id": 11308,
+          "topic_title": "Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫",
+          "topic_slug": "spark-program-cellcat-ckb",
+          "author": "cool007zqw",
+          "created_at": "2026-11-29T14:12:29.301000+00:00",
+          "updated_at": "2026-11-29T14:12:29.301000+00:00",
+          "reply_to_post_number": 2,
+          "url": "https://talk.nervos.org/t/spark-program-cellcat-ckb/11308/7",
+          "content_text": "玩家随时可以释放游戏中的资产取回这个 cell 占用的 CKB。即使在前端下线以后也可以借助开源的工具做到这一点。",
+          "content_html": "<p>玩家随时可以释放游戏中的资产取回这个 cell 占用的 CKB。即使在前端下线以后也可以借助开源的工具做到这一点。</p>",
           "like_count": 0,
           "quote_count": 0
         }
       ]
     },
     {
-      "topic_id": 11150,
-      "title": "Spark Program | CKB Escrow Security Test Kit",
-      "slug": "spark-program-ckb-escrow-security-test-kit",
-      "url": "https://talk.nervos.org/t/spark-program-ckb-escrow-security-test-kit/11150",
-      "created_at": "2026-11-08T18:57:59.103000+00:00",
-      "last_posted_at": "2026-11-28T04:52:57.183000+00:00",
-      "category_id": 77,
-      "tags": [
-        "Rejection",
-        "Spark-Program"
-      ],
+      "topic_id": 10364,
+      "title": "[DIS] Rypto — CKB Content & Advocacy Campaign",
+      "slug": "dis-rypto-ckb-content-advocacy-campaign",
+      "url": "https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign/10364",
+      "created_at": "2026-06-10T10:18:32.572000+00:00",
+      "last_posted_at": "2026-11-29T05:38:59.184000+00:00",
+      "category_id": 65,
+      "tags": [],
       "posters": [
         "Original Poster",
         "Frequent Poster",
@@ -857,55 +112,18 @@
       ],
       "recent_posts": [
         {
-          "post_id": 27908,
-          "post_number": 6,
-          "topic_id": 11150,
-          "topic_title": "Spark Program | CKB Escrow Security Test Kit",
-          "topic_slug": "spark-program-ckb-escrow-security-test-kit",
-          "author": "xingtianchunyan",
-          "created_at": "2026-11-28T04:52:57.183000+00:00",
-          "updated_at": "2026-11-28T04:52:57.183000+00:00",
-          "reply_to_post_number": 5,
-          "url": "https://talk.nervos.org/t/spark-program-ckb-escrow-security-test-kit/11150/6",
-          "content_text": "Hi @devnash,\nThank you for taking the time to revise the proposal based on our earlier feedback.\nThe committee has completed its review and has determined that the proposal does not fall within the scope of the Spark Program. Therefore, we regret to inform you that the proposal has been rejected.\nThank you very much for all the hard work your team has put in. Keep building, and feel free to reach out anytime!\nBest,\nxingtian\nOn behalf of the Spark Program Committee",
-          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/devnash\">@devnash</a>,</p>\n<p>Thank you for taking the time to revise the proposal based on our earlier feedback.</p>\n<p>The committee has completed its review and has determined that the proposal does not fall within the scope of the Spark Program. Therefore, we regret to inform you that the proposal has been rejected.</p>\n<p>Thank you very much for all the hard work your team has put in. Keep building, and feel free to reach out anytime!</p>\n<p>Best,<br>\nxingtian<br>\nOn behalf of the Spark Program Committee</p>",
-          "like_count": 0,
-          "quote_count": 0
-        }
-      ]
-    },
-    {
-      "topic_id": 10807,
-      "title": "Spark Program Proposal: Corven cloud-native IDE",
-      "slug": "spark-program-proposal-corven-cloud-native-ide",
-      "url": "https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807",
-      "created_at": "2026-10-06T06:37:49.619000+00:00",
-      "last_posted_at": "2026-11-28T04:52:09.365000+00:00",
-      "category_id": 77,
-      "tags": [
-        "CKB",
-        "Grant",
-        "In-Progress",
-        "Spark-Program"
-      ],
-      "posters": [
-        "Original Poster",
-        "Most Recent Poster"
-      ],
-      "recent_posts": [
-        {
-          "post_id": 27907,
-          "post_number": 24,
-          "topic_id": 10807,
-          "topic_title": "Spark Program Proposal: Corven cloud-native IDE",
-          "topic_slug": "spark-program-proposal-corven-cloud-native-ide",
-          "author": "xingtianchunyan",
-          "created_at": "2026-11-28T04:52:09.365000+00:00",
-          "updated_at": "2026-11-28T04:52:09.365000+00:00",
-          "reply_to_post_number": 23,
-          "url": "https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807/24",
-          "content_text": "Hi @lestonEth,\nThank you for keeping the committee updated on Corven and the community sessions.\nUnfortunately, we are unable to accommodate your request. Regarding the grant, any shortfall resulting from exchange rate fluctuations will need to be covered by your team.\nPlease also share the outcomes of the community sessions in this thread once they are available.\nBest,\nxingtian\nOn behalf of the Spark Program Committee",
-          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/lestoneth\">@lestonEth</a>,</p>\n<p>Thank you for keeping the committee updated on Corven and the community sessions.</p>\n<p>Unfortunately, we are unable to accommodate your request. Regarding the grant, any shortfall resulting from exchange rate fluctuations will need to be covered by your team.</p>\n<p>Please also share the outcomes of the community sessions in this thread once they are available.</p>\n<p>Best,<br>\nxingtian<br>\nOn behalf of the Spark Program Committee</p>",
+          "post_id": 27946,
+          "post_number": 11,
+          "topic_id": 10364,
+          "topic_title": "[DIS] Rypto — CKB Content & Advocacy Campaign",
+          "topic_slug": "dis-rypto-ckb-content-advocacy-campaign",
+          "author": "zz_tovarishch",
+          "created_at": "2026-11-29T05:38:59.184000+00:00",
+          "updated_at": "2026-11-29T05:38:59.184000+00:00",
+          "reply_to_post_number": 10,
+          "url": "https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign/10364/11",
+          "content_text": "M3 Payment\n$1,125/$0.00077 = 1,461,039 CKB\nhttps://explorer.nervos.org/transaction/0xbcbaea6f38c130fcb6ac8f6356a1eeb76913a10946478ecda36a2127bc010c45",
+          "content_html": "<p>M3 Payment</p>\n<p>$1,125/$0.00077 = 1,461,039 CKB</p>\n<p><a href=\"https://explorer.nervos.org/transaction/0xbcbaea6f38c130fcb6ac8f6356a1eeb76913a10946478ecda36a2127bc010c45\" class=\"onebox\" target=\"_blank\" rel=\"noopener\">https://explorer.nervos.org/transaction/0xbcbaea6f38c130fcb6ac8f6356a1eeb76913a10946478ecda36a2127bc010c45</a></p>",
           "like_count": 0,
           "quote_count": 0
         }
@@ -917,7 +135,7 @@
       "slug": "dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb",
       "url": "https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937",
       "created_at": "2026-10-12T08:26:15.402000+00:00",
-      "last_posted_at": "2026-11-28T01:54:54.862000+00:00",
+      "last_posted_at": "2026-11-29T05:36:54.403000+00:00",
       "category_id": 65,
       "tags": [
         "lang-en"
@@ -930,55 +148,120 @@
       ],
       "recent_posts": [
         {
-          "post_id": 27906,
-          "post_number": 17,
+          "post_id": 27945,
+          "post_number": 18,
           "topic_id": 10937,
           "topic_title": "[DIS] CrowdCell: From Testnet Demo to a Crowdfunding Product on CKB | CrowdCell：把 CKB 测试网上的免信任众筹做成产品",
           "topic_slug": "dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb",
-          "author": "psawyerberlin",
-          "created_at": "2026-11-28T01:54:54.862000+00:00",
-          "updated_at": "2026-11-28T01:54:54.862000+00:00",
-          "reply_to_post_number": null,
-          "url": "https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937/17",
-          "content_text": "CrowdCell auto-finalize: first successful run on testnet\nA creator-side finalize job ran on a CSR runner (0.7.0, testnet): at the campaign deadline the runner picked up the job cell, ran the crowdcell-finalize service in the CKB-VM sandbox, and the campaign went from Active to Failed, with no keeper bot involved. The runner earned the tip.\nThe service reached the runner through the on-chain service catalog, so no runner update was needed.\nWhat happened\nCampaign\ngoal 10,000 CKB, one pledge of 100 CKB, deadline block 23,207,098\nJob cell\nAtBlock(23207098), tip 10 CKB, one run\nResult\nsettled in block 23,207,102, 4 blocks after the deadline; campaign status Failed\nTransaction\nfinalize run on the testnet explorer\nNotable case\nthe pledge moved the campaign cell before the deadline; the service finds the live cell by its type script at run time, so this works\nThe campaign card after finalization (“Unsuccessful”):\nScreenshot 2026-11-28 024149290×333 10.4 KB\nThe runner’s Services page: crowdcell-finalize 0.1.0 approved, 1 job, 1,000,000,000 shannons (10 CKB) earned:\nScreenshot 2026-11-28 0238551237×752 47.4 KB\nStill to test\na funded campaign (Success)\nan already finalized campaign (empty run: the runner takes only its tip)\nearly finalization\nthe two-keeper test with @Ayoub_Lesfer\nGood to know\nTestnet only. The mainnet runtime stays locked until the Phase 2 gate and an independent audit.\nThe service is a 9 KB program, so its code cell locks about 9,200 CKB (recoverable). I plan to shrink it before a mainnet manifest is published.\nThe code is in PR #35. Release 0.7.1 will include it.",
-          "content_html": "<h2><a name=\"p-27906-crowdcell-auto-finalize-first-successful-run-on-testnet-1\" class=\"anchor\" href=\"#p-27906-crowdcell-auto-finalize-first-successful-run-on-testnet-1\" aria-label=\"Heading link\"></a>CrowdCell auto-finalize: first successful run on testnet</h2>\n<p>A <strong>creator-side finalize job</strong> ran on a CSR runner (0.7.0, testnet): at the campaign deadline the runner picked up the job cell, ran the <code>crowdcell-finalize</code> service in the CKB-VM sandbox, and the campaign went from <strong>Active to Failed</strong>, with no keeper bot involved. The runner earned the tip.</p>\n<p>The service reached the runner through the <strong>on-chain service catalog</strong>, so no runner update was needed.</p>\n<h3><a name=\"p-27906-what-happened-2\" class=\"anchor\" href=\"#p-27906-what-happened-2\" aria-label=\"Heading link\"></a>What happened</h3>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th></th>\n<th></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Campaign</td>\n<td>goal 10,000 CKB, one pledge of 100 CKB, deadline block 23,207,098</td>\n</tr>\n<tr>\n<td>Job cell</td>\n<td><code>AtBlock(23207098)</code>, tip 10 CKB, one run</td>\n</tr>\n<tr>\n<td>Result</td>\n<td>settled in block 23,207,102, 4 blocks after the deadline; campaign status <strong>Failed</strong></td>\n</tr>\n<tr>\n<td>Transaction</td>\n<td><a href=\"https://testnet.explorer.nervos.org/transaction/0xcc6bdc6f62bd9e73859f115cf32dd2ce921f275b5f93ef8bba7620d1b25133f5\" rel=\"noopener nofollow ugc\">finalize run on the testnet explorer</a></td>\n</tr>\n<tr>\n<td>Notable case</td>\n<td>the pledge <strong>moved the campaign cell</strong> before the deadline; the service finds the live cell by its type script at run time, so this works</td>\n</tr>\n</tbody>\n</table>\n</div><p>The campaign card after finalization (“Unsuccessful”):</p>\n<p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://talk.nervos.org/uploads/default/original/2X/3/37aebbb93df4eb54cd18a247cb197130ef5dac56.png\" data-download-href=\"https://talk.nervos.org/uploads/default/37aebbb93df4eb54cd18a247cb197130ef5dac56\" title=\"Screenshot 2026-11-28 024149\"><img src=\"https://talk.nervos.org/uploads/default/original/2X/3/37aebbb93df4eb54cd18a247cb197130ef5dac56.png\" alt=\"Screenshot 2026-11-28 024149\" data-base62-sha1=\"7WACLoCkKwcyVnY8jDzqUJUftz0\" width=\"290\" height=\"333\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">Screenshot 2026-11-28 024149</span><span class=\"informations\">290×333 10.4 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div></p>\n<p>The runner’s Services page: <code>crowdcell-finalize 0.1.0</code> approved, 1 job, 1,000,000,000 shannons (10 CKB) earned:</p>\n<p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://talk.nervos.org/uploads/default/original/2X/2/21a75bfa3c84bb40add0725a35df94e4b7d25eac.png\" data-download-href=\"https://talk.nervos.org/uploads/default/21a75bfa3c84bb40add0725a35df94e4b7d25eac\" title=\"Screenshot 2026-11-28 023855\"><img src=\"https://talk.nervos.org/uploads/default/optimized/2X/2/21a75bfa3c84bb40add0725a35df94e4b7d25eac_2_689x419.png\" alt=\"Screenshot 2026-11-28 023855\" data-base62-sha1=\"4NIjYjQKJpAz15pv2kvFm3JSSkY\" width=\"689\" height=\"419\" srcset=\"https://talk.nervos.org/uploads/default/optimized/2X/2/21a75bfa3c84bb40add0725a35df94e4b7d25eac_2_689x419.png, https://talk.nervos.org/uploads/default/optimized/2X/2/21a75bfa3c84bb40add0725a35df94e4b7d25eac_2_1033x628.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/2/21a75bfa3c84bb40add0725a35df94e4b7d25eac.png 2x\" data-dominant-color=\"141B18\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">Screenshot 2026-11-28 023855</span><span class=\"informations\">1237×752 47.4 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div></p>\n<h3><a name=\"p-27906-still-to-test-3\" class=\"anchor\" href=\"#p-27906-still-to-test-3\" aria-label=\"Heading link\"></a>Still to test</h3>\n<ul>\n<li>a funded campaign (Success)</li>\n<li>an already finalized campaign (empty run: the runner takes only its tip)</li>\n<li>early finalization</li>\n<li>the two-keeper test with <a class=\"mention\" href=\"/u/ayoub_lesfer\">@Ayoub_Lesfer</a></li>\n</ul>\n<h3><a name=\"p-27906-good-to-know-4\" class=\"anchor\" href=\"#p-27906-good-to-know-4\" aria-label=\"Heading link\"></a>Good to know</h3>\n<ul>\n<li><strong>Testnet only.</strong> The mainnet runtime stays locked until the Phase 2 gate and an independent audit.</li>\n<li>The service is a 9 KB program, so its code cell locks about 9,200 CKB (recoverable). I plan to shrink it before a mainnet manifest is published.</li>\n<li>The code is in <a href=\"https://github.com/ckb-service-runner/ckb-service-runner/pull/35\" rel=\"noopener nofollow ugc\">PR #35</a>. Release 0.7.1 will include it.</li>\n</ul>",
+          "author": "zz_tovarishch",
+          "created_at": "2026-11-29T05:36:54.403000+00:00",
+          "updated_at": "2026-11-29T05:36:54.403000+00:00",
+          "reply_to_post_number": 13,
+          "url": "https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937/18",
+          "content_text": "M1 Payment\n$1,200/$0.00074 = 1,621,622 CKB\nhttps://explorer.nervos.org/transaction/0x2974d9c8fd38969794375973c63031ef3cee579729e1fee69b1d917f86a615d2",
+          "content_html": "<p>M1 Payment</p>\n<p>$1,200/$0.00074 = 1,621,622 CKB</p>\n<p><a href=\"https://explorer.nervos.org/transaction/0x2974d9c8fd38969794375973c63031ef3cee579729e1fee69b1d917f86a615d2\" class=\"onebox\" target=\"_blank\" rel=\"noopener\">https://explorer.nervos.org/transaction/0x2974d9c8fd38969794375973c63031ef3cee579729e1fee69b1d917f86a615d2</a></p>",
           "like_count": 0,
           "quote_count": 0
         }
       ]
     },
     {
-      "topic_id": 10644,
-      "title": "Tranfr — Programmable Recovery for CKB",
-      "slug": "tranfr-programmable-recovery-for-ckb",
-      "url": "https://talk.nervos.org/t/tranfr-programmable-recovery-for-ckb/10644",
-      "created_at": "2026-08-18T14:04:43.486000+00:00",
-      "last_posted_at": "2026-11-27T22:52:57.752000+00:00",
-      "category_id": 77,
-      "tags": [
-        "In-Progress"
-      ],
+      "topic_id": 11384,
+      "title": "Q-Day: A Worst-Case Analysis of Crypto Agility",
+      "slug": "q-day-a-worst-case-analysis-of-crypto-agility",
+      "url": "https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384",
+      "created_at": "2026-11-28T21:23:13.325000+00:00",
+      "last_posted_at": "2026-11-29T03:02:01.237000+00:00",
+      "category_id": 74,
+      "tags": [],
       "posters": [
-        "Original Poster, Most Recent Poster",
-        "Frequent Poster",
-        "Frequent Poster",
+        "Original Poster",
         "Recent Poster",
-        "Recent Poster"
+        "Most Recent Poster"
       ],
       "recent_posts": [
         {
-          "post_id": 27905,
-          "post_number": 43,
-          "topic_id": 10644,
-          "topic_title": "Tranfr — Programmable Recovery for CKB",
-          "topic_slug": "tranfr-programmable-recovery-for-ckb",
-          "author": "SalmanDev",
-          "created_at": "2026-11-27T22:52:57.752000+00:00",
-          "updated_at": "2026-11-27T23:15:33.404000+00:00",
+          "post_id": 27942,
+          "post_number": 3,
+          "topic_id": 11384,
+          "topic_title": "Q-Day: A Worst-Case Analysis of Crypto Agility",
+          "topic_slug": "q-day-a-worst-case-analysis-of-crypto-agility",
+          "author": "ArthurZhang",
+          "created_at": "2026-11-29T02:44:39.351000+00:00",
+          "updated_at": "2026-11-29T02:44:39.351000+00:00",
+          "reply_to_post_number": 2,
+          "url": "https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384/3",
+          "content_text": "78721170×1333 233 KB\n@hao_zhang I think one possibility would be for CKB to serve as a cryptographic authorisation layer for other chains. Assets could remain on their native chains, whilst the authorisation logic lives on CKB, provided those chains have a means of verifying and enforcing CKB’s authorisation proofs",
+          "content_html": "<p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://talk.nervos.org/uploads/default/original/2X/5/5990e90a853f878a972b5c32a62b9de5640c9c08.jpeg\" data-download-href=\"https://talk.nervos.org/uploads/default/5990e90a853f878a972b5c32a62b9de5640c9c08\" title=\"7872\"><img src=\"https://talk.nervos.org/uploads/default/optimized/2X/5/5990e90a853f878a972b5c32a62b9de5640c9c08_2_438x500.jpeg\" alt=\"7872\" data-base62-sha1=\"cMkXKOzsYJzQSLNO0qY7gCQhKwo\" width=\"438\" height=\"500\" srcset=\"https://talk.nervos.org/uploads/default/optimized/2X/5/5990e90a853f878a972b5c32a62b9de5640c9c08_2_438x500.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/5/5990e90a853f878a972b5c32a62b9de5640c9c08_2_657x750.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/5/5990e90a853f878a972b5c32a62b9de5640c9c08_2_876x1000.jpeg 2x\" data-dominant-color=\"0B100F\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">7872</span><span class=\"informations\">1170×1333 233 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div></p>\n<p><a class=\"mention\" href=\"/u/hao_zhang\">@hao_zhang</a> I think one possibility would be for CKB to serve as a cryptographic authorisation layer for other chains. Assets could remain on their native chains, whilst the authorisation logic lives on CKB, provided those chains have a means of verifying and enforcing CKB’s authorisation proofs</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 27943,
+          "post_number": 4,
+          "topic_id": 11384,
+          "topic_title": "Q-Day: A Worst-Case Analysis of Crypto Agility",
+          "topic_slug": "q-day-a-worst-case-analysis-of-crypto-agility",
+          "author": "ArthurZhang",
+          "created_at": "2026-11-29T02:48:22.656000+00:00",
+          "updated_at": "2026-11-29T02:49:47.944000+00:00",
           "reply_to_post_number": null,
-          "url": "https://talk.nervos.org/t/tranfr-programmable-recovery-for-ckb/10644/43",
-          "content_text": "(post deleted by author)",
-          "content_html": "<p>(post deleted by author)</p>",
+          "url": "https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384/4",
+          "content_text": "@jm9k\nOn the question of Q-Day, I’d like to offer a slightly different perspective from game theory. If someone acquired the quantum computing capability to break widely used signature schemes, would they have an economic incentive to reveal it?\nA financially motivated actor might prefer to quietly move funds from dormant addresses over an extended period. A widespread attack would undermine confidence in the underlying security assumptions of these chains and potentially destroy much of the value of the assets being stolen.\n78741103×566 76.1 KB\nThe tough question, then, is how we would even distinguish a quantum attack from dormant wallets becoming active again, given that the transactions would appear perfectly valid to the network.\nIt is possible thay Q-Day will be much harder to identify than we tend to assume.",
+          "content_html": "<p><a class=\"mention\" href=\"/u/jm9k\">@jm9k</a><br>\nOn the question of Q-Day, I’d like to offer a slightly different perspective from game theory. If someone acquired the quantum computing capability to break widely used signature schemes, would they have an economic incentive to reveal it?</p>\n<p>A financially motivated actor might prefer to quietly move funds from dormant addresses over an extended period. A widespread attack would undermine confidence in the underlying security assumptions of these chains and potentially destroy much of the value of the assets being stolen.</p>\n<p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://talk.nervos.org/uploads/default/original/2X/1/157d4eca612c09b73f8c20861e34ee940c37e902.jpeg\" data-download-href=\"https://talk.nervos.org/uploads/default/157d4eca612c09b73f8c20861e34ee940c37e902\" title=\"7874\"><img src=\"https://talk.nervos.org/uploads/default/optimized/2X/1/157d4eca612c09b73f8c20861e34ee940c37e902_2_690x354.jpeg\" alt=\"7874\" data-base62-sha1=\"346uQAc1NJxSZpsxpWeXHuCZwDo\" width=\"690\" height=\"354\" srcset=\"https://talk.nervos.org/uploads/default/optimized/2X/1/157d4eca612c09b73f8c20861e34ee940c37e902_2_690x354.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/1/157d4eca612c09b73f8c20861e34ee940c37e902_2_1035x531.jpeg 1.5x, https://talk.nervos.org/uploads/default/original/2X/1/157d4eca612c09b73f8c20861e34ee940c37e902.jpeg 2x\" data-dominant-color=\"0D0D0B\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">7874</span><span class=\"informations\">1103×566 76.1 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div></p>\n<p>The tough question, then, is how we would even distinguish a quantum attack from dormant wallets becoming active again, given that the transactions would appear perfectly valid to the network.</p>\n<p>It is possible thay Q-Day will be much harder to identify than we tend to assume.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 27944,
+          "post_number": 5,
+          "topic_id": 11384,
+          "topic_title": "Q-Day: A Worst-Case Analysis of Crypto Agility",
+          "topic_slug": "q-day-a-worst-case-analysis-of-crypto-agility",
+          "author": "ArthurZhang",
+          "created_at": "2026-11-29T03:02:01.237000+00:00",
+          "updated_at": "2026-11-29T03:05:22.375000+00:00",
+          "reply_to_post_number": 4,
+          "url": "https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384/5",
+          "content_text": "I remember Jameson Lopp from the Bitcoin community explored some of these economic incentives in his essay Quantum Attack Game Theory, much is discussed in the section The Slow Bleed.",
+          "content_html": "<p>I remember Jameson Lopp from the Bitcoin community explored some of these economic incentives in his essay <a href=\"https://blog.lopp.net/quantum-attack-game-theory/\" class=\"inline-onebox\">Quantum Attack Game Theory</a>, much is discussed in the section The Slow Bleed.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11257,
+      "title": "Spark Program | Will On-Chain: Tamper-Evident, Private Digital Wills on CKB",
+      "slug": "spark-program-will-on-chain-tamper-evident-private-digital-wills-on-ckb",
+      "url": "https://talk.nervos.org/t/spark-program-will-on-chain-tamper-evident-private-digital-wills-on-ckb/11257",
+      "created_at": "2026-11-18T18:34:59.039000+00:00",
+      "last_posted_at": "2026-11-29T00:09:25.418000+00:00",
+      "category_id": 77,
+      "tags": [
+        "CKB",
+        "CKB-VM",
+        "Rejection"
+      ],
+      "posters": [
+        "Original Poster",
+        "Recent Poster",
+        "Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 27941,
+          "post_number": 3,
+          "topic_id": 11257,
+          "topic_title": "Spark Program | Will On-Chain: Tamper-Evident, Private Digital Wills on CKB",
+          "topic_slug": "spark-program-will-on-chain-tamper-evident-private-digital-wills-on-ckb",
+          "author": "psawyerberlin",
+          "created_at": "2026-11-29T00:09:25.418000+00:00",
+          "updated_at": "2026-11-29T00:09:25.418000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/spark-program-will-on-chain-tamper-evident-private-digital-wills-on-ckb/11257/3",
+          "content_text": "Hi @Chaichamp, thanks for mentioning CRT as related work.\nCRT (CKB Revocable Timelock) is now live on testnet: https://crt.chainsolution.net\nIt provides the general mechanism the committee pointed to. The owner can renew or revoke at any time, and the designated parties can act only after a lapse. You could build Will On-Chain’s document and guardian workflow on top of CRT and leave the timelock logic to it. Happy to help if you want to try that.\nIf you’re already running a CKB full node, you could also run a CSR (CKB Service Runner) node next to it. CSR is the runner network CRT depends on, so every new operator makes it more decentralised. You can see the current runners at https://csr-monitor.chainsolution.net/ and ask setup questions at Telegram: View @ckbrunner.",
+          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/chaichamp\">@Chaichamp</a>, thanks for mentioning CRT as related work.</p>\n<p>CRT (CKB Revocable Timelock) is now live on testnet: <a href=\"https://crt.chainsolution.net\" rel=\"noopener nofollow ugc\">https://crt.chainsolution.net</a></p>\n<p>It provides the general mechanism the committee pointed to. The owner can renew or revoke at any time, and the designated parties can act only after a lapse. You could build Will On-Chain’s document and guardian workflow on top of CRT and leave the timelock logic to it. Happy to help if you want to try that.</p>\n<p>If you’re already running a CKB full node, you could also run a CSR (CKB Service Runner) node next to it. CSR is the runner network CRT depends on, so every new operator makes it more decentralised. You can see the current runners at <a href=\"https://csr-monitor.chainsolution.net/\" rel=\"noopener nofollow ugc\">https://csr-monitor.chainsolution.net/</a> and ask setup questions at <a href=\"https://t.me/ckbrunner\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">Telegram: View @ckbrunner</a>.</p>",
           "like_count": 0,
           "quote_count": 0
         }

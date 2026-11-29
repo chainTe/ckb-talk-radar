@@ -1,0 +1,271 @@
+{
+  "base_url": "https://talk.nervos.org",
+  "generated_at": "2026-11-29T22:58:54.154619+00:00",
+  "since": "2026-11-28T22:58:48.336620+00:00",
+  "until": "2026-11-29T22:58:48.336620+00:00",
+  "window_hours": 24,
+  "topics": [
+    {
+      "topic_id": 10015,
+      "title": "[DIS] Decentralized privacy order-book appchain based on CKB L1 - 2026.phase-1",
+      "slug": "dis-decentralized-privacy-order-book-appchain-based-on-ckb-l1-2026-phase-1",
+      "url": "https://talk.nervos.org/t/dis-decentralized-privacy-order-book-appchain-based-on-ckb-l1-2026-phase-1/10015",
+      "created_at": "2026-02-28T04:17:08.724000+00:00",
+      "last_posted_at": "2026-11-29T14:26:41.205000+00:00",
+      "category_id": 65,
+      "tags": [
+        "appchain"
+      ],
+      "posters": [
+        "Original Poster, Most Recent Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 27949,
+          "post_number": 55,
+          "topic_id": 10015,
+          "topic_title": "[DIS] Decentralized privacy order-book appchain based on CKB L1 - 2026.phase-1",
+          "topic_slug": "dis-decentralized-privacy-order-book-appchain-based-on-ckb-l1-2026-phase-1",
+          "author": "Lawliet_Chan",
+          "created_at": "2026-11-29T14:26:41.205000+00:00",
+          "updated_at": "2026-11-29T14:26:41.205000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/dis-decentralized-privacy-order-book-appchain-based-on-ckb-l1-2026-phase-1/10015/55",
+          "content_text": "周报\n2026.11.29\n继续上周的事情",
+          "content_html": "<p>周报</p>\n<p>2026.11.29</p>\n<ul>\n<li>继续上周的事情</li>\n</ul>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11308,
+      "title": "Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫",
+      "slug": "spark-program-cellcat-ckb",
+      "url": "https://talk.nervos.org/t/spark-program-cellcat-ckb/11308",
+      "created_at": "2026-11-23T08:15:25.967000+00:00",
+      "last_posted_at": "2026-11-29T14:12:29.301000+00:00",
+      "category_id": 77,
+      "tags": [
+        "Pending",
+        "Spark-Program"
+      ],
+      "posters": [
+        "Original Poster, Most Recent Poster",
+        "Frequent Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 27947,
+          "post_number": 6,
+          "topic_id": 11308,
+          "topic_title": "Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫",
+          "topic_slug": "spark-program-cellcat-ckb",
+          "author": "cool007zqw",
+          "created_at": "2026-11-29T14:09:29.955000+00:00",
+          "updated_at": "2026-11-29T14:09:29.955000+00:00",
+          "reply_to_post_number": 5,
+          "url": "https://talk.nervos.org/t/spark-program-cellcat-ckb/11308/6",
+          "content_text": "你好，感谢回复。回答你和一休的提问：\n无法采用 Spore，原因是：\negg-type 虽然数据全不可变，但并不适合直接做成标准 Spore：标准 Spore 允许任意 (1, 1) 转移，而当前孵化安全强依赖蛋 UTXO 不可转移；开放转移会导致免费重随基因的漏洞。\ncat-type 若硬改成“Spore + 伴生状态 Cell”并用 Mutant 强绑定同进同出，会反向破坏 Spore 通用市场/钱包的兼容性，抵消接入 Spore 的主要收益。\n可以接入CCC，难度很小\n另外项目规划上有一些改动，经过小范围的调研我发现对非币圈用户来说游戏的趣味性和娱乐性都不足以支撑一次有意义的内测，因此我决定不做内测。这样我申请的经费减少 100 美元，也就是总计 580 美元。",
+          "content_html": "<p>你好，感谢回复。回答你和一休的提问：</p>\n<ol>\n<li>无法采用 Spore，原因是：\n<ul>\n<li><strong><code>egg-type</code> 虽然数据全不可变，但并不适合直接做成标准 Spore</strong>：标准 Spore 允许任意 <code>(1, 1)</code> 转移，而当前孵化安全强依赖蛋 UTXO 不可转移；开放转移会导致免费重随基因的漏洞。</li>\n<li><strong><code>cat-type</code> 若硬改成“Spore + 伴生状态 Cell”并用 Mutant 强绑定同进同出，会反向破坏 Spore 通用市场/钱包的兼容性</strong>，抵消接入 Spore 的主要收益。</li>\n</ul>\n</li>\n<li>可以接入CCC，难度很小</li>\n</ol>\n<p>另外项目规划上有一些改动，经过小范围的调研我发现对非币圈用户来说游戏的趣味性和娱乐性都不足以支撑一次有意义的内测，因此我决定<strong>不做内测</strong>。这样我申请的经费减少 100 美元，也就是总计 580 美元。</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 27948,
+          "post_number": 7,
+          "topic_id": 11308,
+          "topic_title": "Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫",
+          "topic_slug": "spark-program-cellcat-ckb",
+          "author": "cool007zqw",
+          "created_at": "2026-11-29T14:12:29.301000+00:00",
+          "updated_at": "2026-11-29T14:12:29.301000+00:00",
+          "reply_to_post_number": 2,
+          "url": "https://talk.nervos.org/t/spark-program-cellcat-ckb/11308/7",
+          "content_text": "玩家随时可以释放游戏中的资产取回这个 cell 占用的 CKB。即使在前端下线以后也可以借助开源的工具做到这一点。",
+          "content_html": "<p>玩家随时可以释放游戏中的资产取回这个 cell 占用的 CKB。即使在前端下线以后也可以借助开源的工具做到这一点。</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 10364,
+      "title": "[DIS] Rypto — CKB Content & Advocacy Campaign",
+      "slug": "dis-rypto-ckb-content-advocacy-campaign",
+      "url": "https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign/10364",
+      "created_at": "2026-06-10T10:18:32.572000+00:00",
+      "last_posted_at": "2026-11-29T05:38:59.184000+00:00",
+      "category_id": 65,
+      "tags": [],
+      "posters": [
+        "Original Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 27946,
+          "post_number": 11,
+          "topic_id": 10364,
+          "topic_title": "[DIS] Rypto — CKB Content & Advocacy Campaign",
+          "topic_slug": "dis-rypto-ckb-content-advocacy-campaign",
+          "author": "zz_tovarishch",
+          "created_at": "2026-11-29T05:38:59.184000+00:00",
+          "updated_at": "2026-11-29T05:38:59.184000+00:00",
+          "reply_to_post_number": 10,
+          "url": "https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign/10364/11",
+          "content_text": "M3 Payment\n$1,125/$0.00077 = 1,461,039 CKB\nhttps://explorer.nervos.org/transaction/0xbcbaea6f38c130fcb6ac8f6356a1eeb76913a10946478ecda36a2127bc010c45",
+          "content_html": "<p>M3 Payment</p>\n<p>$1,125/$0.00077 = 1,461,039 CKB</p>\n<p><a href=\"https://explorer.nervos.org/transaction/0xbcbaea6f38c130fcb6ac8f6356a1eeb76913a10946478ecda36a2127bc010c45\" class=\"onebox\" target=\"_blank\" rel=\"noopener\">https://explorer.nervos.org/transaction/0xbcbaea6f38c130fcb6ac8f6356a1eeb76913a10946478ecda36a2127bc010c45</a></p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 10937,
+      "title": "[DIS] CrowdCell: From Testnet Demo to a Crowdfunding Product on CKB | CrowdCell：把 CKB 测试网上的免信任众筹做成产品",
+      "slug": "dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb",
+      "url": "https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937",
+      "created_at": "2026-10-12T08:26:15.402000+00:00",
+      "last_posted_at": "2026-11-29T05:36:54.403000+00:00",
+      "category_id": 65,
+      "tags": [
+        "lang-en"
+      ],
+      "posters": [
+        "Original Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 27945,
+          "post_number": 18,
+          "topic_id": 10937,
+          "topic_title": "[DIS] CrowdCell: From Testnet Demo to a Crowdfunding Product on CKB | CrowdCell：把 CKB 测试网上的免信任众筹做成产品",
+          "topic_slug": "dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb",
+          "author": "zz_tovarishch",
+          "created_at": "2026-11-29T05:36:54.403000+00:00",
+          "updated_at": "2026-11-29T05:36:54.403000+00:00",
+          "reply_to_post_number": 13,
+          "url": "https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937/18",
+          "content_text": "M1 Payment\n$1,200/$0.00074 = 1,621,622 CKB\nhttps://explorer.nervos.org/transaction/0x2974d9c8fd38969794375973c63031ef3cee579729e1fee69b1d917f86a615d2",
+          "content_html": "<p>M1 Payment</p>\n<p>$1,200/$0.00074 = 1,621,622 CKB</p>\n<p><a href=\"https://explorer.nervos.org/transaction/0x2974d9c8fd38969794375973c63031ef3cee579729e1fee69b1d917f86a615d2\" class=\"onebox\" target=\"_blank\" rel=\"noopener\">https://explorer.nervos.org/transaction/0x2974d9c8fd38969794375973c63031ef3cee579729e1fee69b1d917f86a615d2</a></p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11384,
+      "title": "Q-Day: A Worst-Case Analysis of Crypto Agility",
+      "slug": "q-day-a-worst-case-analysis-of-crypto-agility",
+      "url": "https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384",
+      "created_at": "2026-11-28T21:23:13.325000+00:00",
+      "last_posted_at": "2026-11-29T03:02:01.237000+00:00",
+      "category_id": 74,
+      "tags": [],
+      "posters": [
+        "Original Poster",
+        "Recent Poster",
+        "Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 27942,
+          "post_number": 3,
+          "topic_id": 11384,
+          "topic_title": "Q-Day: A Worst-Case Analysis of Crypto Agility",
+          "topic_slug": "q-day-a-worst-case-analysis-of-crypto-agility",
+          "author": "ArthurZhang",
+          "created_at": "2026-11-29T02:44:39.351000+00:00",
+          "updated_at": "2026-11-29T02:44:39.351000+00:00",
+          "reply_to_post_number": 2,
+          "url": "https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384/3",
+          "content_text": "78721170×1333 233 KB\n@hao_zhang I think one possibility would be for CKB to serve as a cryptographic authorisation layer for other chains. Assets could remain on their native chains, whilst the authorisation logic lives on CKB, provided those chains have a means of verifying and enforcing CKB’s authorisation proofs",
+          "content_html": "<p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://talk.nervos.org/uploads/default/original/2X/5/5990e90a853f878a972b5c32a62b9de5640c9c08.jpeg\" data-download-href=\"https://talk.nervos.org/uploads/default/5990e90a853f878a972b5c32a62b9de5640c9c08\" title=\"7872\"><img src=\"https://talk.nervos.org/uploads/default/optimized/2X/5/5990e90a853f878a972b5c32a62b9de5640c9c08_2_438x500.jpeg\" alt=\"7872\" data-base62-sha1=\"cMkXKOzsYJzQSLNO0qY7gCQhKwo\" width=\"438\" height=\"500\" srcset=\"https://talk.nervos.org/uploads/default/optimized/2X/5/5990e90a853f878a972b5c32a62b9de5640c9c08_2_438x500.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/5/5990e90a853f878a972b5c32a62b9de5640c9c08_2_657x750.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/5/5990e90a853f878a972b5c32a62b9de5640c9c08_2_876x1000.jpeg 2x\" data-dominant-color=\"0B100F\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">7872</span><span class=\"informations\">1170×1333 233 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div></p>\n<p><a class=\"mention\" href=\"/u/hao_zhang\">@hao_zhang</a> I think one possibility would be for CKB to serve as a cryptographic authorisation layer for other chains. Assets could remain on their native chains, whilst the authorisation logic lives on CKB, provided those chains have a means of verifying and enforcing CKB’s authorisation proofs</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 27943,
+          "post_number": 4,
+          "topic_id": 11384,
+          "topic_title": "Q-Day: A Worst-Case Analysis of Crypto Agility",
+          "topic_slug": "q-day-a-worst-case-analysis-of-crypto-agility",
+          "author": "ArthurZhang",
+          "created_at": "2026-11-29T02:48:22.656000+00:00",
+          "updated_at": "2026-11-29T02:49:47.944000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384/4",
+          "content_text": "@jm9k\nOn the question of Q-Day, I’d like to offer a slightly different perspective from game theory. If someone acquired the quantum computing capability to break widely used signature schemes, would they have an economic incentive to reveal it?\nA financially motivated actor might prefer to quietly move funds from dormant addresses over an extended period. A widespread attack would undermine confidence in the underlying security assumptions of these chains and potentially destroy much of the value of the assets being stolen.\n78741103×566 76.1 KB\nThe tough question, then, is how we would even distinguish a quantum attack from dormant wallets becoming active again, given that the transactions would appear perfectly valid to the network.\nIt is possible thay Q-Day will be much harder to identify than we tend to assume.",
+          "content_html": "<p><a class=\"mention\" href=\"/u/jm9k\">@jm9k</a><br>\nOn the question of Q-Day, I’d like to offer a slightly different perspective from game theory. If someone acquired the quantum computing capability to break widely used signature schemes, would they have an economic incentive to reveal it?</p>\n<p>A financially motivated actor might prefer to quietly move funds from dormant addresses over an extended period. A widespread attack would undermine confidence in the underlying security assumptions of these chains and potentially destroy much of the value of the assets being stolen.</p>\n<p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://talk.nervos.org/uploads/default/original/2X/1/157d4eca612c09b73f8c20861e34ee940c37e902.jpeg\" data-download-href=\"https://talk.nervos.org/uploads/default/157d4eca612c09b73f8c20861e34ee940c37e902\" title=\"7874\"><img src=\"https://talk.nervos.org/uploads/default/optimized/2X/1/157d4eca612c09b73f8c20861e34ee940c37e902_2_690x354.jpeg\" alt=\"7874\" data-base62-sha1=\"346uQAc1NJxSZpsxpWeXHuCZwDo\" width=\"690\" height=\"354\" srcset=\"https://talk.nervos.org/uploads/default/optimized/2X/1/157d4eca612c09b73f8c20861e34ee940c37e902_2_690x354.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/1/157d4eca612c09b73f8c20861e34ee940c37e902_2_1035x531.jpeg 1.5x, https://talk.nervos.org/uploads/default/original/2X/1/157d4eca612c09b73f8c20861e34ee940c37e902.jpeg 2x\" data-dominant-color=\"0D0D0B\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">7874</span><span class=\"informations\">1103×566 76.1 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div></p>\n<p>The tough question, then, is how we would even distinguish a quantum attack from dormant wallets becoming active again, given that the transactions would appear perfectly valid to the network.</p>\n<p>It is possible thay Q-Day will be much harder to identify than we tend to assume.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 27944,
+          "post_number": 5,
+          "topic_id": 11384,
+          "topic_title": "Q-Day: A Worst-Case Analysis of Crypto Agility",
+          "topic_slug": "q-day-a-worst-case-analysis-of-crypto-agility",
+          "author": "ArthurZhang",
+          "created_at": "2026-11-29T03:02:01.237000+00:00",
+          "updated_at": "2026-11-29T03:05:22.375000+00:00",
+          "reply_to_post_number": 4,
+          "url": "https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384/5",
+          "content_text": "I remember Jameson Lopp from the Bitcoin community explored some of these economic incentives in his essay Quantum Attack Game Theory, much is discussed in the section The Slow Bleed.",
+          "content_html": "<p>I remember Jameson Lopp from the Bitcoin community explored some of these economic incentives in his essay <a href=\"https://blog.lopp.net/quantum-attack-game-theory/\" class=\"inline-onebox\">Quantum Attack Game Theory</a>, much is discussed in the section The Slow Bleed.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11257,
+      "title": "Spark Program | Will On-Chain: Tamper-Evident, Private Digital Wills on CKB",
+      "slug": "spark-program-will-on-chain-tamper-evident-private-digital-wills-on-ckb",
+      "url": "https://talk.nervos.org/t/spark-program-will-on-chain-tamper-evident-private-digital-wills-on-ckb/11257",
+      "created_at": "2026-11-18T18:34:59.039000+00:00",
+      "last_posted_at": "2026-11-29T00:09:25.418000+00:00",
+      "category_id": 77,
+      "tags": [
+        "CKB",
+        "CKB-VM",
+        "Rejection"
+      ],
+      "posters": [
+        "Original Poster",
+        "Recent Poster",
+        "Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 27941,
+          "post_number": 3,
+          "topic_id": 11257,
+          "topic_title": "Spark Program | Will On-Chain: Tamper-Evident, Private Digital Wills on CKB",
+          "topic_slug": "spark-program-will-on-chain-tamper-evident-private-digital-wills-on-ckb",
+          "author": "psawyerberlin",
+          "created_at": "2026-11-29T00:09:25.418000+00:00",
+          "updated_at": "2026-11-29T00:09:25.418000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/spark-program-will-on-chain-tamper-evident-private-digital-wills-on-ckb/11257/3",
+          "content_text": "Hi @Chaichamp, thanks for mentioning CRT as related work.\nCRT (CKB Revocable Timelock) is now live on testnet: https://crt.chainsolution.net\nIt provides the general mechanism the committee pointed to. The owner can renew or revoke at any time, and the designated parties can act only after a lapse. You could build Will On-Chain’s document and guardian workflow on top of CRT and leave the timelock logic to it. Happy to help if you want to try that.\nIf you’re already running a CKB full node, you could also run a CSR (CKB Service Runner) node next to it. CSR is the runner network CRT depends on, so every new operator makes it more decentralised. You can see the current runners at https://csr-monitor.chainsolution.net/ and ask setup questions at Telegram: View @ckbrunner.",
+          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/chaichamp\">@Chaichamp</a>, thanks for mentioning CRT as related work.</p>\n<p>CRT (CKB Revocable Timelock) is now live on testnet: <a href=\"https://crt.chainsolution.net\" rel=\"noopener nofollow ugc\">https://crt.chainsolution.net</a></p>\n<p>It provides the general mechanism the committee pointed to. The owner can renew or revoke at any time, and the designated parties can act only after a lapse. You could build Will On-Chain’s document and guardian workflow on top of CRT and leave the timelock logic to it. Happy to help if you want to try that.</p>\n<p>If you’re already running a CKB full node, you could also run a CSR (CKB Service Runner) node next to it. CSR is the runner network CRT depends on, so every new operator makes it more decentralised. You can see the current runners at <a href=\"https://csr-monitor.chainsolution.net/\" rel=\"noopener nofollow ugc\">https://csr-monitor.chainsolution.net/</a> and ask setup questions at <a href=\"https://t.me/ckbrunner\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">Telegram: View @ckbrunner</a>.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    }
+  ]
+}

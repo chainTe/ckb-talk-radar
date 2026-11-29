@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CKB Talk Radar Daily Brief</title>
+  <link rel="canonical" href="https://chainte.github.io/ckb-talk-radar/">
+  <link rel="alternate" type="application/rss+xml" title="CKB Talk Radar RSS" href="https://chainte.github.io/ckb-talk-radar/rss.xml">
+  <meta name="description" content="Nervos Talk 最近 24 小时社区日报、活跃话题和 RSS 订阅。">
+  <style>
+    :root {
+      --bg: #f2eee6;
+      --paper: rgba(255, 251, 244, 0.78);
+      --ink: #1b160f;
+      --muted: #6a5d4b;
+      --accent: #b84d1a;
+      --accent-soft: rgba(184, 77, 26, 0.14);
+      --line: rgba(27, 22, 15, 0.12);
+      --shadow: 0 28px 60px rgba(71, 47, 22, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(184, 77, 26, 0.18), transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(33, 119, 101, 0.15), transparent 25%),
+        linear-gradient(180deg, #f8f2e8 0%, var(--bg) 100%);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(27, 22, 15, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(27, 22, 15, 0.03) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.38), transparent 78%);
+    }
+    a { color: inherit; }
+    .shell {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+      position: relative;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .hero-panel, .side-panel, .section {
+      background: var(--paper);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: var(--shadow);
+      border-radius: 28px;
+    }
+    .hero-panel {
+      padding: 34px;
+      min-height: 340px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-panel::after {
+      content: "Daily Brief";
+      position: absolute;
+      right: -12px;
+      bottom: 6px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(52px, 10vw, 120px);
+      color: rgba(27, 22, 15, 0.06);
+      letter-spacing: -0.06em;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: currentColor;
+    }
+    h1 {
+      margin: 18px 0 14px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(44px, 5vw, 76px);
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+      max-width: 8ch;
+    }
+    .lede {
+      margin: 0;
+      max-width: 54ch;
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .hero-meta span {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .side-panel {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--line);
+      min-height: 116px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stat-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 11px;
+    }
+    .stat-value {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+    }
+    .feed-box {
+      border-radius: 22px;
+      background: linear-gradient(135deg, #1d3d38, #28554c 62%, #17312c);
+      color: #f6f0e5;
+      padding: 18px 20px;
+    }
+    .feed-box p {
+      margin: 0 0 14px;
+      line-height: 1.6;
+      color: rgba(246, 240, 229, 0.78);
+    }
+    .feed-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .feed-links a {
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .section {
+      padding: 24px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: 30px;
+      letter-spacing: -0.04em;
+    }
+    .section-header span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .summary-panel {
+      line-height: 1.72;
+      color: #2f281f;
+    }
+    .summary-panel h3 {
+      margin: 18px 0 10px;
+      font-size: 18px;
+    }
+    .summary-panel ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel p {
+      margin: 0 0 10px;
+    }
+    .summary-panel code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(27, 22, 15, 0.08);
+      font-size: 0.95em;
+    }
+    .summary-panel .citations {
+      font-size: 0.92em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .summary-panel .citations a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .source-index {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .source-index h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .source-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .source-list li {
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.58);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .source-list code {
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    .source-meta {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .topic-list {
+      display: grid;
+      gap: 14px;
+    }
+    .topic-card {
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.58));
+      display: grid;
+      gap: 10px;
+    }
+    .topic-card header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+    }
+    .topic-card h3 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+    .count-pill {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .excerpt {
+      margin: 0;
+      color: #463a2c;
+      line-height: 1.68;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag-row span {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(29, 61, 56, 0.08);
+      color: #28554c;
+      font-size: 12px;
+    }
+    .side-stack {
+      display: grid;
+      gap: 20px;
+    }
+    .mini-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .mini-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      color: #43372a;
+    }
+    .mini-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .mini-list span {
+      color: var(--muted);
+    }
+    .mini-list strong {
+      font-size: 14px;
+    }
+    .keyword-cloud {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .keyword-cloud li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(184, 77, 26, 0.08);
+      color: #6b2c11;
+      font-size: 13px;
+    }
+    .keyword-cloud span {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(184, 77, 26, 0.14);
+      font-size: 11px;
+    }
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+    .timeline-row {
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.7);
+    }
+    .timeline-row time {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .timeline-row strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .timeline-row p {
+      margin: 0;
+      color: #473c2f;
+      line-height: 1.66;
+    }
+    .footer {
+      padding: 20px 2px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 980px) {
+      .hero, .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .shell {
+        width: min(100vw - 20px, 1180px);
+        padding-top: 12px;
+      }
+      .hero-panel, .side-panel, .section {
+        border-radius: 24px;
+      }
+      .hero-panel {
+        padding: 24px;
+      }
+      .stat-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <article class="hero-panel">
+        <div class="eyebrow">CKB Talk Radar</div>
+        <h1>Daily community pulse.</h1>
+        <p class="lede">把 Nervos Talk 最近 24 小时的讨论浓缩成一页日报。左手看 AI 总结，右手看主题热度、关键词和作者活跃度，底部顺手订阅 RSS。</p>
+        <div class="hero-meta">
+          <span>统计窗口 2026-11-29 06:58:48 CST - 2026-11-30 06:58:48 CST</span>
+          <span>生成时间 2026-11-30 06:58:54 CST</span>
+          <span>总结模式 ai:openai-compatible</span>
+        </div>
+      </article>
+      <aside class="side-panel">
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-label">Active Topics</span><strong class="stat-value">6</strong></article>
+<article class="stat-card"><span class="stat-label">Posts</span><strong class="stat-value">9</strong></article>
+<article class="stat-card"><span class="stat-label">Authors</span><strong class="stat-value">5</strong></article>
+<article class="stat-card"><span class="stat-label">Window</span><strong class="stat-value">24h</strong></article>
+        </div>
+        <section class="feed-box">
+          <p>稳定入口已经写到 <code>outputs/latest/</code>。本地服务启动后，首页会指向这份最新日报，RSS 也会同步刷新。</p>
+          <div class="feed-links">
+            <a href="./rss.xml">订阅 RSS</a>
+            <a href="./history/">历史归档</a>
+            <a href="./report.md">查看 Markdown</a>
+            <a href="./snapshot.json">查看 JSON</a>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="main-grid">
+      <article class="section">
+        <div class="section-header">
+          <h2>今天发生了什么</h2>
+          <span>ai:openai-compatible</span>
+        </div>
+        <div class="summary-panel">
+          <h2>今日发生了什么</h2>
+<p>今天论坛没有围绕单一争议展开，而是多个项目帖并行更新。<span class="citations">[<a href="#source-s01">S01</a>, <a href="#source-s02">S02</a>, <a href="#source-s04">S04</a>, <a href="#source-s05">S05</a>, <a href="#source-s06">S06</a>, <a href="#source-s09">S09</a>]</span> CellCat 申请方回应了技术选型与资产退出问题，Q-Day 话题继续讨论量子风险下的 CKB 角色，Will On-Chain 帖则提到 CRT 已在测试网上线。<span class="citations">[<a href="#source-s02">S02</a>, <a href="#source-s03">S03</a>, <a href="#source-s06">S06</a>, <a href="#source-s07">S07</a>, <a href="#source-s09">S09</a>]</span> 此外，Rypto 和 CrowdCell 都披露了里程碑付款。<span class="citations">[<a href="#source-s04">S04</a>, <a href="#source-s05">S05</a>]</span></p>
+<h2>重点话题</h2>
+<ul>
+<li>DIS 隐私订单簿 appchain 帖更新了 2026.11.29 周报，帖中仅称继续上周的事情。<span class="citations">[<a href="#source-s01">S01</a>]</span></li>
+<li>CellCat 申请方解释了为何不采用 Spore：蛋 UTXO 不可转移是孵化安全所需，开放转移会带来免费重随基因漏洞，强绑定也会破坏 Spore 通用市场/钱包兼容性。<span class="citations">[<a href="#source-s02">S02</a>]</span> 申请方同时表示可以接入 CCC，难度很小。<span class="citations">[<a href="#source-s02">S02</a>]</span> 玩家可随时释放游戏资产取回 cell 占用的 CKB，前端下线后也可借助开源工具操作。<span class="citations">[<a href="#source-s03">S03</a>]</span></li>
+<li>Rypto 披露 M3 付款为 1,461,039 CKB 并附交易链接；CrowdCell 披露 M1 付款为 1,621,622 CKB，也附交易链接。<span class="citations">[<a href="#source-s04">S04</a>, <a href="#source-s05">S05</a>]</span></li>
+<li>Q-Day 讨论中，有观点提出 CKB 可作为其他链的密码授权层，资产留在原链、授权逻辑放在 CKB；同时有人从博弈论讨论量子攻击者是否有经济激励披露能力，并引用 Jameson Lopp 的相关文章。<span class="citations">[<a href="#source-s06">S06</a>, <a href="#source-s07">S07</a>, <a href="#source-s08">S08</a>]</span></li>
+<li>Will On-Chain 帖中，CRT（CKB Revocable Timelock）被说明已在测试网上线，提供所有者可随时续期或撤销的通用机制。<span class="citations">[<a href="#source-s09">S09</a>]</span></li>
+</ul>
+<h2>值得继续跟进</h2>
+<ul>
+<li>CellCat 后续是否接入 CCC，以及资产退出工具在前端下线后的可用性，值得观察。<span class="citations">[<a href="#source-s02">S02</a>, <a href="#source-s03">S03</a>]</span></li>
+<li>Q-Day 讨论里“CKB 作为他链授权层”的设想是否会形成具体方案，以及量子攻击经济激励讨论是否影响 CKB 安全策略，值得跟进。<span class="citations">[<a href="#source-s06">S06</a>, <a href="#source-s07">S07</a>, <a href="#source-s08">S08</a>]</span></li>
+<li>CRT 测试网上线后的实际使用和反馈值得观察。<span class="citations">[<a href="#source-s09">S09</a>]</span></li>
+</ul>
+          <div class="source-index">
+            <h3>来源索引</h3>
+            <ul class="source-list"><li id="source-s01"><div><code>S01</code><a href="https://talk.nervos.org/t/dis-decentralized-privacy-order-book-appchain-based-on-ckb-l1-2026-phase-1/10015/55">[DIS] Decentralized privacy order-book appchain based on CKB L1 - 2026.phase-1</a></div><div class="source-meta">Lawliet_Chan · 2026-11-29 22:26:41 CST</div><div>周报 2026.11.29 继续上周的事情</div></li><li id="source-s02"><div><code>S02</code><a href="https://talk.nervos.org/t/spark-program-cellcat-ckb/11308/6">Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫</a></div><div class="source-meta">cool007zqw · 2026-11-29 22:09:29 CST</div><div>你好，感谢回复。回答你和一休的提问： 无法采用 Spore，原因是： egg-type 虽然数据全不可变，但并不适合直接做成标准 Spore：标准 Spore 允许任意 (1, 1) 转移，而当前孵化安全强依赖蛋 UTXO 不可转移；开放转移会导致免费重随基因的漏洞。 cat-type 若硬改成“Spore + 伴生状态 Cell”并用 Mutant 强绑定同进同出，会反向破坏 Spore 通用市场/钱包的兼容性，抵消接入 Spore 的主要收益。 可以接入CCC，难度很小...</div></li><li id="source-s03"><div><code>S03</code><a href="https://talk.nervos.org/t/spark-program-cellcat-ckb/11308/7">Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫</a></div><div class="source-meta">cool007zqw · 2026-11-29 22:12:29 CST</div><div>玩家随时可以释放游戏中的资产取回这个 cell 占用的 CKB。即使在前端下线以后也可以借助开源的工具做到这一点。</div></li><li id="source-s04"><div><code>S04</code><a href="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign/10364/11">[DIS] Rypto — CKB Content &amp; Advocacy Campaign</a></div><div class="source-meta">zz_tovarishch · 2026-11-29 13:38:59 CST</div><div>M3 Payment $1,125/$0.00077 = 1,461,039 CKB https://explorer.nervos.org/transaction/0xbcbaea6f38c130fcb6ac8f6356a1eeb76913a10946478ecda36a2127bc010c45</div></li><li id="source-s05"><div><code>S05</code><a href="https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937/18">[DIS] CrowdCell: From Testnet Demo to a Crowdfunding Product on CKB | CrowdCell：把 CKB 测试网上的免信任众筹做成产品</a></div><div class="source-meta">zz_tovarishch · 2026-11-29 13:36:54 CST</div><div>M1 Payment $1,200/$0.00074 = 1,621,622 CKB https://explorer.nervos.org/transaction/0x2974d9c8fd38969794375973c63031ef3cee579729e1fee69b1d917f86a615d2</div></li><li id="source-s06"><div><code>S06</code><a href="https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384/3">Q-Day: A Worst-Case Analysis of Crypto Agility</a></div><div class="source-meta">ArthurZhang · 2026-11-29 10:44:39 CST</div><div>78721170×1333 233 KB @hao_zhang I think one possibility would be for CKB to serve as a cryptographic authorisation layer for other chains. Assets could remain on their native chains, whilst the authorisation logic lives on CKB, provided those chains have a means of verifying...</div></li><li id="source-s07"><div><code>S07</code><a href="https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384/4">Q-Day: A Worst-Case Analysis of Crypto Agility</a></div><div class="source-meta">ArthurZhang · 2026-11-29 10:48:22 CST</div><div>@jm9k On the question of Q-Day, I’d like to offer a slightly different perspective from game theory. If someone acquired the quantum computing capability to break widely used signature schemes, would they have an economic incentive to reveal it? A financially motivated actor...</div></li><li id="source-s08"><div><code>S08</code><a href="https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384/5">Q-Day: A Worst-Case Analysis of Crypto Agility</a></div><div class="source-meta">ArthurZhang · 2026-11-29 11:02:01 CST</div><div>I remember Jameson Lopp from the Bitcoin community explored some of these economic incentives in his essay Quantum Attack Game Theory, much is discussed in the section The Slow Bleed.</div></li><li id="source-s09"><div><code>S09</code><a href="https://talk.nervos.org/t/spark-program-will-on-chain-tamper-evident-private-digital-wills-on-ckb/11257/3">Spark Program | Will On-Chain: Tamper-Evident, Private Digital Wills on CKB</a></div><div class="source-meta">psawyerberlin · 2026-11-29 08:09:25 CST</div><div>Hi @Chaichamp, thanks for mentioning CRT as related work. CRT (CKB Revocable Timelock) is now live on testnet: https://crt.chainsolution.net It provides the general mechanism the committee pointed to. The owner can renew or revoke at any time, and the designated parties can...</div></li></ul>
+          </div>
+        </div>
+      </article>
+
+      <aside class="side-stack">
+        <section class="section">
+          <div class="section-header">
+            <h2>Theme Split</h2>
+            <span>topic intent</span>
+          </div>
+          <ul class="mini-list"><li><span>技术开发</span><strong>6</strong></li><li><span>其他</span><strong>2</strong></li><li><span>社区互动</span><strong>1</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Top Authors</h2>
+            <span>recent participants</span>
+          </div>
+          <ul class="mini-list"><li><span>@ArthurZhang</span><strong>3</strong></li><li><span>@cool007zqw</span><strong>2</strong></li><li><span>@zz_tovarishch</span><strong>2</strong></li><li><span>@Lawliet_Chan</span><strong>1</strong></li><li><span>@psawyerberlin</span><strong>1</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Keywords</h2>
+            <span>conversation texture</span>
+          </div>
+          <ul class="keyword-cloud"><li>ckb<span>9</span></li><li>spore<span>6</span></li><li>you<span>5</span></li><li>crt<span>4</span></li><li>quantum<span>3</span></li><li>attack<span>3</span></li><li>chains<span>3</span></li><li>authorisation<span>3</span></li></ul>
+        </section>
+      </aside>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Active Topics</h2>
+        <span>sorted by recent post volume</span>
+      </div>
+      <div class="topic-list"><article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384">Q-Day: A Worst-Case Analysis of Crypto Agility</a></h3><span class="count-pill">3 posts</span></header><div class="meta-line"><span>Latest 2026-11-29 11:02:01 CST</span><span>ArthurZhang</span></div><p class="excerpt">78721170×1333 233 KB @hao_zhang I think one possibility would be for CKB to serve as a cryptographic authorisation layer for other chains. Assets could remain on their native chains, whilst the authorisation logic lives on CKB, provided those chains have a...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-cellcat-ckb/11308">Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-11-29 22:12:29 CST</span><span>cool007zqw</span></div><p class="excerpt">你好，感谢回复。回答你和一休的提问： 无法采用 Spore，原因是： egg-type 虽然数据全不可变，但并不适合直接做成标准 Spore：标准 Spore 允许任意 (1, 1) 转移，而当前孵化安全强依赖蛋 UTXO 不可转移；开放转移会导致免费重随基因的漏洞。 cat-type 若硬改成“Spore + 伴生状态 Cell”并用 Mutant 强绑定同进同出，会反向破坏 Spore 通用市场/钱包的兼容性，抵消接入 Spore 的主要收益。 可以接入CCC，难度很小...</p><div class="tag-row"><span>Pending</span><span>Spark-Program</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-decentralized-privacy-order-book-appchain-based-on-ckb-l1-2026-phase-1/10015">[DIS] Decentralized privacy order-book appchain based on CKB L1 - 2026.phase-1</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-11-29 22:26:41 CST</span><span>Lawliet_Chan</span></div><p class="excerpt">周报 2026.11.29 继续上周的事情</p><div class="tag-row"><span>appchain</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign/10364">[DIS] Rypto — CKB Content &amp; Advocacy Campaign</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-11-29 13:38:59 CST</span><span>zz_tovarishch</span></div><p class="excerpt">M3 Payment $1,125/$0.00077 = 1,461,039 CKB https://explorer.nervos.org/transaction/0xbcbaea6f38c130fcb6ac8f6356a1eeb76913a10946478ecda36a2127bc010c45</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937">[DIS] CrowdCell: From Testnet Demo to a Crowdfunding Product on CKB | CrowdCell：把 CKB 测试网上的免信任众筹做成产品</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-11-29 13:36:54 CST</span><span>zz_tovarishch</span></div><p class="excerpt">M1 Payment $1,200/$0.00074 = 1,621,622 CKB https://explorer.nervos.org/transaction/0x2974d9c8fd38969794375973c63031ef3cee579729e1fee69b1d917f86a615d2</p><div class="tag-row"><span>lang-en</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-will-on-chain-tamper-evident-private-digital-wills-on-ckb/11257">Spark Program | Will On-Chain: Tamper-Evident, Private Digital Wills on CKB</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-11-29 08:09:25 CST</span><span>psawyerberlin</span></div><p class="excerpt">Hi @Chaichamp, thanks for mentioning CRT as related work. CRT (CKB Revocable Timelock) is now live on testnet: https://crt.chainsolution.net It provides the general mechanism the committee pointed to. The owner can renew or revoke at any time, and the...</p><div class="tag-row"><span>CKB</span><span>CKB-VM</span><span>Rejection</span></div></article></div>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Recent Timeline</h2>
+        <span>latest 18 posts</span>
+      </div>
+      <div class="timeline"><article class="timeline-row"><time>2026-11-29 22:26:41 CST</time><strong><a href="https://talk.nervos.org/t/dis-decentralized-privacy-order-book-appchain-based-on-ckb-l1-2026-phase-1/10015/55">[DIS] Decentralized privacy order-book appchain based on CKB L1 - 2026.phase-1</a> · @Lawliet_Chan</strong><p>周报 2026.11.29 继续上周的事情</p></article>
+<article class="timeline-row"><time>2026-11-29 22:12:29 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-cellcat-ckb/11308/7">Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫</a> · @cool007zqw</strong><p>玩家随时可以释放游戏中的资产取回这个 cell 占用的 CKB。即使在前端下线以后也可以借助开源的工具做到这一点。</p></article>
+<article class="timeline-row"><time>2026-11-29 22:09:29 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-cellcat-ckb/11308/6">Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫</a> · @cool007zqw</strong><p>你好，感谢回复。回答你和一休的提问： 无法采用 Spore，原因是： egg-type 虽然数据全不可变，但并不适合直接做成标准 Spore：标准 Spore 允许任意 (1, 1) 转移，而当前孵化安全强依赖蛋 UTXO 不可转移；开放转移会导致免费重随基因的漏洞。 cat-type 若硬改成“Spore + 伴生状态 Cell”并用 Mutant 强绑定同进同出，会反向破坏 Spore 通用市场/钱包的兼容性，抵消接入...</p></article>
+<article class="timeline-row"><time>2026-11-29 13:38:59 CST</time><strong><a href="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign/10364/11">[DIS] Rypto — CKB Content &amp; Advocacy Campaign</a> · @zz_tovarishch</strong><p>M3 Payment $1,125/$0.00077 = 1,461,039 CKB https://explorer.nervos.org/transaction/0xbcbaea6f38c130fcb6ac8f6356a1eeb76913a10946478ecda36a2127bc010c45</p></article>
+<article class="timeline-row"><time>2026-11-29 13:36:54 CST</time><strong><a href="https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937/18">[DIS] CrowdCell: From Testnet Demo to a Crowdfunding Product on CKB | CrowdCell：把 CKB 测试网上的免信任众筹做成产品</a> · @zz_tovarishch</strong><p>M1 Payment $1,200/$0.00074 = 1,621,622 CKB https://explorer.nervos.org/transaction/0x2974d9c8fd38969794375973c63031ef3cee579729e1fee69b1d917f86a615d2</p></article>
+<article class="timeline-row"><time>2026-11-29 11:02:01 CST</time><strong><a href="https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384/5">Q-Day: A Worst-Case Analysis of Crypto Agility</a> · @ArthurZhang</strong><p>I remember Jameson Lopp from the Bitcoin community explored some of these economic incentives in his essay Quantum Attack Game Theory, much is discussed in the section The Slow Bleed.</p></article>
+<article class="timeline-row"><time>2026-11-29 10:48:22 CST</time><strong><a href="https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384/4">Q-Day: A Worst-Case Analysis of Crypto Agility</a> · @ArthurZhang</strong><p>@jm9k On the question of Q-Day, I’d like to offer a slightly different perspective from game theory. If someone acquired the quantum computing capability to break widely used signature schemes, would they have an...</p></article>
+<article class="timeline-row"><time>2026-11-29 10:44:39 CST</time><strong><a href="https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384/3">Q-Day: A Worst-Case Analysis of Crypto Agility</a> · @ArthurZhang</strong><p>78721170×1333 233 KB @hao_zhang I think one possibility would be for CKB to serve as a cryptographic authorisation layer for other chains. Assets could remain on their native chains, whilst the authorisation logic...</p></article>
+<article class="timeline-row"><time>2026-11-29 08:09:25 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-will-on-chain-tamper-evident-private-digital-wills-on-ckb/11257/3">Spark Program | Will On-Chain: Tamper-Evident, Private Digital Wills on CKB</a> · @psawyerberlin</strong><p>Hi @Chaichamp, thanks for mentioning CRT as related work. CRT (CKB Revocable Timelock) is now live on testnet: https://crt.chainsolution.net It provides the general mechanism the committee pointed to. The owner can...</p></article></div>
+    </section>
+
+    <footer class="footer">
+      Built from Discourse JSON endpoints on https://talk.nervos.org.
+    </footer>
+  </main>
+</body>
+</html>
