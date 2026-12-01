@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>CKB Talk Radar Daily Brief</title>
+  <link>https://chainte.github.io/ckb-talk-radar/</link>
+  <description>Daily Nervos Talk community briefing and latest active topics.</description>
+  <language>zh-cn</language>
+  <lastBuildDate>Tue, 01 Dec 2026 02:15:06 +0000</lastBuildDate>
+  <atom:link href="https://chainte.github.io/ckb-talk-radar/rss.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>CKB Talk Daily Brief - 2026-12-01</title>
+    <link>https://chainte.github.io/ckb-talk-radar/</link>
+    <guid>tag:ckb-talk-radar,2026-12-01:daily-brief</guid>
+    <pubDate>Tue, 01 Dec 2026 07:29:39 +0000</pubDate>
+    <description>## 今日发生了什么 过去 24 小时 Nervos Talk 并不平静，主网前脚本安全、量子迁移和多个 Spark/生态项目进展都有新讨论 [S01, S02, S03, S05, S08, S11, S14]。今天最显眼的新帖是 LusoCryptoLabs 发布 CKB 脚本失败模式目录，ArthurZhang 回应并开 issue 探索 CellScript 能通过构造消除哪些陷阱 [S01, S02]。Q-Day 话题继续发酵，讨论从量子攻击经济动机延伸到主动迁移、全网强制和 AFK 持有者保护 [S03, S04, S05, S06]。项目侧，Tranfr、CrowdCell、ReuseLoop、Corven、ShareCut、Freight 以及新的 FiberContinuity 申请都有更新或反馈 [S07, S08, S10, S11, S13, S14, S15, S19]。 ## 重点话题 **主网前脚本安全清单**：LusoCryptoLabs 发布“20 个问题与 24 类 CKB script bug”的目录，每种失败模式配 toy script 和测试，并提供上主网前一页纸问答 [S01]。ArthurZhang 表示这份失败模式编目对语言设计有用，并开 issue 探讨 CellScript 能通过构造消除多少陷阱 [S02]。 **Q-Day 与加密敏捷性**：hao_zhang 提出是否需要映射层，并追问其他链和 CKB 的情况 [S03]。jm9k 回应称，财务动机行为者可能更愿意在较长时期内安静地从休眠地址转移资金...</description>
+  </item>
+  <item>
+    <title>Before mainnet: 20 questions and 24 CKB script bug classes | 上主网之前 (2 posts)</title>
+    <link>https://talk.nervos.org/t/before-mainnet-20-questions-and-24-ckb-script-bug-classes/11397</link>
+    <guid>https://talk.nervos.org/t/before-mainnet-20-questions-and-24-ckb-script-bug-classes/11397#recent-2</guid>
+    <pubDate>Tue, 01 Dec 2026 02:15:06 +0000</pubDate>
+    <description>The fifteen fixed toys, seven never broken and eight broken and fixed1600×900 82.9 KB 中文版在下方。 (The Chinese version follows the English one.) A catalogue of ways a CKB script goes wrong, each with a toy script and a test, and a one page sheet to answer before a launch. Open source, MIT. The fixed examples are there to be broken. In short CKB script pitfalls: 24 classes. Each has the pattern, the transaction that exploits it, the fix, and a test that is accepted by the script as first written and refused once fixed. cd code &amp;&amp; make test builds them and runs all 39 tests. Before mainnet: twenty questions a project answers in writing before it holds other people’s funds. Thirteen link the...</description>
+  </item>
+  <item>
+    <title>Q-Day: A Worst-Case Analysis of Crypto Agility (4 posts)</title>
+    <link>https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384</link>
+    <guid>https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384#recent-4</guid>
+    <pubDate>Tue, 01 Dec 2026 02:01:45 +0000</pubDate>
+    <description>看起来需要一个映射层？，其他链和ckb？ ArthurZhang: If someone acquired the quantum computing capability to break widely used signature schemes, would they have an economic incentive to reveal it? A financially motivated actor might prefer to quietly move funds from dormant addresses over an extended period. A widespread attack would undermine confidence in the underlying security assumptions of these chains and potentially destroy much of the value of the assets being stolen. Given that quantum computers are not accessible to the average person, I think it’s highly unlikely that someone who wanted to use one for malicious purposes would have the opportunity to do so anytime soon. AI breaking a signature...</description>
+  </item>
+  <item>
+    <title>Tranfr — Programmable Recovery for CKB (1 posts)</title>
+    <link>https://talk.nervos.org/t/tranfr-programmable-recovery-for-ckb/10644</link>
+    <guid>https://talk.nervos.org/t/tranfr-programmable-recovery-for-ckb/10644#recent-1</guid>
+    <pubDate>Tue, 01 Dec 2026 00:54:41 +0000</pubDate>
+    <description>@Hanssen Done, please check. Wallet connection for both roles is built: owner and recipient each connect their own CCC wallet, and role checks use the wallet’s full address set. GitHub - salmansarwarr/Tranfr: Tranfr - Programmable Asset Continuity for web3. Inactivity recovery for self-custody. · GitHub</description>
+  </item>
+  <item>
+    <title>Spark Program Proposal: Corven cloud-native IDE (3 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807</link>
+    <guid>https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807#recent-3</guid>
+    <pubDate>Tue, 01 Dec 2026 00:52:57 +0000</pubDate>
+    <description>Corven: Week 3 Report (22-28 Nov 2026) Thika Community Session: Detailed Report 1. Overview This report covers the Corven community session held at the MKU Innovation Hub in Thika on 19 Nov 2026. It was the in-person session planned under the Spark Program, and the second disbursement of 25,685 CKB covered its costs. The goal was to introduce local developers to CKB and the Fiber Network, show how Corven removes the setup barrier for building on CKB, and collect product feedback from real users. 2. Attendance Total attendance: 38 participants Audience: Mostly developers and students from the Thika area. Many had no earlier exposure to CKB, so the session worked as a first introduction to...</description>
+  </item>
+  <item>
+    <title>[DIS] CrowdCell: From Testnet Demo to a Crowdfunding Product on CKB | CrowdCell：把 CKB 测试网上的免信任众筹做成产品 (2 posts)</title>
+    <link>https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937</link>
+    <guid>https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937#recent-2</guid>
+    <pubDate>Mon, 30 Nov 2026 22:27:57 +0000</pubDate>
+    <description>Nice to see one close with no keeper bot at all. I went through the finalize logic against the contract too, the offsets and the total &gt;= goal rule match. For the Success case I can put up a small campaign this week (200 CKB goal, a couple of pledges) with a deadline we agree on, and if we both point a keeper at it we get the two-keeper test out of the same campaign. What day works for you? Hi @Ayoub_Lesfer, Thanks for checking the finalize logic against the contract. The crowdcell-finalize service runs 24/7 on testnet. For the Success case, there’s no need to coordinate a day: the CSR service is up around the clock, and I stopped my keeper when I deployed the service. The CSR job cell...</description>
+  </item>
+  <item>
+    <title>ReuseLoop: Tracking reusable packaging lifecycles on CKB Testnet (1 posts)</title>
+    <link>https://talk.nervos.org/t/reuseloop-tracking-reusable-packaging-lifecycles-on-ckb-testnet/11356</link>
+    <guid>https://talk.nervos.org/t/reuseloop-tracking-reusable-packaging-lifecycles-on-ckb-testnet/11356#recent-1</guid>
+    <pubDate>Mon, 30 Nov 2026 16:23:57 +0000</pubDate>
+    <description>Hi, I read through the contracts and the app at cb8c8ac. Answers in the order of your three questions from the Telegram post. 1. Registry/State model It reads clearly, and the important part is that it is enforced on chain, not just data the admin rewrites. The State type script only accepts AVAILABLE → BORROWED → RETURNED → AVAILABLE (state/src/main.rs#L255-L257), checks membership against the Registry as a cell dep pinned by its type hash in the State args, and rejects burns (#L75). The Registry gets its identity from a Type ID check at genesis (registry/src/main.rs#L133-L134) and is append-only with a duplicate check. Capacity can only stay or grow on both cells. All good choices....</description>
+  </item>
+  <item>
+    <title>Spark Program | ShareCut: referral payouts for small shops over Fiber (testnet) (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218</link>
+    <guid>https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218#recent-1</guid>
+    <pubDate>Mon, 30 Nov 2026 15:01:28 +0000</pubDate>
+    <description>Hi @xingtianchunyan, thanks for the second review. I’ve revised the proposal on both points: Deliverables: section 8 now lists four deliverables, each as named artifacts with a completion check: D1 public web MVP (repo tag, live demo link, demo video), D2 payout service and failure lab (source, published table of all 18 runs, re-run scripts, demo video), D3 field pilot (counter page, participant confirmations, 14 daily logs), and D4 the Final Report. The Final Report is the final deliverable and includes a user feedback summary, results against H1–H4, Fiber findings and fund usage with receipts. The confirmation replies are now only one check inside D3. Budget: section 7 now uses...</description>
+  </item>
+  <item>
+    <title>Freight on Nervos: participation, sponsorship, and app discovery (4 posts)</title>
+    <link>https://talk.nervos.org/t/freight-on-nervos-participation-sponsorship-and-app-discovery/11395</link>
+    <guid>https://talk.nervos.org/t/freight-on-nervos-participation-sponsorship-and-app-discovery/11395#recent-4</guid>
+    <pubDate>Mon, 30 Nov 2026 09:51:04 +0000</pubDate>
+    <description>Hey! First of all, thanks for building Freight on Nervos and sharing it with the community. It’s great to see another application being built in the Nervos ecosystem! Just a small suggestion: it looks like the post is currently displaying the raw Markdown rather than the properly rendered formatting. Would you mind editing and resaving it? A properly formatted post would make it much easier for community members to read, explore, and understand what you’ve built. Thanks again for your contribution, and looking forward to seeing how FON evolves! Hi， @Birdmannn 我刚刚体验了一下 Freight ，对你在钱包集成方面做的一些设计选择很感兴趣，想了解一下背后的考虑。 我注意到，你专门设计了一套钱包连接界面，将 Pilot 和 JoyID 作为独立选项列出，另外还提供了 CCC Connector（不过看起来这里的 CCC...</description>
+  </item>
+  <item>
+    <title>Spark Program | FiberContinuity — Browser-Based Fiber Node Backup and Recovery (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-fibercontinuity-browser-based-fiber-node-backup-and-recovery/11396</link>
+    <guid>https://talk.nervos.org/t/spark-program-fibercontinuity-browser-based-fiber-node-backup-and-recovery/11396#recent-1</guid>
+    <pubDate>Mon, 30 Nov 2026 08:15:55 +0000</pubDate>
+    <description>Applicant: Dang Ba Ty (@Dangbaty2004) GitHub: tydeptrai21042004 (Dang Ba Ty) · GitHub Discord: tyforwork Email: dangbaty.work@gmail.com Funding requested: $300 USD, payable in equivalent CKB Duration: 4 weeks Category: Fiber Network / Developer Tool / Proof of Concept Target environment: Browser-based Fiber WASM on Testnet Project links Repository: GitHub - tydeptrai21042004/FiberContinuity · GitHub Existing demo: https://fiber-continuity.vercel.app/ CKBuilder review: FiberContinuity: A fail-closed backup and recovery console for Nervos Fiber applications · Issue #41 · Nervos-Community-Catalyst/CKBuilder-projects · GitHub Related upstream fix: fix: wait for Fiber JS shutdown before...</description>
+  </item>
+  <item>
+    <title>Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫 (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-cellcat-ckb/11308</link>
+    <guid>https://talk.nervos.org/t/spark-program-cellcat-ckb/11308#recent-1</guid>
+    <pubDate>Mon, 30 Nov 2026 07:57:44 +0000</pubDate>
+    <description>如果我没理解错的话，这个设想在此前Spark支持的 Warspore·saga 游戏提案里就是这么玩的。WarSpore · Saga 游戏玩法介绍 | Gameplay &amp; How</description>
+  </item>
+</channel>
+</rss>
