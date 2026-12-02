@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CKB Talk Radar Daily Brief</title>
+  <link rel="canonical" href="https://chainte.github.io/ckb-talk-radar/">
+  <link rel="alternate" type="application/rss+xml" title="CKB Talk Radar RSS" href="https://chainte.github.io/ckb-talk-radar/rss.xml">
+  <meta name="description" content="Nervos Talk 最近 24 小时社区日报、活跃话题和 RSS 订阅。">
+  <style>
+    :root {
+      --bg: #f2eee6;
+      --paper: rgba(255, 251, 244, 0.78);
+      --ink: #1b160f;
+      --muted: #6a5d4b;
+      --accent: #b84d1a;
+      --accent-soft: rgba(184, 77, 26, 0.14);
+      --line: rgba(27, 22, 15, 0.12);
+      --shadow: 0 28px 60px rgba(71, 47, 22, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(184, 77, 26, 0.18), transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(33, 119, 101, 0.15), transparent 25%),
+        linear-gradient(180deg, #f8f2e8 0%, var(--bg) 100%);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(27, 22, 15, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(27, 22, 15, 0.03) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.38), transparent 78%);
+    }
+    a { color: inherit; }
+    .shell {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+      position: relative;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .hero-panel, .side-panel, .section {
+      background: var(--paper);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: var(--shadow);
+      border-radius: 28px;
+    }
+    .hero-panel {
+      padding: 34px;
+      min-height: 340px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-panel::after {
+      content: "Daily Brief";
+      position: absolute;
+      right: -12px;
+      bottom: 6px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(52px, 10vw, 120px);
+      color: rgba(27, 22, 15, 0.06);
+      letter-spacing: -0.06em;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: currentColor;
+    }
+    h1 {
+      margin: 18px 0 14px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(44px, 5vw, 76px);
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+      max-width: 8ch;
+    }
+    .lede {
+      margin: 0;
+      max-width: 54ch;
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .hero-meta span {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .side-panel {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--line);
+      min-height: 116px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stat-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 11px;
+    }
+    .stat-value {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+    }
+    .feed-box {
+      border-radius: 22px;
+      background: linear-gradient(135deg, #1d3d38, #28554c 62%, #17312c);
+      color: #f6f0e5;
+      padding: 18px 20px;
+    }
+    .feed-box p {
+      margin: 0 0 14px;
+      line-height: 1.6;
+      color: rgba(246, 240, 229, 0.78);
+    }
+    .feed-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .feed-links a {
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .section {
+      padding: 24px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: 30px;
+      letter-spacing: -0.04em;
+    }
+    .section-header span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .summary-panel {
+      line-height: 1.72;
+      color: #2f281f;
+    }
+    .summary-panel h3 {
+      margin: 18px 0 10px;
+      font-size: 18px;
+    }
+    .summary-panel ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel p {
+      margin: 0 0 10px;
+    }
+    .summary-panel code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(27, 22, 15, 0.08);
+      font-size: 0.95em;
+    }
+    .summary-panel .citations {
+      font-size: 0.92em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .summary-panel .citations a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .source-index {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .source-index h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .source-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .source-list li {
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.58);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .source-list code {
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    .source-meta {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .topic-list {
+      display: grid;
+      gap: 14px;
+    }
+    .topic-card {
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.58));
+      display: grid;
+      gap: 10px;
+    }
+    .topic-card header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+    }
+    .topic-card h3 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+    .count-pill {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .excerpt {
+      margin: 0;
+      color: #463a2c;
+      line-height: 1.68;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag-row span {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(29, 61, 56, 0.08);
+      color: #28554c;
+      font-size: 12px;
+    }
+    .side-stack {
+      display: grid;
+      gap: 20px;
+    }
+    .mini-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .mini-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      color: #43372a;
+    }
+    .mini-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .mini-list span {
+      color: var(--muted);
+    }
+    .mini-list strong {
+      font-size: 14px;
+    }
+    .keyword-cloud {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .keyword-cloud li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(184, 77, 26, 0.08);
+      color: #6b2c11;
+      font-size: 13px;
+    }
+    .keyword-cloud span {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(184, 77, 26, 0.14);
+      font-size: 11px;
+    }
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+    .timeline-row {
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.7);
+    }
+    .timeline-row time {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .timeline-row strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .timeline-row p {
+      margin: 0;
+      color: #473c2f;
+      line-height: 1.66;
+    }
+    .footer {
+      padding: 20px 2px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 980px) {
+      .hero, .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .shell {
+        width: min(100vw - 20px, 1180px);
+        padding-top: 12px;
+      }
+      .hero-panel, .side-panel, .section {
+        border-radius: 24px;
+      }
+      .hero-panel {
+        padding: 24px;
+      }
+      .stat-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <article class="hero-panel">
+        <div class="eyebrow">CKB Talk Radar</div>
+        <h1>Daily community pulse.</h1>
+        <p class="lede">把 Nervos Talk 最近 24 小时的讨论浓缩成一页日报。左手看 AI 总结，右手看主题热度、关键词和作者活跃度，底部顺手订阅 RSS。</p>
+        <div class="hero-meta">
+          <span>统计窗口 2026-12-01 22:17:33 CST - 2026-12-02 22:17:33 CST</span>
+          <span>生成时间 2026-12-02 22:17:45 CST</span>
+          <span>总结模式 ai:openai-compatible</span>
+        </div>
+      </article>
+      <aside class="side-panel">
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-label">Active Topics</span><strong class="stat-value">16</strong></article>
+<article class="stat-card"><span class="stat-label">Posts</span><strong class="stat-value">21</strong></article>
+<article class="stat-card"><span class="stat-label">Authors</span><strong class="stat-value">17</strong></article>
+<article class="stat-card"><span class="stat-label">Window</span><strong class="stat-value">24h</strong></article>
+        </div>
+        <section class="feed-box">
+          <p>稳定入口已经写到 <code>outputs/latest/</code>。本地服务启动后，首页会指向这份最新日报，RSS 也会同步刷新。</p>
+          <div class="feed-links">
+            <a href="./rss.xml">订阅 RSS</a>
+            <a href="./history/">历史归档</a>
+            <a href="./report.md">查看 Markdown</a>
+            <a href="./snapshot.json">查看 JSON</a>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="main-grid">
+      <article class="section">
+        <div class="section-header">
+          <h2>今天发生了什么</h2>
+          <span>ai:openai-compatible</span>
+        </div>
+        <div class="summary-panel">
+          <h2>今日发生了什么</h2>
+<p>从提供的帖子看，今天论坛的主要动态是多个项目更新、资助/提案讨论和测试网反馈同时出现 <span class="citations">[<a href="#source-s01">S01</a>, <a href="#source-s02">S02</a>, <a href="#source-s10">S10</a>, <a href="#source-s15">S15</a>]</span>。技术侧有 Stealth Address 扩展的完整测试网周期更新，以及 CKB genesis 系统脚本从源码重建后逐字节匹配的验证帖 <span class="citations">[<a href="#source-s01">S01</a>, <a href="#source-s03">S03</a>]</span>。产品和资助侧则有 Omiga v2 测试网预览、KeyMe DAO 投票、Cellula on Fiber 里程碑报告和 Kisumu Productathon 争议讨论 <span class="citations">[<a href="#source-s07">S07</a>, <a href="#source-s10">S10</a>, <a href="#source-s13">S13</a>, <a href="#source-s15">S15</a>, <a href="#source-s04">S04</a>]</span>。整体看，今天社区并不冷清，但内容以项目进展和社区审核讨论为主 <span class="citations">[<a href="#source-s01">S01</a>, <a href="#source-s06">S06</a>, <a href="#source-s07">S07</a>, <a href="#source-s10">S10</a>, <a href="#source-s15">S15</a>]</span>。</p>
+<h2>重点话题</h2>
+<ul>
+<li>Stealth Address 扩展从本地原型推进到完整测试网周期，并提出一种标识符格式 <span class="citations">[<a href="#source-s01">S01</a>]</span>。</li>
+<li>有开发者称从源码重建 CKB genesis 系统脚本，结果逐字节一致，并强调这可用来确认脚本 hash 对应的代码 <span class="citations">[<a href="#source-s03">S03</a>]</span>。</li>
+<li>Omiga v2 测试网预览上线并公开收集反馈 <span class="citations">[<a href="#source-s10">S10</a>]</span>；社区建议多地址资产组合显示来源地址/锁类型，并在转账或上架前给出确认摘要 <span class="citations">[<a href="#source-s11">S11</a>]</span>；项目方澄清推荐地址、legacy Omnilock 地址和 PW-Lock 地址不是不同所有者，而是不同地址/锁类型 <span class="citations">[<a href="#source-s12">S12</a>]</span>。</li>
+<li>资助与项目审核动态密集：KeyMe 进入 CKB Community Fund DAO 投票，持续到 12 月 9 日 23:59 UTC <span class="citations">[<a href="#source-s07">S07</a>]</span>；Cellula on Fiber 发布主网 LSP 密钥计划和 M1 报告 <span class="citations">[<a href="#source-s13">S13</a>, <a href="#source-s14">S14</a>]</span>；协调员说明里程碑审核由社区进行，社区无疑问两周后会提醒委员会做最终核查及付款 <span class="citations">[<a href="#source-s15">S15</a>]</span>；Kisumu Productathon 帖中，kira 继续就 grant 相关问题要求更多审视 <span class="citations">[<a href="#source-s04">S04</a>, <a href="#source-s05">S05</a>]</span>。</li>
+<li>Spark Program 出现 CKB Lending Validation Kit 和 CellSweep 两个新帖，分别面向 cell-based lending 测试工具和 CKB cell 清理/安全回收 <span class="citations">[<a href="#source-s06">S06</a>, <a href="#source-s08">S08</a>]</span>；另有 Fiber LSP 帖讨论手机钱包节点难以持续在线的问题 <span class="citations">[<a href="#source-s09">S09</a>]</span>。</li>
+</ul>
+<h2>值得继续跟进</h2>
+<ul>
+<li>Cellula on Fiber 的 M1 报告已提交，后续可观察社区是否继续提问，以及协调员所述委员会核查与付款流程如何推进 <span class="citations">[<a href="#source-s14">S14</a>, <a href="#source-s15">S15</a>]</span>。</li>
+<li>Kisumu Productathon 的 grant 争议仍在讨论中，kira 要求对 Johnny 的具体问题和 Fidelcoder 的回应给予更多审视 <span class="citations">[<a href="#source-s04">S04</a>, <a href="#source-s05">S05</a>]</span>。</li>
+<li>KeyMe 的 DAO 投票将持续到 12 月 9 日 23:59 UTC，后续可关注投票进展 <span class="citations">[<a href="#source-s07">S07</a>]</span>。</li>
+</ul>
+          <div class="source-index">
+            <h3>来源索引</h3>
+            <ul class="source-list"><li id="source-s01"><div><code>S01</code><a href="https://talk.nervos.org/t/update-stealth-address-extension-for-ccc-full-testnet-cycle-working-and-a-proposed-identifier-format/11415/1">Update: Stealth Address Extension for CCC — full testnet cycle working, and a proposed identifier format</a></div><div class="source-meta">U-Iriamuzu · 2026-12-02 21:28:51 CST</div><div>New here? This follows my first post: Introducing a Stealth Address Extension for CCC. In October I described an opt-in way for CCC apps to pay someone at a fresh one-time address, while the recipient shares a single reusable identifier. At that point it was a local prototype:...</div></li><li id="source-s02"><div><code>S02</code><a href="https://talk.nervos.org/t/ckba-presents-question-time-with-tex-labs-and-ckbolt/11414/1">CKBA Presents: Question Time with TEX Labs and CKBolt</a></div><div class="source-meta">JackyLHH · 2026-12-02 21:14:37 CST</div><div>title_TEX1920×1081 412 KB In simple terms: CKBolt (developed by TEX Labs) is a browser-based application and cross-network hub that connects Bitcoin’s Lightning Network with the Fiber Network on Nervos CKB. Bitcoin Lightning is a Layer-2 payment network on Bitcoin. Fiber is a...</div></li><li id="source-s03"><div><code>S03</code><a href="https://talk.nervos.org/t/rebuilding-ckbs-genesis-system-scripts-from-source-they-match-byte-for-byte/11413/1">Rebuilding CKB&#x27;s genesis system scripts from source: they match byte for byte</a></div><div class="source-meta">xiaomao · 2026-12-02 20:58:16 CST</div><div>On CKB, a script is identified by a hash. With hash_type = data, data1 or data2, the code_hash is the hash of the exact binary stored in the code cell. That makes a useful property possible: anyone can rebuild a script from its source and confirm it is the code that is...</div></li><li id="source-s04"><div><code>S04</code><a href="https://talk.nervos.org/t/dis-ckb-productathon-ship-on-ckb-kisumu-kenya/11262/8">[DIS] CKB Productathon: Ship on CKB (Kisumu, Kenya)</a></div><div class="source-meta">kira · 2026-12-02 20:26:53 CST</div><div>gm @zz_tovarishch I want to add some context from the Kenyan Web3 ecosystem because the concerns raised by @Johnny1 in this thread are not new. Some of us have been watching similar grant-related issues unfold in the Arbitrum ecosystem since 2024. I recognise several of the...</div></li><li id="source-s05"><div><code>S05</code><a href="https://talk.nervos.org/t/dis-ckb-productathon-ship-on-ckb-kisumu-kenya/11262/9">[DIS] CKB Productathon: Ship on CKB (Kisumu, Kenya)</a></div><div class="source-meta">kira · 2026-12-02 20:46:23 CST</div><div>I want to add to Johnny’s investigation because I think the questions raised here deserve much more scrutiny than they are currently receiving. First, I find Fidelcoder’s response particularly concerning. Johnny asked very specific questions and provided sources for each of...</div></li><li id="source-s06"><div><code>S06</code><a href="https://talk.nervos.org/t/spark-program-ckb-lending-validation-kit-a-reusable-test-harness-for-cell-based-lending-markets/11411/1">Spark Program | CKB Lending Validation Kit: A Reusable Test Harness for Cell-Based Lending Markets</a></div><div class="source-meta">NOrththebear · 2026-12-02 20:19:35 CST</div><div>1. Project Overview Project name: CKB Lending Validation Kit One-line summary: A standalone, open-source test harness that lets CKB lending teams define, run, and report reproducible validation scenarios against cell-based lending markets. Positioning: This is a testing tool,...</div></li><li id="source-s07"><div><code>S07</code><a href="https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258/13">[DIS] KeyMe — CKB&#x27;s PSBT: Open Air-Gapped Signing and the First DIY Hardware</a></div><div class="source-meta">WuodOdhis · 2026-12-02 19:32:25 CST</div><div>Voting is live. KeyMe is in the CKB Community Fund DAO vote now through 9 December, 23:59 UTC. If you hold CKB in the DAO, please vote here: https://dao.ckb.community/thread/vot-keyme-ckb-s-psbt-open-air-gapped-signing-and-the-first-diy-hardware-82330 If you don’t, sharing...</div></li><li id="source-s08"><div><code>S08</code><a href="https://talk.nervos.org/t/spark-program-cellsweep/11410/1">Spark Program | CellSweep</a></div><div class="source-meta">Carl · 2026-12-02 19:26:20 CST</div><div>Spark Program | CellSweep — Cell Hygiene &amp; Safe Reclaim for CKB 1. Project Overview CellSweep is a non-custodial CKB cell-hygiene and safe-reclaim console that helps users recover capacity from spam Spores and empty token cells without burning valuable assets. Project type:...</div></li><li id="source-s09"><div><code>S09</code><a href="https://talk.nervos.org/t/fiber-lsp-the-last-piece-of-the-puzzle-for-mobile-wallets/11408/1">Fiber LSP — The Last Piece of the Puzzle for Mobile Wallets</a></div><div class="source-meta">joii2020 · 2026-12-02 16:26:26 CST</div><div>Background A full Fiber node needs to stay online to handle channel messages in time and monitor what happens on-chain. But Android and iOS can suspend or stop apps in the background, and mobile network connections change often. A node on a phone cannot count on staying online...</div></li><li id="source-s10"><div><code>S10</code><a href="https://talk.nervos.org/t/omiga-v2-testnet-preview-is-live-come-try-it-and-tell-us-what-feels-off/11405/1">Omiga v2 testnet preview is live — come try it and tell us what feels off</a></div><div class="source-meta">Oliver · 2026-12-02 10:38:31 CST</div><div>Hi everyone, The rebuilt Omiga v2 testnet preview is now live: v2-test.omiga.io Omiga image2506×1544 380 KB A quick note first: this is a testnet preview. It is meant for trying out the new interface and workflows, and for collecting feedback. All assets and transactions here...</div></li><li id="source-s11"><div><code>S11</code><a href="https://talk.nervos.org/t/omiga-v2-testnet-preview-is-live-come-try-it-and-tell-us-what-feels-off/11405/2">Omiga v2 testnet preview is live — come try it and tell us what feels off</a></div><div class="source-meta">lucaswhite · 2026-12-02 13:33:43 CST</div><div>For the multi-address portfolio, consider showing the source address/lock type next to each asset and a confirmation summary before transfer or listing actions. Since the same EVM wallet can map to recommended, Omnilock, and PW-Lock addresses, a visible scope indicator would...</div></li><li id="source-s12"><div><code>S12</code><a href="https://talk.nervos.org/t/omiga-v2-testnet-preview-is-live-come-try-it-and-tell-us-what-feels-off/11405/3">Omiga v2 testnet preview is live — come try it and tell us what feels off</a></div><div class="source-meta">Oliver · 2026-12-02 16:03:44 CST</div><div>Thanks for the thoughtful feedback. You’re right that the multi-address portfolio needs to be easy to understand. One important clarification: the recommended address, legacy Omnilock address, and PW-Lock address are not different owners. They are different CKB address/lock...</div></li><li id="source-s13"><div><code>S13</code><a href="https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089/26">[DIS] Cellula on Fiber: a wallet, a checkout and an AI agent on a public mainnet LSP</a></div><div class="source-meta">LusoCryptoLabs · 2026-12-02 11:37:23 CST</div><div>Cellula on Fiber: the mainnet LSP key plan The proposal promised a key plan before the LSP holds capital. Here it is. Hot and cold. Only the balance the LSP needs to open channels and route payments stays online, on its own hardened server. Everything above that moves to an...</div></li><li id="source-s14"><div><code>S14</code><a href="https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089/27">[DIS] Cellula on Fiber: a wallet, a checkout and an AI agent on a public mainnet LSP</a></div><div class="source-meta">LusoCryptoLabs · 2026-12-02 13:47:00 CST</div><div>Milestone 1 report: mainnet LSP and wallet scripts Every item below is checked by a script, not by us: https://roadmap.cellula.id shows each one live, with the transaction, post or page it reads. Fiber’s commitment lock on mainnet. The condition the proposal set for this...</div></li><li id="source-s15"><div><code>S15</code><a href="https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089/28">[DIS] Cellula on Fiber: a wallet, a checkout and an AI agent on a public mainnet LSP</a></div><div class="source-meta">zz_tovarishch · 2026-12-02 14:07:18 CST</div><div>Hi LusoCryptoLabs, 感谢您的M1交付以及为生态做出的贡献。 不过有一点需要澄清的是，DAO资助项目里程碑的审核是由社区进行。在提交报告后如果社区对报告及交付内容提出问题，申请人应当及时回应。当社区不再有疑问2周以后，我作为协调员会提醒委员会做最后核查及款项支付。 Best,</div></li><li id="source-s16"><div><code>S16</code><a href="https://talk.nervos.org/t/forum-tooling-suggestion-mermaid-diagram-support-for-technical-posts/10391/8">Forum tooling suggestion: Mermaid diagram support for technical posts</a></div><div class="source-meta">lucaswhite · 2026-12-02 12:29:29 CST</div><div>On the Mermaid label translation question: I’d lean toward keeping mermaid blocks opaque to Babel rather than translating node labels. Diagram labels are closer to code identifiers or controlled vocabulary; machine translation can change width, punctuation, or syntax and make...</div></li><li id="source-s17"><div><code>S17</code><a href="https://talk.nervos.org/t/cid-ckb-dapp/11406/1">CID：一款基于意图的通用 CKB Dapp 开发模型</a></div><div class="source-meta">Ckroamer · 2026-12-02 12:21:52 CST</div><div>第一件事，开 Spore 盲盒 假设我要在 CKB 上做一个盲盒项目，让 Alice 每付一笔 CKB，就能开出一个 Spore 数字物件。她先购买好盲盒，然后点「开盒」。对她来说，这件事就是点一个按钮，但对开发者来说，得先想清楚一件事：如何决定 Alice 的盲盒中包含着怎样的奖品？ 如果这个项目是一个纯前端的应用，那最直接的办法是让前端把整笔交易都拼装出来。前端会算出要给 Alice 什么，再把找零和发放奖品放进一笔交易，让 Alice...</div></li></ul>
+          </div>
+        </div>
+      </article>
+
+      <aside class="side-stack">
+        <section class="section">
+          <div class="section-header">
+            <h2>Theme Split</h2>
+            <span>topic intent</span>
+          </div>
+          <ul class="mini-list"><li><span>技术开发</span><strong>17</strong></li><li><span>生态进展</span><strong>2</strong></li><li><span>其他</span><strong>1</strong></li><li><span>社区互动</span><strong>1</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Top Authors</h2>
+            <span>recent participants</span>
+          </div>
+          <ul class="mini-list"><li><span>@kira</span><strong>2</strong></li><li><span>@Oliver</span><strong>2</strong></li><li><span>@LusoCryptoLabs</span><strong>2</strong></li><li><span>@lucaswhite</span><strong>2</strong></li><li><span>@U-Iriamuzu</span><strong>1</strong></li><li><span>@JackyLHH</span><strong>1</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Keywords</h2>
+            <span>conversation texture</span>
+          </div>
+          <ul class="keyword-cloud"><li>ckb<span>162</span></li><li>can<span>129</span></li><li>user<span>128</span></li><li>payment<span>120</span></li><li>wallet<span>119</span></li><li>are<span>109</span></li><li>fiber<span>105</span></li><li>lsp<span>102</span></li></ul>
+        </section>
+      </aside>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Active Topics</h2>
+        <span>sorted by recent post volume</span>
+      </div>
+      <div class="topic-list"><article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/omiga-v2-testnet-preview-is-live-come-try-it-and-tell-us-what-feels-off/11405">Omiga v2 testnet preview is live — come try it and tell us what feels off</a></h3><span class="count-pill">3 posts</span></header><div class="meta-line"><span>Latest 2026-12-02 16:03:44 CST</span><span>Oliver, lucaswhite</span></div><p class="excerpt">Hi everyone, The rebuilt Omiga v2 testnet preview is now live: v2-test.omiga.io Omiga image2506×1544 380 KB A quick note first: this is a testnet preview. It is meant for trying out the new interface and workflows, and for collecting feedback. All assets...</p><div class="tag-row"><span>Nervos-项目动态</span><span>dapp</span><span>lang-en</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089">[DIS] Cellula on Fiber: a wallet, a checkout and an AI agent on a public mainnet LSP</a></h3><span class="count-pill">3 posts</span></header><div class="meta-line"><span>Latest 2026-12-02 14:07:18 CST</span><span>LusoCryptoLabs, zz_tovarishch</span></div><p class="excerpt">Cellula on Fiber: the mainnet LSP key plan The proposal promised a key plan before the LSP holds capital. Here it is. Hot and cold. Only the balance the LSP needs to open channels and route payments stays online, on its own hardened server. Everything above...</p><div class="tag-row"><span>CKB</span><span>Grant</span><span>Nervos-项目动态</span><span>dapp</span><span>fiber</span><span>lang-en</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-ckb-productathon-ship-on-ckb-kisumu-kenya/11262">[DIS] CKB Productathon: Ship on CKB (Kisumu, Kenya)</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-02 20:46:23 CST</span><span>kira</span></div><p class="excerpt">gm @zz_tovarishch I want to add some context from the Kenyan Web3 ecosystem because the concerns raised by @Johnny1 in this thread are not new. Some of us have been watching similar grant-related issues unfold in the Arbitrum ecosystem since 2024. I...</p><div class="tag-row"><span>CKB</span><span>CKB-VM</span><span>Grant</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/update-stealth-address-extension-for-ccc-full-testnet-cycle-working-and-a-proposed-identifier-format/11415">Update: Stealth Address Extension for CCC — full testnet cycle working, and a proposed identifier format</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-02 21:28:51 CST</span><span>U-Iriamuzu</span></div><p class="excerpt">New here? This follows my first post: Introducing a Stealth Address Extension for CCC. In October I described an opt-in way for CCC apps to pay someone at a fresh one-time address, while the recipient shares a single reusable identifier. At that point it...</p><div class="tag-row"><span>CKB</span><span>ccc</span><span>lang-en</span><span>testnet</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/ckba-presents-question-time-with-tex-labs-and-ckbolt/11414">CKBA Presents: Question Time with TEX Labs and CKBolt</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-02 21:14:37 CST</span><span>JackyLHH</span></div><p class="excerpt">title_TEX1920×1081 412 KB In simple terms: CKBolt (developed by TEX Labs) is a browser-based application and cross-network hub that connects Bitcoin’s Lightning Network with the Fiber Network on Nervos CKB. Bitcoin Lightning is a Layer-2 payment network on...</p><div class="tag-row"><span>AMA</span><span>Question-time</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/rebuilding-ckbs-genesis-system-scripts-from-source-they-match-byte-for-byte/11413">Rebuilding CKB&#x27;s genesis system scripts from source: they match byte for byte</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-02 20:58:16 CST</span><span>xiaomao</span></div><p class="excerpt">On CKB, a script is identified by a hash. With hash_type = data, data1 or data2, the code_hash is the hash of the exact binary stored in the code cell. That makes a useful property possible: anyone can rebuild a script from its source and confirm it is the...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-ckb-lending-validation-kit-a-reusable-test-harness-for-cell-based-lending-markets/11411">Spark Program | CKB Lending Validation Kit: A Reusable Test Harness for Cell-Based Lending Markets</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-02 20:19:35 CST</span><span>NOrththebear</span></div><p class="excerpt">1. Project Overview Project name: CKB Lending Validation Kit One-line summary: A standalone, open-source test harness that lets CKB lending teams define, run, and report reproducible validation scenarios against cell-based lending markets. Positioning: This...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258">[DIS] KeyMe — CKB&#x27;s PSBT: Open Air-Gapped Signing and the First DIY Hardware</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-02 19:32:25 CST</span><span>WuodOdhis</span></div><p class="excerpt">Voting is live. KeyMe is in the CKB Community Fund DAO vote now through 9 December, 23:59 UTC. If you hold CKB in the DAO, please vote here: https://dao.ckb.community/thread/vot-keyme-ckb-s-psbt-open-air-gapped-signing-and-the-first-diy-hardware-82330 If...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-cellsweep/11410">Spark Program | CellSweep</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-02 19:26:20 CST</span><span>Carl</span></div><p class="excerpt">Spark Program | CellSweep — Cell Hygiene &amp; Safe Reclaim for CKB 1. Project Overview CellSweep is a non-custodial CKB cell-hygiene and safe-reclaim console that helps users recover capacity from spam Spores and empty token cells without burning valuable...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/fiber-lsp-the-last-piece-of-the-puzzle-for-mobile-wallets/11408">Fiber LSP — The Last Piece of the Puzzle for Mobile Wallets</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-02 16:26:26 CST</span><span>joii2020</span></div><p class="excerpt">Background A full Fiber node needs to stay online to handle channel messages in time and monitor what happens on-chain. But Android and iOS can suspend or stop apps in the background, and mobile network connections change often. A node on a phone cannot...</p><div class="tag-row"><span>fiber</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/forum-tooling-suggestion-mermaid-diagram-support-for-technical-posts/10391">Forum tooling suggestion: Mermaid diagram support for technical posts</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-02 12:29:29 CST</span><span>lucaswhite</span></div><p class="excerpt">On the Mermaid label translation question: I’d lean toward keeping mermaid blocks opaque to Babel rather than translating node labels. Diagram labels are closer to code identifiers or controlled vocabulary; machine translation can change width, punctuation,...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/cid-ckb-dapp/11406">CID：一款基于意图的通用 CKB Dapp 开发模型</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-02 12:21:52 CST</span><span>Ckroamer</span></div><p class="excerpt">第一件事，开 Spore 盲盒 假设我要在 CKB 上做一个盲盒项目，让 Alice 每付一笔 CKB，就能开出一个 Spore 数字物件。她先购买好盲盒，然后点「开盒」。对她来说，这件事就是点一个按钮，但对开发者来说，得先想清楚一件事：如何决定 Alice 的盲盒中包含着怎样的奖品？ 如果这个项目是一个纯前端的应用，那最直接的办法是让前端把整笔交易都拼装出来。前端会算出要给 Alice 什么，再把找零和发放奖品放进一笔交易，让 Alice...</p><div class="tag-row"><span>dapp</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/title-spark-program-pagepay-pay-only-for-the-pages-that-actually-print-settled-per-page-over-fiber/11403">Title: Spark Program | PagePay: pay only for the pages that actually print, settled per page over Fiber</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-02 08:20:36 CST</span><span>Rendevor</span></div><p class="excerpt">1. Project Overview PagePay is an open-source, self-custodial kit that lets any shared printer (library, coworking space, university, print shop) charge per page over Fiber Network. Each page is paid with a Fiber hold invoice that only settles when the...</p><div class="tag-row"><span>CKB</span><span>Spark-Program</span><span>lang-en</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-ckb-spark-dao-ckb-funding-tracker/11381">Spark Program | CKB 资助追踪器：给 Spark 和社区基金 DAO 建一本公开账 (CKB Funding Tracker)</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-02 02:50:45 CST</span><span>The_Notes_Publisher</span></div><p class="excerpt">btw the [DIS] threads are the tricky ones to file, right? Had to solve exactly that for the tracker Rule that works: trust the prefix, then scan the body for the ask. Money → proposal, DAO rule change → governance, neither → discussion. KeyMe is the fun...</p><div class="tag-row"><span>CKB</span><span>Spark-Program</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/ckba-presents-question-time-with-ticoworld-and-quotacell/11394">CKBA Presents: Question Time with TicoWorld and QuotaCell</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-02 02:26:36 CST</span><span>Ticoworld</span></div><p class="excerpt">Thanks to the CKBA team for the opportunity to share my journey and the work behind QuotaCell. Looking forward to building more on CKB and learning from the community.</p><div class="tag-row"><span>AMA</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384">Q-Day: A Worst-Case Analysis of Crypto Agility</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-02 00:36:13 CST</span><span>matt_ckb</span></div><p class="excerpt">ArthurZhang: CKB’s flexibility makes voluntary migration easier, but enforcing it across the entire network sometimes harder. one thing worth noting here is that preventing a cell from being spent due to its script would break an invariant laid out in the...</p><div class="tag-row"><span>untagged</span></div></article></div>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Recent Timeline</h2>
+        <span>latest 18 posts</span>
+      </div>
+      <div class="timeline"><article class="timeline-row"><time>2026-12-02 21:28:51 CST</time><strong><a href="https://talk.nervos.org/t/update-stealth-address-extension-for-ccc-full-testnet-cycle-working-and-a-proposed-identifier-format/11415/1">Update: Stealth Address Extension for CCC — full testnet cycle working, and a proposed identifier format</a> · @U-Iriamuzu</strong><p>New here? This follows my first post: Introducing a Stealth Address Extension for CCC. In October I described an opt-in way for CCC apps to pay someone at a fresh one-time address, while the recipient shares a single...</p></article>
+<article class="timeline-row"><time>2026-12-02 21:14:37 CST</time><strong><a href="https://talk.nervos.org/t/ckba-presents-question-time-with-tex-labs-and-ckbolt/11414/1">CKBA Presents: Question Time with TEX Labs and CKBolt</a> · @JackyLHH</strong><p>title_TEX1920×1081 412 KB In simple terms: CKBolt (developed by TEX Labs) is a browser-based application and cross-network hub that connects Bitcoin’s Lightning Network with the Fiber Network on Nervos CKB. Bitcoin...</p></article>
+<article class="timeline-row"><time>2026-12-02 20:58:16 CST</time><strong><a href="https://talk.nervos.org/t/rebuilding-ckbs-genesis-system-scripts-from-source-they-match-byte-for-byte/11413/1">Rebuilding CKB&#x27;s genesis system scripts from source: they match byte for byte</a> · @xiaomao</strong><p>On CKB, a script is identified by a hash. With hash_type = data, data1 or data2, the code_hash is the hash of the exact binary stored in the code cell. That makes a useful property possible: anyone can rebuild a...</p></article>
+<article class="timeline-row"><time>2026-12-02 20:46:23 CST</time><strong><a href="https://talk.nervos.org/t/dis-ckb-productathon-ship-on-ckb-kisumu-kenya/11262/9">[DIS] CKB Productathon: Ship on CKB (Kisumu, Kenya)</a> · @kira</strong><p>I want to add to Johnny’s investigation because I think the questions raised here deserve much more scrutiny than they are currently receiving. First, I find Fidelcoder’s response particularly concerning. Johnny asked...</p></article>
+<article class="timeline-row"><time>2026-12-02 20:26:53 CST</time><strong><a href="https://talk.nervos.org/t/dis-ckb-productathon-ship-on-ckb-kisumu-kenya/11262/8">[DIS] CKB Productathon: Ship on CKB (Kisumu, Kenya)</a> · @kira</strong><p>gm @zz_tovarishch I want to add some context from the Kenyan Web3 ecosystem because the concerns raised by @Johnny1 in this thread are not new. Some of us have been watching similar grant-related issues unfold in the...</p></article>
+<article class="timeline-row"><time>2026-12-02 20:19:35 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-ckb-lending-validation-kit-a-reusable-test-harness-for-cell-based-lending-markets/11411/1">Spark Program | CKB Lending Validation Kit: A Reusable Test Harness for Cell-Based Lending Markets</a> · @NOrththebear</strong><p>1. Project Overview Project name: CKB Lending Validation Kit One-line summary: A standalone, open-source test harness that lets CKB lending teams define, run, and report reproducible validation scenarios against cell-...</p></article>
+<article class="timeline-row"><time>2026-12-02 19:32:25 CST</time><strong><a href="https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258/13">[DIS] KeyMe — CKB&#x27;s PSBT: Open Air-Gapped Signing and the First DIY Hardware</a> · @WuodOdhis</strong><p>Voting is live. KeyMe is in the CKB Community Fund DAO vote now through 9 December, 23:59 UTC. If you hold CKB in the DAO, please vote here: https://dao.ckb.community/thread/vot-keyme-ckb-s-psbt-open-air-gapped-...</p></article>
+<article class="timeline-row"><time>2026-12-02 19:26:20 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-cellsweep/11410/1">Spark Program | CellSweep</a> · @Carl</strong><p>Spark Program | CellSweep — Cell Hygiene &amp; Safe Reclaim for CKB 1. Project Overview CellSweep is a non-custodial CKB cell-hygiene and safe-reclaim console that helps users recover capacity from spam Spores and empty...</p></article>
+<article class="timeline-row"><time>2026-12-02 16:26:26 CST</time><strong><a href="https://talk.nervos.org/t/fiber-lsp-the-last-piece-of-the-puzzle-for-mobile-wallets/11408/1">Fiber LSP — The Last Piece of the Puzzle for Mobile Wallets</a> · @joii2020</strong><p>Background A full Fiber node needs to stay online to handle channel messages in time and monitor what happens on-chain. But Android and iOS can suspend or stop apps in the background, and mobile network connections...</p></article>
+<article class="timeline-row"><time>2026-12-02 16:03:44 CST</time><strong><a href="https://talk.nervos.org/t/omiga-v2-testnet-preview-is-live-come-try-it-and-tell-us-what-feels-off/11405/3">Omiga v2 testnet preview is live — come try it and tell us what feels off</a> · @Oliver</strong><p>Thanks for the thoughtful feedback. You’re right that the multi-address portfolio needs to be easy to understand. One important clarification: the recommended address, legacy Omnilock address, and PW-Lock address are...</p></article>
+<article class="timeline-row"><time>2026-12-02 14:07:18 CST</time><strong><a href="https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089/28">[DIS] Cellula on Fiber: a wallet, a checkout and an AI agent on a public mainnet LSP</a> · @zz_tovarishch</strong><p>Hi LusoCryptoLabs, 感谢您的M1交付以及为生态做出的贡献。 不过有一点需要澄清的是，DAO资助项目里程碑的审核是由社区进行。在提交报告后如果社区对报告及交付内容提出问题，申请人应当及时回应。当社区不再有疑问2周以后，我作为协调员会提醒委员会做最后核查及款项支付。 Best,</p></article>
+<article class="timeline-row"><time>2026-12-02 13:47:00 CST</time><strong><a href="https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089/27">[DIS] Cellula on Fiber: a wallet, a checkout and an AI agent on a public mainnet LSP</a> · @LusoCryptoLabs</strong><p>Milestone 1 report: mainnet LSP and wallet scripts Every item below is checked by a script, not by us: https://roadmap.cellula.id shows each one live, with the transaction, post or page it reads. Fiber’s commitment...</p></article>
+<article class="timeline-row"><time>2026-12-02 13:33:43 CST</time><strong><a href="https://talk.nervos.org/t/omiga-v2-testnet-preview-is-live-come-try-it-and-tell-us-what-feels-off/11405/2">Omiga v2 testnet preview is live — come try it and tell us what feels off</a> · @lucaswhite</strong><p>For the multi-address portfolio, consider showing the source address/lock type next to each asset and a confirmation summary before transfer or listing actions. Since the same EVM wallet can map to recommended,...</p></article>
+<article class="timeline-row"><time>2026-12-02 12:29:29 CST</time><strong><a href="https://talk.nervos.org/t/forum-tooling-suggestion-mermaid-diagram-support-for-technical-posts/10391/8">Forum tooling suggestion: Mermaid diagram support for technical posts</a> · @lucaswhite</strong><p>On the Mermaid label translation question: I’d lean toward keeping mermaid blocks opaque to Babel rather than translating node labels. Diagram labels are closer to code identifiers or controlled vocabulary; machine...</p></article>
+<article class="timeline-row"><time>2026-12-02 12:21:52 CST</time><strong><a href="https://talk.nervos.org/t/cid-ckb-dapp/11406/1">CID：一款基于意图的通用 CKB Dapp 开发模型</a> · @Ckroamer</strong><p>第一件事，开 Spore 盲盒 假设我要在 CKB 上做一个盲盒项目，让 Alice 每付一笔 CKB，就能开出一个 Spore 数字物件。她先购买好盲盒，然后点「开盒」。对她来说，这件事就是点一个按钮，但对开发者来说，得先想清楚一件事：如何决定 Alice 的盲盒中包含着怎样的奖品？ 如果这个项目是一个纯前端的应用，那最直接的办法是让前端把整笔交易都拼装出来。前端会算出要给 Alice 什么，再把找零和发放奖品放进一笔交易，让...</p></article>
+<article class="timeline-row"><time>2026-12-02 11:37:23 CST</time><strong><a href="https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089/26">[DIS] Cellula on Fiber: a wallet, a checkout and an AI agent on a public mainnet LSP</a> · @LusoCryptoLabs</strong><p>Cellula on Fiber: the mainnet LSP key plan The proposal promised a key plan before the LSP holds capital. Here it is. Hot and cold. Only the balance the LSP needs to open channels and route payments stays online, on...</p></article>
+<article class="timeline-row"><time>2026-12-02 10:38:31 CST</time><strong><a href="https://talk.nervos.org/t/omiga-v2-testnet-preview-is-live-come-try-it-and-tell-us-what-feels-off/11405/1">Omiga v2 testnet preview is live — come try it and tell us what feels off</a> · @Oliver</strong><p>Hi everyone, The rebuilt Omiga v2 testnet preview is now live: v2-test.omiga.io Omiga image2506×1544 380 KB A quick note first: this is a testnet preview. It is meant for trying out the new interface and workflows,...</p></article>
+<article class="timeline-row"><time>2026-12-02 08:20:36 CST</time><strong><a href="https://talk.nervos.org/t/title-spark-program-pagepay-pay-only-for-the-pages-that-actually-print-settled-per-page-over-fiber/11403/1">Title: Spark Program | PagePay: pay only for the pages that actually print, settled per page over Fiber</a> · @Rendevor</strong><p>1. Project Overview PagePay is an open-source, self-custodial kit that lets any shared printer (library, coworking space, university, print shop) charge per page over Fiber Network. Each page is paid with a Fiber hold...</p></article></div>
+    </section>
+
+    <footer class="footer">
+      Built from Discourse JSON endpoints on https://talk.nervos.org.
+    </footer>
+  </main>
+</body>
+</html>

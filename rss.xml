@@ -5,84 +5,126 @@
   <link>https://chainte.github.io/ckb-talk-radar/</link>
   <description>Daily Nervos Talk community briefing and latest active topics.</description>
   <language>zh-cn</language>
-  <lastBuildDate>Tue, 01 Dec 2026 02:15:06 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 02 Dec 2026 13:28:51 +0000</lastBuildDate>
   <atom:link href="https://chainte.github.io/ckb-talk-radar/rss.xml" rel="self" type="application/rss+xml" />
   <item>
-    <title>CKB Talk Daily Brief - 2026-12-01</title>
+    <title>CKB Talk Daily Brief - 2026-12-02</title>
     <link>https://chainte.github.io/ckb-talk-radar/</link>
-    <guid>tag:ckb-talk-radar,2026-12-01:daily-brief</guid>
-    <pubDate>Tue, 01 Dec 2026 07:29:39 +0000</pubDate>
-    <description>## 今日发生了什么 过去 24 小时 Nervos Talk 并不平静，主网前脚本安全、量子迁移和多个 Spark/生态项目进展都有新讨论 [S01, S02, S03, S05, S08, S11, S14]。今天最显眼的新帖是 LusoCryptoLabs 发布 CKB 脚本失败模式目录，ArthurZhang 回应并开 issue 探索 CellScript 能通过构造消除哪些陷阱 [S01, S02]。Q-Day 话题继续发酵，讨论从量子攻击经济动机延伸到主动迁移、全网强制和 AFK 持有者保护 [S03, S04, S05, S06]。项目侧，Tranfr、CrowdCell、ReuseLoop、Corven、ShareCut、Freight 以及新的 FiberContinuity 申请都有更新或反馈 [S07, S08, S10, S11, S13, S14, S15, S19]。 ## 重点话题 **主网前脚本安全清单**：LusoCryptoLabs 发布“20 个问题与 24 类 CKB script bug”的目录，每种失败模式配 toy script 和测试，并提供上主网前一页纸问答 [S01]。ArthurZhang 表示这份失败模式编目对语言设计有用，并开 issue 探讨 CellScript 能通过构造消除多少陷阱 [S02]。 **Q-Day 与加密敏捷性**：hao_zhang 提出是否需要映射层，并追问其他链和 CKB 的情况 [S03]。jm9k 回应称，财务动机行为者可能更愿意在较长时期内安静地从休眠地址转移资金...</description>
+    <guid>tag:ckb-talk-radar,2026-12-02:daily-brief</guid>
+    <pubDate>Wed, 02 Dec 2026 14:17:45 +0000</pubDate>
+    <description>## 今日发生了什么 从提供的帖子看，今天论坛的主要动态是多个项目更新、资助/提案讨论和测试网反馈同时出现 [S01, S02, S10, S15]。技术侧有 Stealth Address 扩展的完整测试网周期更新，以及 CKB genesis 系统脚本从源码重建后逐字节匹配的验证帖 [S01, S03]。产品和资助侧则有 Omiga v2 测试网预览、KeyMe DAO 投票、Cellula on Fiber 里程碑报告和 Kisumu Productathon 争议讨论 [S07, S10, S13, S15, S04]。整体看，今天社区并不冷清，但内容以项目进展和社区审核讨论为主 [S01, S06, S07, S10, S15]。 ## 重点话题 Stealth Address 扩展从本地原型推进到完整测试网周期，并提出一种标识符格式 [S01]。 有开发者称从源码重建 CKB genesis 系统脚本，结果逐字节一致，并强调这可用来确认脚本 hash 对应的代码 [S03]。 Omiga v2 测试网预览上线并公开收集反馈 [S10]；社区建议多地址资产组合显示来源地址/锁类型，并在转账或上架前给出确认摘要 [S11]；项目方澄清推荐地址、legacy Omnilock 地址和 PW-Lock 地址不是不同所有者，而是不同地址/锁类型 [S12]。 资助与项目审核动态密集：KeyMe 进入 CKB Community Fund DAO 投票，持续到 12 月 9 日 23:59 UTC [S07]；Cellula on Fiber 发布主网 LSP 密钥计划和...</description>
   </item>
   <item>
-    <title>Before mainnet: 20 questions and 24 CKB script bug classes | 上主网之前 (2 posts)</title>
-    <link>https://talk.nervos.org/t/before-mainnet-20-questions-and-24-ckb-script-bug-classes/11397</link>
-    <guid>https://talk.nervos.org/t/before-mainnet-20-questions-and-24-ckb-script-bug-classes/11397#recent-2</guid>
-    <pubDate>Tue, 01 Dec 2026 02:15:06 +0000</pubDate>
-    <description>The fifteen fixed toys, seven never broken and eight broken and fixed1600×900 82.9 KB 中文版在下方。 (The Chinese version follows the English one.) A catalogue of ways a CKB script goes wrong, each with a toy script and a test, and a one page sheet to answer before a launch. Open source, MIT. The fixed examples are there to be broken. In short CKB script pitfalls: 24 classes. Each has the pattern, the transaction that exploits it, the fix, and a test that is accepted by the script as first written and refused once fixed. cd code &amp;&amp; make test builds them and runs all 39 tests. Before mainnet: twenty questions a project answers in writing before it holds other people’s funds. Thirteen link the...</description>
+    <title>Update: Stealth Address Extension for CCC — full testnet cycle working, and a proposed identifier format (1 posts)</title>
+    <link>https://talk.nervos.org/t/update-stealth-address-extension-for-ccc-full-testnet-cycle-working-and-a-proposed-identifier-format/11415</link>
+    <guid>https://talk.nervos.org/t/update-stealth-address-extension-for-ccc-full-testnet-cycle-working-and-a-proposed-identifier-format/11415#recent-1</guid>
+    <pubDate>Wed, 02 Dec 2026 13:28:51 +0000</pubDate>
+    <description>New here? This follows my first post: Introducing a Stealth Address Extension for CCC. In October I described an opt-in way for CCC apps to pay someone at a fresh one-time address, while the recipient shares a single reusable identifier. At that point it was a local prototype: derivation worked, but scanning, signing and settlement were simulated. Since then I’ve built it out as a package, @ckb-ccc/stealth, on a branch of my CCC fork, and run the full cycle on CKB testnet with real transactions. I’ve also added an Incognito mode to a copy of the CCC app, so you can see the difference in the browser without installing anything: Try it: ccc-incognito.vercel.app/#incognito (no wallet needed)...</description>
   </item>
   <item>
-    <title>Q-Day: A Worst-Case Analysis of Crypto Agility (4 posts)</title>
+    <title>CKBA Presents: Question Time with TEX Labs and CKBolt (1 posts)</title>
+    <link>https://talk.nervos.org/t/ckba-presents-question-time-with-tex-labs-and-ckbolt/11414</link>
+    <guid>https://talk.nervos.org/t/ckba-presents-question-time-with-tex-labs-and-ckbolt/11414#recent-1</guid>
+    <pubDate>Wed, 02 Dec 2026 13:14:37 +0000</pubDate>
+    <description>title_TEX1920×1081 412 KB In simple terms: CKBolt (developed by TEX Labs) is a browser-based application and cross-network hub that connects Bitcoin’s Lightning Network with the Fiber Network on Nervos CKB. Bitcoin Lightning is a Layer-2 payment network on Bitcoin. Fiber is a peer-to-peer, multi-asset payment and swap network built on Nervos CKB, that also uses off-chain payment channels. Normally these two networks couldn’t talk to each other, but Fiber has a basic link to Lightning for wrapped BTC, and until now there’s been no way to pay a Lightning invoice with CKB, or pay a CKB merchant from a Lightning wallet. CKBolt acts like a bridge so you can: Pay CKB merchants or swap BTC on...</description>
+  </item>
+  <item>
+    <title>Rebuilding CKB's genesis system scripts from source: they match byte for byte (1 posts)</title>
+    <link>https://talk.nervos.org/t/rebuilding-ckbs-genesis-system-scripts-from-source-they-match-byte-for-byte/11413</link>
+    <guid>https://talk.nervos.org/t/rebuilding-ckbs-genesis-system-scripts-from-source-they-match-byte-for-byte/11413#recent-1</guid>
+    <pubDate>Wed, 02 Dec 2026 12:58:16 +0000</pubDate>
+    <description>On CKB, a script is identified by a hash. With hash_type = data, data1 or data2, the code_hash is the hash of the exact binary stored in the code cell. That makes a useful property possible: anyone can rebuild a script from its source and confirm it is the code that is actually deployed, without trusting whoever deployed it. But that only works if the build is reproducible, meaning the same source always produces the same bytes. I ran into this while working on a Groth16 verifier for CKB with @Mulandi_Cecilia, where two of us built the same commit and got different binaries (more on that below). So I wanted to know whether the scripts everyone relies on are reproducible: the system...</description>
+  </item>
+  <item>
+    <title>[DIS] CKB Productathon: Ship on CKB (Kisumu, Kenya) (2 posts)</title>
+    <link>https://talk.nervos.org/t/dis-ckb-productathon-ship-on-ckb-kisumu-kenya/11262</link>
+    <guid>https://talk.nervos.org/t/dis-ckb-productathon-ship-on-ckb-kisumu-kenya/11262#recent-2</guid>
+    <pubDate>Wed, 02 Dec 2026 12:46:23 +0000</pubDate>
+    <description>gm @zz_tovarishch I want to add some context from the Kenyan Web3 ecosystem because the concerns raised by @Johnny1 in this thread are not new. Some of us have been watching similar grant-related issues unfold in the Arbitrum ecosystem since 2024. I recognise several of the individuals and organisations mentioned here, and I think it is important that the CKB community understands that there is a longer history worth investigating. 1. Previous concerns about developer impersonation One of the recurring concerns in the Arbitrum grant programme was the use of other developers’ identities and professional profiles in grant applications. There were instances where established developers were...</description>
+  </item>
+  <item>
+    <title>Spark Program | CKB Lending Validation Kit: A Reusable Test Harness for Cell-Based Lending Markets (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-ckb-lending-validation-kit-a-reusable-test-harness-for-cell-based-lending-markets/11411</link>
+    <guid>https://talk.nervos.org/t/spark-program-ckb-lending-validation-kit-a-reusable-test-harness-for-cell-based-lending-markets/11411#recent-1</guid>
+    <pubDate>Wed, 02 Dec 2026 12:19:35 +0000</pubDate>
+    <description>1. Project Overview Project name: CKB Lending Validation Kit One-line summary: A standalone, open-source test harness that lets CKB lending teams define, run, and report reproducible validation scenarios against cell-based lending markets. Positioning: This is a testing tool, not a product. It is designed for other CKB lending builders as well as for the existing MoniMkt market. MoniMkt is used only as the first reference fixture and example configuration. No frontend work, user testing, oracle operations, security hardening, or mainnet work is included. Compound showed how pooled lending could become a core primitive on Ethereum. MoniMkt explores the same category on CKB, with market...</description>
+  </item>
+  <item>
+    <title>[DIS] KeyMe — CKB's PSBT: Open Air-Gapped Signing and the First DIY Hardware (1 posts)</title>
+    <link>https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258</link>
+    <guid>https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258#recent-1</guid>
+    <pubDate>Wed, 02 Dec 2026 11:32:25 +0000</pubDate>
+    <description>Voting is live. KeyMe is in the CKB Community Fund DAO vote now through 9 December, 23:59 UTC. If you hold CKB in the DAO, please vote here: https://dao.ckb.community/thread/vot-keyme-ckb-s-psbt-open-air-gapped-signing-and-the-first-diy-hardware-82330 If you don’t, sharing this with someone who does helps. Just a read and a vote if the proposal earns it.</description>
+  </item>
+  <item>
+    <title>Spark Program | CellSweep (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-cellsweep/11410</link>
+    <guid>https://talk.nervos.org/t/spark-program-cellsweep/11410#recent-1</guid>
+    <pubDate>Wed, 02 Dec 2026 11:26:20 +0000</pubDate>
+    <description>Spark Program | CellSweep — Cell Hygiene &amp; Safe Reclaim for CKB 1. Project Overview CellSweep is a non-custodial CKB cell-hygiene and safe-reclaim console that helps users recover capacity from spam Spores and empty token cells without burning valuable assets. Project type: Developer tool / wallet safety / CKB protocol tooling. Live product: https://cellsweep.vercel.app/ Core functions: X-ray dashboard for capacity and cell categories. Cell-level explorer with quarantine and policy import/export. Melt &amp; Reclaim for eligible Spores and empty xUDT/sUDT cells. Pure-CKB consolidation for safe cells (secondary; reduces cell count, not capacity). Burn Guard that checks the completed transaction...</description>
+  </item>
+  <item>
+    <title>Fiber LSP — The Last Piece of the Puzzle for Mobile Wallets (1 posts)</title>
+    <link>https://talk.nervos.org/t/fiber-lsp-the-last-piece-of-the-puzzle-for-mobile-wallets/11408</link>
+    <guid>https://talk.nervos.org/t/fiber-lsp-the-last-piece-of-the-puzzle-for-mobile-wallets/11408#recent-1</guid>
+    <pubDate>Wed, 02 Dec 2026 08:26:26 +0000</pubDate>
+    <description>Background A full Fiber node needs to stay online to handle channel messages in time and monitor what happens on-chain. But Android and iOS can suspend or stop apps in the background, and mobile network connections change often. A node on a phone cannot count on staying online all the time. If it goes offline at the wrong moment, it may not respond to an unexpected channel closure in time, putting the funds in the channel at risk. This is the problem Fiber LSP (Lightning Service Providers) addresses. Overview Fiber LSP (Lightning Service Providers) runs a public trampoline node on a server that stays online. It connects to the Fiber network and keeps track of each user’s channels and...</description>
+  </item>
+  <item>
+    <title>Omiga v2 testnet preview is live — come try it and tell us what feels off (3 posts)</title>
+    <link>https://talk.nervos.org/t/omiga-v2-testnet-preview-is-live-come-try-it-and-tell-us-what-feels-off/11405</link>
+    <guid>https://talk.nervos.org/t/omiga-v2-testnet-preview-is-live-come-try-it-and-tell-us-what-feels-off/11405#recent-3</guid>
+    <pubDate>Wed, 02 Dec 2026 08:03:44 +0000</pubDate>
+    <description>Hi everyone, The rebuilt Omiga v2 testnet preview is now live: v2-test.omiga.io Omiga image2506×1544 380 KB A quick note first: this is a testnet preview. It is meant for trying out the new interface and workflows, and for collecting feedback. All assets and transactions here are on testnet, so testnet assets have no real-world value. Feel free to click around and experiment, but please don’t treat this as the production mainnet release. This rebuild is much more than a visual refresh. We reworked the homepage, market, collection pages, token pages, DOB detail pages, portfolio, and transaction flows. The goal is simple: Make it easier to understand what you own; Make buying, selling,...</description>
+  </item>
+  <item>
+    <title>[DIS] Cellula on Fiber: a wallet, a checkout and an AI agent on a public mainnet LSP (3 posts)</title>
+    <link>https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089</link>
+    <guid>https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089#recent-3</guid>
+    <pubDate>Wed, 02 Dec 2026 06:07:18 +0000</pubDate>
+    <description>Cellula on Fiber: the mainnet LSP key plan The proposal promised a key plan before the LSP holds capital. Here it is. Hot and cold. Only the balance the LSP needs to open channels and route payments stays online, on its own hardened server. Everything above that moves to an offline cold key every hour, and each refill needs the owner’s approval. Watching. Two watchtowers on separate machines guard every channel, and alarms fire on any unusual outflow. Users. The keys that move users’ money stay on their devices and never reach our servers. Only the user’s signature can pay out their balance; if we close a channel, their share returns to their own address after the safety delay. Milestone...</description>
+  </item>
+  <item>
+    <title>Forum tooling suggestion: Mermaid diagram support for technical posts (1 posts)</title>
+    <link>https://talk.nervos.org/t/forum-tooling-suggestion-mermaid-diagram-support-for-technical-posts/10391</link>
+    <guid>https://talk.nervos.org/t/forum-tooling-suggestion-mermaid-diagram-support-for-technical-posts/10391#recent-1</guid>
+    <pubDate>Wed, 02 Dec 2026 04:29:29 +0000</pubDate>
+    <description>On the Mermaid label translation question: I’d lean toward keeping mermaid blocks opaque to Babel rather than translating node labels. Diagram labels are closer to code identifiers or controlled vocabulary; machine translation can change width, punctuation, or syntax and make diagrams harder to compare across languages. A safer pattern is to translate the prose around the diagram and let authors add a short bilingual caption or text description when the labels matter. That also keeps the source editable and avoids surprising syntax errors in translated views.</description>
+  </item>
+  <item>
+    <title>CID：一款基于意图的通用 CKB Dapp 开发模型 (1 posts)</title>
+    <link>https://talk.nervos.org/t/cid-ckb-dapp/11406</link>
+    <guid>https://talk.nervos.org/t/cid-ckb-dapp/11406#recent-1</guid>
+    <pubDate>Wed, 02 Dec 2026 04:21:52 +0000</pubDate>
+    <description>第一件事，开 Spore 盲盒 假设我要在 CKB 上做一个盲盒项目，让 Alice 每付一笔 CKB，就能开出一个 Spore 数字物件。她先购买好盲盒，然后点「开盒」。对她来说，这件事就是点一个按钮，但对开发者来说，得先想清楚一件事：如何决定 Alice 的盲盒中包含着怎样的奖品？ 如果这个项目是一个纯前端的应用，那最直接的办法是让前端把整笔交易都拼装出来。前端会算出要给 Alice 什么，再把找零和发放奖品放进一笔交易，让 Alice 的钱包签名。链上合约收到交易之后，会核对这些变化是否符合链下的构造规则。前端负责计算和组装，链上负责结果验收，这就是一套最常见的 CKB Dapp 写法。 这种纯前端的方式让开发者省去了运营后端的成本，淡这种写法要承担的代价是，浏览器为了拼好完整交易，在签名前就已经算出了结果，这些结果理论上是能被提前检查出来的。所以如果 Alice 在付款前就能看见自己会抽到什么，她完全可以根据结果决定交易签还不签。 如果改成让服务器来算呢？ Alice 点「开盒」后，服务器自己算结果、拼交易，浏览器只负责界面和交互，那 Alice 在自己的设备上就很难提前知道结果。 但如果随机输入和发奖决定都在私有服务里完成，链上只验证运营方的签名，Alice 只能相信这台服务诚实的。这种设计会让前端更轻，但相应地，计算的决定权和职责却更多地交给了运营方。 第二件事，订单簿的撮合 Alice 想用最多 1,000 CKB 买 100 枚某种 xUDT，上午挂好买单，Bob 下午才来，愿意用 1000...</description>
+  </item>
+  <item>
+    <title>Title: Spark Program | PagePay: pay only for the pages that actually print, settled per page over Fiber (1 posts)</title>
+    <link>https://talk.nervos.org/t/title-spark-program-pagepay-pay-only-for-the-pages-that-actually-print-settled-per-page-over-fiber/11403</link>
+    <guid>https://talk.nervos.org/t/title-spark-program-pagepay-pay-only-for-the-pages-that-actually-print-settled-per-page-over-fiber/11403#recent-1</guid>
+    <pubDate>Wed, 02 Dec 2026 00:20:36 +0000</pubDate>
+    <description>1. Project Overview PagePay is an open-source, self-custodial kit that lets any shared printer (library, coworking space, university, print shop) charge per page over Fiber Network. Each page is paid with a Fiber hold invoice that only settles when the printer confirms that page was printed. Jams, misprints and cancelled pages are never charged, with no refunds, disputes or operator action needed. Repo: github.com/Rendevor-ling/pagepay (MIT) Category: technical prototype + small user validation Network: CKB devnet (working) → Fiber testnet (funded work) 2. Team Rendevor-ling: software engineer (full-stack Web3, AI engineering), TypeScript and Python. Built the current PagePay prototype on...</description>
+  </item>
+  <item>
+    <title>Spark Program | CKB 资助追踪器：给 Spark 和社区基金 DAO 建一本公开账 (CKB Funding Tracker) (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-ckb-spark-dao-ckb-funding-tracker/11381</link>
+    <guid>https://talk.nervos.org/t/spark-program-ckb-spark-dao-ckb-funding-tracker/11381#recent-1</guid>
+    <pubDate>Tue, 01 Dec 2026 18:50:45 +0000</pubDate>
+    <description>btw the [DIS] threads are the tricky ones to file, right? Had to solve exactly that for the tracker Rule that works: trust the prefix, then scan the body for the ask. Money → proposal, DAO rule change → governance, neither → discussion. KeyMe is the fun case: [DIS] KeyMe — CKB’s PSBT: Open Air-Gapped Signing and the First DIY Hardware. 15k chars of PSBT history, reads like pure tech discussion, then “Grant requested: $9,500, in five payments of $1,900” buried mid-body. Five milestone payments. It’s a proposal wearing a [DIS] tag, so that’s where it’s filed. All script-generated, one command rebuilds the ledger from the live forum. Use it for the summaries if it saves you time and anything...</description>
+  </item>
+  <item>
+    <title>CKBA Presents: Question Time with TicoWorld and QuotaCell (1 posts)</title>
+    <link>https://talk.nervos.org/t/ckba-presents-question-time-with-ticoworld-and-quotacell/11394</link>
+    <guid>https://talk.nervos.org/t/ckba-presents-question-time-with-ticoworld-and-quotacell/11394#recent-1</guid>
+    <pubDate>Tue, 01 Dec 2026 18:26:36 +0000</pubDate>
+    <description>Thanks to the CKBA team for the opportunity to share my journey and the work behind QuotaCell. Looking forward to building more on CKB and learning from the community.</description>
+  </item>
+  <item>
+    <title>Q-Day: A Worst-Case Analysis of Crypto Agility (1 posts)</title>
     <link>https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384</link>
-    <guid>https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384#recent-4</guid>
-    <pubDate>Tue, 01 Dec 2026 02:01:45 +0000</pubDate>
-    <description>看起来需要一个映射层？，其他链和ckb？ ArthurZhang: If someone acquired the quantum computing capability to break widely used signature schemes, would they have an economic incentive to reveal it? A financially motivated actor might prefer to quietly move funds from dormant addresses over an extended period. A widespread attack would undermine confidence in the underlying security assumptions of these chains and potentially destroy much of the value of the assets being stolen. Given that quantum computers are not accessible to the average person, I think it’s highly unlikely that someone who wanted to use one for malicious purposes would have the opportunity to do so anytime soon. AI breaking a signature...</description>
-  </item>
-  <item>
-    <title>Tranfr — Programmable Recovery for CKB (1 posts)</title>
-    <link>https://talk.nervos.org/t/tranfr-programmable-recovery-for-ckb/10644</link>
-    <guid>https://talk.nervos.org/t/tranfr-programmable-recovery-for-ckb/10644#recent-1</guid>
-    <pubDate>Tue, 01 Dec 2026 00:54:41 +0000</pubDate>
-    <description>@Hanssen Done, please check. Wallet connection for both roles is built: owner and recipient each connect their own CCC wallet, and role checks use the wallet’s full address set. GitHub - salmansarwarr/Tranfr: Tranfr - Programmable Asset Continuity for web3. Inactivity recovery for self-custody. · GitHub</description>
-  </item>
-  <item>
-    <title>Spark Program Proposal: Corven cloud-native IDE (3 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807</link>
-    <guid>https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807#recent-3</guid>
-    <pubDate>Tue, 01 Dec 2026 00:52:57 +0000</pubDate>
-    <description>Corven: Week 3 Report (22-28 Nov 2026) Thika Community Session: Detailed Report 1. Overview This report covers the Corven community session held at the MKU Innovation Hub in Thika on 19 Nov 2026. It was the in-person session planned under the Spark Program, and the second disbursement of 25,685 CKB covered its costs. The goal was to introduce local developers to CKB and the Fiber Network, show how Corven removes the setup barrier for building on CKB, and collect product feedback from real users. 2. Attendance Total attendance: 38 participants Audience: Mostly developers and students from the Thika area. Many had no earlier exposure to CKB, so the session worked as a first introduction to...</description>
-  </item>
-  <item>
-    <title>[DIS] CrowdCell: From Testnet Demo to a Crowdfunding Product on CKB | CrowdCell：把 CKB 测试网上的免信任众筹做成产品 (2 posts)</title>
-    <link>https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937</link>
-    <guid>https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937#recent-2</guid>
-    <pubDate>Mon, 30 Nov 2026 22:27:57 +0000</pubDate>
-    <description>Nice to see one close with no keeper bot at all. I went through the finalize logic against the contract too, the offsets and the total &gt;= goal rule match. For the Success case I can put up a small campaign this week (200 CKB goal, a couple of pledges) with a deadline we agree on, and if we both point a keeper at it we get the two-keeper test out of the same campaign. What day works for you? Hi @Ayoub_Lesfer, Thanks for checking the finalize logic against the contract. The crowdcell-finalize service runs 24/7 on testnet. For the Success case, there’s no need to coordinate a day: the CSR service is up around the clock, and I stopped my keeper when I deployed the service. The CSR job cell...</description>
-  </item>
-  <item>
-    <title>ReuseLoop: Tracking reusable packaging lifecycles on CKB Testnet (1 posts)</title>
-    <link>https://talk.nervos.org/t/reuseloop-tracking-reusable-packaging-lifecycles-on-ckb-testnet/11356</link>
-    <guid>https://talk.nervos.org/t/reuseloop-tracking-reusable-packaging-lifecycles-on-ckb-testnet/11356#recent-1</guid>
-    <pubDate>Mon, 30 Nov 2026 16:23:57 +0000</pubDate>
-    <description>Hi, I read through the contracts and the app at cb8c8ac. Answers in the order of your three questions from the Telegram post. 1. Registry/State model It reads clearly, and the important part is that it is enforced on chain, not just data the admin rewrites. The State type script only accepts AVAILABLE → BORROWED → RETURNED → AVAILABLE (state/src/main.rs#L255-L257), checks membership against the Registry as a cell dep pinned by its type hash in the State args, and rejects burns (#L75). The Registry gets its identity from a Type ID check at genesis (registry/src/main.rs#L133-L134) and is append-only with a duplicate check. Capacity can only stay or grow on both cells. All good choices....</description>
-  </item>
-  <item>
-    <title>Spark Program | ShareCut: referral payouts for small shops over Fiber (testnet) (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218</link>
-    <guid>https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218#recent-1</guid>
-    <pubDate>Mon, 30 Nov 2026 15:01:28 +0000</pubDate>
-    <description>Hi @xingtianchunyan, thanks for the second review. I’ve revised the proposal on both points: Deliverables: section 8 now lists four deliverables, each as named artifacts with a completion check: D1 public web MVP (repo tag, live demo link, demo video), D2 payout service and failure lab (source, published table of all 18 runs, re-run scripts, demo video), D3 field pilot (counter page, participant confirmations, 14 daily logs), and D4 the Final Report. The Final Report is the final deliverable and includes a user feedback summary, results against H1–H4, Fiber findings and fund usage with receipts. The confirmation replies are now only one check inside D3. Budget: section 7 now uses...</description>
-  </item>
-  <item>
-    <title>Freight on Nervos: participation, sponsorship, and app discovery (4 posts)</title>
-    <link>https://talk.nervos.org/t/freight-on-nervos-participation-sponsorship-and-app-discovery/11395</link>
-    <guid>https://talk.nervos.org/t/freight-on-nervos-participation-sponsorship-and-app-discovery/11395#recent-4</guid>
-    <pubDate>Mon, 30 Nov 2026 09:51:04 +0000</pubDate>
-    <description>Hey! First of all, thanks for building Freight on Nervos and sharing it with the community. It’s great to see another application being built in the Nervos ecosystem! Just a small suggestion: it looks like the post is currently displaying the raw Markdown rather than the properly rendered formatting. Would you mind editing and resaving it? A properly formatted post would make it much easier for community members to read, explore, and understand what you’ve built. Thanks again for your contribution, and looking forward to seeing how FON evolves! Hi， @Birdmannn 我刚刚体验了一下 Freight ，对你在钱包集成方面做的一些设计选择很感兴趣，想了解一下背后的考虑。 我注意到，你专门设计了一套钱包连接界面，将 Pilot 和 JoyID 作为独立选项列出，另外还提供了 CCC Connector（不过看起来这里的 CCC...</description>
-  </item>
-  <item>
-    <title>Spark Program | FiberContinuity — Browser-Based Fiber Node Backup and Recovery (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-fibercontinuity-browser-based-fiber-node-backup-and-recovery/11396</link>
-    <guid>https://talk.nervos.org/t/spark-program-fibercontinuity-browser-based-fiber-node-backup-and-recovery/11396#recent-1</guid>
-    <pubDate>Mon, 30 Nov 2026 08:15:55 +0000</pubDate>
-    <description>Applicant: Dang Ba Ty (@Dangbaty2004) GitHub: tydeptrai21042004 (Dang Ba Ty) · GitHub Discord: tyforwork Email: dangbaty.work@gmail.com Funding requested: $300 USD, payable in equivalent CKB Duration: 4 weeks Category: Fiber Network / Developer Tool / Proof of Concept Target environment: Browser-based Fiber WASM on Testnet Project links Repository: GitHub - tydeptrai21042004/FiberContinuity · GitHub Existing demo: https://fiber-continuity.vercel.app/ CKBuilder review: FiberContinuity: A fail-closed backup and recovery console for Nervos Fiber applications · Issue #41 · Nervos-Community-Catalyst/CKBuilder-projects · GitHub Related upstream fix: fix: wait for Fiber JS shutdown before...</description>
-  </item>
-  <item>
-    <title>Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫 (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-cellcat-ckb/11308</link>
-    <guid>https://talk.nervos.org/t/spark-program-cellcat-ckb/11308#recent-1</guid>
-    <pubDate>Mon, 30 Nov 2026 07:57:44 +0000</pubDate>
-    <description>如果我没理解错的话，这个设想在此前Spark支持的 Warspore·saga 游戏提案里就是这么玩的。WarSpore · Saga 游戏玩法介绍 | Gameplay &amp; How</description>
+    <guid>https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384#recent-1</guid>
+    <pubDate>Tue, 01 Dec 2026 16:36:13 +0000</pubDate>
+    <description>ArthurZhang: CKB’s flexibility makes voluntary migration easier, but enforcing it across the entire network sometimes harder. one thing worth noting here is that preventing a cell from being spent due to its script would break an invariant laid out in the positioning paper image1766×382 44.3 KB</description>
   </item>
 </channel>
 </rss>
