@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>CKB Talk Radar Daily Brief</title>
+  <link>https://chainte.github.io/ckb-talk-radar/</link>
+  <description>Daily Nervos Talk community briefing and latest active topics.</description>
+  <language>zh-cn</language>
+  <lastBuildDate>Thu, 03 Dec 2026 15:05:58 +0000</lastBuildDate>
+  <atom:link href="https://chainte.github.io/ckb-talk-radar/rss.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>CKB Talk Daily Brief - 2026-12-04</title>
+    <link>https://chainte.github.io/ckb-talk-radar/</link>
+    <guid>tag:ckb-talk-radar,2026-12-03:daily-brief</guid>
+    <pubDate>Thu, 03 Dec 2026 18:36:29 +0000</pubDate>
+    <description>## 今日发生了什么 最近24小时，Nervos Talk 上主要是几个社区项目的进展更新和评审跟进 [S01, S02, S03, S04, S05, S06, S07, S08]。MeterNet 作者再次跟进11月28日发布的 M3 演示视频，并称实地试点正在运行、自己承担相关成本 [S01]。CKAutomata 在 DAO Harvest 评审后发文说明变化，并在 Spark Program 帖中感谢委员会、希望获得更具体反馈 [S02, S03]。Twine 则集中说明首批测试者遇到的两个问题，以及其非托管交易流程如何运作 [S04, S05]。 ## 重点话题 MeterNet：Timilehin_Olowu 跟进 M3 演示视频，并说明自己在承担试点成本，提到第二个热点、移动数据等 [S01]。 CKAutomata：Hallab 发布“DAO Harvest 评审后有什么变化”的更新，重申 CKAutomata 让 DAO 存款人无需手动跟踪每步提款就能收取补偿 [S02]；他在 Spark Program 帖中感谢委员会评审，并请求更具体的反馈 [S03]。 Twine：测试群已有38人，真实交易时反复出现两个问题——买家创建 Fiber invoice 后仍可能收不到 CKB，新节点没有通道和入站流动性 [S04]；作者解释交易中 CKB 不进入 Twine 账户，而是锁在 Fiber 上直到买家付款或计时器到期 [S05]。 CKB IDL：OWK50GA 报告 Milestone 1“注册表发布核心”已交付评审，包含 Rust...</description>
+  </item>
+  <item>
+    <title>Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041</link>
+    <guid>https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041#recent-1</guid>
+    <pubDate>Thu, 03 Dec 2026 15:05:58 +0000</pubDate>
+    <description>Hi @xingtianchunyan, A gentle follow-up on the M3 demonstration video I posted on 28 November: https://drive.google.com/file/d/1ydGtpZFTZydXo-nkiecvQazVO1-2QDEO/view?usp=sharing The field pilot is running, and I’ve been covering its costs (the second hotspot, mobile data and the outside host) from my own funds so it could start on schedule. It finishes on 6 December, and I’ll then move straight on to the report. You mentioned the committee was prepared to approve the 40% interim payment (232,280 CKB) after reviewing the video. Could you let me know whether the review is complete, and roughly when I can expect the payment? It would help a lot as I close out the pilot. The payout address is...</description>
+  </item>
+  <item>
+    <title>CKAutomata update: What changed after the DAO Harvest reviews (1 posts)</title>
+    <link>https://talk.nervos.org/t/ckautomata-update-what-changed-after-the-dao-harvest-reviews/11420</link>
+    <guid>https://talk.nervos.org/t/ckautomata-update-what-changed-after-the-dao-harvest-reviews/11420#recent-1</guid>
+    <pubDate>Thu, 03 Dec 2026 13:42:56 +0000</pubDate>
+    <description>Hello everyone, When I first introduced CKAutomata, the idea was to let Nervos DAO depositors collect earned compensation without manually tracking every withdrawal step. CKAutomata sends compensation to the address the depositor chooses and puts the original CKB amount back into Nervos DAO. It also supports one-time scheduled payments and recurring payments with a fixed number of runs. Since then, the CKBuilder and NervDAO reviews pushed me to answer a practical question. If an operator is unavailable, a harvest gets stuck, or CKAutomata’s own services go offline, what can the depositor actually do? That feedback shaped DAO Harvest V3 and the updates below. CKBuilder review · NervDAO...</description>
+  </item>
+  <item>
+    <title>Spark Program | CKAutomata: Protocol Hardening, User Onboarding and Testnet Beta (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-ckautomata-protocol-hardening-user-onboarding-and-testnet-beta/11255</link>
+    <guid>https://talk.nervos.org/t/spark-program-ckautomata-protocol-hardening-user-onboarding-and-testnet-beta/11255#recent-1</guid>
+    <pubDate>Thu, 03 Dec 2026 13:38:34 +0000</pubDate>
+    <description>Hi @xingtianchunyan , Thank you for the update, and please thank the committee for taking the time to review CKAutomata. I appreciate the encouragement and will keep building. If you’re able to share a little more feedback, I’d appreciate knowing which aspects of the proposal fell outside Spark’s scope. That would help me understand whether a more focused proposal around Nervos DAO Harvest could be a better fit in the future.</description>
+  </item>
+  <item>
+    <title>Twine update: non-custodial P2P for Nervos CKB on Nostr and Fiber (2 posts)</title>
+    <link>https://talk.nervos.org/t/twine-update-non-custodial-p2p-for-nervos-ckb-on-nostr-and-fiber/11416</link>
+    <guid>https://talk.nervos.org/t/twine-update-non-custodial-p2p-for-nervos-ckb-on-nostr-and-fiber/11416#recent-2</guid>
+    <pubDate>Thu, 03 Dec 2026 08:59:15 +0000</pubDate>
+    <description>What the first testers ran into The Telegram group is at 38 people. The same two problems came up as soon as someone tried a real trade. A buyer can create a Fiber invoice and still be unable to receive the CKB. A new node has no channel and no inbound liquidity, so Fiber finds no route to that invoice. Twine will not open the fiat step while that route is missing. The other limit is the wallet. If you want a non-custodial Fiber node, one where the keys stay with you, the way to run it today is Fiber Studio on a computer. A phone cannot run that node yet. Testnet CKB is not the blocker. Claim it at https://faucet.nervos.org/. Receiving with no channel I opened Fiber PR #1766 for just-in-...</description>
+  </item>
+  <item>
+    <title>[DIS] CKB IDL: Interface Description Language and Discoverability for CKB Scripts (1 posts)</title>
+    <link>https://talk.nervos.org/t/dis-ckb-idl-interface-description-language-and-discoverability-for-ckb-scripts/11031</link>
+    <guid>https://talk.nervos.org/t/dis-ckb-idl-interface-description-language-and-discoverability-for-ckb-scripts/11031#recent-1</guid>
+    <pubDate>Thu, 03 Dec 2026 04:00:49 +0000</pubDate>
+    <description>CKB IDL - Milestone 1: Registry Publication Core Report Status: Delivered for review. Milestone 1 implements the registry publication core promised in the proposal: a Rust API backed by PostgreSQL, immutable content-addressed artifacts, GitHub publisher authentication, namespace/package/release publication, public read APIs, and registration for scripts with or without an IDL artifact. These are the M1 deliverables defined in the proposal. Proposal: M1 deliverables Deliverables and evidence Promised deliverable Delivered work Evidence Rust API Axum-based API with documented OpenAPI/Swagger routes, health/readiness endpoints, request IDs, tracing, CORS, and rate limiting. API...</description>
+  </item>
+  <item>
+    <title>[DIS] CrowdCell: From Testnet Demo to a Crowdfunding Product on CKB | CrowdCell：把 CKB 测试网上的免信任众筹做成产品 (1 posts)</title>
+    <link>https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937</link>
+    <guid>https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937#recent-1</guid>
+    <pubDate>Wed, 02 Dec 2026 21:52:42 +0000</pubDate>
+    <description>Thanks, I’ll prepare the PR with the csr/ folder and README during the XMas-holidays. I’ve also noted your remark on PR #35 about the 4096-byte buffer; I’ll fix it in the service by reading the campaign data in parts instead of one fixed buffer. On full automation: could the receipt step be automated too? Today a backer sees “Your pledge left a 300.00 CKB receipt deposit in your wallet. The campaign is finalized, so you can take it back. Reclaim 300.00 CKB”. Doing that automatically would be convenient, and it would also avoid cases like “This campaign is no longer listed: it was closed, or it belongs to an earlier deployment. 2 pledge cells still hold your CKB.” One catch: the receipt...</description>
+  </item>
+  <item>
+    <title>Freight on Nervos: participation, sponsorship, and app discovery (1 posts)</title>
+    <link>https://talk.nervos.org/t/freight-on-nervos-participation-sponsorship-and-app-discovery/11395</link>
+    <guid>https://talk.nervos.org/t/freight-on-nervos-participation-sponsorship-and-app-discovery/11395#recent-1</guid>
+    <pubDate>Wed, 02 Dec 2026 19:14:43 +0000</pubDate>
+    <description>Given that CCC Connector is currently untested, I’d suggest marking it as experimental or hiding it behind an advanced toggle rather than presenting it as a normal equal option. If a user picks it and the flow fails, they’ll likely read that as FON being broken, not as an untested path. Keeping JoyID as the obvious default is sensible, but the UI should also make clear which paths you’ve actually verified. Later, when you test the connector options, you can promote them without changing the main flow.</description>
+  </item>
+</channel>
+</rss>

@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CKB Talk Radar Daily Brief</title>
+  <link rel="canonical" href="https://chainte.github.io/ckb-talk-radar/">
+  <link rel="alternate" type="application/rss+xml" title="CKB Talk Radar RSS" href="https://chainte.github.io/ckb-talk-radar/rss.xml">
+  <meta name="description" content="Nervos Talk 最近 24 小时社区日报、活跃话题和 RSS 订阅。">
+  <style>
+    :root {
+      --bg: #f2eee6;
+      --paper: rgba(255, 251, 244, 0.78);
+      --ink: #1b160f;
+      --muted: #6a5d4b;
+      --accent: #b84d1a;
+      --accent-soft: rgba(184, 77, 26, 0.14);
+      --line: rgba(27, 22, 15, 0.12);
+      --shadow: 0 28px 60px rgba(71, 47, 22, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(184, 77, 26, 0.18), transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(33, 119, 101, 0.15), transparent 25%),
+        linear-gradient(180deg, #f8f2e8 0%, var(--bg) 100%);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(27, 22, 15, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(27, 22, 15, 0.03) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.38), transparent 78%);
+    }
+    a { color: inherit; }
+    .shell {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+      position: relative;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .hero-panel, .side-panel, .section {
+      background: var(--paper);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: var(--shadow);
+      border-radius: 28px;
+    }
+    .hero-panel {
+      padding: 34px;
+      min-height: 340px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-panel::after {
+      content: "Daily Brief";
+      position: absolute;
+      right: -12px;
+      bottom: 6px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(52px, 10vw, 120px);
+      color: rgba(27, 22, 15, 0.06);
+      letter-spacing: -0.06em;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: currentColor;
+    }
+    h1 {
+      margin: 18px 0 14px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(44px, 5vw, 76px);
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+      max-width: 8ch;
+    }
+    .lede {
+      margin: 0;
+      max-width: 54ch;
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .hero-meta span {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .side-panel {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--line);
+      min-height: 116px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stat-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 11px;
+    }
+    .stat-value {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+    }
+    .feed-box {
+      border-radius: 22px;
+      background: linear-gradient(135deg, #1d3d38, #28554c 62%, #17312c);
+      color: #f6f0e5;
+      padding: 18px 20px;
+    }
+    .feed-box p {
+      margin: 0 0 14px;
+      line-height: 1.6;
+      color: rgba(246, 240, 229, 0.78);
+    }
+    .feed-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .feed-links a {
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .section {
+      padding: 24px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: 30px;
+      letter-spacing: -0.04em;
+    }
+    .section-header span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .summary-panel {
+      line-height: 1.72;
+      color: #2f281f;
+    }
+    .summary-panel h3 {
+      margin: 18px 0 10px;
+      font-size: 18px;
+    }
+    .summary-panel ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel p {
+      margin: 0 0 10px;
+    }
+    .summary-panel code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(27, 22, 15, 0.08);
+      font-size: 0.95em;
+    }
+    .summary-panel .citations {
+      font-size: 0.92em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .summary-panel .citations a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .source-index {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .source-index h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .source-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .source-list li {
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.58);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .source-list code {
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    .source-meta {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .topic-list {
+      display: grid;
+      gap: 14px;
+    }
+    .topic-card {
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.58));
+      display: grid;
+      gap: 10px;
+    }
+    .topic-card header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+    }
+    .topic-card h3 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+    .count-pill {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .excerpt {
+      margin: 0;
+      color: #463a2c;
+      line-height: 1.68;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag-row span {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(29, 61, 56, 0.08);
+      color: #28554c;
+      font-size: 12px;
+    }
+    .side-stack {
+      display: grid;
+      gap: 20px;
+    }
+    .mini-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .mini-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      color: #43372a;
+    }
+    .mini-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .mini-list span {
+      color: var(--muted);
+    }
+    .mini-list strong {
+      font-size: 14px;
+    }
+    .keyword-cloud {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .keyword-cloud li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(184, 77, 26, 0.08);
+      color: #6b2c11;
+      font-size: 13px;
+    }
+    .keyword-cloud span {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(184, 77, 26, 0.14);
+      font-size: 11px;
+    }
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+    .timeline-row {
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.7);
+    }
+    .timeline-row time {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .timeline-row strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .timeline-row p {
+      margin: 0;
+      color: #473c2f;
+      line-height: 1.66;
+    }
+    .footer {
+      padding: 20px 2px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 980px) {
+      .hero, .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .shell {
+        width: min(100vw - 20px, 1180px);
+        padding-top: 12px;
+      }
+      .hero-panel, .side-panel, .section {
+        border-radius: 24px;
+      }
+      .hero-panel {
+        padding: 24px;
+      }
+      .stat-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <article class="hero-panel">
+        <div class="eyebrow">CKB Talk Radar</div>
+        <h1>Daily community pulse.</h1>
+        <p class="lede">把 Nervos Talk 最近 24 小时的讨论浓缩成一页日报。左手看 AI 总结，右手看主题热度、关键词和作者活跃度，底部顺手订阅 RSS。</p>
+        <div class="hero-meta">
+          <span>统计窗口 2026-12-03 02:36:22 CST - 2026-12-04 02:36:22 CST</span>
+          <span>生成时间 2026-12-04 02:36:29 CST</span>
+          <span>总结模式 ai:openai-compatible</span>
+        </div>
+      </article>
+      <aside class="side-panel">
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-label">Active Topics</span><strong class="stat-value">7</strong></article>
+<article class="stat-card"><span class="stat-label">Posts</span><strong class="stat-value">8</strong></article>
+<article class="stat-card"><span class="stat-label">Authors</span><strong class="stat-value">6</strong></article>
+<article class="stat-card"><span class="stat-label">Window</span><strong class="stat-value">24h</strong></article>
+        </div>
+        <section class="feed-box">
+          <p>稳定入口已经写到 <code>outputs/latest/</code>。本地服务启动后，首页会指向这份最新日报，RSS 也会同步刷新。</p>
+          <div class="feed-links">
+            <a href="./rss.xml">订阅 RSS</a>
+            <a href="./history/">历史归档</a>
+            <a href="./report.md">查看 Markdown</a>
+            <a href="./snapshot.json">查看 JSON</a>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="main-grid">
+      <article class="section">
+        <div class="section-header">
+          <h2>今天发生了什么</h2>
+          <span>ai:openai-compatible</span>
+        </div>
+        <div class="summary-panel">
+          <h2>今日发生了什么</h2>
+<p>最近24小时，Nervos Talk 上主要是几个社区项目的进展更新和评审跟进 <span class="citations">[<a href="#source-s01">S01</a>, <a href="#source-s02">S02</a>, <a href="#source-s03">S03</a>, <a href="#source-s04">S04</a>, <a href="#source-s05">S05</a>, <a href="#source-s06">S06</a>, <a href="#source-s07">S07</a>, <a href="#source-s08">S08</a>]</span>。MeterNet 作者再次跟进11月28日发布的 M3 演示视频，并称实地试点正在运行、自己承担相关成本 <span class="citations">[<a href="#source-s01">S01</a>]</span>。CKAutomata 在 DAO Harvest 评审后发文说明变化，并在 Spark Program 帖中感谢委员会、希望获得更具体反馈 <span class="citations">[<a href="#source-s02">S02</a>, <a href="#source-s03">S03</a>]</span>。Twine 则集中说明首批测试者遇到的两个问题，以及其非托管交易流程如何运作 <span class="citations">[<a href="#source-s04">S04</a>, <a href="#source-s05">S05</a>]</span>。</p>
+<h2>重点话题</h2>
+<ul>
+<li>MeterNet：Timilehin_Olowu 跟进 M3 演示视频，并说明自己在承担试点成本，提到第二个热点、移动数据等 <span class="citations">[<a href="#source-s01">S01</a>]</span>。</li>
+<li>CKAutomata：Hallab 发布“DAO Harvest 评审后有什么变化”的更新，重申 CKAutomata 让 DAO 存款人无需手动跟踪每步提款就能收取补偿 <span class="citations">[<a href="#source-s02">S02</a>]</span>；他在 Spark Program 帖中感谢委员会评审，并请求更具体的反馈 <span class="citations">[<a href="#source-s03">S03</a>]</span>。</li>
+<li>Twine：测试群已有38人，真实交易时反复出现两个问题——买家创建 Fiber invoice 后仍可能收不到 CKB，新节点没有通道和入站流动性 <span class="citations">[<a href="#source-s04">S04</a>]</span>；作者解释交易中 CKB 不进入 Twine 账户，而是锁在 Fiber 上直到买家付款或计时器到期 <span class="citations">[<a href="#source-s05">S05</a>]</span>。</li>
+<li>CKB IDL：OWK50GA 报告 Milestone 1“注册表发布核心”已交付评审，包含 Rust API、PostgreSQL 后端、不可变内容寻址产物和 GitHub 发布者认证等 <span class="citations">[<a href="#source-s06">S06</a>]</span>。</li>
+<li>CrowdCell 与 Freight：CrowdCell 作者计划在圣诞假期准备带 csr/ 目录和 README 的 PR，并修复 PR #35 提到的 4096 字节 buffer 问题 <span class="citations">[<a href="#source-s07">S07</a>]</span>；Freight 讨论中有人建议把尚未测试的 CCC Connector 标为实验性或藏到高级开关，避免用户误以为 FON 坏了 <span class="citations">[<a href="#source-s08">S08</a>]</span>。</li>
+</ul>
+<h2>值得继续跟进</h2>
+<ul>
+<li>Twine 的 Fiber 收款失败和新节点流动性问题是否解决，会直接影响首批测试体验 <span class="citations">[<a href="#source-s04">S04</a>]</span>。</li>
+<li>CKAutomata 在 DAO Harvest 评审后的具体反馈，以及后续协议加固和测试网 Beta 进展，值得继续看 <span class="citations">[<a href="#source-s02">S02</a>, <a href="#source-s03">S03</a>]</span>。</li>
+<li>CrowdCell 的 PR、4096 字节 buffer 修复和全自动化问题能否落地，是后续观察点 <span class="citations">[<a href="#source-s07">S07</a>]</span>；Freight 中 CCC Connector 的呈现方式也关系到用户对产品可用性的判断 <span class="citations">[<a href="#source-s08">S08</a>]</span>。</li>
+</ul>
+          <div class="source-index">
+            <h3>来源索引</h3>
+            <ul class="source-list"><li id="source-s01"><div><code>S01</code><a href="https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041/15">Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments</a></div><div class="source-meta">Timilehin_Olowu · 2026-12-03 23:05:58 CST</div><div>Hi @xingtianchunyan, A gentle follow-up on the M3 demonstration video I posted on 28 November: https://drive.google.com/file/d/1ydGtpZFTZydXo-nkiecvQazVO1-2QDEO/view?usp=sharing The field pilot is running, and I’ve been covering its costs (the second hotspot, mobile data and...</div></li><li id="source-s02"><div><code>S02</code><a href="https://talk.nervos.org/t/ckautomata-update-what-changed-after-the-dao-harvest-reviews/11420/1">CKAutomata update: What changed after the DAO Harvest reviews</a></div><div class="source-meta">Hallab · 2026-12-03 21:42:56 CST</div><div>Hello everyone, When I first introduced CKAutomata, the idea was to let Nervos DAO depositors collect earned compensation without manually tracking every withdrawal step. CKAutomata sends compensation to the address the depositor chooses and puts the original CKB amount back...</div></li><li id="source-s03"><div><code>S03</code><a href="https://talk.nervos.org/t/spark-program-ckautomata-protocol-hardening-user-onboarding-and-testnet-beta/11255/3">Spark Program | CKAutomata: Protocol Hardening, User Onboarding and Testnet Beta</a></div><div class="source-meta">Hallab · 2026-12-03 21:38:34 CST</div><div>Hi @xingtianchunyan , Thank you for the update, and please thank the committee for taking the time to review CKAutomata. I appreciate the encouragement and will keep building. If you’re able to share a little more feedback, I’d appreciate knowing which aspects of the proposal...</div></li><li id="source-s04"><div><code>S04</code><a href="https://talk.nervos.org/t/twine-update-non-custodial-p2p-for-nervos-ckb-on-nostr-and-fiber/11416/2">Twine update: non-custodial P2P for Nervos CKB on Nostr and Fiber</a></div><div class="source-meta">ebubedev · 2026-12-03 08:04:59 CST</div><div>What the first testers ran into The Telegram group is at 38 people. The same two problems came up as soon as someone tried a real trade. A buyer can create a Fiber invoice and still be unable to receive the CKB. A new node has no channel and no inbound liquidity, so Fiber...</div></li><li id="source-s05"><div><code>S05</code><a href="https://talk.nervos.org/t/twine-update-non-custodial-p2p-for-nervos-ckb-on-nostr-and-fiber/11416/3">Twine update: non-custodial P2P for Nervos CKB on Nostr and Fiber</a></div><div class="source-meta">ebubedev · 2026-12-03 16:59:15 CST</div><div>How a trade works on Twine Two people are trading. The buyer pays the seller in ordinary money, from their own account, outside Twine. The CKB never goes into a Twine account. It stays locked on Fiber until the buyer has been paid, or until a timer runs out and Fiber gives it...</div></li><li id="source-s06"><div><code>S06</code><a href="https://talk.nervos.org/t/dis-ckb-idl-interface-description-language-and-discoverability-for-ckb-scripts/11031/14">[DIS] CKB IDL: Interface Description Language and Discoverability for CKB Scripts</a></div><div class="source-meta">OWK50GA · 2026-12-03 12:00:49 CST</div><div>CKB IDL - Milestone 1: Registry Publication Core Report Status: Delivered for review. Milestone 1 implements the registry publication core promised in the proposal: a Rust API backed by PostgreSQL, immutable content-addressed artifacts, GitHub publisher authentication,...</div></li><li id="source-s07"><div><code>S07</code><a href="https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937/22">[DIS] CrowdCell: From Testnet Demo to a Crowdfunding Product on CKB | CrowdCell：把 CKB 测试网上的免信任众筹做成产品</a></div><div class="source-meta">psawyerberlin · 2026-12-03 05:52:42 CST</div><div>Thanks, I’ll prepare the PR with the csr/ folder and README during the XMas-holidays. I’ve also noted your remark on PR #35 about the 4096-byte buffer; I’ll fix it in the service by reading the campaign data in parts instead of one fixed buffer. On full automation: could the...</div></li><li id="source-s08"><div><code>S08</code><a href="https://talk.nervos.org/t/freight-on-nervos-participation-sponsorship-and-app-discovery/11395/6">Freight on Nervos: participation, sponsorship, and app discovery</a></div><div class="source-meta">lucaswhite · 2026-12-03 03:14:43 CST</div><div>Given that CCC Connector is currently untested, I’d suggest marking it as experimental or hiding it behind an advanced toggle rather than presenting it as a normal equal option. If a user picks it and the flow fails, they’ll likely read that as FON being broken, not as an...</div></li></ul>
+          </div>
+        </div>
+      </article>
+
+      <aside class="side-stack">
+        <section class="section">
+          <div class="section-header">
+            <h2>Theme Split</h2>
+            <span>topic intent</span>
+          </div>
+          <ul class="mini-list"><li><span>技术开发</span><strong>6</strong></li><li><span>社区互动</span><strong>1</strong></li><li><span>其他</span><strong>1</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Top Authors</h2>
+            <span>recent participants</span>
+          </div>
+          <ul class="mini-list"><li><span>@Hallab</span><strong>2</strong></li><li><span>@ebubedev</span><strong>2</strong></li><li><span>@Timilehin_Olowu</span><strong>1</strong></li><li><span>@OWK50GA</span><strong>1</strong></li><li><span>@psawyerberlin</span><strong>1</strong></li><li><span>@lucaswhite</span><strong>1</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Keywords</h2>
+            <span>conversation texture</span>
+          </div>
+          <ul class="keyword-cloud"><li>buyer<span>43</span></li><li>fiber<span>39</span></li><li>ckb<span>37</span></li><li>seller<span>35</span></li><li>can<span>32</span></li><li>twine<span>32</span></li><li>you<span>21</span></li><li>solver<span>18</span></li></ul>
+        </section>
+      </aside>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Active Topics</h2>
+        <span>sorted by recent post volume</span>
+      </div>
+      <div class="topic-list"><article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/twine-update-non-custodial-p2p-for-nervos-ckb-on-nostr-and-fiber/11416">Twine update: non-custodial P2P for Nervos CKB on Nostr and Fiber</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-03 16:59:15 CST</span><span>ebubedev</span></div><p class="excerpt">What the first testers ran into The Telegram group is at 38 people. The same two problems came up as soon as someone tried a real trade. A buyer can create a Fiber invoice and still be unable to receive the CKB. A new node has no channel and no inbound...</p><div class="tag-row"><span>CKB</span><span>fiber</span><span>lang-en</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041">Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-03 23:05:58 CST</span><span>Timilehin_Olowu</span></div><p class="excerpt">Hi @xingtianchunyan, A gentle follow-up on the M3 demonstration video I posted on 28 November: https://drive.google.com/file/d/1ydGtpZFTZydXo-nkiecvQazVO1-2QDEO/view?usp=sharing The field pilot is running, and I’ve been covering its costs (the second...</p><div class="tag-row"><span>In-Progress</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/ckautomata-update-what-changed-after-the-dao-harvest-reviews/11420">CKAutomata update: What changed after the DAO Harvest reviews</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-03 21:42:56 CST</span><span>Hallab</span></div><p class="excerpt">Hello everyone, When I first introduced CKAutomata, the idea was to let Nervos DAO depositors collect earned compensation without manually tracking every withdrawal step. CKAutomata sends compensation to the address the depositor chooses and puts the...</p><div class="tag-row"><span>CKB</span><span>dapp</span><span>lang-en</span><span>testnet</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-ckautomata-protocol-hardening-user-onboarding-and-testnet-beta/11255">Spark Program | CKAutomata: Protocol Hardening, User Onboarding and Testnet Beta</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-03 21:38:34 CST</span><span>Hallab</span></div><p class="excerpt">Hi @xingtianchunyan , Thank you for the update, and please thank the committee for taking the time to review CKAutomata. I appreciate the encouragement and will keep building. If you’re able to share a little more feedback, I’d appreciate knowing which...</p><div class="tag-row"><span>CKB</span><span>Rejection</span><span>dapp</span><span>lang-en</span><span>testnet</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-ckb-idl-interface-description-language-and-discoverability-for-ckb-scripts/11031">[DIS] CKB IDL: Interface Description Language and Discoverability for CKB Scripts</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-03 12:00:49 CST</span><span>OWK50GA</span></div><p class="excerpt">CKB IDL - Milestone 1: Registry Publication Core Report Status: Delivered for review. Milestone 1 implements the registry publication core promised in the proposal: a Rust API backed by PostgreSQL, immutable content-addressed artifacts, GitHub publisher...</p><div class="tag-row"><span>CKB-IDL</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937">[DIS] CrowdCell: From Testnet Demo to a Crowdfunding Product on CKB | CrowdCell：把 CKB 测试网上的免信任众筹做成产品</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-03 05:52:42 CST</span><span>psawyerberlin</span></div><p class="excerpt">Thanks, I’ll prepare the PR with the csr/ folder and README during the XMas-holidays. I’ve also noted your remark on PR #35 about the 4096-byte buffer; I’ll fix it in the service by reading the campaign data in parts instead of one fixed buffer. On full...</p><div class="tag-row"><span>lang-en</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/freight-on-nervos-participation-sponsorship-and-app-discovery/11395">Freight on Nervos: participation, sponsorship, and app discovery</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-03 03:14:43 CST</span><span>lucaswhite</span></div><p class="excerpt">Given that CCC Connector is currently untested, I’d suggest marking it as experimental or hiding it behind an advanced toggle rather than presenting it as a normal equal option. If a user picks it and the flow fails, they’ll likely read that as FON being...</p><div class="tag-row"><span>CKB</span><span>dapp</span><span>lang-en</span></div></article></div>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Recent Timeline</h2>
+        <span>latest 18 posts</span>
+      </div>
+      <div class="timeline"><article class="timeline-row"><time>2026-12-03 23:05:58 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041/15">Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments</a> · @Timilehin_Olowu</strong><p>Hi @xingtianchunyan, A gentle follow-up on the M3 demonstration video I posted on 28 November: https://drive.google.com/file/d/1ydGtpZFTZydXo-nkiecvQazVO1-2QDEO/view?usp=sharing The field pilot is running, and I’ve...</p></article>
+<article class="timeline-row"><time>2026-12-03 21:42:56 CST</time><strong><a href="https://talk.nervos.org/t/ckautomata-update-what-changed-after-the-dao-harvest-reviews/11420/1">CKAutomata update: What changed after the DAO Harvest reviews</a> · @Hallab</strong><p>Hello everyone, When I first introduced CKAutomata, the idea was to let Nervos DAO depositors collect earned compensation without manually tracking every withdrawal step. CKAutomata sends compensation to the address...</p></article>
+<article class="timeline-row"><time>2026-12-03 21:38:34 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-ckautomata-protocol-hardening-user-onboarding-and-testnet-beta/11255/3">Spark Program | CKAutomata: Protocol Hardening, User Onboarding and Testnet Beta</a> · @Hallab</strong><p>Hi @xingtianchunyan , Thank you for the update, and please thank the committee for taking the time to review CKAutomata. I appreciate the encouragement and will keep building. If you’re able to share a little more...</p></article>
+<article class="timeline-row"><time>2026-12-03 16:59:15 CST</time><strong><a href="https://talk.nervos.org/t/twine-update-non-custodial-p2p-for-nervos-ckb-on-nostr-and-fiber/11416/3">Twine update: non-custodial P2P for Nervos CKB on Nostr and Fiber</a> · @ebubedev</strong><p>How a trade works on Twine Two people are trading. The buyer pays the seller in ordinary money, from their own account, outside Twine. The CKB never goes into a Twine account. It stays locked on Fiber until the buyer...</p></article>
+<article class="timeline-row"><time>2026-12-03 12:00:49 CST</time><strong><a href="https://talk.nervos.org/t/dis-ckb-idl-interface-description-language-and-discoverability-for-ckb-scripts/11031/14">[DIS] CKB IDL: Interface Description Language and Discoverability for CKB Scripts</a> · @OWK50GA</strong><p>CKB IDL - Milestone 1: Registry Publication Core Report Status: Delivered for review. Milestone 1 implements the registry publication core promised in the proposal: a Rust API backed by PostgreSQL, immutable content-...</p></article>
+<article class="timeline-row"><time>2026-12-03 08:04:59 CST</time><strong><a href="https://talk.nervos.org/t/twine-update-non-custodial-p2p-for-nervos-ckb-on-nostr-and-fiber/11416/2">Twine update: non-custodial P2P for Nervos CKB on Nostr and Fiber</a> · @ebubedev</strong><p>What the first testers ran into The Telegram group is at 38 people. The same two problems came up as soon as someone tried a real trade. A buyer can create a Fiber invoice and still be unable to receive the CKB. A new...</p></article>
+<article class="timeline-row"><time>2026-12-03 05:52:42 CST</time><strong><a href="https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937/22">[DIS] CrowdCell: From Testnet Demo to a Crowdfunding Product on CKB | CrowdCell：把 CKB 测试网上的免信任众筹做成产品</a> · @psawyerberlin</strong><p>Thanks, I’ll prepare the PR with the csr/ folder and README during the XMas-holidays. I’ve also noted your remark on PR #35 about the 4096-byte buffer; I’ll fix it in the service by reading the campaign data in parts...</p></article>
+<article class="timeline-row"><time>2026-12-03 03:14:43 CST</time><strong><a href="https://talk.nervos.org/t/freight-on-nervos-participation-sponsorship-and-app-discovery/11395/6">Freight on Nervos: participation, sponsorship, and app discovery</a> · @lucaswhite</strong><p>Given that CCC Connector is currently untested, I’d suggest marking it as experimental or hiding it behind an advanced toggle rather than presenting it as a normal equal option. If a user picks it and the flow fails,...</p></article></div>
+    </section>
+
+    <footer class="footer">
+      Built from Discourse JSON endpoints on https://talk.nervos.org.
+    </footer>
+  </main>
+</body>
+</html>
