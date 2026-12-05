@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CKB Talk Radar Daily Brief</title>
+  <link rel="canonical" href="https://chainte.github.io/ckb-talk-radar/">
+  <link rel="alternate" type="application/rss+xml" title="CKB Talk Radar RSS" href="https://chainte.github.io/ckb-talk-radar/rss.xml">
+  <meta name="description" content="Nervos Talk 最近 24 小时社区日报、活跃话题和 RSS 订阅。">
+  <style>
+    :root {
+      --bg: #f2eee6;
+      --paper: rgba(255, 251, 244, 0.78);
+      --ink: #1b160f;
+      --muted: #6a5d4b;
+      --accent: #b84d1a;
+      --accent-soft: rgba(184, 77, 26, 0.14);
+      --line: rgba(27, 22, 15, 0.12);
+      --shadow: 0 28px 60px rgba(71, 47, 22, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(184, 77, 26, 0.18), transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(33, 119, 101, 0.15), transparent 25%),
+        linear-gradient(180deg, #f8f2e8 0%, var(--bg) 100%);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(27, 22, 15, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(27, 22, 15, 0.03) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.38), transparent 78%);
+    }
+    a { color: inherit; }
+    .shell {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+      position: relative;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .hero-panel, .side-panel, .section {
+      background: var(--paper);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: var(--shadow);
+      border-radius: 28px;
+    }
+    .hero-panel {
+      padding: 34px;
+      min-height: 340px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-panel::after {
+      content: "Daily Brief";
+      position: absolute;
+      right: -12px;
+      bottom: 6px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(52px, 10vw, 120px);
+      color: rgba(27, 22, 15, 0.06);
+      letter-spacing: -0.06em;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: currentColor;
+    }
+    h1 {
+      margin: 18px 0 14px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(44px, 5vw, 76px);
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+      max-width: 8ch;
+    }
+    .lede {
+      margin: 0;
+      max-width: 54ch;
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .hero-meta span {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .side-panel {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--line);
+      min-height: 116px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stat-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 11px;
+    }
+    .stat-value {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+    }
+    .feed-box {
+      border-radius: 22px;
+      background: linear-gradient(135deg, #1d3d38, #28554c 62%, #17312c);
+      color: #f6f0e5;
+      padding: 18px 20px;
+    }
+    .feed-box p {
+      margin: 0 0 14px;
+      line-height: 1.6;
+      color: rgba(246, 240, 229, 0.78);
+    }
+    .feed-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .feed-links a {
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .section {
+      padding: 24px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: 30px;
+      letter-spacing: -0.04em;
+    }
+    .section-header span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .summary-panel {
+      line-height: 1.72;
+      color: #2f281f;
+    }
+    .summary-panel h3 {
+      margin: 18px 0 10px;
+      font-size: 18px;
+    }
+    .summary-panel ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel p {
+      margin: 0 0 10px;
+    }
+    .summary-panel code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(27, 22, 15, 0.08);
+      font-size: 0.95em;
+    }
+    .summary-panel .citations {
+      font-size: 0.92em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .summary-panel .citations a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .source-index {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .source-index h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .source-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .source-list li {
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.58);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .source-list code {
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    .source-meta {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .topic-list {
+      display: grid;
+      gap: 14px;
+    }
+    .topic-card {
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.58));
+      display: grid;
+      gap: 10px;
+    }
+    .topic-card header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+    }
+    .topic-card h3 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+    .count-pill {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .excerpt {
+      margin: 0;
+      color: #463a2c;
+      line-height: 1.68;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag-row span {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(29, 61, 56, 0.08);
+      color: #28554c;
+      font-size: 12px;
+    }
+    .side-stack {
+      display: grid;
+      gap: 20px;
+    }
+    .mini-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .mini-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      color: #43372a;
+    }
+    .mini-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .mini-list span {
+      color: var(--muted);
+    }
+    .mini-list strong {
+      font-size: 14px;
+    }
+    .keyword-cloud {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .keyword-cloud li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(184, 77, 26, 0.08);
+      color: #6b2c11;
+      font-size: 13px;
+    }
+    .keyword-cloud span {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(184, 77, 26, 0.14);
+      font-size: 11px;
+    }
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+    .timeline-row {
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.7);
+    }
+    .timeline-row time {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .timeline-row strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .timeline-row p {
+      margin: 0;
+      color: #473c2f;
+      line-height: 1.66;
+    }
+    .footer {
+      padding: 20px 2px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 980px) {
+      .hero, .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .shell {
+        width: min(100vw - 20px, 1180px);
+        padding-top: 12px;
+      }
+      .hero-panel, .side-panel, .section {
+        border-radius: 24px;
+      }
+      .hero-panel {
+        padding: 24px;
+      }
+      .stat-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <article class="hero-panel">
+        <div class="eyebrow">CKB Talk Radar</div>
+        <h1>Daily community pulse.</h1>
+        <p class="lede">把 Nervos Talk 最近 24 小时的讨论浓缩成一页日报。左手看 AI 总结，右手看主题热度、关键词和作者活跃度，底部顺手订阅 RSS。</p>
+        <div class="hero-meta">
+          <span>统计窗口 2026-12-05 06:55:00 CST - 2026-12-06 06:55:00 CST</span>
+          <span>生成时间 2026-12-06 06:55:07 CST</span>
+          <span>总结模式 ai:openai-compatible</span>
+        </div>
+      </article>
+      <aside class="side-panel">
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-label">Active Topics</span><strong class="stat-value">12</strong></article>
+<article class="stat-card"><span class="stat-label">Posts</span><strong class="stat-value">27</strong></article>
+<article class="stat-card"><span class="stat-label">Authors</span><strong class="stat-value">16</strong></article>
+<article class="stat-card"><span class="stat-label">Window</span><strong class="stat-value">24h</strong></article>
+        </div>
+        <section class="feed-box">
+          <p>稳定入口已经写到 <code>outputs/latest/</code>。本地服务启动后，首页会指向这份最新日报，RSS 也会同步刷新。</p>
+          <div class="feed-links">
+            <a href="./rss.xml">订阅 RSS</a>
+            <a href="./history/">历史归档</a>
+            <a href="./report.md">查看 Markdown</a>
+            <a href="./snapshot.json">查看 JSON</a>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="main-grid">
+      <article class="section">
+        <div class="section-header">
+          <h2>今天发生了什么</h2>
+          <span>ai:openai-compatible</span>
+        </div>
+        <div class="summary-panel">
+          <h2>今日发生了什么</h2>
+<p>今天论坛有多条活跃讨论，覆盖抗量子、生态项目和资助提案 <span class="citations">[<a href="#source-s01">S01</a>, <a href="#source-s08">S08</a>, <a href="#source-s11">S11</a>, <a href="#source-s15">S15</a>, <a href="#source-s17">S17</a>, <a href="#source-s26">S26</a>]</span>。最集中的讨论仍是抗量子：一边是 CellScript 编译器如何做后量子密码优化，一边是中文社区讨论 CKB 如何把“抗量子”转成持续关注 <span class="citations">[<a href="#source-s01">S01</a>, <a href="#source-s02">S02</a>, <a href="#source-s08">S08</a>, <a href="#source-s09">S09</a>, <a href="#source-s10">S10</a>]</span>。生态项目方面，Omiga 线程继续追问旧 Portal Wallet 资金迁移，同时有人贴出 Omiga v2 测试网预览已上线 <span class="citations">[<a href="#source-s03">S03</a>, <a href="#source-s04">S04</a>, <a href="#source-s05">S05</a>]</span>。UTXOPlay 方面，ArthurZhang 表示下周恢复上线并继续寻找社区共建者，围绕“公共通用 NFT/Stateful NFT”的讨论也被带了出来 <span class="citations">[<a href="#source-s11">S11</a>, <a href="#source-s12">S12</a>, <a href="#source-s13">S13</a>, <a href="#source-s14">S14</a>]</span>。</p>
+<h2>重点话题</h2>
+<ul>
+<li>抗量子讨论从叙事走向实现细节：CellScript 帖子提到后量子密码讨论升温，并建议把 lock-script 参数解码与签名验证调用拆成独立 IR 效果，以便把代码哈希、参数长度检查等不变量工作提出每输入路径 <span class="citations">[<a href="#source-s01">S01</a>, <a href="#source-s02">S02</a>]</span>；中文讨论则提醒外界目前多停留在“抗量子”标签，最好把“未来敏捷”讲成可验证路线 <span class="citations">[<a href="#source-s08">S08</a>, <a href="#source-s09">S09</a>, <a href="#source-s10">S10</a>]</span>。</li>
+<li>稳定币抗量子场景被单独讨论：有人提出带上 Fiber 去说服相关方可能更有说服力，并认为官方应更主动参与 <span class="citations">[<a href="#source-s19">S19</a>, <a href="#source-s20">S20</a>]</span>；也有人建议分流稳定币市场，在储蓄、支付等场景使用抗量子稳定币 <span class="citations">[<a href="#source-s21">S21</a>]</span>。</li>
+<li>Omiga 旧钱包迁移仍受关注：社区追问旧 Portal Wallet 地址资金提取支持，有人指出该线程自 10 月 23 日 Oliver 发帖后没有新的官方迁移更新，建议先到 CKB Explorer 核对余额 <span class="citations">[<a href="#source-s03">S03</a>, <a href="#source-s04">S04</a>]</span>；同时 Omiga v2 测试网预览已上线，邀请用户体验新界面与工作流 <span class="citations">[<a href="#source-s05">S05</a>]</span>。</li>
+<li>UTXOPlay 的社区共建方向更具体：ArthurZhang 说下周会在新的云基础设施上恢复平台上线，并花时间与有兴趣的人谈共建匹配 <span class="citations">[<a href="#source-s11">S11</a>]</span>；Thinker 提议做开放版权的“公共通用 NFT”，用 Loot 式纯文本词条降低游戏项目接入门槛 <span class="citations">[<a href="#source-s12">S12</a>]</span>。ArthurZhang 回应这与他的 Stateful NFT 思路一致，并提到推进 Spore V3 与 Morph 集成、以及 Myelin 可验证链下方案 <span class="citations">[<a href="#source-s13">S13</a>]</span>；他也坦言当前开发和研究投入使平台运营精力有限 <span class="citations">[<a href="#source-s14">S14</a>]</span>。</li>
+<li>资助与活动信息集中出现：Fiber Network 产品黑客松已开赛，已有 100 多名确认参与者 <span class="citations">[<a href="#source-s17">S17</a>]</span>；Spark 资助追踪器作者公开回应评审，强调其覆盖 Spark grants 和 Community Fund DAO 提案，与只做 DAO 提案目录的站点范围不同 <span class="citations">[<a href="#source-s15">S15</a>, <a href="#source-s16">S16</a>]</span>。另外，FiberStream Pay 提出 1000 美元资助申请，Sigsheet 团队表示会在原帖修订并构建社区可用的多签钱包 <span class="citations">[<a href="#source-s26">S26</a>, <a href="#source-s27">S27</a>]</span>。</li>
+</ul>
+<h2>值得继续跟进</h2>
+<ul>
+<li>Omiga 旧 Portal Wallet 迁移路径仍待官方更新，用户侧短期更适合先核对余额、避免不熟悉 CCC 签名时手动转账 <span class="citations">[<a href="#source-s03">S03</a>, <a href="#source-s04">S04</a>]</span>。</li>
+<li>抗量子能否转化为开发动力，要看社区能否把可替换密码组件、升级触发条件、兼容性成本以及对 dApp/跨链影响讲成可验证路线 <span class="citations">[<a href="#source-s09">S09</a>, <a href="#source-s10">S10</a>]</span>。</li>
+<li>Trycove 的“上线后支持”需要验证引流和测试反馈质量：ArthurZhang 提醒这类平台自身难引流，Ticoworld 已表示会改进测试指引，并提到 CrowdCell 试运行意向 <span class="citations">[<a href="#source-s22">S22</a>, <a href="#source-s23">S23</a>, <a href="#source-s24">S24</a>]</span>。</li>
+</ul>
+          <div class="source-index">
+            <h3>来源索引</h3>
+            <ul class="source-list"><li id="source-s01"><div><code>S01</code><a href="https://talk.nervos.org/t/compiling-for-the-post-quantum-era-semantic-cryptographic-optimisation-in-cellscript/11432/1">Compiling for the Post-Quantum Era - Semantic Cryptographic Optimisation in CellScript</a></div><div class="source-meta">ArthurZhang · 2026-12-05 17:02:18 CST</div><div>cellscript-pqc-cover1200×560 3.73 KB We can see that the discussion around post-quantum cryptography has gathered pace again. On 2 December, the US National Security Agency (NSA) urged national security systems to accelerate their transition. The Ethereum Foundation had...</div></li><li id="source-s02"><div><code>S02</code><a href="https://talk.nervos.org/t/compiling-for-the-post-quantum-era-semantic-cryptographic-optimisation-in-cellscript/11432/2">Compiling for the Post-Quantum Era - Semantic Cryptographic Optimisation in CellScript</a></div><div class="source-meta">elizabethtaylor · 2026-12-06 05:27:33 CST</div><div>One concrete direction: treat lock-script argument decoding and the signature-verification call as separate IR effects. The compiler can hoist invariant work such as code-hash and argument-length checks out of per-input paths, and reject malformed oversized signatures before...</div></li><li id="source-s03"><div><code>S03</code><a href="https://talk.nervos.org/t/omiga-v1-2-0-release-enhanced-on-chain-asset-management-and-deeper-ccc-integration/10699/5">Omiga v1.2.0 Release: Enhanced On-Chain Asset Management and Deeper CCC Integration</a></div><div class="source-meta">vidnaster · 2026-12-06 00:09:39 CST</div><div>Awesome job on the app! Any updates on support for those of us needing to extract funds from the old portal wallet addresses? Thanks for all the hard work!</div></li><li id="source-s04"><div><code>S04</code><a href="https://talk.nervos.org/t/omiga-v1-2-0-release-enhanced-on-chain-asset-management-and-deeper-ccc-integration/10699/6">Omiga v1.2.0 Release: Enhanced On-Chain Asset Management and Deeper CCC Integration</a></div><div class="source-meta">sarahdavis · 2026-12-06 02:27:20 CST</div><div>No new official update in this thread since Oliver’s Oct 23 post, so the migration path still looks pending. While waiting, I’d verify the old Portal Wallet address’s balances in CKB Explorer and avoid manual transfers unless you’re confident with CCC signing under the...</div></li><li id="source-s05"><div><code>S05</code><a href="https://talk.nervos.org/t/omiga-v1-2-0-release-enhanced-on-chain-asset-management-and-deeper-ccc-integration/10699/7">Omiga v1.2.0 Release: Enhanced On-Chain Asset Management and Deeper CCC Integration</a></div><div class="source-meta">phroi · 2026-12-06 03:18:47 CST</div><div>Omiga v2 testnet preview is live — come try it and tell us what feels off Applications &amp; Ecosystem Hi everyone, The rebuilt Omiga v2 testnet preview is now live: [image] A quick note first: this is a testnet preview. It is meant for trying out the new interface and workflows,...</div></li><li id="source-s06"><div><code>S06</code><a href="https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736/31">[DIS] Kaze X CKB Unitour Continuation Proposal</a></div><div class="source-meta">Dorex45 · 2026-12-06 02:37:15 CST</div><div>Hello @zz_tovarishch should we start preparing for the next phase?? The timeline for community review is almost up.</div></li><li id="source-s07"><div><code>S07</code><a href="https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736/32">[DIS] Kaze X CKB Unitour Continuation Proposal</a></div><div class="source-meta">zz_tovarishch · 2026-12-06 03:11:10 CST</div><div>Hi @Dorex45, thanks for following up. Teams usually post milestone reports in the original proposal thread. For example, [DIS] Rypto — CKB Content &amp; Advocacy Campaign CKB Community Fund DAO Rypto — CKB Content Campaign: Month 3 Report Reporting Period: October 1–31, 2026...</div></li><li id="source-s08"><div><code>S08</code><a href="https://talk.nervos.org/t/ckb/11433/1">Ckb吸引注意力！</a></div><div class="source-meta">hao_zhang · 2026-12-05 22:26:33 CST</div><div>ckb这波能通过抗量子攻击去吸引到注意力推动自己的发展吗？ 吸引注意力不是目的，只是手段，但是不做不行！</div></li><li id="source-s09"><div><code>S09</code><a href="https://talk.nervos.org/t/ckb/11433/2">Ckb吸引注意力！</a></div><div class="source-meta">imjiuyi · 2026-12-05 22:45:49 CST</div><div>赞同！媒体舆论当前主要停留在“抗量子”层面，讨论哪一些已经完成升级，哪一些还未完成；关于Nervos，不仅是已经完成，而且未来敏捷。当前舆论似乎还未关注后者。</div></li><li id="source-s10"><div><code>S10</code><a href="https://talk.nervos.org/t/ckb/11433/3">Ckb吸引注意力！</a></div><div class="source-meta">sarahdavis · 2026-12-06 01:33:49 CST</div><div>赞同，抗量子是入口，但要让注意力真正转化为开发动力，最好把“未来敏捷”讲成可验证的路线：哪些密码组件可替换、升级触发条件是什么、兼容性成本多大，以及对dApp和跨链的具体影响。否则外界可能只记住“已完成升级”这个标签，很难形成持续讨论。</div></li><li id="source-s11"><div><code>S11</code><a href="https://talk.nervos.org/t/utxoplay-a-community-led-future-looking-for-co-founders/11423/3">UTXOPlay - A Community-led Future: Looking for Co-founders</a></div><div class="source-meta">ArthurZhang · 2026-12-05 19:33:08 CST</div><div>Thanks, this is helpful. Actually I’ll bring UTXOPlay back online on my a new cloud infrastructure next week. As for co-founders, I’d probably take a bit of time to talk with people who are interested and see who’d be a good fit to run it with the community.</div></li><li id="source-s12"><div><code>S12</code><a href="https://talk.nervos.org/t/utxoplay-a-community-led-future-looking-for-co-founders/11423/4">UTXOPlay - A Community-led Future: Looking for Co-founders</a></div><div class="source-meta">Thinker · 2026-12-05 22:53:46 CST</div><div>很棒的想法， 降低了用户小游戏方间的连接门槛。看到平台接下来要向社区开放共建，我有一个想法不知道是否可行：是否可以推出一套“公共通用 NFT”？ 考虑到 CKB 链上Cell 存储限制的特点，这个通用 NFT 是否可以采用 Loot思路来做，即省略所有图像、固定属性数值和官方功能，只保留极简的纯文本装备/身份词条，并且采用完全开放版权，让游戏项目方都能自由创作和调用？ 感觉这样做对三方都有非常直接的好处： 对 UTXOPlay 平台（增加粘性）：...</div></li><li id="source-s13"><div><code>S13</code><a href="https://talk.nervos.org/t/utxoplay-a-community-led-future-looking-for-co-founders/11423/5">UTXOPlay - A Community-led Future: Looking for Co-founders</a></div><div class="source-meta">ArthurZhang · 2026-12-05 23:27:46 CST</div><div>Thanks. This is very much aligned with the Stateful NFT initiative I’ve been silently working on. I’m currently driving the integration of Spore V3 with Morph, which will allow NFTs to enter state channels and evolve through gameplay, alongside Myelin as a verifiable off-chain...</div></li><li id="source-s14"><div><code>S14</code><a href="https://talk.nervos.org/t/utxoplay-a-community-led-future-looking-for-co-founders/11423/6">UTXOPlay - A Community-led Future: Looking for Co-founders</a></div><div class="source-meta">ArthurZhang · 2026-12-05 23:33:07 CST</div><div>Also if you’re interested in exploring this further, you’re very welcome to join our community group: Telegram: View @UTXOPlay. At present, my development and research commitments leave me with very little capacity to run the platform. Once CellScript and Morph reaches...</div></li><li id="source-s15"><div><code>S15</code><a href="https://talk.nervos.org/t/spark-program-ckb-spark-dao-ckb-funding-tracker/11381/5">Spark Program | CKB 资助追踪器：给 Spark 和社区基金 DAO 建一本公开账 (CKB Funding Tracker)</a></div><div class="source-meta">The_Notes_Publisher · 2026-12-05 23:16:30 CST</div><div>Thanks for the review and for getting back to me so quickly. I really appreciate it. I do want to push back on one point with some facts, though, since I went and checked the other projects after reading your decision. The Spark Dashboard ( Spark Program Dashboard ) is just a...</div></li><li id="source-s16"><div><code>S16</code><a href="https://talk.nervos.org/t/spark-program-ckb-spark-dao-ckb-funding-tracker/11381/6">Spark Program | CKB 资助追踪器：给 Spark 和社区基金 DAO 建一本公开账 (CKB Funding Tracker)</a></div><div class="source-meta">The_Notes_Publisher · 2026-12-05 23:18:04 CST</div><div>if you mean ckbcommunityfunddao.xyz, it’s a genuinely solid directory for DAO proposals, and the automated vote checks are nice work. The overlap with our tracker is limited to that one slice, though. Its scope is Community Fund DAO proposals only, no Spark grants, no...</div></li><li id="source-s17"><div><code>S17</code><a href="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-announcement/11371/10">Show Me the Use Case: Fiber Network Product Hackathon announcement!</a></div><div class="source-meta">neon.bit · 2026-12-05 23:10:28 CST</div><div>Hackathon update Dear all, the hackathon is now live! With over 100 confirmed participants so far, we look forward to seeing what the CKB community developers create! As a reminder: for day to day updates, conversations, and queries, please join the Build on CKB Telegram...</div></li><li id="source-s18"><div><code>S18</code><a href="https://talk.nervos.org/t/topic/11422/3">稳定币抗量子应对</a></div><div class="source-meta">Thinker · 2026-12-05 18:00:11 CST</div><div>(post deleted by author)</div></li><li id="source-s19"><div><code>S19</code><a href="https://talk.nervos.org/t/topic/11422/4">稳定币抗量子应对</a></div><div class="source-meta">Thinker · 2026-12-05 18:00:56 CST</div><div>如果这样的话，带上Fiber 去说服他们，会不会更有说服力一些？ 虽然如上所说CKB一些劣势依然不少，但借机尝试去拓展下 也许是个绝好的机遇。</div></li><li id="source-s20"><div><code>S20</code><a href="https://talk.nervos.org/t/topic/11422/5">稳定币抗量子应对</a></div><div class="source-meta">imjiuyi · 2026-12-05 18:26:01 CST</div><div>认同！重要的是在这个巨大机会面前，官方应该积极主动的参与进来。</div></li><li id="source-s21"><div><code>S21</code><a href="https://talk.nervos.org/t/topic/11422/6">稳定币抗量子应对</a></div><div class="source-meta">imjiuyi · 2026-12-05 22:54:19 CST</div><div>借助此次抗量子的机会，暂时想到的是分流稳定币的应用市场，炒币的继续使用现存公链上的稳定币，其它方面，比如储蓄 支付等等场景里，使用抗量子稳定币。大家可以一起讨论哈。</div></li><li id="source-s22"><div><code>S22</code><a href="https://talk.nervos.org/t/introducing-trycove-what-happens-after-a-ckb-project-ships/11425/3">Introducing Trycove: What happens after a CKB project ships?</a></div><div class="source-meta">ArthurZhang · 2026-12-05 20:47:26 CST</div><div>I think this is a good idea, and it resonates with some of my own thinking after CKCon, particularly Project Matchmaker. There is a curious irony with this kind of initiative, though: platforms built to attract and distribute traffic often struggle to attract traffic...</div></li><li id="source-s23"><div><code>S23</code><a href="https://talk.nervos.org/t/introducing-trycove-what-happens-after-a-ckb-project-ships/11425/4">Introducing Trycove: What happens after a CKB project ships?</a></div><div class="source-meta">Ticoworld · 2026-12-05 21:27:57 CST</div><div>Thanks Sarah, I like this suggestion. Giving testers a clearer idea of what to expect and what to capture when something goes wrong would make the reports much more actionable for builders. I’ll take this into account as we run more trials.</div></li><li id="source-s24"><div><code>S24</code><a href="https://talk.nervos.org/t/introducing-trycove-what-happens-after-a-ckb-project-ships/11425/5">Introducing Trycove: What happens after a CKB project ships?</a></div><div class="source-meta">Ticoworld · 2026-12-05 21:28:32 CST</div><div>Thanks Arthur. The traffic problem is a valid concern, and it’s one of the reasons I decided to put Trycove out early rather than continue developing it in isolation. Rick has already expressed interest in running a CrowdCell trial to test concurrent pledges. I’m hoping that...</div></li><li id="source-s25"><div><code>S25</code><a href="https://talk.nervos.org/t/ckb/11427/3">Ckb的抗量子攻击</a></div><div class="source-meta">yixiu.ckbfans.bit · 2026-12-05 18:10:03 CST</div><div>https://www.quantumpurse.org/ 里可以看到去年来自ScaleBit 团队的安全审计报告：https://scalebit.xyz/reports/Quantum-Purse-Audit-Report-12-15-2025.pdf</div></li><li id="source-s26"><div><code>S26</code><a href="https://talk.nervos.org/t/spark-program-fiberstream-pay-drop-in-http-402-fiber-micropayment-sdk-merchant-checkout-developer-pitfalls-guide/11430/1">Spark Program | FiberStream Pay — Drop-In HTTP 402 Fiber Micropayment SDK, Merchant Checkout &amp; Developer Pitfalls Guide</a></div><div class="source-meta">Tam_Minh · 2026-12-05 13:19:12 CST</div><div>Applicant: Minh Tam Ngo (ngominhtam1998) GitHub: https://github.com/ngominhtam1998 Email: ngominhtam1998@gmail.com Discord: 0387111854 · Telegram: @tamngo225 Funding Requested: $1,000 USD (payable as 50% CKB + 50% USDI, compliant with USDI &lt;= 50% rule; 20% upfront $200 + 80%...</div></li><li id="source-s27"><div><code>S27</code><a href="https://talk.nervos.org/t/spark-program-sigsheet-a-unified-standard-for-signing-ckb-multisig-transactions/11369/3">Spark Program | Sigsheet: a unified standard for signing CKB multisig transactions</a></div><div class="source-meta">ILE_LABS · 2026-12-05 08:10:05 CST</div><div>Hi @xingtianchunyan, Thank you, and thanks to the committee for the review. Yes, we’ll build a community-usable multisig wallet on top of Sigsheet. We’ll revise the proposal around it in this thread and reply here when the revised version is ready. ILE Labs</div></li></ul>
+          </div>
+        </div>
+      </article>
+
+      <aside class="side-stack">
+        <section class="section">
+          <div class="section-header">
+            <h2>Theme Split</h2>
+            <span>topic intent</span>
+          </div>
+          <ul class="mini-list"><li><span>技术开发</span><strong>12</strong></li><li><span>生态进展</span><strong>7</strong></li><li><span>其他</span><strong>6</strong></li><li><span>社区互动</span><strong>2</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Top Authors</h2>
+            <span>recent participants</span>
+          </div>
+          <ul class="mini-list"><li><span>@ArthurZhang</span><strong>5</strong></li><li><span>@imjiuyi</span><strong>3</strong></li><li><span>@Thinker</span><strong>3</strong></li><li><span>@sarahdavis</span><strong>2</strong></li><li><span>@The_Notes_Publisher</span><strong>2</strong></li><li><span>@Ticoworld</span><strong>2</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Keywords</h2>
+            <span>conversation texture</span>
+          </div>
+          <ul class="keyword-cloud"><li>ckb<span>46</span></li><li>can<span>38</span></li><li>fiber<span>31</span></li><li>its<span>26</span></li><li>you<span>24</span></li><li>signature<span>23</span></li><li>are<span>22</span></li><li>transaction<span>21</span></li></ul>
+        </section>
+      </aside>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Active Topics</h2>
+        <span>sorted by recent post volume</span>
+      </div>
+      <div class="topic-list"><article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/utxoplay-a-community-led-future-looking-for-co-founders/11423">UTXOPlay - A Community-led Future: Looking for Co-founders</a></h3><span class="count-pill">4 posts</span></header><div class="meta-line"><span>Latest 2026-12-05 23:33:07 CST</span><span>ArthurZhang, Thinker</span></div><p class="excerpt">Thanks, this is helpful. Actually I’ll bring UTXOPlay back online on my a new cloud infrastructure next week. As for co-founders, I’d probably take a bit of time to talk with people who are interested and see who’d be a good fit to run it with the...</p><div class="tag-row"><span>CKB</span><span>game</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/topic/11422">稳定币抗量子应对</a></h3><span class="count-pill">4 posts</span></header><div class="meta-line"><span>Latest 2026-12-05 22:54:19 CST</span><span>Thinker, imjiuyi</span></div><p class="excerpt">(post deleted by author) 如果这样的话，带上Fiber 去说服他们，会不会更有说服力一些？ 虽然如上所说CKB一些劣势依然不少，但借机尝试去拓展下 也许是个绝好的机遇。</p><div class="tag-row"><span>CKB</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/omiga-v1-2-0-release-enhanced-on-chain-asset-management-and-deeper-ccc-integration/10699">Omiga v1.2.0 Release: Enhanced On-Chain Asset Management and Deeper CCC Integration</a></h3><span class="count-pill">3 posts</span></header><div class="meta-line"><span>Latest 2026-12-06 03:18:47 CST</span><span>phroi, sarahdavis, vidnaster</span></div><p class="excerpt">Awesome job on the app! Any updates on support for those of us needing to extract funds from the old portal wallet addresses? Thanks for all the hard work! No new official update in this thread since Oliver’s Oct 23 post, so the migration path still looks...</p><div class="tag-row"><span>Nervos-项目动态</span><span>lang-en</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/ckb/11433">Ckb吸引注意力！</a></h3><span class="count-pill">3 posts</span></header><div class="meta-line"><span>Latest 2026-12-06 01:33:49 CST</span><span>hao_zhang, imjiuyi, sarahdavis</span></div><p class="excerpt">ckb这波能通过抗量子攻击去吸引到注意力推动自己的发展吗？ 吸引注意力不是目的，只是手段，但是不做不行！ 赞同！媒体舆论当前主要停留在“抗量子”层面，讨论哪一些已经完成升级，哪一些还未完成；关于Nervos，不仅是已经完成，而且未来敏捷。当前舆论似乎还未关注后者。</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/introducing-trycove-what-happens-after-a-ckb-project-ships/11425">Introducing Trycove: What happens after a CKB project ships?</a></h3><span class="count-pill">3 posts</span></header><div class="meta-line"><span>Latest 2026-12-05 21:28:32 CST</span><span>ArthurZhang, Ticoworld</span></div><p class="excerpt">I think this is a good idea, and it resonates with some of my own thinking after CKCon, particularly Project Matchmaker. There is a curious irony with this kind of initiative, though: platforms built to attract and distribute traffic often struggle to...</p><div class="tag-row"><span>CKB</span><span>QA</span><span>dapp</span><span>lang-en</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/compiling-for-the-post-quantum-era-semantic-cryptographic-optimisation-in-cellscript/11432">Compiling for the Post-Quantum Era - Semantic Cryptographic Optimisation in CellScript</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-06 05:27:33 CST</span><span>ArthurZhang, elizabethtaylor</span></div><p class="excerpt">cellscript-pqc-cover1200×560 3.73 KB We can see that the discussion around post-quantum cryptography has gathered pace again. On 2 December, the US National Security Agency (NSA) urged national security systems to accelerate their transition. The Ethereum...</p><div class="tag-row"><span>CKB</span><span>CKB-VM</span><span>CellScript</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736">[DIS] Kaze X CKB Unitour Continuation Proposal</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-06 03:11:10 CST</span><span>Dorex45, zz_tovarishch</span></div><p class="excerpt">Hello @zz_tovarishch should we start preparing for the next phase?? The timeline for community review is almost up. Hi @Dorex45, thanks for following up. Teams usually post milestone reports in the original proposal thread. For example, [DIS] Rypto — CKB...</p><div class="tag-row"><span>CKB</span><span>CKB-VM</span><span>Grant</span><span>Nervos-项目动态</span><span>appchain</span><span>dapp</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-ckb-spark-dao-ckb-funding-tracker/11381">Spark Program | CKB 资助追踪器：给 Spark 和社区基金 DAO 建一本公开账 (CKB Funding Tracker)</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-05 23:18:04 CST</span><span>The_Notes_Publisher</span></div><p class="excerpt">Thanks for the review and for getting back to me so quickly. I really appreciate it. I do want to push back on one point with some facts, though, since I went and checked the other projects after reading your decision. The Spark Dashboard ( Spark Program...</p><div class="tag-row"><span>CKB</span><span>Rejection</span><span>Spark-Program</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-announcement/11371">Show Me the Use Case: Fiber Network Product Hackathon announcement!</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-05 23:10:28 CST</span><span>neon.bit</span></div><p class="excerpt">Hackathon update Dear all, the hackathon is now live! With over 100 confirmed participants so far, we look forward to seeing what the CKB community developers create! As a reminder: for day to day updates, conversations, and queries, please join the Build...</p><div class="tag-row"><span>Hackathon</span><span>fiber</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/ckb/11427">Ckb的抗量子攻击</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-05 18:10:03 CST</span><span>yixiu.ckbfans.bit</span></div><p class="excerpt">https://www.quantumpurse.org/ 里可以看到去年来自ScaleBit 团队的安全审计报告：https://scalebit.xyz/reports/Quantum-Purse-Audit-Report-12-15-2025.pdf</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-fiberstream-pay-drop-in-http-402-fiber-micropayment-sdk-merchant-checkout-developer-pitfalls-guide/11430">Spark Program | FiberStream Pay — Drop-In HTTP 402 Fiber Micropayment SDK, Merchant Checkout &amp; Developer Pitfalls Guide</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-05 13:19:12 CST</span><span>Tam_Minh</span></div><p class="excerpt">Applicant: Minh Tam Ngo (ngominhtam1998) GitHub: https://github.com/ngominhtam1998 Email: ngominhtam1998@gmail.com Discord: 0387111854 · Telegram: @tamngo225 Funding Requested: $1,000 USD (payable as 50% CKB + 50% USDI, compliant with USDI &lt;= 50% rule; 20%...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-sigsheet-a-unified-standard-for-signing-ckb-multisig-transactions/11369">Spark Program | Sigsheet: a unified standard for signing CKB multisig transactions</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-05 08:10:05 CST</span><span>ILE_LABS</span></div><p class="excerpt">Hi @xingtianchunyan, Thank you, and thanks to the committee for the review. Yes, we’ll build a community-usable multisig wallet on top of Sigsheet. We’ll revise the proposal around it in this thread and reply here when the revised version is ready. ILE Labs</p><div class="tag-row"><span>CKB</span><span>Pending</span><span>Spark-Program</span><span>Tech-Spec</span><span>interoperability</span><span>lang-en</span></div></article></div>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Recent Timeline</h2>
+        <span>latest 18 posts</span>
+      </div>
+      <div class="timeline"><article class="timeline-row"><time>2026-12-06 05:27:33 CST</time><strong><a href="https://talk.nervos.org/t/compiling-for-the-post-quantum-era-semantic-cryptographic-optimisation-in-cellscript/11432/2">Compiling for the Post-Quantum Era - Semantic Cryptographic Optimisation in CellScript</a> · @elizabethtaylor</strong><p>One concrete direction: treat lock-script argument decoding and the signature-verification call as separate IR effects. The compiler can hoist invariant work such as code-hash and argument-length checks out of per-...</p></article>
+<article class="timeline-row"><time>2026-12-06 03:18:47 CST</time><strong><a href="https://talk.nervos.org/t/omiga-v1-2-0-release-enhanced-on-chain-asset-management-and-deeper-ccc-integration/10699/7">Omiga v1.2.0 Release: Enhanced On-Chain Asset Management and Deeper CCC Integration</a> · @phroi</strong><p>Omiga v2 testnet preview is live — come try it and tell us what feels off Applications &amp; Ecosystem Hi everyone, The rebuilt Omiga v2 testnet preview is now live: [image] A quick note first: this is a testnet preview....</p></article>
+<article class="timeline-row"><time>2026-12-06 03:11:10 CST</time><strong><a href="https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736/32">[DIS] Kaze X CKB Unitour Continuation Proposal</a> · @zz_tovarishch</strong><p>Hi @Dorex45, thanks for following up. Teams usually post milestone reports in the original proposal thread. For example, [DIS] Rypto — CKB Content &amp; Advocacy Campaign CKB Community Fund DAO Rypto — CKB Content...</p></article>
+<article class="timeline-row"><time>2026-12-06 02:37:15 CST</time><strong><a href="https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736/31">[DIS] Kaze X CKB Unitour Continuation Proposal</a> · @Dorex45</strong><p>Hello @zz_tovarishch should we start preparing for the next phase?? The timeline for community review is almost up.</p></article>
+<article class="timeline-row"><time>2026-12-06 02:27:20 CST</time><strong><a href="https://talk.nervos.org/t/omiga-v1-2-0-release-enhanced-on-chain-asset-management-and-deeper-ccc-integration/10699/6">Omiga v1.2.0 Release: Enhanced On-Chain Asset Management and Deeper CCC Integration</a> · @sarahdavis</strong><p>No new official update in this thread since Oliver’s Oct 23 post, so the migration path still looks pending. While waiting, I’d verify the old Portal Wallet address’s balances in CKB Explorer and avoid manual...</p></article>
+<article class="timeline-row"><time>2026-12-06 01:33:49 CST</time><strong><a href="https://talk.nervos.org/t/ckb/11433/3">Ckb吸引注意力！</a> · @sarahdavis</strong><p>赞同，抗量子是入口，但要让注意力真正转化为开发动力，最好把“未来敏捷”讲成可验证的路线：哪些密码组件可替换、升级触发条件是什么、兼容性成本多大，以及对dApp和跨链的具体影响。否则外界可能只记住“已完成升级”这个标签，很难形成持续讨论。</p></article>
+<article class="timeline-row"><time>2026-12-06 00:09:39 CST</time><strong><a href="https://talk.nervos.org/t/omiga-v1-2-0-release-enhanced-on-chain-asset-management-and-deeper-ccc-integration/10699/5">Omiga v1.2.0 Release: Enhanced On-Chain Asset Management and Deeper CCC Integration</a> · @vidnaster</strong><p>Awesome job on the app! Any updates on support for those of us needing to extract funds from the old portal wallet addresses? Thanks for all the hard work!</p></article>
+<article class="timeline-row"><time>2026-12-05 23:33:07 CST</time><strong><a href="https://talk.nervos.org/t/utxoplay-a-community-led-future-looking-for-co-founders/11423/6">UTXOPlay - A Community-led Future: Looking for Co-founders</a> · @ArthurZhang</strong><p>Also if you’re interested in exploring this further, you’re very welcome to join our community group: Telegram: View @UTXOPlay. At present, my development and research commitments leave me with very little capacity to...</p></article>
+<article class="timeline-row"><time>2026-12-05 23:27:46 CST</time><strong><a href="https://talk.nervos.org/t/utxoplay-a-community-led-future-looking-for-co-founders/11423/5">UTXOPlay - A Community-led Future: Looking for Co-founders</a> · @ArthurZhang</strong><p>Thanks. This is very much aligned with the Stateful NFT initiative I’ve been silently working on. I’m currently driving the integration of Spore V3 with Morph, which will allow NFTs to enter state channels and evolve...</p></article>
+<article class="timeline-row"><time>2026-12-05 23:18:04 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-ckb-spark-dao-ckb-funding-tracker/11381/6">Spark Program | CKB 资助追踪器：给 Spark 和社区基金 DAO 建一本公开账 (CKB Funding Tracker)</a> · @The_Notes_Publisher</strong><p>if you mean ckbcommunityfunddao.xyz, it’s a genuinely solid directory for DAO proposals, and the automated vote checks are nice work. The overlap with our tracker is limited to that one slice, though. Its scope is...</p></article>
+<article class="timeline-row"><time>2026-12-05 23:16:30 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-ckb-spark-dao-ckb-funding-tracker/11381/5">Spark Program | CKB 资助追踪器：给 Spark 和社区基金 DAO 建一本公开账 (CKB Funding Tracker)</a> · @The_Notes_Publisher</strong><p>Thanks for the review and for getting back to me so quickly. I really appreciate it. I do want to push back on one point with some facts, though, since I went and checked the other projects after reading your...</p></article>
+<article class="timeline-row"><time>2026-12-05 23:10:28 CST</time><strong><a href="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-announcement/11371/10">Show Me the Use Case: Fiber Network Product Hackathon announcement!</a> · @neon.bit</strong><p>Hackathon update Dear all, the hackathon is now live! With over 100 confirmed participants so far, we look forward to seeing what the CKB community developers create! As a reminder: for day to day updates,...</p></article>
+<article class="timeline-row"><time>2026-12-05 22:54:19 CST</time><strong><a href="https://talk.nervos.org/t/topic/11422/6">稳定币抗量子应对</a> · @imjiuyi</strong><p>借助此次抗量子的机会，暂时想到的是分流稳定币的应用市场，炒币的继续使用现存公链上的稳定币，其它方面，比如储蓄 支付等等场景里，使用抗量子稳定币。大家可以一起讨论哈。</p></article>
+<article class="timeline-row"><time>2026-12-05 22:53:46 CST</time><strong><a href="https://talk.nervos.org/t/utxoplay-a-community-led-future-looking-for-co-founders/11423/4">UTXOPlay - A Community-led Future: Looking for Co-founders</a> · @Thinker</strong><p>很棒的想法， 降低了用户小游戏方间的连接门槛。看到平台接下来要向社区开放共建，我有一个想法不知道是否可行：是否可以推出一套“公共通用 NFT”？ 考虑到 CKB 链上Cell 存储限制的特点，这个通用 NFT 是否可以采用 Loot思路来做，即省略所有图像、固定属性数值和官方功能，只保留极简的纯文本装备/身份词条，并且采用完全开放版权，让游戏项目方都能自由创作和调用？ 感觉这样做对三方都有非常直接的好处： 对 UTXOPlay...</p></article>
+<article class="timeline-row"><time>2026-12-05 22:45:49 CST</time><strong><a href="https://talk.nervos.org/t/ckb/11433/2">Ckb吸引注意力！</a> · @imjiuyi</strong><p>赞同！媒体舆论当前主要停留在“抗量子”层面，讨论哪一些已经完成升级，哪一些还未完成；关于Nervos，不仅是已经完成，而且未来敏捷。当前舆论似乎还未关注后者。</p></article>
+<article class="timeline-row"><time>2026-12-05 22:26:33 CST</time><strong><a href="https://talk.nervos.org/t/ckb/11433/1">Ckb吸引注意力！</a> · @hao_zhang</strong><p>ckb这波能通过抗量子攻击去吸引到注意力推动自己的发展吗？ 吸引注意力不是目的，只是手段，但是不做不行！</p></article>
+<article class="timeline-row"><time>2026-12-05 21:28:32 CST</time><strong><a href="https://talk.nervos.org/t/introducing-trycove-what-happens-after-a-ckb-project-ships/11425/5">Introducing Trycove: What happens after a CKB project ships?</a> · @Ticoworld</strong><p>Thanks Arthur. The traffic problem is a valid concern, and it’s one of the reasons I decided to put Trycove out early rather than continue developing it in isolation. Rick has already expressed interest in running a...</p></article>
+<article class="timeline-row"><time>2026-12-05 21:27:57 CST</time><strong><a href="https://talk.nervos.org/t/introducing-trycove-what-happens-after-a-ckb-project-ships/11425/4">Introducing Trycove: What happens after a CKB project ships?</a> · @Ticoworld</strong><p>Thanks Sarah, I like this suggestion. Giving testers a clearer idea of what to expect and what to capture when something goes wrong would make the reports much more actionable for builders. I’ll take this into account...</p></article></div>
+    </section>
+
+    <footer class="footer">
+      Built from Discourse JSON endpoints on https://talk.nervos.org.
+    </footer>
+  </main>
+</body>
+</html>
