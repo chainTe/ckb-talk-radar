@@ -5,98 +5,63 @@
   <link>https://chainte.github.io/ckb-talk-radar/</link>
   <description>Daily Nervos Talk community briefing and latest active topics.</description>
   <language>zh-cn</language>
-  <lastBuildDate>Sat, 05 Dec 2026 21:27:33 +0000</lastBuildDate>
+  <lastBuildDate>Sun, 06 Dec 2026 19:53:42 +0000</lastBuildDate>
   <atom:link href="https://chainte.github.io/ckb-talk-radar/rss.xml" rel="self" type="application/rss+xml" />
   <item>
-    <title>CKB Talk Daily Brief - 2026-12-06</title>
+    <title>CKB Talk Daily Brief - 2026-12-07</title>
     <link>https://chainte.github.io/ckb-talk-radar/</link>
-    <guid>tag:ckb-talk-radar,2026-12-05:daily-brief</guid>
-    <pubDate>Sat, 05 Dec 2026 22:55:07 +0000</pubDate>
-    <description>## 今日发生了什么 今天论坛有多条活跃讨论，覆盖抗量子、生态项目和资助提案 [S01, S08, S11, S15, S17, S26]。最集中的讨论仍是抗量子：一边是 CellScript 编译器如何做后量子密码优化，一边是中文社区讨论 CKB 如何把“抗量子”转成持续关注 [S01, S02, S08, S09, S10]。生态项目方面，Omiga 线程继续追问旧 Portal Wallet 资金迁移，同时有人贴出 Omiga v2 测试网预览已上线 [S03, S04, S05]。UTXOPlay 方面，ArthurZhang 表示下周恢复上线并继续寻找社区共建者，围绕“公共通用 NFT/Stateful NFT”的讨论也被带了出来 [S11, S12, S13, S14]。 ## 重点话题 抗量子讨论从叙事走向实现细节：CellScript 帖子提到后量子密码讨论升温，并建议把 lock-script 参数解码与签名验证调用拆成独立 IR 效果，以便把代码哈希、参数长度检查等不变量工作提出每输入路径 [S01, S02]；中文讨论则提醒外界目前多停留在“抗量子”标签，最好把“未来敏捷”讲成可验证路线 [S08, S09, S10]。 稳定币抗量子场景被单独讨论：有人提出带上 Fiber 去说服相关方可能更有说服力，并认为官方应更主动参与 [S19, S20]；也有人建议分流稳定币市场，在储蓄、支付等场景使用抗量子稳定币 [S21]。 Omiga 旧钱包迁移仍受关注：社区追问旧 Portal Wallet 地址资金提取支持，有人指出该线程自 10 月 23 日...</description>
+    <guid>tag:ckb-talk-radar,2026-12-06:daily-brief</guid>
+    <pubDate>Sun, 06 Dec 2026 23:03:47 +0000</pubDate>
+    <description>## 今日发生了什么 今天论坛的主要动静来自 Cellula on Fiber 的主网里程碑 2：团队报告代理已在主网通过 Fiber/Nucleus 完成 HTTP 402 支付，随后讨论中有用户追问非 Nucleus 商店的接入条件。[S03, S04] 加密敏捷性讨论继续发酵，Q-Day 帖主张关注 hybrid multisig，RFC 448 则直接询问谁在构建 secp256k1 + 后量子根脚本的混合多签。[S09, S01] Spark 这边出现 ed25519-ccc 新提案，目标让 Solana、Stellar、Sui 钱包拥有原生 CKB 账户；Corven IDE 提案也在跟进报告材料。[S07, S02] 另外，Rypto 内容 campaign 和 Kaze X CKB Unitour 分别更新了最终月报与里程碑 1 报告。[S06, S08] ## 重点话题 **Cellula on Fiber 主网里程碑 2 与外部商店接入**：团队报告代理在主网发起 HTTP 402 请求，收到 402 后通过 Nucleus 在 Fiber 上支付 1 CKB，再次请求完成流程。[S03] 有用户随后问，使用 Cellula Checkout 但自建 Fiber 节点、不在 Nucleus 内的商店今天还缺什么。[S04] 团队回复称缺的是己方路由和商店侧接收空间，seller kit 并非缺失，且 kit 已能在商店自有节点上通过 JSON-RPC 调用 fnn。[S05] **Q-Day 与 RFC 448 的混合多签线索**：janx 在...</description>
   </item>
   <item>
-    <title>Compiling for the Post-Quantum Era - Semantic Cryptographic Optimisation in CellScript (2 posts)</title>
-    <link>https://talk.nervos.org/t/compiling-for-the-post-quantum-era-semantic-cryptographic-optimisation-in-cellscript/11432</link>
-    <guid>https://talk.nervos.org/t/compiling-for-the-post-quantum-era-semantic-cryptographic-optimisation-in-cellscript/11432#recent-2</guid>
-    <pubDate>Sat, 05 Dec 2026 21:27:33 +0000</pubDate>
-    <description>cellscript-pqc-cover1200×560 3.73 KB We can see that the discussion around post-quantum cryptography has gathered pace again. On 2 December, the US National Security Agency (NSA) urged national security systems to accelerate their transition. The Ethereum Foundation had already published the first article in its PQAI series on 23 November, bringing the potential impact of AI on cryptography into its post-quantum research and expressing a preference for hash-based approaches. Taken together, these developments suggest that waiting for a reliable timetable for quantum computing is becoming an increasingly precarious engineering strategy. Of course, the joint US government statement of 2...</description>
+    <title>RFC 448 (Arbitrary multisig): who is building the hybrid secp256k1 + PQ root script? (1 posts)</title>
+    <link>https://talk.nervos.org/t/rfc-448-arbitrary-multisig-who-is-building-the-hybrid-secp256k1-pq-root-script/11441</link>
+    <guid>https://talk.nervos.org/t/rfc-448-arbitrary-multisig-who-is-building-the-hybrid-secp256k1-pq-root-script/11441#recent-1</guid>
+    <pubDate>Sun, 06 Dec 2026 19:53:42 +0000</pubDate>
+    <description>Hi all, I’m Ebube, a developer building on CKB and Fiber. @janx’s post in the Q-Day thread asks for a general multisig lock that can combine secp256k1 with post-quantum locks: Q-Day: A Worst-Case Analysis of Crypto Agility Any PQC lock is new code, and users can’t fully trust it on day one. That hesitation is (I guess) what keeps assets from moving. PQC algorithms will also keep changing for the foreseeable future, so more PQC locks will keep appearing, and each one faces the same trust cold start. Q-Day: A Worst-Case Analysis of Crypto Agility Later the pairing can shift to PQ + PQ across two families. A general multisig lock can hold either, which is the reason to build that rather than...</description>
   </item>
   <item>
-    <title>Omiga v1.2.0 Release: Enhanced On-Chain Asset Management and Deeper CCC Integration (3 posts)</title>
-    <link>https://talk.nervos.org/t/omiga-v1-2-0-release-enhanced-on-chain-asset-management-and-deeper-ccc-integration/10699</link>
-    <guid>https://talk.nervos.org/t/omiga-v1-2-0-release-enhanced-on-chain-asset-management-and-deeper-ccc-integration/10699#recent-3</guid>
-    <pubDate>Sat, 05 Dec 2026 19:18:47 +0000</pubDate>
-    <description>Awesome job on the app! Any updates on support for those of us needing to extract funds from the old portal wallet addresses? Thanks for all the hard work! No new official update in this thread since Oliver’s Oct 23 post, so the migration path still looks pending. While waiting, I’d verify the old Portal Wallet address’s balances in CKB Explorer and avoid manual transfers unless you’re confident with CCC signing under the deprecated lock—PW Lock transfers are easy to get wrong. If Omiga’s supported migration flow is close, waiting for it is the safer route. Omiga v2 testnet preview is live — come try it and tell us what feels off Applications &amp; Ecosystem Hi everyone, The rebuilt Omiga v2...</description>
+    <title>Spark Program Proposal: Corven cloud-native IDE (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807</link>
+    <guid>https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807#recent-1</guid>
+    <pubDate>Sun, 06 Dec 2026 18:01:59 +0000</pubDate>
+    <description>Hi @xingtianchunyan, Just following up on my reply above. Does the public Corven IDE page, together with the one-on-one feedback summary, cover what the committee needs for the Thika report? If anything is still unclear or missing, such as a different breakdown of the activity data or more detail on the feedback, let me know and I’ll add it right away. I’d also welcome any guidance on the format you’d like for the structured pre- and post-session surveys at the next session, so the committee gets response counts in a form it can use. Thanks again for your time and support. Best, Leston</description>
   </item>
   <item>
-    <title>[DIS] Kaze X CKB Unitour Continuation Proposal (2 posts)</title>
+    <title>[DIS] Cellula on Fiber: a wallet, a checkout and an AI agent on a public mainnet LSP (3 posts)</title>
+    <link>https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089</link>
+    <guid>https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089#recent-3</guid>
+    <pubDate>Sun, 06 Dec 2026 17:13:37 +0000</pubDate>
+    <description>Milestone 2 report: checkout and the agent on mainnet The review of milestone 1 continues separately. This post is about milestone 2 only. A paid HTTP 402 request on mainnet. An agent asked a seller’s route, got 402, paid 1 CKB over Fiber through Nucleus, asked again with the receipt and got 200. Payment hash 0x81f8b9ad3b2da97425a296ac57d8b1774d3ebf6f369133c419e1ef1b16db5015. Both wallets opened their channels through the gateway and closed them after, every CKB accounted for: funding 0xb4e118483023d8c1c8a39184b468c7d805b76e09945c8f6e94f8682fa2157c09 and 0xf12c19ef1ddb70732369cb311ac5410e3ee4fdea7e6a8a7761f64ee71e8d19c9, closes...</description>
+  </item>
+  <item>
+    <title>[DIS] Rypto — CKB Content &amp; Advocacy Campaign (1 posts)</title>
+    <link>https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign/10364</link>
+    <guid>https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign/10364#recent-1</guid>
+    <pubDate>Sun, 06 Dec 2026 13:33:34 +0000</pubDate>
+    <description>Month 4 Report — November 2026 (Final Report) Reporting Period: 1–30 November 2026 Grant: CKB Community Fund DAO — Content &amp; Advocacy Creator: Rypto (@RyptoCrypto) Overview Month 4 closes out the CKB content grant campaign with the highest post count of any single month. November delivered 12 dedicated CKB videos — exceeding the target of ~8 short-form videos per month — covering tokenomics, ecosystem tools (QuotaCell, Twine, Fiber Network), milestones, quantum resistance, and developer infrastructure. CKB content averaged a 3.8% engagement rate, with the QuotaCell post leading the month on reach (3,405 impressions). Across the account, November saw significant improvement in engagement...</description>
+  </item>
+  <item>
+    <title>Spark Program | ed25519-ccc: Native CKB Accounts for Solana, Stellar and Sui Wallets (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-ed25519-ccc-native-ckb-accounts-for-solana-stellar-and-sui-wallets/11437</link>
+    <guid>https://talk.nervos.org/t/spark-program-ed25519-ccc-native-ckb-accounts-for-solana-stellar-and-sui-wallets/11437#recent-1</guid>
+    <pubDate>Sun, 06 Dec 2026 09:52:17 +0000</pubDate>
+    <description>ed25519-ccc: Native CKB Accounts for Solana, Stellar and Sui Wallets Project: ed25519-ccc Applicant: Charles Mbhele (tx-cyber on GitHub: tx-cyber (Cyber) · GitHub ) Repository: GitHub - tx-cyber/ed25519-ccc · GitHub Category: CKB Infrastructure / Wallet Reach &amp; CCC Signers License: MIT Funding requested: $560 USD equivalent in CKB (20% upfront upon approval, 80% across milestone deliveries) Payout address: Will provide upon approval Timeline: 4 weeks (weekly text progress updates posted on this thread) Contact: Nervos Talk (adegbonoadelookman@gmail.com) Team I am Charles Mbhele (tx-cyber on GitHub: tx-cyber (Cyber) · GitHub ), a full-stack and blockchain developer based in Bloemfontein,...</description>
+  </item>
+  <item>
+    <title>[DIS] Kaze X CKB Unitour Continuation Proposal (1 posts)</title>
     <link>https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736</link>
-    <guid>https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736#recent-2</guid>
-    <pubDate>Sat, 05 Dec 2026 19:11:10 +0000</pubDate>
-    <description>Hello @zz_tovarishch should we start preparing for the next phase?? The timeline for community review is almost up. Hi @Dorex45, thanks for following up. Teams usually post milestone reports in the original proposal thread. For example, [DIS] Rypto — CKB Content &amp; Advocacy Campaign CKB Community Fund DAO Rypto — CKB Content Campaign: Month 3 Report Reporting Period: October 1–31, 2026 Overview Month 3 maintained a consistent cadence of CKB content with 9 posts across the month. This period saw a strong continuation of the quantum resistance narrative — which is now gaining significant traction in broader crypto discourse — alongside ecosystem spotlights, builder activity updates, and a...</description>
+    <guid>https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736#recent-1</guid>
+    <pubDate>Sun, 06 Dec 2026 06:36:48 +0000</pubDate>
+    <description>Milestone 1 Report: Machakos University University Tour Proposal, Kenya (Stage 1) 1. Summary Milestone 1 covered the opening tour at Machakos University, held on Thursday 19 November 2026 from 14:00 to 17:00. Turnout was far above what we planned for. More than 180 students attended, against an estimate of 70 to 100, and 95 of them created a new self-custodial CKB wallet during the session, against a target of 45 to 65. Attendance, wallet creation and app downloads all beat the targets in the proposal, with 115 downloads against a target of 38 to 55. We also recruited three campus ambassadors, two women and one man, which meets the target. The things that tested us on the day were the...</description>
   </item>
   <item>
-    <title>Ckb吸引注意力！ (3 posts)</title>
-    <link>https://talk.nervos.org/t/ckb/11433</link>
-    <guid>https://talk.nervos.org/t/ckb/11433#recent-3</guid>
-    <pubDate>Sat, 05 Dec 2026 17:33:49 +0000</pubDate>
-    <description>ckb这波能通过抗量子攻击去吸引到注意力推动自己的发展吗？ 吸引注意力不是目的，只是手段，但是不做不行！ 赞同！媒体舆论当前主要停留在“抗量子”层面，讨论哪一些已经完成升级，哪一些还未完成；关于Nervos，不仅是已经完成，而且未来敏捷。当前舆论似乎还未关注后者。 赞同，抗量子是入口，但要让注意力真正转化为开发动力，最好把“未来敏捷”讲成可验证的路线：哪些密码组件可替换、升级触发条件是什么、兼容性成本多大，以及对dApp和跨链的具体影响。否则外界可能只记住“已完成升级”这个标签，很难形成持续讨论。</description>
-  </item>
-  <item>
-    <title>UTXOPlay - A Community-led Future: Looking for Co-founders (4 posts)</title>
-    <link>https://talk.nervos.org/t/utxoplay-a-community-led-future-looking-for-co-founders/11423</link>
-    <guid>https://talk.nervos.org/t/utxoplay-a-community-led-future-looking-for-co-founders/11423#recent-4</guid>
-    <pubDate>Sat, 05 Dec 2026 15:33:07 +0000</pubDate>
-    <description>Thanks, this is helpful. Actually I’ll bring UTXOPlay back online on my a new cloud infrastructure next week. As for co-founders, I’d probably take a bit of time to talk with people who are interested and see who’d be a good fit to run it with the community. 很棒的想法， 降低了用户小游戏方间的连接门槛。看到平台接下来要向社区开放共建，我有一个想法不知道是否可行：是否可以推出一套“公共通用 NFT”？ 考虑到 CKB 链上Cell 存储限制的特点，这个通用 NFT 是否可以采用 Loot思路来做，即省略所有图像、固定属性数值和官方功能，只保留极简的纯文本装备/身份词条，并且采用完全开放版权，让游戏项目方都能自由创作和调用？ 感觉这样做对三方都有非常直接的好处： 对 UTXOPlay 平台（增加粘性）： 玩家拿着一套通用装备就能在多个游戏里通玩，把原本互相孤立的小游戏串联起来，自然提升整个平台的用户留存和活跃度。 对平台游戏项目方（免费获流、减少冷启动阻力）： 新游戏上线只需做好自己游戏和道具系统，直接兼容这套通用词条就能吸引已有 NFT 的玩家前来体验，自带种子流量，大幅降低冷启动门槛。 对玩家用户（一鱼多吃、零负担持有）： 玩家不用每玩一个新游戏就重新拥有一套资产，一套通用 NFT...</description>
-  </item>
-  <item>
-    <title>Spark Program | CKB 资助追踪器：给 Spark 和社区基金 DAO 建一本公开账 (CKB Funding Tracker) (2 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-ckb-spark-dao-ckb-funding-tracker/11381</link>
-    <guid>https://talk.nervos.org/t/spark-program-ckb-spark-dao-ckb-funding-tracker/11381#recent-2</guid>
-    <pubDate>Sat, 05 Dec 2026 15:18:04 +0000</pubDate>
-    <description>Thanks for the review and for getting back to me so quickly. I really appreciate it. I do want to push back on one point with some facts, though, since I went and checked the other projects after reading your decision. The Spark Dashboard ( Spark Program Dashboard ) is just a Notion page. It only covers Spark, and as far as I can tell, it hasn’t been touched since May 2025. My tracker covers both funds (272 topics across Spark and the DAO), classifies them via script, and rebuilds from the live forum with a single command. If the “similar project” you mentioned is the Progress Tracking Platform ( Project Progress Tracking Platform for Nervos , completion report at CKB Eco Fund | Spark -...</description>
-  </item>
-  <item>
-    <title>Show Me the Use Case: Fiber Network Product Hackathon announcement! (1 posts)</title>
-    <link>https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-announcement/11371</link>
-    <guid>https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-announcement/11371#recent-1</guid>
-    <pubDate>Sat, 05 Dec 2026 15:10:28 +0000</pubDate>
-    <description>Hackathon update Dear all, the hackathon is now live! With over 100 confirmed participants so far, we look forward to seeing what the CKB community developers create! As a reminder: for day to day updates, conversations, and queries, please join the Build on CKB Telegram group. If you have registered for the hackathon, you will have received a welcome email and further information already. If you haven’t, let me know on the group. On the CKBoost campaign page, a new quest is open for developers to share their project details and explain why it matters. The subtasks challenge them to consider target users, the problem they are solving, and how their product could become a viable business....</description>
-  </item>
-  <item>
-    <title>稳定币抗量子应对 (4 posts)</title>
-    <link>https://talk.nervos.org/t/topic/11422</link>
-    <guid>https://talk.nervos.org/t/topic/11422#recent-4</guid>
-    <pubDate>Sat, 05 Dec 2026 14:54:19 +0000</pubDate>
-    <description>(post deleted by author) 如果这样的话，带上Fiber 去说服他们，会不会更有说服力一些？ 虽然如上所说CKB一些劣势依然不少，但借机尝试去拓展下 也许是个绝好的机遇。 认同！重要的是在这个巨大机会面前，官方应该积极主动的参与进来。 借助此次抗量子的机会，暂时想到的是分流稳定币的应用市场，炒币的继续使用现存公链上的稳定币，其它方面，比如储蓄 支付等等场景里，使用抗量子稳定币。大家可以一起讨论哈。</description>
-  </item>
-  <item>
-    <title>Introducing Trycove: What happens after a CKB project ships? (3 posts)</title>
-    <link>https://talk.nervos.org/t/introducing-trycove-what-happens-after-a-ckb-project-ships/11425</link>
-    <guid>https://talk.nervos.org/t/introducing-trycove-what-happens-after-a-ckb-project-ships/11425#recent-3</guid>
-    <pubDate>Sat, 05 Dec 2026 13:28:32 +0000</pubDate>
-    <description>I think this is a good idea, and it resonates with some of my own thinking after CKCon, particularly Project Matchmaker. There is a curious irony with this kind of initiative, though: platforms built to attract and distribute traffic often struggle to attract traffic themselves. We already have quite a few underused platforms in the CKB ecosystem. That said, I do see the value in this. I think what we need more of now are fun, engaging, production-ready applications that give this kind of infrastructure something meaningful to support. Thanks Sarah, I like this suggestion. Giving testers a clearer idea of what to expect and what to capture when something goes wrong would make the reports...</description>
-  </item>
-  <item>
-    <title>Ckb的抗量子攻击 (1 posts)</title>
-    <link>https://talk.nervos.org/t/ckb/11427</link>
-    <guid>https://talk.nervos.org/t/ckb/11427#recent-1</guid>
-    <pubDate>Sat, 05 Dec 2026 10:10:03 +0000</pubDate>
-    <description>https://www.quantumpurse.org/ 里可以看到去年来自ScaleBit 团队的安全审计报告：https://scalebit.xyz/reports/Quantum-Purse-Audit-Report-12-15-2025.pdf</description>
-  </item>
-  <item>
-    <title>Spark Program | FiberStream Pay — Drop-In HTTP 402 Fiber Micropayment SDK, Merchant Checkout &amp; Developer Pitfalls Guide (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-fiberstream-pay-drop-in-http-402-fiber-micropayment-sdk-merchant-checkout-developer-pitfalls-guide/11430</link>
-    <guid>https://talk.nervos.org/t/spark-program-fiberstream-pay-drop-in-http-402-fiber-micropayment-sdk-merchant-checkout-developer-pitfalls-guide/11430#recent-1</guid>
-    <pubDate>Sat, 05 Dec 2026 05:19:12 +0000</pubDate>
-    <description>Applicant: Minh Tam Ngo (ngominhtam1998) GitHub: https://github.com/ngominhtam1998 Email: ngominhtam1998@gmail.com Discord: 0387111854 · Telegram: @tamngo225 Funding Requested: $1,000 USD (payable as 50% CKB + 50% USDI, compliant with USDI &lt;= 50% rule; 20% upfront $200 + 80% $800 on completion) Estimated Completion Time: 4 weeks (1 month) Category: Fiber Network / Developer Tooling / Web5 AI &amp; API Micropayments Target Environment: Nervos Fiber Network (Testnet Live RPC + Browser/Node SDK) Existing Working Prototype (Already Live &amp; MIT Open Source): Repository (18/18 tests PASS, Release v1.0.0, 0 external runtime deps): https://github.com/ngominhtam1998/fiber-payflow Live Interactive Web...</description>
-  </item>
-  <item>
-    <title>Spark Program | Sigsheet: a unified standard for signing CKB multisig transactions (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-sigsheet-a-unified-standard-for-signing-ckb-multisig-transactions/11369</link>
-    <guid>https://talk.nervos.org/t/spark-program-sigsheet-a-unified-standard-for-signing-ckb-multisig-transactions/11369#recent-1</guid>
-    <pubDate>Sat, 05 Dec 2026 00:10:05 +0000</pubDate>
-    <description>Hi @xingtianchunyan, Thank you, and thanks to the committee for the review. Yes, we’ll build a community-usable multisig wallet on top of Sigsheet. We’ll revise the proposal around it in this thread and reply here when the revised version is ready. ILE Labs</description>
+    <title>Q-Day: A Worst-Case Analysis of Crypto Agility (1 posts)</title>
+    <link>https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384</link>
+    <guid>https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384#recent-1</guid>
+    <pubDate>Sun, 06 Dec 2026 04:30:25 +0000</pubDate>
+    <description>Great drill, and thanks for publishing the code. One migration path I think deserves more attention is hybrid multisig. It lowers the risk users take on when moving to a new lock, and it pushes CKB’s multisig infrastructure toward maturity at the same time. Any PQC lock is new code, and users can’t fully trust it on day one. That hesitation is (I guess) what keeps assets from moving. PQC algorithms will also keep changing for the foreseeable future, so more PQC locks will keep appearing, and each one faces the same trust cold start. A simple, practical answer is to combine locks. Take a 2-of-2 secp256k1 + SPHINCS+ multisig lock: the classic default lock is the most secure option in...</description>
   </item>
 </channel>
 </rss>

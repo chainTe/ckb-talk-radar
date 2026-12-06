@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>CKB Talk Radar Daily Brief</title>
+  <link>https://chainte.github.io/ckb-talk-radar/</link>
+  <description>Daily Nervos Talk community briefing and latest active topics.</description>
+  <language>zh-cn</language>
+  <lastBuildDate>Sun, 06 Dec 2026 19:53:42 +0000</lastBuildDate>
+  <atom:link href="https://chainte.github.io/ckb-talk-radar/rss.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>CKB Talk Daily Brief - 2026-12-07</title>
+    <link>https://chainte.github.io/ckb-talk-radar/</link>
+    <guid>tag:ckb-talk-radar,2026-12-06:daily-brief</guid>
+    <pubDate>Sun, 06 Dec 2026 23:03:47 +0000</pubDate>
+    <description>## 今日发生了什么 今天论坛的主要动静来自 Cellula on Fiber 的主网里程碑 2：团队报告代理已在主网通过 Fiber/Nucleus 完成 HTTP 402 支付，随后讨论中有用户追问非 Nucleus 商店的接入条件。[S03, S04] 加密敏捷性讨论继续发酵，Q-Day 帖主张关注 hybrid multisig，RFC 448 则直接询问谁在构建 secp256k1 + 后量子根脚本的混合多签。[S09, S01] Spark 这边出现 ed25519-ccc 新提案，目标让 Solana、Stellar、Sui 钱包拥有原生 CKB 账户；Corven IDE 提案也在跟进报告材料。[S07, S02] 另外，Rypto 内容 campaign 和 Kaze X CKB Unitour 分别更新了最终月报与里程碑 1 报告。[S06, S08] ## 重点话题 **Cellula on Fiber 主网里程碑 2 与外部商店接入**：团队报告代理在主网发起 HTTP 402 请求，收到 402 后通过 Nucleus 在 Fiber 上支付 1 CKB，再次请求完成流程。[S03] 有用户随后问，使用 Cellula Checkout 但自建 Fiber 节点、不在 Nucleus 内的商店今天还缺什么。[S04] 团队回复称缺的是己方路由和商店侧接收空间，seller kit 并非缺失，且 kit 已能在商店自有节点上通过 JSON-RPC 调用 fnn。[S05] **Q-Day 与 RFC 448 的混合多签线索**：janx 在...</description>
+  </item>
+  <item>
+    <title>RFC 448 (Arbitrary multisig): who is building the hybrid secp256k1 + PQ root script? (1 posts)</title>
+    <link>https://talk.nervos.org/t/rfc-448-arbitrary-multisig-who-is-building-the-hybrid-secp256k1-pq-root-script/11441</link>
+    <guid>https://talk.nervos.org/t/rfc-448-arbitrary-multisig-who-is-building-the-hybrid-secp256k1-pq-root-script/11441#recent-1</guid>
+    <pubDate>Sun, 06 Dec 2026 19:53:42 +0000</pubDate>
+    <description>Hi all, I’m Ebube, a developer building on CKB and Fiber. @janx’s post in the Q-Day thread asks for a general multisig lock that can combine secp256k1 with post-quantum locks: Q-Day: A Worst-Case Analysis of Crypto Agility Any PQC lock is new code, and users can’t fully trust it on day one. That hesitation is (I guess) what keeps assets from moving. PQC algorithms will also keep changing for the foreseeable future, so more PQC locks will keep appearing, and each one faces the same trust cold start. Q-Day: A Worst-Case Analysis of Crypto Agility Later the pairing can shift to PQ + PQ across two families. A general multisig lock can hold either, which is the reason to build that rather than...</description>
+  </item>
+  <item>
+    <title>Spark Program Proposal: Corven cloud-native IDE (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807</link>
+    <guid>https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807#recent-1</guid>
+    <pubDate>Sun, 06 Dec 2026 18:01:59 +0000</pubDate>
+    <description>Hi @xingtianchunyan, Just following up on my reply above. Does the public Corven IDE page, together with the one-on-one feedback summary, cover what the committee needs for the Thika report? If anything is still unclear or missing, such as a different breakdown of the activity data or more detail on the feedback, let me know and I’ll add it right away. I’d also welcome any guidance on the format you’d like for the structured pre- and post-session surveys at the next session, so the committee gets response counts in a form it can use. Thanks again for your time and support. Best, Leston</description>
+  </item>
+  <item>
+    <title>[DIS] Cellula on Fiber: a wallet, a checkout and an AI agent on a public mainnet LSP (3 posts)</title>
+    <link>https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089</link>
+    <guid>https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089#recent-3</guid>
+    <pubDate>Sun, 06 Dec 2026 17:13:37 +0000</pubDate>
+    <description>Milestone 2 report: checkout and the agent on mainnet The review of milestone 1 continues separately. This post is about milestone 2 only. A paid HTTP 402 request on mainnet. An agent asked a seller’s route, got 402, paid 1 CKB over Fiber through Nucleus, asked again with the receipt and got 200. Payment hash 0x81f8b9ad3b2da97425a296ac57d8b1774d3ebf6f369133c419e1ef1b16db5015. Both wallets opened their channels through the gateway and closed them after, every CKB accounted for: funding 0xb4e118483023d8c1c8a39184b468c7d805b76e09945c8f6e94f8682fa2157c09 and 0xf12c19ef1ddb70732369cb311ac5410e3ee4fdea7e6a8a7761f64ee71e8d19c9, closes...</description>
+  </item>
+  <item>
+    <title>[DIS] Rypto — CKB Content &amp; Advocacy Campaign (1 posts)</title>
+    <link>https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign/10364</link>
+    <guid>https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign/10364#recent-1</guid>
+    <pubDate>Sun, 06 Dec 2026 13:33:34 +0000</pubDate>
+    <description>Month 4 Report — November 2026 (Final Report) Reporting Period: 1–30 November 2026 Grant: CKB Community Fund DAO — Content &amp; Advocacy Creator: Rypto (@RyptoCrypto) Overview Month 4 closes out the CKB content grant campaign with the highest post count of any single month. November delivered 12 dedicated CKB videos — exceeding the target of ~8 short-form videos per month — covering tokenomics, ecosystem tools (QuotaCell, Twine, Fiber Network), milestones, quantum resistance, and developer infrastructure. CKB content averaged a 3.8% engagement rate, with the QuotaCell post leading the month on reach (3,405 impressions). Across the account, November saw significant improvement in engagement...</description>
+  </item>
+  <item>
+    <title>Spark Program | ed25519-ccc: Native CKB Accounts for Solana, Stellar and Sui Wallets (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-ed25519-ccc-native-ckb-accounts-for-solana-stellar-and-sui-wallets/11437</link>
+    <guid>https://talk.nervos.org/t/spark-program-ed25519-ccc-native-ckb-accounts-for-solana-stellar-and-sui-wallets/11437#recent-1</guid>
+    <pubDate>Sun, 06 Dec 2026 09:52:17 +0000</pubDate>
+    <description>ed25519-ccc: Native CKB Accounts for Solana, Stellar and Sui Wallets Project: ed25519-ccc Applicant: Charles Mbhele (tx-cyber on GitHub: tx-cyber (Cyber) · GitHub ) Repository: GitHub - tx-cyber/ed25519-ccc · GitHub Category: CKB Infrastructure / Wallet Reach &amp; CCC Signers License: MIT Funding requested: $560 USD equivalent in CKB (20% upfront upon approval, 80% across milestone deliveries) Payout address: Will provide upon approval Timeline: 4 weeks (weekly text progress updates posted on this thread) Contact: Nervos Talk (adegbonoadelookman@gmail.com) Team I am Charles Mbhele (tx-cyber on GitHub: tx-cyber (Cyber) · GitHub ), a full-stack and blockchain developer based in Bloemfontein,...</description>
+  </item>
+  <item>
+    <title>[DIS] Kaze X CKB Unitour Continuation Proposal (1 posts)</title>
+    <link>https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736</link>
+    <guid>https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736#recent-1</guid>
+    <pubDate>Sun, 06 Dec 2026 06:36:48 +0000</pubDate>
+    <description>Milestone 1 Report: Machakos University University Tour Proposal, Kenya (Stage 1) 1. Summary Milestone 1 covered the opening tour at Machakos University, held on Thursday 19 November 2026 from 14:00 to 17:00. Turnout was far above what we planned for. More than 180 students attended, against an estimate of 70 to 100, and 95 of them created a new self-custodial CKB wallet during the session, against a target of 45 to 65. Attendance, wallet creation and app downloads all beat the targets in the proposal, with 115 downloads against a target of 38 to 55. We also recruited three campus ambassadors, two women and one man, which meets the target. The things that tested us on the day were the...</description>
+  </item>
+  <item>
+    <title>Q-Day: A Worst-Case Analysis of Crypto Agility (1 posts)</title>
+    <link>https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384</link>
+    <guid>https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384#recent-1</guid>
+    <pubDate>Sun, 06 Dec 2026 04:30:25 +0000</pubDate>
+    <description>Great drill, and thanks for publishing the code. One migration path I think deserves more attention is hybrid multisig. It lowers the risk users take on when moving to a new lock, and it pushes CKB’s multisig infrastructure toward maturity at the same time. Any PQC lock is new code, and users can’t fully trust it on day one. That hesitation is (I guess) what keeps assets from moving. PQC algorithms will also keep changing for the foreseeable future, so more PQC locks will keep appearing, and each one faces the same trust cold start. A simple, practical answer is to combine locks. Take a 2-of-2 secp256k1 + SPHINCS+ multisig lock: the classic default lock is the most secure option in...</description>
+  </item>
+</channel>
+</rss>
