@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>CKB Talk Radar Daily Brief</title>
+  <link>https://chainte.github.io/ckb-talk-radar/</link>
+  <description>Daily Nervos Talk community briefing and latest active topics.</description>
+  <language>zh-cn</language>
+  <lastBuildDate>Tue, 08 Dec 2026 02:33:32 +0000</lastBuildDate>
+  <atom:link href="https://chainte.github.io/ckb-talk-radar/rss.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>CKB Talk Daily Brief - 2026-12-08</title>
+    <link>https://chainte.github.io/ckb-talk-radar/</link>
+    <guid>tag:ckb-talk-radar,2026-12-08:daily-brief</guid>
+    <pubDate>Tue, 08 Dec 2026 05:31:54 +0000</pubDate>
+    <description>## 今日发生了什么 今天论坛讨论热度较高的一条线是 KeyMe 提案的尽调争议，围绕作者关联、过往资助问题和 400,584 CKB 多付款展开，投票将在 12 月 9 日截止 [S18, S19, S20]。另一条主线是 Q-Day 帖中关于加密敏捷性、硬分叉与 Polytype/脚本组合风险的深入技术讨论 [S05, S06, S10]。同时，社区发布了 Builder Story 首篇双语访谈，并有多条生态与项目更新 [S01, S02, S11, S13]。 ## 重点话题 KeyMe 尽调争议升温：Johnny1 在尽调帖中指控，核心代码提交邮箱关联到一名有记录的 25,000 美元 grant impersonation 开发者，并提到未归还的 400,584 CKB Spark 多付款，提醒大家在 12 月 9 日 23:59 UTC 投票截止前阅读 [S18]；xingtianchunyan 承认多付款是计算最后一期付款时漏算，表示 9 月 18 日已报告并要求退回，截至发帖时未查到归还，若年底仍未退回将个人补回 [S19]；WuodOdhis 逐点回应，强调 KeyMe 是他的想法、由他与硬件伙伴共同开发 [S20]；其他成员继续质疑其与相关项目圈子的关联 [S21]。 Q-Day 技术讨论继续：ArthurZhang 表示硬分叉“很诱人”，原设想是在 L2 探索 Polytype，用 Meta–Poly 转换器连接两层，并已识别多槽位带来的微妙风险 [S06]；随后讨论转向脚本组合机制是否只需支付一次信任成本，以及如何确保组合脚本安全 [S07,...</description>
+  </item>
+  <item>
+    <title>Builder Story No. 01-Ideas Cast Adrift: Arthur and the search for open systems | 把想法装进漂流瓶：Arthur 与开放系统的探索 (4 posts)</title>
+    <link>https://talk.nervos.org/t/builder-story-no-01-ideas-cast-adrift-arthur-and-the-search-for-open-systems-arthur/11445</link>
+    <guid>https://talk.nervos.org/t/builder-story-no-01-ideas-cast-adrift-arthur-and-the-search-for-open-systems-arthur/11445#recent-4</guid>
+    <pubDate>Tue, 08 Dec 2026 02:33:32 +0000</pubDate>
+    <description>中文版 image1600×900 108 KB Builder Story No. 01 · First published on CKBdapps: Ideas Cast Adrift: Arthur and the search for open systems . Mirrored here for discussion — Arthur is on this forum as @ArthurZhang, questions welcome. Some people enter an ecosystem because they see a clear opportunity. Others follow a technical problem that will not let them go, and one day realise they have walked into a new field. Arthur is closer to the second kind. Over several hours of conversation we talked about architecture, programming languages, distributed systems, personal freedom, open standards and CKB’s Cell model. At first these topics seemed far apart. As the conversation went on, one theme kept...</description>
+  </item>
+  <item>
+    <title>Q-Day: A Worst-Case Analysis of Crypto Agility (6 posts)</title>
+    <link>https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384</link>
+    <guid>https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384#recent-6</guid>
+    <pubDate>Tue, 08 Dec 2026 02:07:25 +0000</pubDate>
+    <description>janx: The flip side is that the multisig lock is itself new code and becomes a single point of failure, so it has to be small, stable, and scrutinized harder than anything else in the stack. […] How does it call and compose different lock scripts, including ones that don’t exist yet? That needs some protocol between the multisig lock and the single locks/libraries so they can cooperate. @janx I like the hybrid path!! But look at the shenanigans that one type slot forces on us again. On plain CKB the type slot is free: a cell could keep the default lock and carry a type version of the QRL lock that checks the second signature on spend. No multisig lock, no protocol between locks. Then the...</description>
+  </item>
+  <item>
+    <title>CKB Ecosystem Biweekly Update (1 posts)</title>
+    <link>https://talk.nervos.org/t/ckb-ecosystem-biweekly-update/9821</link>
+    <guid>https://talk.nervos.org/t/ckb-ecosystem-biweekly-update/9821#recent-1</guid>
+    <pubDate>Tue, 08 Dec 2026 01:09:47 +0000</pubDate>
+    <description>image690×388 95.8 KB CKB Ecosystem Biweekly Update #30 Welcome to the latest CKB Ecosystem Biweekly Update. Here’s a quick summary of key dev and ecosystem progress from the past two weeks. Infrastructure &amp; Tooling @CKBdev continued CKB v0.211 release prep, finished all pending security issues from bugbounty, and completed the post quantum survey. Ongoing work includes exploring on RPC/P2P filter design and freezer. @CKBDevrel updated testnet V2 Spore and Cluster cell deps, and redesigned CCC Playground UI. The RGB++ scripts on the mainnet have been updated and are currently undergoing verification. Other work includes Common Intent Dispatcher for on-chain script development, and a public...</description>
+  </item>
+  <item>
+    <title>CKBA Presents: Question Time — Inside CKBA’s Research Team (1 posts)</title>
+    <link>https://talk.nervos.org/t/ckba-presents-question-time-inside-ckba-s-research-team/11451</link>
+    <guid>https://talk.nervos.org/t/ckba-presents-question-time-inside-ckba-s-research-team/11451#recent-1</guid>
+    <pubDate>Tue, 08 Dec 2026 01:07:18 +0000</pubDate>
+    <description>Question Time - CKBA Research Team1920×1080 188 KB CKBA Presents: Question Time — Inside CKBA’s Research Team Hey everyone! We’re back with another QT in our series introducing the people behind CKBA and the work they do to support CKB. This time, we’re joined by CKBA’s research team: Ren Zhang, Alan Szepieniec, and Yunwen Liu. Together, they bring expertise spanning blockchain consensus, cryptography, protocol design, and security, working on some of the fundamental technical challenges facing CKB and the broader blockchain industry. We’re doing things a little differently from the usual AMAs. Given the highly specialized nature of the team’s work, we decided to conduct it as a Question...</description>
+  </item>
+  <item>
+    <title>Oracell: Contention-Free Witness Oracle for Nervos CKB (Phase 1 MVP Live on Pudge — Feedback Welcome) (1 posts)</title>
+    <link>https://talk.nervos.org/t/oracell-contention-free-witness-oracle-for-nervos-ckb-phase-1-mvp-live-on-pudge-feedback-welcome/11368</link>
+    <guid>https://talk.nervos.org/t/oracell-contention-free-witness-oracle-for-nervos-ckb-phase-1-mvp-live-on-pudge-feedback-welcome/11368#recent-1</guid>
+    <pubDate>Mon, 07 Dec 2026 20:50:07 +0000</pubDate>
+    <description>Oracell_ Verifikasi Schnorr 3,46x Lebih Cepat1717×916 193 KB Quick update after getting technical review and encouraging feedback from @mohanson on CKBuilder #57 ([Technical Review] Oracell — Contention-Free Witness Oracle for Nervos CKB (Phase 1 MVP) · Issue #57 · Nervos-Community-Catalyst/CKBuilder-projects · GitHub) and the freshness discussion with @Ayoub_Lesfer above. Based on @mohanson’s recommendations, we pushed commit e7b4f07 (Optimize Schnorr verification with bitcoin-core/secp256k1 and add Cel… · rikokurnia/oracell@e7b4f07 · GitHub) with two key updates: Replaced k256 with vendored bitcoin-core/secp256k1 in oracell-core, dropping CKB-VM Schnorr verification from 3,886,926 down...</description>
+  </item>
+  <item>
+    <title>[DIS] Kaze X CKB Unitour Continuation Proposal (1 posts)</title>
+    <link>https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736</link>
+    <guid>https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736#recent-1</guid>
+    <pubDate>Mon, 07 Dec 2026 19:03:55 +0000</pubDate>
+    <description>Hi everyone, A quick follow-up on our Milestone 1 submission for the Machakos University tour. It has now been 14 days since we shared the report, and we’d appreciate an update on its review and the expected timeline for milestone approval and grant disbursement. This will help us coordinate the next phase of the university tour effectively. Please let us know if anything further is needed from our end. Thank you for your continued support. Looking forward to your feedback and the next steps.</description>
+  </item>
+  <item>
+    <title>[Spark Program] SeedsSpark Program | Seedsong: On-Chain Generative Music with Spore DOB and light-client-wasmong 种子唱片：基于 Spore DOB 与 light-client-wasm 的链上生成音乐 (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-seedsspark-program-seedsong-on-chain-generative-music-with-spore-dob-and-light-client-wasmong-spore-dob-light-client-wasm/10997</link>
+    <guid>https://talk.nervos.org/t/spark-program-seedsspark-program-seedsong-on-chain-generative-music-with-spore-dob-and-light-client-wasmong-spore-dob-light-client-wasm/10997#recent-1</guid>
+    <pubDate>Mon, 07 Dec 2026 18:28:11 +0000</pubDate>
+    <description>现在已经提供了Listening Room，供用户从预先生成好的唱片内随机挑选并进行打分，而后可以生成汇总方便发布到论坛中。 从 https://seedsong-ui.officeyutong.workers.dev/ 的Listening Room部分进入。 如果方便的话，可以帮我发个帖子或者在社群内宣传下，征集一下用户反馈吗？ @xingtianchunyan</description>
+  </item>
+  <item>
+    <title>ReuseLoop: Tracking reusable packaging lifecycles on CKB Testnet (2 posts)</title>
+    <link>https://talk.nervos.org/t/reuseloop-tracking-reusable-packaging-lifecycles-on-ckb-testnet/11356</link>
+    <guid>https://talk.nervos.org/t/reuseloop-tracking-reusable-packaging-lifecycles-on-ckb-testnet/11356#recent-2</guid>
+    <pubDate>Mon, 07 Dec 2026 17:05:19 +0000</pubDate>
+    <description>Thanks a lot for the detailed review at cb8c8ac, and sorry for the slow reply. Here is where each point stands: Already done: Cargo.lock is tracked; pinned CP11.1 binaries are recovered from the code cells into artifacts/cp11 with SHA256SUMS (no more TEMP), and read-only lookup needs no wallet or files. This week: Reproducible builds: rust-toolchain.toml, --locked, --remap-path-prefix, a guard that fails when AR isn’t LLVM ar, and scripts/reproducible_build_docker running in CI with a committed checksums.txt. Lookup by exact type script instead of the latest 500 admin cells. Tx tracking: the expected hash and signed tx are persisted before send; after a send error the app calls...</description>
+  </item>
+  <item>
+    <title>[DIS] KeyMe — CKB's PSBT: Open Air-Gapped Signing and the First DIY Hardware (10 posts)</title>
+    <link>https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258</link>
+    <guid>https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258#recent-10</guid>
+    <pubDate>Mon, 07 Dec 2026 16:16:31 +0000</pubDate>
+    <description>KeyMe due diligence: the core code was committed under the email of a developer tied to a documented $25,000 grant impersonation, who also holds an unreturned 400,584 CKB Spark overpayment. Please read before the vote closes on Dec 9, 23:59 UTC. @WuodOdhis, the proposal says you wrote the PSCT spec, verifier, coordinator, signer and tests. The team page names two people and says: “The $7,638 development budget is shared between the two of us.” The repository’s own history, the Spark records and the chain tell a different story. Every claim below links to a source. For any GitHub commit, adding .patch to the URL shows the raw author line. 1. The KeyMe code was not committed by the people...</description>
+  </item>
+  <item>
+    <title>Spark Program | CKB 资助追踪器：给 Spark 和社区基金 DAO 建一本公开账 (CKB Funding Tracker) (2 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-ckb-spark-dao-ckb-funding-tracker/11381</link>
+    <guid>https://talk.nervos.org/t/spark-program-ckb-spark-dao-ckb-funding-tracker/11381#recent-2</guid>
+    <pubDate>Mon, 07 Dec 2026 15:53:58 +0000</pubDate>
+    <description>我不太懂你说的这句话是什么意思。。Spark Dashboard 是 Notion 页面。 Nervos Talk 上的这个自2025年5月就没更新的帖子只是面向社区的一个公告和入口。当然，Dashboard 页面上的信息没有实时跟随最新状态，但我每个月都会集中更新。 The_Notes_Publisher: The Spark Dashboard ( Spark Program Dashboard ) is just a Notion page. It only covers Spark, and as far as I can tell, it hasn’t been touched since May 2025. xingtianchunyan: I’m not quite sure what you mean by that… The Spark Dashboard is a Notion page. This post on Nervos Talk, which hasn’t been updated since May 2025, is simply an announcement and entry point for the community. Of course, the information on the Dashboard page doesn’t update in real time to reflect the latest status, but I do update it in bulk every month....</description>
+  </item>
+  <item>
+    <title>[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB (2 posts)</title>
+    <link>https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447</link>
+    <guid>https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447#recent-2</guid>
+    <pubDate>Mon, 07 Dec 2026 14:50:39 +0000</pubDate>
+    <description>Introduction Imagine you’re running a project with a small team. There are services to pay for, expenses to handle and people who need access to funds to get their work done. You cannot always be available to approve every payment, but you also don’t want to give everyone unrestricted access to your treasury. How do you let people spend independently while keeping control of the funds? That’s the problem I’ve been working on with QuotaCell. QuotaCell allows people, teams and applications to share access to funds with clear spending permissions enforced directly on CKB. I’ve already built and deployed an initial version on the Pudge testnet. Through this proposal, I want to develop...</description>
+  </item>
+  <item>
+    <title>Spark Program Proposal: Corven cloud-native IDE (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807</link>
+    <guid>https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807#recent-1</guid>
+    <pubDate>Mon, 07 Dec 2026 14:40:03 +0000</pubDate>
+    <description>Corven MCP is live, now with Fiber Your AI agent (Claude Code, Cursor, or any MCP client) can now work directly in Corven: create workspaces, write and build CKB contracts, deploy to a private devnet, and run Fiber payment channels. You don’t need to install a CKB node, Fiber binaries or a faucet locally. In the video: one prompt, and the agent builds a pay-per-request API on Fiber: • workspace running in 9 s • 2 Fiber nodes up in 20 s • 500 CKB channel ready in 39 s • 6 tests passing • 3 paid requests, ~0.5 s each, no fee per payment • merchant balance: 1 → 4 CKB That’s a real session replay, not a mock-up. Try it: Get a token: Corven IDE In Claude Code: /plugin marketplace add Corven-...</description>
+  </item>
+  <item>
+    <title>CKBadger: a local-first CKB-native explorer, and a vibe-coding experiment (2 posts)</title>
+    <link>https://talk.nervos.org/t/ckbadger-a-local-first-ckb-native-explorer-and-a-vibe-coding-experiment/10276</link>
+    <guid>https://talk.nervos.org/t/ckbadger-a-local-first-ckb-native-explorer-and-a-vibe-coding-experiment/10276#recent-2</guid>
+    <pubDate>Mon, 07 Dec 2026 14:15:57 +0000</pubDate>
+    <description>CKBadger v1.0.0 is out! It’s the biggest release so far, 4,500+ commits since v0.8.2, thanks to my unnamed friend who worked 7x24: Every page redesigned: a live transaction pipeline on the home page, a “What moved” flow on every transaction, and new pages for uncles, DAO depositors and forks Night and day themes, plus proper phone layouts Exact numbers everywhere: a value is either exact or shown as unavailable A smaller store and an even faster bulk sync Heads-up if you run an instance: 1.0 needs a re-sync from genesis. Release notes and binary: GitHub Release v1.0.0 · janx/ckbadger CKBadger 1.0.0 is the first major release of the local-first, CKB-native explorer. It collects 4,541...</description>
+  </item>
+  <item>
+    <title>Spark Program | FiberContinuity — Browser-Based Fiber Node Backup and Recovery (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-fibercontinuity-browser-based-fiber-node-backup-and-recovery/11396</link>
+    <guid>https://talk.nervos.org/t/spark-program-fibercontinuity-browser-based-fiber-node-backup-and-recovery/11396#recent-1</guid>
+    <pubDate>Mon, 07 Dec 2026 13:35:36 +0000</pubDate>
+    <description>Hi @xingtianchunyan, Thank you and the Spark Program Committee for the constructive feedback and the opportunity to revise my proposal. I have updated FiberContinuity to address both recommendations: 1. Ready-to-use developer solution An installable TypeScript SDK with a documented public API. Reusable React recovery components. Standalone TypeScript and React integration examples. Automated package installation, browser integration, and recovery tests. 2. Comprehensive technical documentation Quickstart and developer integration guides. API reference and compatibility documentation. A dedicated technical pitfalls guide covering IndexedDB consistency, worker shutdown, runtime...</description>
+  </item>
+  <item>
+    <title>Spark Program | TalkDID — Bind did:ckb to Nervos Talk (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-talkdid-bind-did-ckb-to-nervos-talk/11206</link>
+    <guid>https://talk.nervos.org/t/spark-program-talkdid-bind-did-ckb-to-nervos-talk/11206#recent-1</guid>
+    <pubDate>Mon, 07 Dec 2026 12:34:53 +0000</pubDate>
+    <description>Hi guys, any additional feedback / update regarding this proposal?</description>
+  </item>
+  <item>
+    <title>Spark Program | ckb-cycle-tools: cycle reports on pull requests, first run outside my own repositories (2 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-ckb-cycle-tools-cycle-reports-on-pull-requests-first-run-outside-my-own-repositories/11446</link>
+    <guid>https://talk.nervos.org/t/spark-program-ckb-cycle-tools-cycle-reports-on-pull-requests-first-run-outside-my-own-repositories/11446#recent-2</guid>
+    <pubDate>Mon, 07 Dec 2026 12:27:32 +0000</pubDate>
+    <description>Repository: GitHub - luongthanhtung03/ckb-cycle-tools · GitHub (MIT) Live page: https://ckb-cycle-tools.vercel.app Requested funding: $900, paid in CKB Timeline: 4 weeks from approval In my own words: CKB scripts have a hard cycle limit, but finding out what a script costs, and which part of it is expensive, still means driving ckb-debugger by hand. I ran into that in my first weeks on CKB, comparing the same lock written in Rust and for ckb-js-vm, so I built a tool that does it per script group from the tests a project already has, checks its numbers against the node, and shows the change on pull requests. Another builder has since used it to find where their game spends its cycles, and...</description>
+  </item>
+  <item>
+    <title>Omiga v1.2.0 Release: Enhanced On-Chain Asset Management and Deeper CCC Integration (1 posts)</title>
+    <link>https://talk.nervos.org/t/omiga-v1-2-0-release-enhanced-on-chain-asset-management-and-deeper-ccc-integration/10699</link>
+    <guid>https://talk.nervos.org/t/omiga-v1-2-0-release-enhanced-on-chain-asset-management-and-deeper-ccc-integration/10699#recent-1</guid>
+    <pubDate>Mon, 07 Dec 2026 10:18:14 +0000</pubDate>
+    <description>I saw that v2 preview already handles PW-Lock and legacy Omnilock for CKB, tokens, and DOBsdoes that also cover mNFT burning or a one-click sweep to the recommended address or is it just in-place transfers for now?</description>
+  </item>
+  <item>
+    <title>Builder Story: stories of the people building what comes next (4 posts)</title>
+    <link>https://talk.nervos.org/t/builder-story-stories-of-the-people-building-what-comes-next/11443</link>
+    <guid>https://talk.nervos.org/t/builder-story-stories-of-the-people-building-what-comes-next/11443#recent-4</guid>
+    <pubDate>Mon, 07 Dec 2026 09:13:37 +0000</pubDate>
+    <description>image1500×500 31.8 KB 中文介绍 Behind every technology are people with ideas, questions, challenges, and stories worth telling. Builder Story is a storytelling series by the CKB community, featuring the people who build, explore, and push the boundaries of technology. We go beyond project introductions and technical achievements. We explore the journeys behind the work: what inspires builders, the problems they choose to solve, the ideas that shape their decisions, and the lessons they discover along the way. From open systems and blockchain infrastructure to applications, tools, and entirely new experiments, every story offers a glimpse into the minds of those shaping what comes next. We...</description>
+  </item>
+  <item>
+    <title>Does an AI app builder make sense for a small personal project? (1 posts)</title>
+    <link>https://talk.nervos.org/t/does-an-ai-app-builder-make-sense-for-a-small-personal-project/11444</link>
+    <guid>https://talk.nervos.org/t/does-an-ai-app-builder-make-sense-for-a-small-personal-project/11444#recent-1</guid>
+    <pubDate>Mon, 07 Dec 2026 08:16:57 +0000</pubDate>
+    <description>I want to build a simple personal app for tracking my hobby stuff, nothing fancy, just a few screens and some saved data. I have no real coding background, so the idea of describing it in plain language and getting a working app is appealing. What I can’t work out is whether these AI app builders actually let you keep and change the code afterward, or if you end up locked into whatever they generate. I also don’t know what the pricing usually looks like once a free tier runs out, since it would only be me using it. I’d like to host it myself eventually rather than depend on the tool forever. If you’ve used something like this for a small personal app, how did it hold up when you wanted to...</description>
+  </item>
+  <item>
+    <title>Fiber LSP — The Last Piece of the Puzzle for Mobile Wallets (1 posts)</title>
+    <link>https://talk.nervos.org/t/fiber-lsp-the-last-piece-of-the-puzzle-for-mobile-wallets/11408</link>
+    <guid>https://talk.nervos.org/t/fiber-lsp-the-last-piece-of-the-puzzle-for-mobile-wallets/11408#recent-1</guid>
+    <pubDate>Mon, 07 Dec 2026 06:59:05 +0000</pubDate>
+    <description>If the post above left you wondering what it takes to add Fiber payments to a wallet, I built fiber-lsp-sdk, an open-source TypeScript library for browser and Node.js apps. It connects your app to a Hosted Fiber LSP without making you run a full Fiber node in the client. GitHub Under the hood, Fiber’s Rust SDK verifies and signs channel requests through WebAssembly, so the channel signing keys stay with the client. The TypeScript library handles LSP registration, channel opening and closing, and creating and paying invoices. It also sends channel, balance, and payment updates to your UI and uses local state to resume unfinished operations after a refresh or disconnect. Your app supplies a...</description>
+  </item>
+</channel>
+</rss>
