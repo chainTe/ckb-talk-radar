@@ -1,0 +1,526 @@
+{
+  "base_url": "https://talk.nervos.org",
+  "generated_at": "2026-12-09T02:16:23.805843+00:00",
+  "since": "2026-12-08T02:16:11.436457+00:00",
+  "until": "2026-12-09T02:16:11.436457+00:00",
+  "window_hours": 24,
+  "topics": [
+    {
+      "topic_id": 11132,
+      "title": "Noir-CKB: the private tally is live on CKB testnet, try it yourself",
+      "slug": "noir-ckb-the-private-tally-is-live-on-ckb-testnet-try-it-yourself",
+      "url": "https://talk.nervos.org/t/noir-ckb-the-private-tally-is-live-on-ckb-testnet-try-it-yourself/11132",
+      "created_at": "2026-11-05T12:49:11.526000+00:00",
+      "last_posted_at": "2026-12-08T23:43:44.644000+00:00",
+      "category_id": 69,
+      "tags": [
+        "zkp"
+      ],
+      "posters": [
+        "Original Poster",
+        "Recent Poster",
+        "Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28214,
+          "post_number": 8,
+          "topic_id": 11132,
+          "topic_title": "Noir-CKB: the private tally is live on CKB testnet, try it yourself",
+          "topic_slug": "noir-ckb-the-private-tally-is-live-on-ckb-testnet-try-it-yourself",
+          "author": "psawyerberlin",
+          "created_at": "2026-12-08T23:43:44.644000+00:00",
+          "updated_at": "2026-12-08T23:47:30.494000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/noir-ckb-the-private-tally-is-live-on-ckb-testnet-try-it-yourself/11132/8",
+          "content_text": "Small update relevant to the VoteSecure discussion above. In post #4 I mentioned dropping the drand timelock for the tally key. The replacement is CRT (CKB Revocable Timelock): a secret that CSR runners release after a deadline, with a threshold of runners holding key shares.\nLast night, together with @Mulandi_Cecilia’s zk-Lock, we ran the first end-to-end test on testnet: a zk-lock-bound cell that can only be spent after a CRT release, by someone holding a private secret plus the released payload (Groth16 proof bound to the claim tx). It worked: claim tx, details in CRT issue #6.\nThis was the revocable (inheritance-style) mode. For voting, no single party may be able to stop the release, so CRT has an irrevocable mode (SPEC §6.3, burn-locked Alive Cell). It’s specified, not built yet. I still owe the membership/nullifier requirements doc from post #7 and will post it here when it’s ready.\nOn the nargo PATH issue from posts #6 and #7: it’s fixed on main (72da724), along with the retry-after-failed-setup problem. I’m retesting on WSL2 and will confirm in issue #9. Nice to see the range-proof circuit merged as well, Cecilia.",
+          "content_html": "<p>Small update relevant to the VoteSecure discussion above. In post <span class=\"hashtag-raw\">#4</span> I mentioned dropping the drand timelock for the tally key. The replacement is <strong>CRT (CKB Revocable Timelock)</strong>: a secret that CSR runners release after a deadline, with a threshold of runners holding key shares.</p>\n<p>Last night, together with <a class=\"mention\" href=\"/u/mulandi_cecilia\">@Mulandi_Cecilia</a>’s zk-Lock, we ran the first end-to-end test on testnet: a <code>zk-lock-bound</code> cell that can only be spent after a CRT release, by someone holding a private secret plus the released payload (Groth16 proof bound to the claim tx). It worked: <a href=\"https://pudge.explorer.nervos.org/transaction/0xe717db582b1cbc167382d957929782e431365de809a548eb8bfb14f4716268e6\" rel=\"noopener nofollow ugc\">claim tx</a>, details in <a href=\"https://github.com/psawyerberlin/ckb-revocable-timelock/issues/6\" rel=\"noopener nofollow ugc\">CRT issue #6</a>.</p>\n<p>This was the <em>revocable</em> (inheritance-style) mode. For voting, no single party may be able to stop the release, so CRT has an irrevocable mode (SPEC §6.3, burn-locked Alive Cell). It’s specified, not built yet. I still owe the membership/nullifier requirements doc from post <span class=\"hashtag-raw\">#7</span> and will post it here when it’s ready.</p>\n<p>On the <code>nargo</code> PATH issue from posts <span class=\"hashtag-raw\">#6</span> and <span class=\"hashtag-raw\">#7:</span> it’s fixed on main (<a href=\"https://github.com/wamimi/noir-ckb-verifier/commit/72da724eef107f1a198f0db0b13ee23b944c1d6b\" rel=\"noopener nofollow ugc\">72da724</a>), along with the retry-after-failed-setup problem. I’m retesting on WSL2 and will confirm in <a href=\"https://github.com/wamimi/noir-ckb-verifier/issues/9\" rel=\"noopener nofollow ugc\">issue #9</a>. Nice to see the range-proof circuit merged as well, Cecilia.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11384,
+      "title": "Q-Day: A Worst-Case Analysis of Crypto Agility",
+      "slug": "q-day-a-worst-case-analysis-of-crypto-agility",
+      "url": "https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384",
+      "created_at": "2026-11-28T21:23:13.325000+00:00",
+      "last_posted_at": "2026-12-08T22:26:16.394000+00:00",
+      "category_id": 74,
+      "tags": [],
+      "posters": [
+        "Original Poster",
+        "Frequent Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28210,
+          "post_number": 19,
+          "topic_id": 11384,
+          "topic_title": "Q-Day: A Worst-Case Analysis of Crypto Agility",
+          "topic_slug": "q-day-a-worst-case-analysis-of-crypto-agility",
+          "author": "matt_ckb",
+          "created_at": "2026-12-08T18:55:50.179000+00:00",
+          "updated_at": "2026-12-08T18:59:51.981000+00:00",
+          "reply_to_post_number": 18,
+          "url": "https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384/19",
+          "content_text": "this is quite important to consider.\nOne intuition I want to add here is about building “sub-systems” with the set of Type Scripts, instead of Ethereum-style object-oriented composability. “Recipes” is the word I think of.\nSo in case 1, Composability Type Script A could point to B, C, D\nWhile in case 2, Composability Type Script A could point to B, E, F\nIn many cases this would force exiting the sub-system to use the assets differently (which seems reasonable?), but also provide some structure to C vs E and D vs F\nI can see that there may be cases that there are footguns, and glad you are thinking about it, but want to share that just personally I’m not thinking about the composability being kind of a “free-for-all” that we are trying to accommodate general composition of various type scripts, which could lead to some combinatorial set of failure conditions.\nThis approach seems restrictive at first glance but I do think that operating this way and later finding how we want to further compose between sub-systems (“how can we move lended coins in Fiber?”) could lead to more measured progress and firmer designs than considering more generalized composability.",
+          "content_html": "<p>this is quite important to consider.</p>\n<p>One intuition I want to add here is about building “sub-systems” with the set of Type Scripts, instead of Ethereum-style object-oriented composability. “Recipes” is the word I think of.</p>\n<p>So in case 1, Composability Type Script A could point to B, C, D</p>\n<p>While in case 2, Composability Type Script A could point to B, E, F</p>\n<p>In many cases this would force exiting the sub-system to use the assets differently (which seems reasonable?), but also provide some structure to C vs E and D vs F</p>\n<p>I can see that there may be cases that there are footguns, and glad you are thinking about it, but want to share that just personally I’m not thinking about the composability being kind of a “free-for-all” that we are trying to accommodate general composition of various type scripts, which could lead to some combinatorial set of failure conditions.</p>\n<p>This approach seems restrictive at first glance but I do think that operating this way and later finding how we want to further compose between sub-systems (“how can we move lended coins in Fiber?”) could lead to more measured progress and firmer designs than considering more generalized composability.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28212,
+          "post_number": 20,
+          "topic_id": 11384,
+          "topic_title": "Q-Day: A Worst-Case Analysis of Crypto Agility",
+          "topic_slug": "q-day-a-worst-case-analysis-of-crypto-agility",
+          "author": "Hanssen",
+          "created_at": "2026-12-08T20:13:27.397000+00:00",
+          "updated_at": "2026-12-08T20:20:45.963000+00:00",
+          "reply_to_post_number": 13,
+          "url": "https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384/20",
+          "content_text": "phroi:\nOn plain CKB the type slot is free: a cell could keep the default lock and carry a type version of the QRL lock that checks the second signature on spend. No multisig lock, no protocol between locks.\nThen the cell holds xUDT, iCKB or a DAO deposit. Slot taken. So we end up building a Rube Goldberg lock to avoid a Rube Goldberg protocol\nMaybe I missed something here, so correct me if I’m wrong. I believe the QRL lock should remain in the lock slot, and this would make the discussion much simpler than if we were to assume it were placed in the type slot. Adding a type slot certainly has its uses, but the problem we are currently looking to solve does not require an additional type slot. Furthermore, it would increase the complexity to a level that could make a general solution impractical for a long period of time.\nThe immediate reason is that a type slot actually carries more semantic weight than a lock slot. Even setting aside the fact that a type slot introduces an additional runtime execution point (while being in the output) compared to a lock slot, the presence of multiple type scripts implies that a cell can possess multiple types, which is a scenario that is inherently far more complex than the combining authorisation checks represented by multiple lock scripts.\nSuppose we intend to use an additional composite lock script that requires both algorithms to pass verification. We could either: 1. Have this composite lock use the spawn operation to directly execute the verifiers of both algorithms. Compared to the lock + type approach, this may require a new deployment of the secp256k1 verifier (or ckb-auth) to support the spawn operation—though the necessary changes should be minimal enough to remain easily auditable; Alternatively, 2. We could require each of the two lock scripts to reside in a separate cell, accepting the additional complexity that this entails.\nIn either case, the logic of this composite lock should be simple enough to allow for a thorough security audit, and we could even consider providing a formal mathematical proof of its correctness. If we were to assume that adding extra slots via a hard fork is a more secure approach (a view I do not personally share), then adding lock slots would still be a less complex solution than adding type slots.",
+          "content_html": "<aside class=\"quote no-group\" data-username=\"phroi\" data-post=\"13\" data-topic=\"11384\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://talk.nervos.org/user_avatar/talk.nervos.org/phroi/48/6171_2.png\" class=\"avatar\"> phroi:</div>\n<blockquote>\n<p>On plain CKB the type slot is free: a cell could keep the default lock and carry a type version of the <a href=\"https://github.com/nervosnetwork/quantum-resistant-lock-script\">QRL lock</a> that checks the second signature on spend. No multisig lock, no protocol between locks.</p>\n<p>Then the cell holds xUDT, iCKB or a DAO deposit. Slot taken. So we end up building a Rube Goldberg lock to avoid a <a href=\"https://github.com/ickb/whitepaper/issues/19#issuecomment-2647172045\">Rube Goldberg protocol</a> <img src=\"https://talk.nervos.org/images/emoji/apple/sweat_smile.png?v=15\" title=\":sweat_smile:\" class=\"emoji\" alt=\":sweat_smile:\" loading=\"lazy\" width=\"20\" height=\"20\"></p>\n</blockquote>\n</aside>\n<p>Maybe I missed something here, so correct me if I’m wrong. I believe the QRL <strong>lock</strong> should remain in the <strong>lock</strong> slot, and this would make the discussion much simpler than if we were to assume it were placed in the <strong>type</strong> slot. Adding a type slot certainly has its uses, but the problem we are currently looking to solve does not require an additional type slot. Furthermore, it would increase the complexity to a level that could make a general solution impractical for a long period of time.</p>\n<p>The immediate reason is that a type slot actually carries more semantic weight than a lock slot. Even setting aside the fact that a type slot introduces an additional runtime execution point (while being in the output) compared to a lock slot, the presence of multiple type scripts implies that a cell can possess multiple types, which is a scenario that is inherently far more complex than the combining authorisation checks represented by multiple lock scripts.</p>\n<p>Suppose we intend to use an additional composite lock script that requires both algorithms to pass verification. We could either: 1. Have this composite lock use the <code>spawn</code> operation to directly execute the verifiers of both algorithms. Compared to the lock + type approach, this may require a new deployment of the secp256k1 verifier (or <a href=\"https://github.com/nervosnetwork/ckb-auth\">ckb-auth</a>) to support the <code>spawn</code> operation—though the necessary changes should be minimal enough to remain easily auditable; Alternatively, 2. We could require each of the two lock scripts to reside in a separate cell, accepting the additional complexity that this entails.</p>\n<p>In either case, the logic of this composite lock should be simple enough to allow for a thorough security audit, and we could even consider providing a formal mathematical proof of its correctness. If we were to assume that adding extra slots via a hard fork is a more secure approach (a view I do not personally share), then adding lock slots would still be a less complex solution than adding type slots.</p>",
+          "like_count": 0,
+          "quote_count": 1
+        },
+        {
+          "post_id": 28213,
+          "post_number": 21,
+          "topic_id": 11384,
+          "topic_title": "Q-Day: A Worst-Case Analysis of Crypto Agility",
+          "topic_slug": "q-day-a-worst-case-analysis-of-crypto-agility",
+          "author": "phroi",
+          "created_at": "2026-12-08T22:26:16.394000+00:00",
+          "updated_at": "2026-12-08T22:26:16.394000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384/21",
+          "content_text": "I use a trick with co-workers when we’re trying to decide where to eat for lunch and no one has any ideas. I recommend McDonald’s.\nAn interesting thing happens. Everyone unanimously agrees that we can’t possibly go to McDonald’s, and better lunch suggestions emerge. Magic!\nIt’s as if we’ve broken the ice with the worst possible idea, and now that the discussion has started, people suddenly get very creative. I call it the McDonald’s Theory: people are inspired to come up with good ideas to ward off bad ones.\nMcDonald’s Theory, Jon Bell\nStay tuned!\nPhroi",
+          "content_html": "<blockquote>\n<p>I use a trick with co-workers when we’re trying to decide where to eat for lunch and no one has any ideas. I recommend McDonald’s.</p>\n<p>An interesting thing happens. Everyone unanimously agrees that we can’t possibly go to McDonald’s, and better lunch suggestions emerge. Magic!</p>\n<p>It’s as if we’ve broken the ice with the worst possible idea, and now that the discussion has started, people suddenly get very creative. I call it the McDonald’s Theory: people are inspired to come up with good ideas to ward off bad ones.</p>\n</blockquote>\n<p><a href=\"https://web.archive.org/web/20180919111618/https://medium.com/@jonbell/mcdonalds-theory-9216e1c9da7d\">McDonald’s Theory</a>, Jon Bell</p>\n<p>Stay tuned!<br>\nPhroi</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 10734,
+      "title": "A Revenue Layer for CKB Nodes",
+      "slug": "a-revenue-layer-for-ckb-nodes",
+      "url": "https://talk.nervos.org/t/a-revenue-layer-for-ckb-nodes/10734",
+      "created_at": "2026-09-21T20:55:54.198000+00:00",
+      "last_posted_at": "2026-12-08T19:13:31.239000+00:00",
+      "category_id": 70,
+      "tags": [
+        "CKB",
+        "CKB-VM"
+      ],
+      "posters": [
+        "Original Poster, Most Recent Poster",
+        "Frequent Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28211,
+          "post_number": 33,
+          "topic_id": 10734,
+          "topic_title": "A Revenue Layer for CKB Nodes",
+          "topic_slug": "a-revenue-layer-for-ckb-nodes",
+          "author": "psawyerberlin",
+          "created_at": "2026-12-08T19:13:31.239000+00:00",
+          "updated_at": "2026-12-08T19:13:31.239000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/a-revenue-layer-for-ckb-nodes/10734/33",
+          "content_text": "CSR v0.7.1 is out: security hardening\nOver the last two weeks, CKB Service Runner went through an AI-assisted security review using GPT Astra and Claude Fable. The review covered the installers (Linux and Windows), the self-updater, the dashboard and login, the wallet and signing, the job sandbox and the on-chain contracts. Every finding was checked with a test, and the fixes are in v0.7.1.\nWhat was tested, and how to run the tests yourself:\nSecurity review: ckb-service-runner/docs/security-review.md at main · ckb-service-runner/ckb-service-runner · GitHub\nWhat the security tests cover: ckb-service-runner/docs/security-testing.md at main · ckb-service-runner/ckb-service-runner · GitHub\nNode runners: you need a CKB full node (ckb, or Neuron on mainnet). CSR installs next to it in a few minutes. You get a private dashboard for your node and a public rank from the first hour. On testnet the Service Runtime already runs jobs and pays tips on-chain. Mainnet opens once 20 diverse nodes are ranked.\nRun CKB: Claim a Seat\nDevelopers: come build it with me\nA decentralised service runner shouldn’t depend on a single developer. Right now it does, and I’d like to change that. Any help is welcome, big or small:\nReview the code, the contracts or the security docs\nBuild a first service on the testnet runtime\nPackaging: macOS, Docker, other Linux distros\nThe monitor: today it’s central, and the goal is nodes that watch each other\nDocs and translations\nThe code is open source (Rust, CKB-VM contracts): CKB Service Runner · GitHub\nOpen an issue or a pull request, reply here, or say hi on Telegram: Telegram: View @ckbrunner\nThanks to everyone who tested so far!\nPSBerlin",
+          "content_html": "<p><strong>CSR v0.7.1 is out: security hardening <img src=\"https://talk.nervos.org/images/emoji/apple/locked.png?v=15\" title=\":locked:\" class=\"emoji\" alt=\":locked:\" loading=\"lazy\" width=\"20\" height=\"20\"></strong></p>\n<p>Over the last two weeks, CKB Service Runner went through an AI-assisted security review using GPT Astra and Claude Fable. The review covered the installers (Linux and Windows), the self-updater, the dashboard and login, the wallet and signing, the job sandbox and the on-chain contracts. Every finding was checked with a test, and the fixes are in v0.7.1.</p>\n<p>What was tested, and how to run the tests yourself:</p>\n<ul>\n<li>Security review: <a href=\"https://github.com/ckb-service-runner/ckb-service-runner/blob/main/docs/security-review.md\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">ckb-service-runner/docs/security-review.md at main · ckb-service-runner/ckb-service-runner · GitHub</a></li>\n<li>What the security tests cover: <a href=\"https://github.com/ckb-service-runner/ckb-service-runner/blob/main/docs/security-testing.md\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">ckb-service-runner/docs/security-testing.md at main · ckb-service-runner/ckb-service-runner · GitHub</a></li>\n</ul>\n<p><strong>Node runners:</strong> you need a CKB <strong>full</strong> node (ckb, or Neuron on mainnet). CSR installs next to it in a few minutes. You get a private dashboard for your node and a public rank from the first hour. On testnet the Service Runtime already runs jobs and pays tips on-chain. Mainnet opens once 20 diverse nodes are ranked.</p>\n<p><img src=\"https://talk.nervos.org/images/emoji/apple/backhand_index_pointing_right.png?v=15\" title=\":backhand_index_pointing_right:\" class=\"emoji\" alt=\":backhand_index_pointing_right:\" loading=\"lazy\" width=\"20\" height=\"20\"> <a href=\"https://csr-monitor.chainsolution.net/join/\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">Run CKB: Claim a Seat</a></p>\n<p><strong>Developers: come build it with me <img src=\"https://talk.nervos.org/images/emoji/apple/hammer_and_wrench.png?v=15\" title=\":hammer_and_wrench:\" class=\"emoji\" alt=\":hammer_and_wrench:\" loading=\"lazy\" width=\"20\" height=\"20\"></strong><br>\nA decentralised service runner shouldn’t depend on a single developer. Right now it does, and I’d like to change that. Any help is welcome, big or small:</p>\n<ul>\n<li><strong>Review</strong> the code, the contracts or the security docs</li>\n<li><strong>Build</strong> a first service on the testnet runtime</li>\n<li><strong>Packaging:</strong> macOS, Docker, other Linux distros</li>\n<li><strong>The monitor:</strong> today it’s central, and the goal is nodes that watch each other</li>\n<li><strong>Docs and translations</strong></li>\n</ul>\n<p>The code is open source (Rust, CKB-VM contracts): <a href=\"https://github.com/ckb-service-runner\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">CKB Service Runner · GitHub</a><br>\nOpen an issue or a pull request, reply here, or say hi on Telegram: <a href=\"https://t.me/ckbrunner\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">Telegram: View @ckbrunner</a></p>\n<p>Thanks to everyone who tested so far!<br>\nPSBerlin</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 10653,
+      "title": "Spark Program | NNCBN - Nervos Network Community Boot Nodes",
+      "slug": "spark-program-nncbn-nervos-network-community-boot-nodes",
+      "url": "https://talk.nervos.org/t/spark-program-nncbn-nervos-network-community-boot-nodes/10653",
+      "created_at": "2026-08-23T11:57:53.677000+00:00",
+      "last_posted_at": "2026-12-08T18:31:49.227000+00:00",
+      "category_id": 77,
+      "tags": [
+        "In-Progress",
+        "Node",
+        "Spark-Program",
+        "bootnode"
+      ],
+      "posters": [
+        "Original Poster, Most Recent Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28209,
+          "post_number": 30,
+          "topic_id": 10653,
+          "topic_title": "Spark Program | NNCBN - Nervos Network Community Boot Nodes",
+          "topic_slug": "spark-program-nncbn-nervos-network-community-boot-nodes",
+          "author": "NNCBN",
+          "created_at": "2026-12-08T18:31:49.227000+00:00",
+          "updated_at": "2026-12-08T18:31:49.227000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/spark-program-nncbn-nervos-network-community-boot-nodes/10653/30",
+          "content_text": "December 8, 2026, Eleventh Weekly Report\nWe are developing a program “Strela” to decentralize the Nervos network. It manages the connections between network nodes. When you start it, it helps decentralize the connections by default. The user’s task is to search for IP addresses and name them.\nThat means you use your favorite AI, your favorite search engine, or your trusted WhoIs service.\nFor example, if your search for an IP address returns “Microsoft,” then you enter “Microsoft” in this program. By naming IP addresses, you help the program—and thus your Nervos Network node—to decentralize the network. It’s currently undergoing intensive development, and we don’t want to release it yet while it’s still in this unfinished state. But it already works. And it’s running on our node.\n46monitor825×609 36.6 KB\nIn our opinion, the command line deserves much more attention. It is powerful; commands can be executed with just a few keystrokes. We believe the command line is on the verge of a renaissance. We have also been working on a menu within this command-line program, but it is pleasantly minimal, and we keep dependencies to a minimum.\n45monitor825×609 56.9 KB\nNo, it’s not on GitHub. It will definitely be ready for a demo next week. We’re currently on version 0.43 and are working on it several hours a day.",
+          "content_html": "<p>December 8, 2026, Eleventh Weekly Report</p>\n<p>We are developing a program “Strela” to decentralize the Nervos network. It manages the connections between network nodes. When you start it, it helps decentralize the connections by default. The user’s task is to search for IP addresses and name them.<br>\nThat means you use your favorite AI, your favorite search engine, or your trusted WhoIs service.</p>\n<p>For example, if your search for an IP address returns “Microsoft,” then you enter “Microsoft” in this program. By naming IP addresses, you help the program—and thus your Nervos Network node—to decentralize the network. It’s currently undergoing intensive development, and we don’t want to release it yet while it’s still in this unfinished state. But it already works. And it’s running on our node.</p>\n<p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://talk.nervos.org/uploads/default/original/2X/e/ed1ac5cac9cbef1bad8d8e62de408bc340f75b0d.png\" data-download-href=\"https://talk.nervos.org/uploads/default/ed1ac5cac9cbef1bad8d8e62de408bc340f75b0d\" title=\"46monitor\"><img src=\"https://talk.nervos.org/uploads/default/optimized/2X/e/ed1ac5cac9cbef1bad8d8e62de408bc340f75b0d_2_677x500.png\" alt=\"46monitor\" data-base62-sha1=\"xPwwh7iuIsn14OOh9FvnVGZ3AKx\" width=\"677\" height=\"500\" srcset=\"https://talk.nervos.org/uploads/default/optimized/2X/e/ed1ac5cac9cbef1bad8d8e62de408bc340f75b0d_2_677x500.png, https://talk.nervos.org/uploads/default/original/2X/e/ed1ac5cac9cbef1bad8d8e62de408bc340f75b0d.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/e/ed1ac5cac9cbef1bad8d8e62de408bc340f75b0d.png 2x\" data-dominant-color=\"171A1D\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">46monitor</span><span class=\"informations\">825×609 36.6 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div></p>\n<p>In our opinion, the command line deserves much more attention. It is powerful; commands can be executed with just a few keystrokes. We believe the command line is on the verge of a renaissance. We have also been working on a menu within this command-line program, but it is pleasantly minimal, and we keep dependencies to a minimum.</p>\n<p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://talk.nervos.org/uploads/default/original/2X/0/0afe56ef8c134042093678c292e4376e3d8ee8e7.png\" data-download-href=\"https://talk.nervos.org/uploads/default/0afe56ef8c134042093678c292e4376e3d8ee8e7\" title=\"45monitor\"><img src=\"https://talk.nervos.org/uploads/default/optimized/2X/0/0afe56ef8c134042093678c292e4376e3d8ee8e7_2_677x500.png\" alt=\"45monitor\" data-base62-sha1=\"1zfH4GPPzYMNxRtF5M7vVsAz5mn\" width=\"677\" height=\"500\" srcset=\"https://talk.nervos.org/uploads/default/optimized/2X/0/0afe56ef8c134042093678c292e4376e3d8ee8e7_2_677x500.png, https://talk.nervos.org/uploads/default/original/2X/0/0afe56ef8c134042093678c292e4376e3d8ee8e7.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/0/0afe56ef8c134042093678c292e4376e3d8ee8e7.png 2x\" data-dominant-color=\"1C1E21\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">45monitor</span><span class=\"informations\">825×609 56.9 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div></p>\n<p>No, it’s not on GitHub. It will definitely be ready for a demo next week. We’re currently on version 0.43 and are working on it several hours a day.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 10937,
+      "title": "[DIS] CrowdCell: From Testnet Demo to a Crowdfunding Product on CKB | CrowdCell：把 CKB 测试网上的免信任众筹做成产品",
+      "slug": "dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb",
+      "url": "https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937",
+      "created_at": "2026-10-12T08:26:15.402000+00:00",
+      "last_posted_at": "2026-12-08T17:13:34.078000+00:00",
+      "category_id": 65,
+      "tags": [
+        "lang-en"
+      ],
+      "posters": [
+        "Original Poster, Most Recent Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28208,
+          "post_number": 24,
+          "topic_id": 10937,
+          "topic_title": "[DIS] CrowdCell: From Testnet Demo to a Crowdfunding Product on CKB | CrowdCell：把 CKB 测试网上的免信任众筹做成产品",
+          "topic_slug": "dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb",
+          "author": "Ayoub_Lesfer",
+          "created_at": "2026-12-08T17:13:34.078000+00:00",
+          "updated_at": "2026-12-08T17:13:34.078000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937/24",
+          "content_text": "Your runner got there first: it finalized the test campaign as Success three blocks after the deadline (0x1b8cc90b…88c1), the rest of the job cell went back and the 2 CKB tip to the runner, and the pledge has been released since. So both the Success and the Failed case now close with no keeper. I’ll wire the checkbox once the csr/ PR is in.",
+          "content_html": "<p>Your runner got there first: it finalized the test campaign as Success three blocks after the deadline (0x1b8cc90b…88c1), the rest of the job cell went back and the 2 CKB tip to the runner, and the pledge has been released since. So both the Success and the Failed case now close with no keeper. I’ll wire the checkbox once the csr/ PR is in.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 10807,
+      "title": "Spark Program Proposal: Corven cloud-native IDE",
+      "slug": "spark-program-proposal-corven-cloud-native-ide",
+      "url": "https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807",
+      "created_at": "2026-10-06T06:37:49.619000+00:00",
+      "last_posted_at": "2026-12-08T16:00:06.093000+00:00",
+      "category_id": 77,
+      "tags": [
+        "CKB",
+        "Grant",
+        "In-Progress",
+        "Spark-Program"
+      ],
+      "posters": [
+        "Original Poster, Most Recent Poster",
+        "Recent Poster",
+        "Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28193,
+          "post_number": 38,
+          "topic_id": 10807,
+          "topic_title": "Spark Program Proposal: Corven cloud-native IDE",
+          "topic_slug": "spark-program-proposal-corven-cloud-native-ide",
+          "author": "lestonEth",
+          "created_at": "2026-12-08T05:57:56.289000+00:00",
+          "updated_at": "2026-12-08T05:57:56.289000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807/38",
+          "content_text": "Hello,\nBellow is the link to the video mentioned above.\nThank you.",
+          "content_html": "<p>Hello,<br>\nBellow is the link to the video mentioned above.</p><div class=\"youtube-onebox lazy-video-container\" data-video-id=\"m_ApzB7tv4E\" data-video-title=\"Corven MCP\" data-video-start-time=\"\" data-provider-name=\"youtube\">\n  <a href=\"https://www.youtube.com/watch?v=m_ApzB7tv4E\" target=\"_blank\" class=\"video-thumbnail\" rel=\"noopener nofollow ugc\">\n    <img class=\"youtube-thumbnail\" src=\"https://talk.nervos.org/uploads/default/original/2X/c/c37e95118702387c2054d52e579645795780c993.jpeg\" title=\"Corven MCP\" data-dominant-color=\"11141A\" width=\"690\" height=\"388\">\n  </a>\n</div>\n\n<p>Thank you.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28207,
+          "post_number": 39,
+          "topic_id": 10807,
+          "topic_title": "Spark Program Proposal: Corven cloud-native IDE",
+          "topic_slug": "spark-program-proposal-corven-cloud-native-ide",
+          "author": "lestonEth",
+          "created_at": "2026-12-08T16:00:06.093000+00:00",
+          "updated_at": "2026-12-08T16:00:06.093000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807/39",
+          "content_text": "Hello @xingtianchunyan,\nI wanted to kindly follow up on the Week 3 report shared earlier and check whether there has been any feedback or response from the community or the Spark Program committee.\nI would also appreciate an update on the funds allocation and the planned disbursement, as previously discussed, so I can understand the next steps and plan the remaining activities accordingly.\nThank you for your continued support. I look forward to your feedback.",
+          "content_html": "<p>Hello <a class=\"mention\" href=\"/u/xingtianchunyan\">@xingtianchunyan</a>,</p>\n<p>I wanted to kindly follow up on the Week 3 report shared earlier and check whether there has been any feedback or response from the community or the Spark Program committee.</p>\n<p>I would also appreciate an update on the funds allocation and the planned disbursement, as previously discussed, so I can understand the next steps and plan the remaining activities accordingly.</p>\n<p>Thank you for your continued support. I look forward to your feedback.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 10644,
+      "title": "Tranfr — Programmable Recovery for CKB",
+      "slug": "tranfr-programmable-recovery-for-ckb",
+      "url": "https://talk.nervos.org/t/tranfr-programmable-recovery-for-ckb/10644",
+      "created_at": "2026-08-18T14:04:43.486000+00:00",
+      "last_posted_at": "2026-12-08T15:36:47.355000+00:00",
+      "category_id": 77,
+      "tags": [
+        "In-Progress"
+      ],
+      "posters": [
+        "Original Poster, Most Recent Poster",
+        "Frequent Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28206,
+          "post_number": 47,
+          "topic_id": 10644,
+          "topic_title": "Tranfr — Programmable Recovery for CKB",
+          "topic_slug": "tranfr-programmable-recovery-for-ckb",
+          "author": "SalmanDev",
+          "created_at": "2026-12-08T15:36:47.355000+00:00",
+          "updated_at": "2026-12-08T15:36:47.355000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/tranfr-programmable-recovery-for-ckb/10644/47",
+          "content_text": "@xingtianchunyan @Hanssen Could you please let me know where things stand in the review?",
+          "content_html": "<p><a class=\"mention\" href=\"/u/xingtianchunyan\">@xingtianchunyan</a> <a class=\"mention\" href=\"/u/hanssen\">@Hanssen</a> Could you please let me know where things stand in the review?</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11453,
+      "title": "Spark Program | CKB Quantum Exposure Index: how much CKB sits behind public keys that are already on-chain",
+      "slug": "spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain",
+      "url": "https://talk.nervos.org/t/spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain/11453",
+      "created_at": "2026-12-08T12:29:50.840000+00:00",
+      "last_posted_at": "2026-12-08T12:29:50.947000+00:00",
+      "category_id": 77,
+      "tags": [],
+      "posters": [
+        "Original Poster, Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28203,
+          "post_number": 1,
+          "topic_id": 11453,
+          "topic_title": "Spark Program | CKB Quantum Exposure Index: how much CKB sits behind public keys that are already on-chain",
+          "topic_slug": "spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain",
+          "author": "ebubedev",
+          "created_at": "2026-12-08T12:29:50.947000+00:00",
+          "updated_at": "2026-12-08T12:29:50.947000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain/11453/1",
+          "content_text": "1. Project Overview\nName: CKB Quantum Exposure Index\nOne line: An open-source scanner and a public report, refreshed every week, that measure how much CKB sits under locks whose public key is already visible on-chain, next to how much has moved to the post-quantum SPHINCS+ lock.\nType: Developer tool and open data (Rust CLI, methodology doc, static report site).\n2. Team Profile\nApplicant: Chukwuma Ebube (ebubedev)\nI have been building on Nervos CKB for the past year. The Community Fund funded Fiber Studio under the Fiber Desktop v1 grant and the app is still maintained at getfiberstudio.com. Currently building Twine, a non-custodial CKB market on Nostr and Fiber, and also Studio LSP\nContact\nDiscord: ebubedev\nEmail: chukwuma619@gmail.com\nGitHub: https://github.com/chukwuma619\nTelegram: ebubedev\n3. Project Background\nSpending from a hash-based lock reveals the public key. On CKB’s default lock, the witness carries a 65-byte recoverable secp256k1 signature, so anyone can recover the public key from it (secp256k1_blake160_sighash_all.c). A large enough quantum computer could then derive the private key with Shor’s algorithm.\nOn Bitcoin, this exposure is measured, published and argued over:\nDeloitte (Barmes, Bosch, Haalstra) found “over 4 million BTC (about 25% of all Bitcoins)” “potentially vulnerable to a quantum attack”, in P2PK and reused P2PKH addresses.\nChaincode Labs (Milton and Shikhelman, May 2025) cites estimates of “20-50% … (4-10 million BTC)” and ~6.26M BTC from Project Eleven.\nProject Eleven’s Bitcoin Risq List showed 7,222,274.847 BTC (35.90% of supply) at risk when I checked on 6 Dec 2026 (the figure updates).\nCKB has no such number. Scryve’s September 2026 series says: “Nobody has published the equivalent for CKB. Not the foundation, not CKB Explorer, not any third party I could find.” QRI’s Nervos report (labelled an AI-generated draft on its page) lists among its critical blockers: “No public migration coverage data exists.”\nThe question is current. In the Q-Day thread, @janx argues for hybrid multisig as a migration path so that “PQ locks accumulate real-world use before they have to stand alone”. RFC 448 (Arbitrary multisig, by Xuejie Xiao; still an open, unmerged pull request, with Status: Proposal in its own header) gives a 2-of-2 secp256k1 + SPHINCS+ example. Any migration plan, hybrid or not, needs to know three things: how much value is exposed, where it is, and whether it is moving. Today nobody can answer that with data.\n4. Solution\nA reproducible index. Each weekly snapshot reports:\nLive CKB by lock family: default secp256k1, the multisig versions, ACP, Omnilock, JoyID, PW-lock, Nostr, RGB++ and SPHINCS+.\nExposed vs not-yet-exposed CKB for each signature-based lock (definitions below).\nNervos DAO deposits by lock and by exposure.\nSPHINCS+ adoption: capacity, cell count, distinct locks, DAO share, and the trend over time.\nUpgrade authority: for each widely used lock referenced by type, which lock controls its code cell (unspendable, classical multisig, and so on). This is a small, fully public table.\nIssuer exposure: for xUDT and sUDT, the lock class of each token’s owner (mint authority).\nRGB++: how many RGB++ cells are bound to Bitcoin outputs that expose their key (P2TR) and how many do not.\nUsers: holders deciding whether to migrate; wallet teams (Neuron, JoyID, Quantum Purse) deciding when to ship PQ or hybrid support; RFC 448 and hybrid-lock authors who need a baseline; and the readiness indexes (Hardy, QRI), which today score CKB’s exposure without a published measurement, as well as analysts such as Scryve who have asked for this number.\nHow this differs from existing work: I know of no CKB tool that publishes this (Scryve and QRI say the same). CKB Explorer publishes supply, address, DAO and similar chain stats, but I found no exposure metric on it. Project Eleven publishes per-address lists for Bitcoin. This index publishes aggregates only, never address lists.\n5. Technical Approach\nStack: Rust CLI (ckb-jsonrpc-types, blake2b, secp256k1 recovery), run against my own CKB mainnet full node and its built-in indexer, with the public RPC as a fallback for spot checks. Output is versioned JSON snapshots in the repo plus a static site (GitHub Pages) built from those snapshots.\nWhen each lock reveals its key, and the v1 rule:\nLock\nWhat args commit to\nWhen the key becomes visible\nRule\nsecp256k1_blake160 (default)\nblake160(pubkey)\nFirst spend: the recoverable signature gives the pubkey\nExposed once any cell under that args is spent, or the same key hash is seen exposed under another lock\nMultisig (legacy; the V2 build is assumed to use the same format, to be confirmed)\nblake160(multisig_script)\nOn spend, the witness reveals the script (member key hashes) and M recoverable signatures\nCount members with known keys. Exposed when known keys ≥ M\nACP\nblake160(pubkey) + optional minimums\nOwner spend (receiving needs no signature)\nSame as default lock\nOmnilock (RFC 42)\n1-byte auth flag + 20-byte hash\n0x00 CKB secp, 0x01 Ethereum, 0x03 Tron, 0x04 Bitcoin (P2PKH, P2WPKH, P2SH-P2WPKH; no Taproot), 0x05 Dogecoin are all verified by recovering the secp256k1 public key from the signature (ckb-auth), so the key is revealed on spend. 0x06 = multisig rule. 0xFC owner-lock = inherits the owner lock. 0xFD/0xFE = depends on the target\nPer flag. For 0x01/0x04 the key may already be exposed on Ethereum or Bitcoin, so CKB data alone is a lower bound\nPW-lock\nEthereum-style address (last 20 bytes of the key hash)\nRecoverable secp256k1 on spend (pw-lock README)\nSame as Omnilock 0x01\nJoyID\n2-byte algorithm index + 20-byte key hash (joyid-lib-demo)\nThe witness carries the secp256r1 (P-256) pubkey (JoyID docs, error 6). P-256 is also broken by Shor\nA main-key spend exposes the main key. A sub-key spend exposes the sub-key; whether it also reveals the main key is not documented (the contract is not open source), so I count the main key as exposed only after a main-key spend\nRGB++\nBTC out_index + txid\nNo CKB key. Control follows the bound BTC output\nP2TR outputs show their output key at creation (exposed). P2WPKH outputs are exposed only after spend or reuse\nSPHINCS+ (repo)\nHash-based PQ key\nNot Shor-vulnerable\nCounted as protected. Its own upgrade path is reported separately\nTwo levels of exposure:\nLevel 1 (lock-level): has this exact lock ever been an input? The indexer answers this cheaply, and the feasibility run below uses it.\nLevel 2 (key-level): recover the public key from every secp256k1 signature in chain history, build the set of exposed blake160 hashes, and apply it across the default lock, ACP, Omnilock 0x00 and multisig members. This catches keys exposed through a different lock than the one now holding funds.\nHardest part: the full-history witness pass. My estimate from two random samples of 300 blocks each is about 29–33M non-cellbase transactions, 81–92M inputs and roughly 107–180 GB of serialized blocks. The two samples disagree by up to 1.7×, so treat this as an order of magnitude only. The ECDSA recoveries themselves are cheap; syncing and reading the chain from a local node is the real cost, which is why the budget includes a server.\nEthics: only aggregates are published: totals, shares, and histograms by balance bucket. No address lists, no top-N exposed accounts. The scanner can check a single lock locally for anyone who wants to check their own address.\n6. To-Do List (5 weeks)\nWeek 1: Public repo with this methodology doc v1, a lock registry (code hashes and sources), and a script that reproduces every feasibility number below. Start the node sync.\nWeek 2: Census module: live capacity by lock family, DAO by lock and phase, SPHINCS+ metrics. The first snapshot JSON is published. Milestone 1: census v1.\nWeek 3: Level-1 exposure for every signature-based lock, run as a full enumeration (no sampling) from the indexer. Upgrade-authority table, xUDT/sUDT owner classification and RGB++ BTC-output classification.\nWeek 4: Level-2 exposure (witness scan with pubkey recovery), multisig member accounting and Omnilock per-flag handling. Milestone 2: exposure v1.\nWeek 5: Static report site, weekly refresh job on the server that commits a snapshot, third-party reproduction guide, cross-checks (DAO total against the explorer, lock totals against get_cells_capacity), and the Nervos Talk report post. Milestone 3: public report.\n7. Required Funding & Breakdown\nTotal: $1,000\nItem\nCost\nDevelopment: census, exposure engine, report site, docs (5 weeks)\n$800\nServer for a mainnet full node + indexer, 3 months (5-week build + about 8 weeks of public refresh)\n$200\nNo paid data sources. RPC and chain data come from my own node. The site is hosted for free on GitHub Pages.\n8. Deliverables + How to Verify\nDeliverable\nDone means\nHow to verify (no code review needed)\nOpen-source scanner (MIT/Apache-2.0)\ncargo build and cargo test pass. qei snapshot --rpc <url> writes a snapshot JSON\nRun it against any mainnet node. Totals match get_cells_capacity for the same block within rounding\nMethodology doc\nEvery lock family has a definition, a primary source and known limits\nRead it. Each code hash links to a deployment source\nWeekly snapshots\nJSON with block number and hash, in the repo\nPick any figure and re-query that lock’s capacity at the stated block\nReport site\nCharts for supply by lock, exposed share, DAO by exposure, SPHINCS+ trend, upgrade-authority table\nOpen the URL. Every chart links to its snapshot file\nTalk report post\nFindings, method and limits\nRead it\nSpot checks\nThe DAO deposit total equals the explorer’s total_deposit at the same height\nCompare the two numbers\nEnvironment: any Linux or macOS machine with Rust and access to a CKB mainnet RPC. Checking the census needs only the public RPC. Re-running Level 2 needs a synced node.\n9. Current State vs. Funded Work\nDone (not funded): a feasibility run against mainnet RPC on 2026-12-06 (blocks 21,196,461–21,196,527):\nsecp256k1_blake160 holds 46,938,330,118 CKB (93.8% of the 50.03B circulating supply reported by CKB Explorer). SPHINCS+ holds 239,113,454 CKB (0.48%), and 93% of that is in Nervos DAO.\nLevel-1 exposure for the default lock: all 2,541 cells of ≥1M CKB were enumerated (42.74B CKB across 1,288 locks). 74.2% of that CKB sits under locks that have spent before. A random 1/65 sample of the smaller cells gives 64.0%.\nv0 estimate: about 34.4B CKB (~73% of default-lock CKB) sits under locks that have already spent. The 31.7B from large cells is a full count. The remaining 2.7B is extrapolated from the sample, so it is an estimate: a bootstrap over the sampled buckets gives roughly 70–75% overall (my calculation), and even with no sampling assumption the share is between about 67% and 77%. The full-enumeration figure is a lower bound on CKB behind revealed keys, because it only sees a spend of the same lock; keys revealed through another lock, or on Ethereum or Bitcoin, are not counted. The funded work replaces the extrapolation with a full count and adds the key-level view.\nThe code cells of the default lock, legacy multisig, Nervos DAO and sUDT are held by an all-zero lock script, which in practice cannot be spent. ACP, Omnilock, JoyID, PW-lock and Nostr are upgradable by classical secp256k1 multisigs. The SPHINCS+ lock is upgradable by a multisig-v2 lock.\nFunded:\nTurning these one-off scripts into a maintained scanner.\nFull enumeration instead of sampling.\nLevel-2 key-level exposure.\nIssuer and RGB++ breakdowns.\nThe weekly public report.\nOut of scope:\nWallet features.\nAny migration tool.\nAddress-level publication.\nExposure of keys on Ethereum or Bitcoin for Omnilock/PW-lock users (noted as a known lower-bound limit, possible follow-up).\n10. CKB Alignment\nThis is a measurement only CKB’s design makes interesting. Locks are programs, so CKB can migrate to post-quantum signatures without a fork, but nobody can force that migration (Hardy Index scores CKB “Tier 2: Shipping”). A permissionless migration needs a public scoreboard: exposed supply next to PQ-protected supply. The index uses CKB specifics directly: the cell model’s lock-hash commitment (keys stay hidden until spend), the recoverable-signature witness format, Omnilock’s auth flags, type-id upgradability, Nervos DAO cells, and RGB++ bindings.\n11. Risks and Maintenance\nDefinitions get contested. Each rule is published with its source and limits, and the report shows Level 1 and Level 2 separately rather than as one blended number.\nMisuse as a target list. Only aggregates are published. Per-lock checks run locally only.\nNode sync takes longer than planned. Weeks 1 to 2 run on the indexer and public RPC, so the census does not depend on the sync.\nMaintenance: after the grant, I keep the weekly refresh running for at least 3 months (the server is budgeted to cover about 8 weeks of it). The code and method are open, so anyone can re-run it. If I stop, I will say so on the Talk thread.\nReferences:\nDeloitte: Quantum computers and the Bitcoin blockchain | Deloitte\nChaincode Labs: https://chaincode.com/bitcoin-post-quantum.pdf\nProject Eleven: https://bitcoin-risq-list.projecteleven.com/\nScryve: CKB and Quantum Threat | Scryve\nQRI: Nervos Network QRI: 53/100, Stage 3 | QRI\nHardy: Is Nervos CKB quantum-safe? Hardy Score 76.0 | The Hardy Index\nRFC 448: Arbitrary multisig, a multisig design for CKB which supports multiple digital signature algorithms by xxuejie · Pull Request #448 · nervosnetwork/rfcs · GitHub\nQ-Day thread: Q-Day: A Worst-Case Analysis of Crypto Agility",
+          "content_html": "<h2><a name=\"p-28203-h-1-project-overview-1\" class=\"anchor\" href=\"#p-28203-h-1-project-overview-1\" aria-label=\"Heading link\"></a>1. Project Overview</h2>\n<ul>\n<li><strong>Name:</strong> CKB Quantum Exposure Index</li>\n<li><strong>One line:</strong> An open-source scanner and a public report, refreshed every week, that measure how much CKB sits under locks whose public key is already visible on-chain, next to how much has moved to the post-quantum SPHINCS+ lock.</li>\n<li><strong>Type:</strong> Developer tool and open data (Rust CLI, methodology doc, static report site).</li>\n</ul>\n<h2><a name=\"p-28203-h-2-team-profile-2\" class=\"anchor\" href=\"#p-28203-h-2-team-profile-2\" aria-label=\"Heading link\"></a>2. Team Profile</h2>\n<p><strong>Applicant:</strong> Chukwuma Ebube (ebubedev)<br>\nI have been building on Nervos CKB for the past year. The Community Fund funded Fiber Studio under the Fiber Desktop v1 grant and the app is still maintained at <a href=\"https://getfiberstudio.com\" rel=\"noopener nofollow ugc\">getfiberstudio.com</a>. Currently building <a href=\"https://talk.nervos.org/t/twine-update-non-custodial-p2p-for-nervos-ckb-on-nostr-and-fiber/11416\">Twine</a>, a non-custodial CKB market on Nostr and Fiber, and also <a href=\"https://talk.nervos.org/t/receive-ckb-on-fiber-without-a-channel-or-inbound-liquidity/11375\">Studio LSP</a></p>\n<p><strong>Contact</strong></p>\n<ul>\n<li>Discord: ebubedev</li>\n<li>Email: <a href=\"mailto:chukwuma619@gmail.com\">chukwuma619@gmail.com</a></li>\n<li>GitHub: <a href=\"https://github.com/chukwuma619\" rel=\"noopener nofollow ugc\">https://github.com/chukwuma619</a></li>\n<li>Telegram: ebubedev</li>\n</ul>\n<h2><a name=\"p-28203-h-3-project-background-3\" class=\"anchor\" href=\"#p-28203-h-3-project-background-3\" aria-label=\"Heading link\"></a>3. Project Background</h2>\n<p>Spending from a hash-based lock reveals the public key. On CKB’s default lock, the witness carries a 65-byte recoverable secp256k1 signature, so anyone can recover the public key from it (<a href=\"https://github.com/nervosnetwork/ckb-system-scripts/blob/master/c/secp256k1_blake160_sighash_all.c\" rel=\"noopener nofollow ugc\">secp256k1_blake160_sighash_all.c</a>). A large enough quantum computer could then derive the private key with Shor’s algorithm.</p>\n<p>On Bitcoin, this exposure is measured, published and argued over:</p>\n<ul>\n<li>Deloitte (Barmes, Bosch, Haalstra) found “over 4 million BTC (about 25% of all Bitcoins)” “potentially vulnerable to a quantum attack”, in P2PK and reused P2PKH addresses.</li>\n<li>Chaincode Labs (Milton and Shikhelman, May 2025) cites estimates of “20-50% … (4-10 million BTC)” and ~6.26M BTC from Project Eleven.</li>\n<li>Project Eleven’s Bitcoin Risq List showed 7,222,274.847 BTC (35.90% of supply) at risk when I checked on 6 Dec 2026 (the figure updates).</li>\n</ul>\n<p>CKB has no such number. Scryve’s September 2026 series says: “Nobody has published the equivalent for CKB. Not the foundation, not CKB Explorer, not any third party I could find.” QRI’s Nervos report (labelled an AI-generated draft on its page) lists among its critical blockers: “No public migration coverage data exists.”</p>\n<p>The question is current. In the <a href=\"https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384/12\">Q-Day thread</a>, <a class=\"mention\" href=\"/u/janx\">@janx</a> argues for hybrid multisig as a migration path so that “PQ locks accumulate real-world use before they have to stand alone”. <a href=\"https://github.com/nervosnetwork/rfcs/pull/448\" rel=\"noopener nofollow ugc\">RFC 448</a> (Arbitrary multisig, by Xuejie Xiao; still an open, unmerged pull request, with Status: Proposal in its own header) gives a 2-of-2 secp256k1 + SPHINCS+ example. Any migration plan, hybrid or not, needs to know three things: how much value is exposed, where it is, and whether it is moving. Today nobody can answer that with data.</p>\n<h2><a name=\"p-28203-h-4-solution-4\" class=\"anchor\" href=\"#p-28203-h-4-solution-4\" aria-label=\"Heading link\"></a>4. Solution</h2>\n<p>A reproducible index. Each weekly snapshot reports:</p>\n<ol>\n<li><strong>Live CKB by lock family:</strong> default secp256k1, the multisig versions, ACP, Omnilock, JoyID, PW-lock, Nostr, RGB++ and SPHINCS+.</li>\n<li><strong>Exposed vs not-yet-exposed CKB</strong> for each signature-based lock (definitions below).</li>\n<li><strong>Nervos DAO deposits</strong> by lock and by exposure.</li>\n<li><strong>SPHINCS+ adoption:</strong> capacity, cell count, distinct locks, DAO share, and the trend over time.</li>\n<li><strong>Upgrade authority:</strong> for each widely used lock referenced by <code>type</code>, which lock controls its code cell (unspendable, classical multisig, and so on). This is a small, fully public table.</li>\n<li><strong>Issuer exposure:</strong> for xUDT and sUDT, the lock class of each token’s owner (mint authority).</li>\n<li><strong>RGB++:</strong> how many RGB++ cells are bound to Bitcoin outputs that expose their key (P2TR) and how many do not.</li>\n</ol>\n<p><strong>Users:</strong> holders deciding whether to migrate; wallet teams (Neuron, JoyID, Quantum Purse) deciding when to ship PQ or hybrid support; RFC 448 and hybrid-lock authors who need a baseline; and the readiness indexes (Hardy, QRI), which today score CKB’s exposure without a published measurement, as well as analysts such as Scryve who have asked for this number.</p>\n<p><strong>How this differs from existing work:</strong> I know of no CKB tool that publishes this (Scryve and QRI say the same). CKB Explorer publishes supply, address, DAO and similar chain stats, but I found no exposure metric on it. Project Eleven publishes per-address lists for Bitcoin. <strong>This index publishes aggregates only, never address lists.</strong></p>\n<h2><a name=\"p-28203-h-5-technical-approach-5\" class=\"anchor\" href=\"#p-28203-h-5-technical-approach-5\" aria-label=\"Heading link\"></a>5. Technical Approach</h2>\n<p><strong>Stack:</strong> Rust CLI (<code>ckb-jsonrpc-types</code>, blake2b, <code>secp256k1</code> recovery), run against my own CKB mainnet full node and its built-in indexer, with the public RPC as a fallback for spot checks. Output is versioned JSON snapshots in the repo plus a static site (GitHub Pages) built from those snapshots.</p>\n<p><strong>When each lock reveals its key, and the v1 rule:</strong></p>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th>Lock</th>\n<th>What args commit to</th>\n<th>When the key becomes visible</th>\n<th>Rule</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>secp256k1_blake160 (default)</td>\n<td>blake160(pubkey)</td>\n<td>First spend: the recoverable signature gives the pubkey</td>\n<td>Exposed once any cell under that args is spent, or the same key hash is seen exposed under another lock</td>\n</tr>\n<tr>\n<td>Multisig (legacy; the V2 build is assumed to use the same format, to be confirmed)</td>\n<td>blake160(multisig_script)</td>\n<td>On spend, the witness reveals the script (member key <em>hashes</em>) and M recoverable signatures</td>\n<td>Count members with known keys. Exposed when known keys ≥ M</td>\n</tr>\n<tr>\n<td>ACP</td>\n<td>blake160(pubkey) + optional minimums</td>\n<td>Owner spend (receiving needs no signature)</td>\n<td>Same as default lock</td>\n</tr>\n<tr>\n<td>Omnilock (<a href=\"https://github.com/nervosnetwork/rfcs/blob/master/rfcs/0042-omnilock/0042-omnilock.md\" rel=\"noopener nofollow ugc\">RFC 42</a>)</td>\n<td>1-byte auth flag + 20-byte hash</td>\n<td>0x00 CKB secp, 0x01 Ethereum, 0x03 Tron, 0x04 Bitcoin (P2PKH, P2WPKH, P2SH-P2WPKH; no Taproot), 0x05 Dogecoin are all verified by recovering the secp256k1 public key from the signature (<a href=\"https://github.com/nervosnetwork/ckb-auth/blob/main/c/auth.c\" rel=\"noopener nofollow ugc\">ckb-auth</a>), so the key is revealed on spend. 0x06 = multisig rule. 0xFC owner-lock = inherits the owner lock. 0xFD/0xFE = depends on the target</td>\n<td>Per flag. For 0x01/0x04 the key may already be exposed on Ethereum or Bitcoin, so CKB data alone is a lower bound</td>\n</tr>\n<tr>\n<td>PW-lock</td>\n<td>Ethereum-style address (last 20 bytes of the key hash)</td>\n<td>Recoverable secp256k1 on spend (<a href=\"https://github.com/lay2dev/pw-lock\" rel=\"noopener nofollow ugc\">pw-lock README</a>)</td>\n<td>Same as Omnilock 0x01</td>\n</tr>\n<tr>\n<td>JoyID</td>\n<td>2-byte algorithm index + 20-byte key hash (<a href=\"https://github.com/nervina-labs/joyid-lib-demo\" rel=\"noopener nofollow ugc\">joyid-lib-demo</a>)</td>\n<td>The witness carries the secp256r1 (P-256) pubkey (<a href=\"https://docs.joyid.dev/guide/ckb/smart-contract\" rel=\"noopener nofollow ugc\">JoyID docs</a>, error 6). P-256 is also broken by Shor</td>\n<td>A main-key spend exposes the main key. A sub-key spend exposes the sub-key; whether it also reveals the main key is not documented (the contract is not open source), so I count the main key as exposed only after a main-key spend</td>\n</tr>\n<tr>\n<td>RGB++</td>\n<td>BTC out_index + txid</td>\n<td>No CKB key. Control follows the bound BTC output</td>\n<td>P2TR outputs show their output key at creation (exposed). P2WPKH outputs are exposed only after spend or reuse</td>\n</tr>\n<tr>\n<td>SPHINCS+ (<a href=\"https://github.com/nervosnetwork/quantum-resistant-lock-script\" rel=\"noopener nofollow ugc\">repo</a>)</td>\n<td>Hash-based PQ key</td>\n<td>Not Shor-vulnerable</td>\n<td>Counted as protected. Its own upgrade path is reported separately</td>\n</tr>\n</tbody>\n</table>\n</div><p><strong>Two levels of exposure:</strong></p>\n<ul>\n<li><strong>Level 1 (lock-level):</strong> has this exact lock ever been an input? The indexer answers this cheaply, and the feasibility run below uses it.</li>\n<li><strong>Level 2 (key-level):</strong> recover the public key from every secp256k1 signature in chain history, build the set of exposed blake160 hashes, and apply it across the default lock, ACP, Omnilock 0x00 and multisig members. This catches keys exposed through a different lock than the one now holding funds.</li>\n</ul>\n<p><strong>Hardest part:</strong> the full-history witness pass. My estimate from two random samples of 300 blocks each is about 29–33M non-cellbase transactions, 81–92M inputs and roughly 107–180 GB of serialized blocks. The two samples disagree by up to 1.7×, so treat this as an order of magnitude only. The ECDSA recoveries themselves are cheap; syncing and reading the chain from a local node is the real cost, which is why the budget includes a server.</p>\n<p><strong>Ethics:</strong> only aggregates are published: totals, shares, and histograms by balance bucket. No address lists, no top-N exposed accounts. The scanner can check a single lock locally for anyone who wants to check their own address.</p>\n<h2><a name=\"p-28203-h-6-to-do-list-5-weeks-6\" class=\"anchor\" href=\"#p-28203-h-6-to-do-list-5-weeks-6\" aria-label=\"Heading link\"></a>6. To-Do List (5 weeks)</h2>\n<ul>\n<li><strong>Week 1:</strong> Public repo with this methodology doc v1, a lock registry (code hashes and sources), and a script that reproduces every feasibility number below. Start the node sync.</li>\n<li><strong>Week 2:</strong> Census module: live capacity by lock family, DAO by lock and phase, SPHINCS+ metrics. The first snapshot JSON is published. <strong>Milestone 1: census v1.</strong></li>\n<li><strong>Week 3:</strong> Level-1 exposure for every signature-based lock, run as a full enumeration (no sampling) from the indexer. Upgrade-authority table, xUDT/sUDT owner classification and RGB++ BTC-output classification.</li>\n<li><strong>Week 4:</strong> Level-2 exposure (witness scan with pubkey recovery), multisig member accounting and Omnilock per-flag handling. <strong>Milestone 2: exposure v1.</strong></li>\n<li><strong>Week 5:</strong> Static report site, weekly refresh job on the server that commits a snapshot, third-party reproduction guide, cross-checks (DAO total against the explorer, lock totals against <code>get_cells_capacity</code>), and the Nervos Talk report post. <strong>Milestone 3: public report.</strong></li>\n</ul>\n<h2><a name=\"p-28203-h-7-required-funding-breakdown-7\" class=\"anchor\" href=\"#p-28203-h-7-required-funding-breakdown-7\" aria-label=\"Heading link\"></a>7. Required Funding &amp; Breakdown</h2>\n<p><strong>Total: $1,000</strong></p>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th>Item</th>\n<th>Cost</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Development: census, exposure engine, report site, docs (5 weeks)</td>\n<td>$800</td>\n</tr>\n<tr>\n<td>Server for a mainnet full node + indexer, 3 months (5-week build + about 8 weeks of public refresh)</td>\n<td>$200</td>\n</tr>\n</tbody>\n</table>\n</div><p>No paid data sources. RPC and chain data come from my own node. The site is hosted for free on GitHub Pages.</p>\n<h2><a name=\"p-28203-h-8-deliverables-how-to-verify-8\" class=\"anchor\" href=\"#p-28203-h-8-deliverables-how-to-verify-8\" aria-label=\"Heading link\"></a>8. Deliverables + How to Verify</h2>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th>Deliverable</th>\n<th>Done means</th>\n<th>How to verify (no code review needed)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Open-source scanner (MIT/Apache-2.0)</td>\n<td><code>cargo build</code> and <code>cargo test</code> pass. <code>qei snapshot --rpc &lt;url&gt;</code> writes a snapshot JSON</td>\n<td>Run it against any mainnet node. Totals match <code>get_cells_capacity</code> for the same block within rounding</td>\n</tr>\n<tr>\n<td>Methodology doc</td>\n<td>Every lock family has a definition, a primary source and known limits</td>\n<td>Read it. Each code hash links to a deployment source</td>\n</tr>\n<tr>\n<td>Weekly snapshots</td>\n<td>JSON with block number and hash, in the repo</td>\n<td>Pick any figure and re-query that lock’s capacity at the stated block</td>\n</tr>\n<tr>\n<td>Report site</td>\n<td>Charts for supply by lock, exposed share, DAO by exposure, SPHINCS+ trend, upgrade-authority table</td>\n<td>Open the URL. Every chart links to its snapshot file</td>\n</tr>\n<tr>\n<td>Talk report post</td>\n<td>Findings, method and limits</td>\n<td>Read it</td>\n</tr>\n<tr>\n<td>Spot checks</td>\n<td>The DAO deposit total equals the explorer’s <code>total_deposit</code> at the same height</td>\n<td>Compare the two numbers</td>\n</tr>\n</tbody>\n</table>\n</div><p><strong>Environment:</strong> any Linux or macOS machine with Rust and access to a CKB mainnet RPC. Checking the census needs only the public RPC. Re-running Level 2 needs a synced node.</p>\n<h2><a name=\"p-28203-h-9-current-state-vs-funded-work-9\" class=\"anchor\" href=\"#p-28203-h-9-current-state-vs-funded-work-9\" aria-label=\"Heading link\"></a>9. Current State vs. Funded Work</h2>\n<p><strong>Done (not funded):</strong> a feasibility run against mainnet RPC on 2026-12-06 (blocks 21,196,461–21,196,527):</p>\n<ul>\n<li>secp256k1_blake160 holds 46,938,330,118 CKB (93.8% of the 50.03B circulating supply reported by CKB Explorer). SPHINCS+ holds 239,113,454 CKB (0.48%), and 93% of that is in Nervos DAO.</li>\n<li>Level-1 exposure for the default lock: all 2,541 cells of ≥1M CKB were enumerated (42.74B CKB across 1,288 locks). 74.2% of that CKB sits under locks that have spent before. A random 1/65 sample of the smaller cells gives 64.0%.</li>\n<li><strong>v0 estimate:</strong> about 34.4B CKB (~73% of default-lock CKB) sits under locks that have already spent. The 31.7B from large cells is a full count. The remaining 2.7B is extrapolated from the sample, so it is an estimate: a bootstrap over the sampled buckets gives roughly 70–75% overall (my calculation), and even with no sampling assumption the share is between about 67% and 77%. The full-enumeration figure is a lower bound on CKB behind revealed keys, because it only sees a spend of the same lock; keys revealed through another lock, or on Ethereum or Bitcoin, are not counted. The funded work replaces the extrapolation with a full count and adds the key-level view.</li>\n<li>The code cells of the default lock, legacy multisig, Nervos DAO and sUDT are held by an all-zero lock script, which in practice cannot be spent. ACP, Omnilock, JoyID, PW-lock and Nostr are upgradable by classical secp256k1 multisigs. The SPHINCS+ lock is upgradable by a multisig-v2 lock.</li>\n</ul>\n<p><strong>Funded:</strong></p>\n<ul>\n<li>Turning these one-off scripts into a maintained scanner.</li>\n<li>Full enumeration instead of sampling.</li>\n<li>Level-2 key-level exposure.</li>\n<li>Issuer and RGB++ breakdowns.</li>\n<li>The weekly public report.</li>\n</ul>\n<p><strong>Out of scope:</strong></p>\n<ul>\n<li>Wallet features.</li>\n<li>Any migration tool.</li>\n<li>Address-level publication.</li>\n<li>Exposure of keys on Ethereum or Bitcoin for Omnilock/PW-lock users (noted as a known lower-bound limit, possible follow-up).</li>\n</ul>\n<h2><a name=\"p-28203-h-10-ckb-alignment-10\" class=\"anchor\" href=\"#p-28203-h-10-ckb-alignment-10\" aria-label=\"Heading link\"></a>10. CKB Alignment</h2>\n<p>This is a measurement only CKB’s design makes interesting. Locks are programs, so CKB can migrate to post-quantum signatures without a fork, but nobody can force that migration (<a href=\"https://hardyindex.com/chains/nervos-ckb\" rel=\"noopener nofollow ugc\">Hardy Index</a> scores CKB “Tier 2: Shipping”). A permissionless migration needs a public scoreboard: exposed supply next to PQ-protected supply. The index uses CKB specifics directly: the cell model’s lock-hash commitment (keys stay hidden until spend), the recoverable-signature witness format, Omnilock’s auth flags, type-id upgradability, Nervos DAO cells, and RGB++ bindings.</p>\n<h2><a name=\"p-28203-h-11-risks-and-maintenance-11\" class=\"anchor\" href=\"#p-28203-h-11-risks-and-maintenance-11\" aria-label=\"Heading link\"></a>11. Risks and Maintenance</h2>\n<ul>\n<li><strong>Definitions get contested.</strong> Each rule is published with its source and limits, and the report shows Level 1 and Level 2 separately rather than as one blended number.</li>\n<li><strong>Misuse as a target list.</strong> Only aggregates are published. Per-lock checks run locally only.</li>\n<li><strong>Node sync takes longer than planned.</strong> Weeks 1 to 2 run on the indexer and public RPC, so the census does not depend on the sync.</li>\n<li><strong>Maintenance:</strong> after the grant, I keep the weekly refresh running for at least 3 months (the server is budgeted to cover about 8 weeks of it). The code and method are open, so anyone can re-run it. If I stop, I will say so on the Talk thread.</li>\n</ul>\n<p><strong>References:</strong></p>\n<ul>\n<li>Deloitte: <a href=\"https://www.deloitte.com/nl/en/services/consulting-risk/perspectives/quantum-computers-and-the-bitcoin-blockchain.html\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">Quantum computers and the Bitcoin blockchain | Deloitte</a></li>\n<li>Chaincode Labs: <a href=\"https://chaincode.com/bitcoin-post-quantum.pdf\" rel=\"noopener nofollow ugc\">https://chaincode.com/bitcoin-post-quantum.pdf</a></li>\n<li>Project Eleven: <a href=\"https://bitcoin-risq-list.projecteleven.com/\" rel=\"noopener nofollow ugc\">https://bitcoin-risq-list.projecteleven.com/</a></li>\n<li>Scryve: <a href=\"https://scryvehq.com/article/ckb-and-quantum-threat-mtocs277\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">CKB and Quantum Threat | Scryve</a></li>\n<li>QRI: <a href=\"https://qrindex.org/projects/nervos-network/\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">Nervos Network QRI: 53/100, Stage 3 | QRI</a></li>\n<li>Hardy: <a href=\"https://hardyindex.com/chains/nervos-ckb\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">Is Nervos CKB quantum-safe? Hardy Score 76.0 | The Hardy Index</a></li>\n<li>RFC 448: <a href=\"https://github.com/nervosnetwork/rfcs/pull/448\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">Arbitrary multisig, a multisig design for CKB which supports multiple digital signature algorithms by xxuejie · Pull Request #448 · nervosnetwork/rfcs · GitHub</a></li>\n<li>Q-Day thread: <a href=\"https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384\" class=\"inline-onebox\">Q-Day: A Worst-Case Analysis of Crypto Agility</a></li>\n</ul>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11308,
+      "title": "Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫",
+      "slug": "spark-program-cellcat-ckb",
+      "url": "https://talk.nervos.org/t/spark-program-cellcat-ckb/11308",
+      "created_at": "2026-11-23T08:15:25.967000+00:00",
+      "last_posted_at": "2026-12-08T09:07:22.344000+00:00",
+      "category_id": 77,
+      "tags": [
+        "Pending",
+        "Spark-Program"
+      ],
+      "posters": [
+        "Original Poster",
+        "Frequent Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28195,
+          "post_number": 13,
+          "topic_id": 11308,
+          "topic_title": "Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫",
+          "topic_slug": "spark-program-cellcat-ckb",
+          "author": "xingtianchunyan",
+          "created_at": "2026-12-08T08:38:14.785000+00:00",
+          "updated_at": "2026-12-08T08:38:14.785000+00:00",
+          "reply_to_post_number": 12,
+          "url": "https://talk.nervos.org/t/spark-program-cellcat-ckb/11308/13",
+          "content_text": "请记得提供你的收款地址，Discord账户和联系邮箱（用于邀请你参加每月的生态分享会）",
+          "content_html": "<p>请记得提供你的收款地址，Discord账户和联系邮箱（用于邀请你参加每月的生态分享会）</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28198,
+          "post_number": 14,
+          "topic_id": 11308,
+          "topic_title": "Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫",
+          "topic_slug": "spark-program-cellcat-ckb",
+          "author": "cool007zqw",
+          "created_at": "2026-12-08T09:00:29.241000+00:00",
+          "updated_at": "2026-12-08T10:05:02.772000+00:00",
+          "reply_to_post_number": 13,
+          "url": "https://talk.nervos.org/t/spark-program-cellcat-ckb/11308/14",
+          "content_text": "h5n0xgfla@mozmail.com\nckb1qyqdwv86m83c7cp33wut3ht63wx7tqjrkt2stcamq2\nEnzo888",
+          "content_html": "<p><a href=\"mailto:h5n0xgfla@mozmail.com\">h5n0xgfla@mozmail.com</a></p>\n<p>ckb1qyqdwv86m83c7cp33wut3ht63wx7tqjrkt2stcamq2</p>\n<p>Enzo888</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28201,
+          "post_number": 15,
+          "topic_id": 11308,
+          "topic_title": "Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫",
+          "topic_slug": "spark-program-cellcat-ckb",
+          "author": "imjiuyi",
+          "created_at": "2026-12-08T09:07:22.344000+00:00",
+          "updated_at": "2026-12-08T09:07:22.344000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/spark-program-cellcat-ckb/11308/15",
+          "content_text": "每人一只量子猫！！",
+          "content_html": "<p>每人一只量子猫！！<img src=\"https://talk.nervos.org/images/emoji/apple/hugs.png?v=15\" title=\":hugs:\" class=\"emoji\" alt=\":hugs:\" loading=\"lazy\" width=\"20\" height=\"20\"></p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 10736,
+      "title": "[DIS] Kaze X CKB Unitour Continuation Proposal",
+      "slug": "dis-kaze-x-ckb-unitour-continuation-proposal",
+      "url": "https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736",
+      "created_at": "2026-09-22T05:39:35.772000+00:00",
+      "last_posted_at": "2026-12-08T08:48:10.780000+00:00",
+      "category_id": 65,
+      "tags": [
+        "CKB",
+        "CKB-VM",
+        "Grant",
+        "Nervos-项目动态",
+        "appchain",
+        "dapp"
+      ],
+      "posters": [
+        "Original Poster",
+        "Frequent Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28196,
+          "post_number": 35,
+          "topic_id": 10736,
+          "topic_title": "[DIS] Kaze X CKB Unitour Continuation Proposal",
+          "topic_slug": "dis-kaze-x-ckb-unitour-continuation-proposal",
+          "author": "zz_tovarishch",
+          "created_at": "2026-12-08T08:48:10.780000+00:00",
+          "updated_at": "2026-12-08T08:48:10.780000+00:00",
+          "reply_to_post_number": 34,
+          "url": "https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736/35",
+          "content_text": "Thanks for following up. I sent the payment request to the DAO committee on Dec 7. I’ll update this thread once the transfer is confirmed.",
+          "content_html": "<p>Thanks for following up. I sent the payment request to the DAO committee on Dec 7. I’ll update this thread once the transfer is confirmed.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11264,
+      "title": "Spark Program | CKB script regression fixtures: reproducible tests for review findings",
+      "slug": "spark-program-ckb-script-regression-fixtures-reproducible-tests-for-review-findings",
+      "url": "https://talk.nervos.org/t/spark-program-ckb-script-regression-fixtures-reproducible-tests-for-review-findings/11264",
+      "created_at": "2026-11-19T10:45:02.658000+00:00",
+      "last_posted_at": "2026-12-08T06:34:03.392000+00:00",
+      "category_id": 77,
+      "tags": [
+        "Spark-Program"
+      ],
+      "posters": [
+        "Original Poster, Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28194,
+          "post_number": 2,
+          "topic_id": 11264,
+          "topic_title": "Spark Program | CKB script regression fixtures: reproducible tests for review findings",
+          "topic_slug": "spark-program-ckb-script-regression-fixtures-reproducible-tests-for-review-findings",
+          "author": "it44",
+          "created_at": "2026-12-08T06:34:03.392000+00:00",
+          "updated_at": "2026-12-08T06:34:03.392000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/spark-program-ckb-script-regression-fixtures-reproducible-tests-for-review-findings/11264/2",
+          "content_text": "Update on M1 (minimum-capacity case), done ahead of any funding decision.\nWhat exists: branch m1-min-capacity in the GitHub repo agentcontrolmap/ckb-script-fixtures. Three script tests on the toy escrow lock, each run against a naive and a hardened version. A milestone payout where one output is below its own minimum capacity (the recipient output, or the remainder): the naive lock accepts it, the hardened lock rejects it, and the capacity check that the node applies to every transaction output (CapacityVerifier) flags the same transaction. A control case where both outputs are large enough passes in both versions.\nRun: GitHub Actions on that branch, all green (5 earlier tests, 4 new ones: three script tests and one check of the minimum values). Run id 47999982744, see the Actions tab of the repo.\nScope, stated plainly: this version runs the script in ckb-testtool and calls the same capacity function the node’s verifier calls, on the same transaction. It does not start a node. A run on a local dev chain is the next step in M1 as proposed.\nThe minimums used in the tests come from a test, not from memory: escrow cell 115 CKB, recipient cell of the test lock 42 CKB (a standard secp256k1 lock needs 61 CKB).",
+          "content_html": "<p>Update on M1 (minimum-capacity case), done ahead of any funding decision.</p>\n<p>What exists: branch m1-min-capacity in the GitHub repo agentcontrolmap/ckb-script-fixtures. Three script tests on the toy escrow lock, each run against a naive and a hardened version. A milestone payout where one output is below its own minimum capacity (the recipient output, or the remainder): the naive lock accepts it, the hardened lock rejects it, and the capacity check that the node applies to every transaction output (CapacityVerifier) flags the same transaction. A control case where both outputs are large enough passes in both versions.</p>\n<p>Run: GitHub Actions on that branch, all green (5 earlier tests, 4 new ones: three script tests and one check of the minimum values). Run id 47999982744, see the Actions tab of the repo.</p>\n<p>Scope, stated plainly: this version runs the script in ckb-testtool and calls the same capacity function the node’s verifier calls, on the same transaction. It does not start a node. A run on a local dev chain is the next step in M1 as proposed.</p>\n<p>The minimums used in the tests come from a test, not from memory: escrow cell 115 CKB, recipient cell of the test lock 42 CKB (a standard secp256k1 lock needs 61 CKB).</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11445,
+      "title": "Builder Story No. 01-Ideas Cast Adrift: Arthur and the search for open systems | 把想法装进漂流瓶：Arthur 与开放系统的探索",
+      "slug": "builder-story-no-01-ideas-cast-adrift-arthur-and-the-search-for-open-systems-arthur",
+      "url": "https://talk.nervos.org/t/builder-story-no-01-ideas-cast-adrift-arthur-and-the-search-for-open-systems-arthur/11445",
+      "created_at": "2026-12-07T08:37:05.737000+00:00",
+      "last_posted_at": "2026-12-08T02:33:32.596000+00:00",
+      "category_id": 70,
+      "tags": [
+        "Builder-Story"
+      ],
+      "posters": [
+        "Original Poster",
+        "Recent Poster",
+        "Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28192,
+          "post_number": 4,
+          "topic_id": 11445,
+          "topic_title": "Builder Story No. 01-Ideas Cast Adrift: Arthur and the search for open systems | 把想法装进漂流瓶：Arthur 与开放系统的探索",
+          "topic_slug": "builder-story-no-01-ideas-cast-adrift-arthur-and-the-search-for-open-systems-arthur",
+          "author": "RetricSu",
+          "created_at": "2026-12-08T02:33:32.596000+00:00",
+          "updated_at": "2026-12-08T02:33:41.983000+00:00",
+          "reply_to_post_number": 2,
+          "url": "https://talk.nervos.org/t/builder-story-no-01-ideas-cast-adrift-arthur-and-the-search-for-open-systems-arthur/11445/4",
+          "content_text": "“Always finish the work you start, and let your ideas take on a life of their own.”",
+          "content_html": "<blockquote>\n<p><strong>“Always finish the work you start, and let your ideas take on a life of their own.”</strong></p>\n</blockquote>\n<p><img src=\"https://talk.nervos.org/images/emoji/apple/+1.png?v=15\" title=\":+1:\" class=\"emoji only-emoji\" alt=\":+1:\" loading=\"lazy\" width=\"20\" height=\"20\"></p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    }
+  ]
+}
