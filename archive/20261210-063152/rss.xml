@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>CKB Talk Radar Daily Brief</title>
+  <link>https://chainte.github.io/ckb-talk-radar/</link>
+  <description>Daily Nervos Talk community briefing and latest active topics.</description>
+  <language>zh-cn</language>
+  <lastBuildDate>Thu, 10 Dec 2026 03:26:05 +0000</lastBuildDate>
+  <atom:link href="https://chainte.github.io/ckb-talk-radar/rss.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>CKB Talk Daily Brief - 2026-12-10</title>
+    <link>https://chainte.github.io/ckb-talk-radar/</link>
+    <guid>tag:ckb-talk-radar,2026-12-10:daily-brief</guid>
+    <pubDate>Thu, 10 Dec 2026 06:31:56 +0000</pubDate>
+    <description>## 今日发生了什么 最近 24 小时，Nervos Talk 的主要动态是两个 Spark Program 项目的进展更新：MeterNet 提交了 M4–M5 阶段报告，Sigsheet 团队则按委员会意见提交了修订提案 [S04, S05]。同时，Q-Day 主题帖下继续出现关于加密敏捷性的讨论，有用户就资产退出成本提出补充要求 [S01]。此外，一条回复仅表示“Great analysis”，另一条帖子被作者删除 [S03, S02]。整体来看，今天论坛不算热闹，没有出现新的大范围争论 [S01, S03, S04, S05]。 ## 重点话题 MeterNet 报告了 M4–M5 更新：在真实硬件上对完整热点栈进行 14 天加速压力测试，运行 openNDS、FNN v0.9.1 和 meterd 于 CKB 测试网，并让五部脚本测试手机连续按试点时间表运行 [S04]。 Sigsheet 团队提交修订提案，计划在 Sigsheet 之上构建社区可用的多签钱包 Ringi，以回应委员会此前的评审意见 [S05]。 Q-Day 讨论继续围绕“加密敏捷性”展开，有用户提出在允许资产进入 recipe 前，应先了解资产退出的成本，因为未来替换签名方案可能使结算交易变得过于昂贵 [S01]。 其他互动较少：一条回复只是称赞分析，另一条帖子被作者删除，没有形成进一步讨论 [S03, S02]。 ## 值得继续跟进 MeterNet 的 14 天压力测试后续是否会披露完整结果和试点数据，值得观察 [S04]。 Sigsheet/Ringi...</description>
+  </item>
+  <item>
+    <title>Q-Day: A Worst-Case Analysis of Crypto Agility (3 posts)</title>
+    <link>https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384</link>
+    <guid>https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384#recent-3</guid>
+    <pubDate>Thu, 10 Dec 2026 03:26:05 +0000</pubDate>
+    <description>I’d add one requirement to the recipe idea. Before allowing assets into a recipe, we should know how expensive it is to get them out. Two contracts may work perfectly together today, but replacing their signature schemes later could make the settlement transaction too expensive or too large. I’d make testing the worst-case exit part of validating a recipe, not something we discover when users need to migrate. (post deleted by author) Great analysis</description>
+  </item>
+  <item>
+    <title>Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041</link>
+    <guid>https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041#recent-1</guid>
+    <pubDate>Wed, 09 Dec 2026 15:15:39 +0000</pubDate>
+    <description>Hi @xingtianchunyan, here is the M4–M5 update for MeterNet. What shipped A 14-day accelerated stress test of the full hotspot stack, run on the real box: openNDS, FNN v0.9.1 and meterd on CKB testnet. Five scripted test phones ran the pilot schedule back to back (each pilot day compressed to 30 minutes), with box reboots and uplink drops injected along the way. Every payment is a real Fiber payment on testnet, settled through the same code path a real phone uses. Results Rebuilt with meternet report evidence/week-4-5: Pass if Result H1 ≥ 95% of 2 MB payments settle &lt; 5 s 100% of 681 (median 293 ms) H2 100% of unpaid sessions closed &lt; 15 s 154 / 154 cuts, 10.7–11.5 s H3 14 days, ≥ 500...</description>
+  </item>
+  <item>
+    <title>Spark Program | Sigsheet: a unified standard for signing CKB multisig transactions (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-sigsheet-a-unified-standard-for-signing-ckb-multisig-transactions/11369</link>
+    <guid>https://talk.nervos.org/t/spark-program-sigsheet-a-unified-standard-for-signing-ckb-multisig-transactions/11369#recent-1</guid>
+    <pubDate>Wed, 09 Dec 2026 13:48:32 +0000</pubDate>
+    <description>Hi @xingtianchunyan, Thank you again for the review. Here is our revised proposal, as promised in our last reply. It builds Ringi, a community-usable multisig wallet on top of Sigsheet, as the committee asked. The changes are listed first, and the full proposal follows. Changes in this revision The committee asked whether we would build “a community-usable multisig wallet on top of the standard, rather than delivering the standard alone” (post #2). We will. The changes: The grant now builds a multisig wallet, with Sigsheet as its file format. Each member signs with a wallet already in use. Tested on testnet (section 6.1): payments signed in ckb-cli, Neuron and UTXO Global’s extension...</description>
+  </item>
+</channel>
+</rss>

@@ -5,98 +5,35 @@
   <link>https://chainte.github.io/ckb-talk-radar/</link>
   <description>Daily Nervos Talk community briefing and latest active topics.</description>
   <language>zh-cn</language>
-  <lastBuildDate>Tue, 08 Dec 2026 23:43:44 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 03:26:05 +0000</lastBuildDate>
   <atom:link href="https://chainte.github.io/ckb-talk-radar/rss.xml" rel="self" type="application/rss+xml" />
   <item>
-    <title>CKB Talk Daily Brief - 2026-12-09</title>
+    <title>CKB Talk Daily Brief - 2026-12-10</title>
     <link>https://chainte.github.io/ckb-talk-radar/</link>
-    <guid>tag:ckb-talk-radar,2026-12-09:daily-brief</guid>
-    <pubDate>Wed, 09 Dec 2026 02:16:23 +0000</pubDate>
-    <description>## 今日发生了什么 今天论坛的主要讨论集中在 Q-Day 的加密敏捷性方案、Noir-CKB 隐私计票测试网更新，以及一批 Spark/社区项目的进展和审核跟进 [S01, S02, S03, S09, S10]。节点收入层方面，CSR v0.7.1 发布并完成 AI 辅助安全审查 [S05]。生态项目侧，NNCBN 周报、CrowdCell 测试活动结果和 CKB Quantum Exposure Index 新提案都出现在今天 [S06, S07, S11]。此外，CellCat、Kaze 付款请求、CKB script regression fixtures 和 Builder Story 也有更新 [S12, S15, S16, S17]。 ## 重点话题 Q-Day 讨论继续推进加密敏捷性思路：有参与者主张用一组 Type Scripts 构建“配方”式子系统的思路 [S02]；另一条讨论提到在 plain CKB 上利用空闲 type slot 承载 QRL lock 版本，用第二签名检查，而不依赖 multisig lock 或 lock 间协议 [S03]。 Noir-CKB 的 private tally 已在 CKB 测试网可用，作者更新称 tally key 不再使用 drand timelock，改为 CRT（CKB Revocable Timelock），由 CSR runner 在截止后释放 secret，并以阈值 runner 持有 key shares [S01]。 节点收入层方面，CSR v0.7.1 发布，过去两周使用 GPT...</description>
-  </item>
-  <item>
-    <title>Noir-CKB: the private tally is live on CKB testnet, try it yourself (1 posts)</title>
-    <link>https://talk.nervos.org/t/noir-ckb-the-private-tally-is-live-on-ckb-testnet-try-it-yourself/11132</link>
-    <guid>https://talk.nervos.org/t/noir-ckb-the-private-tally-is-live-on-ckb-testnet-try-it-yourself/11132#recent-1</guid>
-    <pubDate>Tue, 08 Dec 2026 23:43:44 +0000</pubDate>
-    <description>Small update relevant to the VoteSecure discussion above. In post #4 I mentioned dropping the drand timelock for the tally key. The replacement is CRT (CKB Revocable Timelock): a secret that CSR runners release after a deadline, with a threshold of runners holding key shares. Last night, together with @Mulandi_Cecilia’s zk-Lock, we ran the first end-to-end test on testnet: a zk-lock-bound cell that can only be spent after a CRT release, by someone holding a private secret plus the released payload (Groth16 proof bound to the claim tx). It worked: claim tx, details in CRT issue #6. This was the revocable (inheritance-style) mode. For voting, no single party may be able to stop the release,...</description>
+    <guid>tag:ckb-talk-radar,2026-12-10:daily-brief</guid>
+    <pubDate>Thu, 10 Dec 2026 06:31:56 +0000</pubDate>
+    <description>## 今日发生了什么 最近 24 小时，Nervos Talk 的主要动态是两个 Spark Program 项目的进展更新：MeterNet 提交了 M4–M5 阶段报告，Sigsheet 团队则按委员会意见提交了修订提案 [S04, S05]。同时，Q-Day 主题帖下继续出现关于加密敏捷性的讨论，有用户就资产退出成本提出补充要求 [S01]。此外，一条回复仅表示“Great analysis”，另一条帖子被作者删除 [S03, S02]。整体来看，今天论坛不算热闹，没有出现新的大范围争论 [S01, S03, S04, S05]。 ## 重点话题 MeterNet 报告了 M4–M5 更新：在真实硬件上对完整热点栈进行 14 天加速压力测试，运行 openNDS、FNN v0.9.1 和 meterd 于 CKB 测试网，并让五部脚本测试手机连续按试点时间表运行 [S04]。 Sigsheet 团队提交修订提案，计划在 Sigsheet 之上构建社区可用的多签钱包 Ringi，以回应委员会此前的评审意见 [S05]。 Q-Day 讨论继续围绕“加密敏捷性”展开，有用户提出在允许资产进入 recipe 前，应先了解资产退出的成本，因为未来替换签名方案可能使结算交易变得过于昂贵 [S01]。 其他互动较少：一条回复只是称赞分析，另一条帖子被作者删除，没有形成进一步讨论 [S03, S02]。 ## 值得继续跟进 MeterNet 的 14 天压力测试后续是否会披露完整结果和试点数据，值得观察 [S04]。 Sigsheet/Ringi...</description>
   </item>
   <item>
     <title>Q-Day: A Worst-Case Analysis of Crypto Agility (3 posts)</title>
     <link>https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384</link>
     <guid>https://talk.nervos.org/t/q-day-a-worst-case-analysis-of-crypto-agility/11384#recent-3</guid>
-    <pubDate>Tue, 08 Dec 2026 22:26:16 +0000</pubDate>
-    <description>this is quite important to consider. One intuition I want to add here is about building “sub-systems” with the set of Type Scripts, instead of Ethereum-style object-oriented composability. “Recipes” is the word I think of. So in case 1, Composability Type Script A could point to B, C, D While in case 2, Composability Type Script A could point to B, E, F In many cases this would force exiting the sub-system to use the assets differently (which seems reasonable?), but also provide some structure to C vs E and D vs F I can see that there may be cases that there are footguns, and glad you are thinking about it, but want to share that just personally I’m not thinking about the composability...</description>
+    <pubDate>Thu, 10 Dec 2026 03:26:05 +0000</pubDate>
+    <description>I’d add one requirement to the recipe idea. Before allowing assets into a recipe, we should know how expensive it is to get them out. Two contracts may work perfectly together today, but replacing their signature schemes later could make the settlement transaction too expensive or too large. I’d make testing the worst-case exit part of validating a recipe, not something we discover when users need to migrate. (post deleted by author) Great analysis</description>
   </item>
   <item>
-    <title>A Revenue Layer for CKB Nodes (1 posts)</title>
-    <link>https://talk.nervos.org/t/a-revenue-layer-for-ckb-nodes/10734</link>
-    <guid>https://talk.nervos.org/t/a-revenue-layer-for-ckb-nodes/10734#recent-1</guid>
-    <pubDate>Tue, 08 Dec 2026 19:13:31 +0000</pubDate>
-    <description>CSR v0.7.1 is out: security hardening Over the last two weeks, CKB Service Runner went through an AI-assisted security review using GPT Astra and Claude Fable. The review covered the installers (Linux and Windows), the self-updater, the dashboard and login, the wallet and signing, the job sandbox and the on-chain contracts. Every finding was checked with a test, and the fixes are in v0.7.1. What was tested, and how to run the tests yourself: Security review: ckb-service-runner/docs/security-review.md at main · ckb-service-runner/ckb-service-runner · GitHub What the security tests cover: ckb-service-runner/docs/security-testing.md at main · ckb-service-runner/ckb-service-runner · GitHub...</description>
+    <title>Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041</link>
+    <guid>https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041#recent-1</guid>
+    <pubDate>Wed, 09 Dec 2026 15:15:39 +0000</pubDate>
+    <description>Hi @xingtianchunyan, here is the M4–M5 update for MeterNet. What shipped A 14-day accelerated stress test of the full hotspot stack, run on the real box: openNDS, FNN v0.9.1 and meterd on CKB testnet. Five scripted test phones ran the pilot schedule back to back (each pilot day compressed to 30 minutes), with box reboots and uplink drops injected along the way. Every payment is a real Fiber payment on testnet, settled through the same code path a real phone uses. Results Rebuilt with meternet report evidence/week-4-5: Pass if Result H1 ≥ 95% of 2 MB payments settle &lt; 5 s 100% of 681 (median 293 ms) H2 100% of unpaid sessions closed &lt; 15 s 154 / 154 cuts, 10.7–11.5 s H3 14 days, ≥ 500...</description>
   </item>
   <item>
-    <title>Spark Program | NNCBN - Nervos Network Community Boot Nodes (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-nncbn-nervos-network-community-boot-nodes/10653</link>
-    <guid>https://talk.nervos.org/t/spark-program-nncbn-nervos-network-community-boot-nodes/10653#recent-1</guid>
-    <pubDate>Tue, 08 Dec 2026 18:31:49 +0000</pubDate>
-    <description>December 8, 2026, Eleventh Weekly Report We are developing a program “Strela” to decentralize the Nervos network. It manages the connections between network nodes. When you start it, it helps decentralize the connections by default. The user’s task is to search for IP addresses and name them. That means you use your favorite AI, your favorite search engine, or your trusted WhoIs service. For example, if your search for an IP address returns “Microsoft,” then you enter “Microsoft” in this program. By naming IP addresses, you help the program—and thus your Nervos Network node—to decentralize the network. It’s currently undergoing intensive development, and we don’t want to release it yet...</description>
-  </item>
-  <item>
-    <title>[DIS] CrowdCell: From Testnet Demo to a Crowdfunding Product on CKB | CrowdCell：把 CKB 测试网上的免信任众筹做成产品 (1 posts)</title>
-    <link>https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937</link>
-    <guid>https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937#recent-1</guid>
-    <pubDate>Tue, 08 Dec 2026 17:13:34 +0000</pubDate>
-    <description>Your runner got there first: it finalized the test campaign as Success three blocks after the deadline (0x1b8cc90b…88c1), the rest of the job cell went back and the 2 CKB tip to the runner, and the pledge has been released since. So both the Success and the Failed case now close with no keeper. I’ll wire the checkbox once the csr/ PR is in.</description>
-  </item>
-  <item>
-    <title>Spark Program Proposal: Corven cloud-native IDE (2 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807</link>
-    <guid>https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807#recent-2</guid>
-    <pubDate>Tue, 08 Dec 2026 16:00:06 +0000</pubDate>
-    <description>Hello, Bellow is the link to the video mentioned above. Thank you. Hello @xingtianchunyan, I wanted to kindly follow up on the Week 3 report shared earlier and check whether there has been any feedback or response from the community or the Spark Program committee. I would also appreciate an update on the funds allocation and the planned disbursement, as previously discussed, so I can understand the next steps and plan the remaining activities accordingly. Thank you for your continued support. I look forward to your feedback.</description>
-  </item>
-  <item>
-    <title>Tranfr — Programmable Recovery for CKB (1 posts)</title>
-    <link>https://talk.nervos.org/t/tranfr-programmable-recovery-for-ckb/10644</link>
-    <guid>https://talk.nervos.org/t/tranfr-programmable-recovery-for-ckb/10644#recent-1</guid>
-    <pubDate>Tue, 08 Dec 2026 15:36:47 +0000</pubDate>
-    <description>@xingtianchunyan @Hanssen Could you please let me know where things stand in the review?</description>
-  </item>
-  <item>
-    <title>Spark Program | CKB Quantum Exposure Index: how much CKB sits behind public keys that are already on-chain (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain/11453</link>
-    <guid>https://talk.nervos.org/t/spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain/11453#recent-1</guid>
-    <pubDate>Tue, 08 Dec 2026 12:29:50 +0000</pubDate>
-    <description>1. Project Overview Name: CKB Quantum Exposure Index One line: An open-source scanner and a public report, refreshed every week, that measure how much CKB sits under locks whose public key is already visible on-chain, next to how much has moved to the post-quantum SPHINCS+ lock. Type: Developer tool and open data (Rust CLI, methodology doc, static report site). 2. Team Profile Applicant: Chukwuma Ebube (ebubedev) I have been building on Nervos CKB for the past year. The Community Fund funded Fiber Studio under the Fiber Desktop v1 grant and the app is still maintained at getfiberstudio.com. Currently building Twine, a non-custodial CKB market on Nostr and Fiber, and also Studio LSP...</description>
-  </item>
-  <item>
-    <title>Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫 (3 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-cellcat-ckb/11308</link>
-    <guid>https://talk.nervos.org/t/spark-program-cellcat-ckb/11308#recent-3</guid>
-    <pubDate>Tue, 08 Dec 2026 09:07:22 +0000</pubDate>
-    <description>请记得提供你的收款地址，Discord账户和联系邮箱（用于邀请你参加每月的生态分享会） h5n0xgfla@mozmail.com ckb1qyqdwv86m83c7cp33wut3ht63wx7tqjrkt2stcamq2 Enzo888 每人一只量子猫！！</description>
-  </item>
-  <item>
-    <title>[DIS] Kaze X CKB Unitour Continuation Proposal (1 posts)</title>
-    <link>https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736</link>
-    <guid>https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736#recent-1</guid>
-    <pubDate>Tue, 08 Dec 2026 08:48:10 +0000</pubDate>
-    <description>Thanks for following up. I sent the payment request to the DAO committee on Dec 7. I’ll update this thread once the transfer is confirmed.</description>
-  </item>
-  <item>
-    <title>Spark Program | CKB script regression fixtures: reproducible tests for review findings (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-ckb-script-regression-fixtures-reproducible-tests-for-review-findings/11264</link>
-    <guid>https://talk.nervos.org/t/spark-program-ckb-script-regression-fixtures-reproducible-tests-for-review-findings/11264#recent-1</guid>
-    <pubDate>Tue, 08 Dec 2026 06:34:03 +0000</pubDate>
-    <description>Update on M1 (minimum-capacity case), done ahead of any funding decision. What exists: branch m1-min-capacity in the GitHub repo agentcontrolmap/ckb-script-fixtures. Three script tests on the toy escrow lock, each run against a naive and a hardened version. A milestone payout where one output is below its own minimum capacity (the recipient output, or the remainder): the naive lock accepts it, the hardened lock rejects it, and the capacity check that the node applies to every transaction output (CapacityVerifier) flags the same transaction. A control case where both outputs are large enough passes in both versions. Run: GitHub Actions on that branch, all green (5 earlier tests, 4 new...</description>
-  </item>
-  <item>
-    <title>Builder Story No. 01-Ideas Cast Adrift: Arthur and the search for open systems | 把想法装进漂流瓶：Arthur 与开放系统的探索 (1 posts)</title>
-    <link>https://talk.nervos.org/t/builder-story-no-01-ideas-cast-adrift-arthur-and-the-search-for-open-systems-arthur/11445</link>
-    <guid>https://talk.nervos.org/t/builder-story-no-01-ideas-cast-adrift-arthur-and-the-search-for-open-systems-arthur/11445#recent-1</guid>
-    <pubDate>Tue, 08 Dec 2026 02:33:32 +0000</pubDate>
-    <description>“Always finish the work you start, and let your ideas take on a life of their own.”</description>
+    <title>Spark Program | Sigsheet: a unified standard for signing CKB multisig transactions (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-sigsheet-a-unified-standard-for-signing-ckb-multisig-transactions/11369</link>
+    <guid>https://talk.nervos.org/t/spark-program-sigsheet-a-unified-standard-for-signing-ckb-multisig-transactions/11369#recent-1</guid>
+    <pubDate>Wed, 09 Dec 2026 13:48:32 +0000</pubDate>
+    <description>Hi @xingtianchunyan, Thank you again for the review. Here is our revised proposal, as promised in our last reply. It builds Ringi, a community-usable multisig wallet on top of Sigsheet, as the committee asked. The changes are listed first, and the full proposal follows. Changes in this revision The committee asked whether we would build “a community-usable multisig wallet on top of the standard, rather than delivering the standard alone” (post #2). We will. The changes: The grant now builds a multisig wallet, with Sigsheet as its file format. Each member signs with a wallet already in use. Tested on testnet (section 6.1): payments signed in ckb-cli, Neuron and UTXO Global’s extension...</description>
   </item>
 </channel>
 </rss>
