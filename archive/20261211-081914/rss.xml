@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>CKB Talk Radar Daily Brief</title>
+  <link>https://chainte.github.io/ckb-talk-radar/</link>
+  <description>Daily Nervos Talk community briefing and latest active topics.</description>
+  <language>zh-cn</language>
+  <lastBuildDate>Fri, 11 Dec 2026 07:27:38 +0000</lastBuildDate>
+  <atom:link href="https://chainte.github.io/ckb-talk-radar/rss.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>CKB Talk Daily Brief - 2026-12-11</title>
+    <link>https://chainte.github.io/ckb-talk-radar/</link>
+    <guid>tag:ckb-talk-radar,2026-12-11:daily-brief</guid>
+    <pubDate>Fri, 11 Dec 2026 08:19:20 +0000</pubDate>
+    <description>## 今日发生了什么 过去 24 小时，论坛主要动静集中在抗量子实践、节点收入层进展和 DAO 自动化提案讨论上 [S01, S02, S09, S14]。抗量子方向同时出现了 devnet 上手体验帖和 CKB 抗量子调查帖 [S02, S14]；CSR 发起人则报告启动 41 天仍只有一个节点排名在线 [S01]。此外，Shared State 被重新提起 [S04]，Spark 的 TalkDID 与 CellCat 有进展 [S03, S15, S17]，CKBadger 和 QuotaCell 也有开发更新 [S06, S07]。 ## 重点话题 抗量子实践开箱：RetricSu 在 offckb 0.5.1 上 bundle 了 CKB 主网抗量子 lock SPHINCS+，配合插件可在本地 devnet 把 CKB 打进抗量子地址再用 SPHINCS+ 签名花出 [S02]；同日还有 Post Quantum Survey on CKB，指出 Shor 算法可攻破 RSA、ECC、BLS12-381 等，现有区块链仍依赖相关密码算法 [S14]。 节点收入层进展缓慢：CSR 发起人称 CSR 启动第 41 天，仍只有一个节点排名且在线 [S01]；其引用的 CKB Node Probe 看到 667 个 CKB 节点在线，并称项目只需要网络 3% 的 20 个节点 [S01]。 Shared State 再讨论：xxuejie 重发 2025 年内部文章，称 UTXO 本身没有问题，但 CKB 在足够强 VM 下实现 UTXO 的方式有不少 quirks...</description>
+  </item>
+  <item>
+    <title>A Revenue Layer for CKB Nodes (1 posts)</title>
+    <link>https://talk.nervos.org/t/a-revenue-layer-for-ckb-nodes/10734</link>
+    <guid>https://talk.nervos.org/t/a-revenue-layer-for-ckb-nodes/10734#recent-1</guid>
+    <pubDate>Fri, 11 Dec 2026 07:27:38 +0000</pubDate>
+    <description>Day 41 since CSR launched, and still only one node ranked and online. 1132×521 47.8 KB CKB Node Probe sees 667 CKB nodes online. Screenshot 2026-12-11 0758221302×728 130 KB The project needs only 20 of you, 3% of the network. Here’s the win-win once we reach 20 nodes spread across the globe: dApps get a decentralised runtime that triggers their on-chain actions on time, without a central bot. You get a private dashboard for your node today, and tips from apps to help cover the cost of running it. CSR is an open-source companion for CKB full nodes. It installs in 2 minutes. Run CKB: Claim a Seat Questions, feedback or ideas for improvement are welcome here or on Telegram: View @ckbrunner...</description>
+  </item>
+  <item>
+    <title>在 devnet 上体验抗量子 lock (1 posts)</title>
+    <link>https://talk.nervos.org/t/devnet-lock/11457</link>
+    <guid>https://talk.nervos.org/t/devnet-lock/11457#recent-1</guid>
+    <pubDate>Fri, 11 Dec 2026 06:43:40 +0000</pubDate>
+    <description>抗量子最近很热，大家都在关注。CKB 上已经有了比较多的实践，那么用起来到底是什么样子的，我自己也很好奇，因此我在最新的 offckb 0.5.1 上 bundle 了 CKB 主网上的抗量子lock SPHINCS+，配合 offckb 的一个插件，现在可以在本地 devnet 上实际体验一下：把 CKB 打进抗量子地址，再用 SPHINCS+ 签名花出去。 准备 Linux x86_64，或 Apple 芯片的 Mac（macOS arm64） Node 22 或更高 1. 安装 offckb 0.5.1 npm install -g @offckb/cli@0.5.1 offckb node --daemon 如果你以前起过本地链，先跑一次完整的 offckb clean，再启动节点。 2. 安装插件 offckb plugin install github:humble-little-bear/offckb-qr-devnet-plugin#9a4dedd --trust --allow devnet-read 3. 在 devnet 上试一下 offckb qr-lock keygen offckb qr-lock show offckb qr-lock fund 200 offckb qr-lock spend --amount 100 --to ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqvwg2cen8extgq8s5puft8vf40px3f599cytcyd8...</description>
+  </item>
+  <item>
+    <title>Spark Program | TalkDID — Bind did:ckb to Nervos Talk (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-talkdid-bind-did-ckb-to-nervos-talk/11206</link>
+    <guid>https://talk.nervos.org/t/spark-program-talkdid-bind-did-ckb-to-nervos-talk/11206#recent-1</guid>
+    <pubDate>Fri, 11 Dec 2026 04:24:21 +0000</pubDate>
+    <description>Hi @PANAGOT , Thank you for your interest in the Spark Program and for submitting a proposal. We see the potential value of connecting did:ckb with Nervos Talk, and agree that bringing CKB’s DID infrastructure to an existing community platform is a worthwhile direction to explore. However, we have some concerns about the project’s path to actual adoption and its final deliverables. We believe the current proposal has not established a sufficiently clear path to actual adoption or defined sufficiently concrete ecosystem deliverables, and is therefore not suitable for Spark funding at this time. If the project is limited to a prototype or a technical feasibility assessment, it would only...</description>
+  </item>
+  <item>
+    <title>Revisiting Shared State (2 posts)</title>
+    <link>https://talk.nervos.org/t/revisiting-shared-state/11456</link>
+    <guid>https://talk.nervos.org/t/revisiting-shared-state/11456#recent-2</guid>
+    <pubDate>Fri, 11 Dec 2026 02:33:47 +0000</pubDate>
+    <description>This is a post I wrote and shared internally in 2025, huge thanks to @matt_ckb for digging it out. In 2026 now, I firmly believe this: there is nothing inherently wrong with UTXOs. But the way CKB implements UTXOs in the presence of a powerful enough VM, has enough quirks. I’m not sure if posting this will change anything, but at least I’ve done my part. Revisiting Shared State There have been a lot of discussions in the past regarding shared state problem in CKB: https://talk.nervos.org/t/a-programmable-execution-layer-with-shared-state-is-required/8613 https://talk.nervos.org/t/is-it-possible-to-have-rebase-token-on-nervos-ckb-without-the-support-of-account-model-e-g-polyjuice/5106...</description>
+  </item>
+  <item>
+    <title>CKBadger: a local-first CKB-native explorer, and a vibe-coding experiment (1 posts)</title>
+    <link>https://talk.nervos.org/t/ckbadger-a-local-first-ckb-native-explorer-and-a-vibe-coding-experiment/10276</link>
+    <guid>https://talk.nervos.org/t/ckbadger-a-local-first-ckb-native-explorer-and-a-vibe-coding-experiment/10276#recent-1</guid>
+    <pubDate>Thu, 10 Dec 2026 23:43:42 +0000</pubDate>
+    <description>DevRel 部署的 CKBadger 也已经更新到了 v1.0.1，Happy badgering！</description>
+  </item>
+  <item>
+    <title>[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB (2 posts)</title>
+    <link>https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447</link>
+    <guid>https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447#recent-2</guid>
+    <pubDate>Thu, 10 Dec 2026 21:03:40 +0000</pubDate>
+    <description>Following up on a chat with Ticoworld, since section 6 is the same problem I ran into on CrowdCell. Every pledge spends and recreates the campaign cell, so two backers pledging at once race for it, pretty much like two spenders paying from one Pocket. The node refuses the loser in two ways. If the winner already committed, the input comes back unknown or dead. If the winner is still in the pool, it comes back as a failed RBF (PoolRejectedRBF), and that’s the one that catches you out: rebuild straight away and you get handed the same cell again and get refused again. What worked for me was keeping the out point the failed tx tried and polling until the live cell has moved past it before...</description>
+  </item>
+  <item>
+    <title>[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting (5 posts)</title>
+    <link>https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454</link>
+    <guid>https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454#recent-5</guid>
+    <pubDate>Thu, 10 Dec 2026 18:46:07 +0000</pubDate>
+    <description>Context Nervos DAO depositors who want to collect their accrued compensation while keeping their original amount deposited must plan a withdrawal, wait for it to mature, and return to claim it and re-deposit. CKAutomata’s DAO Harvest automates that cycle on CKB testnet. It sends the compensation to an address the depositor chooses and puts the original amount back into Nervos DAO. Depositors approve the rules in their own wallet and retain an owner exit and recovery path. The same testnet application also supports one-time scheduled CKB payments and finite recurring CKB payments. The testnet application has established that these flows can be represented as funded Job Cells, executed by...</description>
+  </item>
+  <item>
+    <title>Post Quantum Survey on CKB (1 posts)</title>
+    <link>https://talk.nervos.org/t/post-quantum-survey-on-ckb/11455</link>
+    <guid>https://talk.nervos.org/t/post-quantum-survey-on-ckb/11455#recent-1</guid>
+    <pubDate>Thu, 10 Dec 2026 14:03:19 +0000</pubDate>
+    <description>Post Quantum Survey on CKB Quantum computers threaten cryptographic algorithms, most critically through Shor’s algorithm. Shor’s algorithm can efficiently break schemes such as RSA, ECC, BLS12-381, etc. Yet today’s blockchains, including Bitcoin, Ethereum, and CKB, all rely on these schemes. The Quantum Day (Q-Day) will arrive eventually; the only open question is when. As AI advances rapidly, it may accelerate quantum technology, so Q-Day could come sooner than expected. Scope Post-quantum algorithms and technologies are a broad topic. Here we focus only on CKB. Since CKB follows a different path, we will not simply mimic other blockchains’ post-quantum solutions. From CKB’s point of...</description>
+  </item>
+  <item>
+    <title>Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫 (3 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-cellcat-ckb/11308</link>
+    <guid>https://talk.nervos.org/t/spark-program-cellcat-ckb/11308#recent-3</guid>
+    <pubDate>Thu, 10 Dec 2026 13:26:22 +0000</pubDate>
+    <description>Hi @cool007zqw, The first installment (20%, 129,032 CKB) has been disbursed. The funding has been transferred to the project’s multi-signature wallet, multi-signature wallet address : ckb1qrg6n7rh4mfltcruh8zjkcdtjmgx7fg2u6yre3ls5fprmvyhdlyzzqvmyhr4mge5cz0rfgtqfqyygvku2mkfcnsqw0g8f . Transaction hash 0xc2d2b4129cf5bf5ac0195b51ee9cb53dc0f85b66aad6d5c02bf8395ac59447d3. Please confirm receipt of the funds and we look forward to your first update. Best, xingtian On behalf of the Spark Program Committee Hi Xingtian, I have received the transfer of the first installment. Thank you. I’ll deliver as planned and update next Tuesday. 公测地址 Beta Test： cellcat.xyz 暖暖猫舍 · CellCat 欢迎大家来玩</description>
+  </item>
+</channel>
+</rss>
