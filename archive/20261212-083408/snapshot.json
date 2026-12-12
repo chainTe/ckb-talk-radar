@@ -1,0 +1,520 @@
+{
+  "base_url": "https://talk.nervos.org",
+  "generated_at": "2026-12-12T08:34:20.189353+00:00",
+  "since": "2026-12-11T08:34:08.542219+00:00",
+  "until": "2026-12-12T08:34:08.542219+00:00",
+  "window_hours": 24,
+  "topics": [
+    {
+      "topic_id": 11447,
+      "title": "[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB",
+      "slug": "dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb",
+      "url": "https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447",
+      "created_at": "2026-12-07T12:22:37.518000+00:00",
+      "last_posted_at": "2026-12-12T07:44:37.136000+00:00",
+      "category_id": 65,
+      "tags": [
+        "CKB",
+        "Grant",
+        "dapp",
+        "lang-en"
+      ],
+      "posters": [
+        "Original Poster, Most Recent Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28265,
+          "post_number": 5,
+          "topic_id": 11447,
+          "topic_title": "[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB",
+          "topic_slug": "dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb",
+          "author": "ArthurZhang",
+          "created_at": "2026-12-12T07:11:54.740000+00:00",
+          "updated_at": "2026-12-12T07:11:54.740000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/5",
+          "content_text": "I like the 10,000 CKB example. Giving a bot permission to spend up to 3,000 CKB doesn’t mean you have to leave 3,000 CKB sitting idle in its wallet. I think that is quite useful in practice.\nLonger term, I’d be curious to explore an off-chain model with Morph. Say the bot pays an API provider a few thousand times a day. The Pocket could allocate 100 CKB to a channel with that provider, deducting it from both allowances upfront. Subsequent payments happen off-chain, so the community manager doesn’t have to compete with a rather busy bot for the same Cell\nReally glad to see how far you’ve taken this since our first discussion, @Ticoworld.",
+          "content_html": "<p>I like the 10,000 CKB example. Giving a bot permission to spend up to 3,000 CKB doesn’t mean you have to leave 3,000 CKB sitting idle in its wallet. I think that is quite useful in practice.</p>\n<p>Longer term, I’d be curious to explore an off-chain model with Morph. Say the bot pays an API provider a few thousand times a day. The Pocket could allocate 100 CKB to a channel with that provider, deducting it from both allowances upfront. Subsequent payments happen off-chain, so the community manager doesn’t have to compete with a rather busy bot for the same Cell <img src=\"https://talk.nervos.org/images/emoji/apple/slight_smile.png?v=15\" title=\":slight_smile:\" class=\"emoji\" alt=\":slight_smile:\" loading=\"lazy\" width=\"20\" height=\"20\"></p>\n<p>Really glad to see how far you’ve taken this since our first discussion, <a class=\"mention\" href=\"/u/ticoworld\">@Ticoworld</a>.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28266,
+          "post_number": 6,
+          "topic_id": 11447,
+          "topic_title": "[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB",
+          "topic_slug": "dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb",
+          "author": "RikoKurnia",
+          "created_at": "2026-12-12T07:17:44.283000+00:00",
+          "updated_at": "2026-12-12T07:17:44.283000+00:00",
+          "reply_to_post_number": 2,
+          "url": "https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/6",
+          "content_text": "Really solid proposal @Ticoworld! Giving teams and apps controlled spending\npermissions directly on CKB through Pockets solves a very real treasury\npain point, and it’s great to see an initial version already live on Pudge.\nThe scope and timeline look super clear and practical—especially adding\ndeveloper tools so other CKB apps can integrate it too. Full support from\nme, looking forward to seeing this move forward!",
+          "content_html": "<p>Really solid proposal <a class=\"mention\" href=\"/u/ticoworld\">@Ticoworld</a>! Giving teams and apps controlled spending<br>\npermissions directly on CKB through Pockets solves a very real treasury<br>\npain point, and it’s great to see an initial version already live on Pudge.</p>\n<p>The scope and timeline look super clear and practical—especially adding<br>\ndeveloper tools so other CKB apps can integrate it too. Full support from<br>\nme, looking forward to seeing this move forward!</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28267,
+          "post_number": 7,
+          "topic_id": 11447,
+          "topic_title": "[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB",
+          "topic_slug": "dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb",
+          "author": "Ticoworld",
+          "created_at": "2026-12-12T07:44:10.612000+00:00",
+          "updated_at": "2026-12-12T07:44:10.612000+00:00",
+          "reply_to_post_number": 5,
+          "url": "https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/7",
+          "content_text": "Thanks, @ArthurZhang. I particularly like the idea of allocating part of the shared budget to a channel so frequent payments don’t interfere with other spenders. It would be interesting to explore how unused channel funds could return to the Pocket and how that would affect the allowances.",
+          "content_html": "<p>Thanks, <a class=\"mention\" href=\"/u/arthurzhang\">@ArthurZhang</a>. I particularly like the idea of allocating part of the shared budget to a channel so frequent payments don’t interfere with other spenders. It would be interesting to explore how unused channel funds could return to the Pocket and how that would affect the allowances.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28268,
+          "post_number": 8,
+          "topic_id": 11447,
+          "topic_title": "[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB",
+          "topic_slug": "dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb",
+          "author": "Ticoworld",
+          "created_at": "2026-12-12T07:44:37.136000+00:00",
+          "updated_at": "2026-12-12T07:44:37.136000+00:00",
+          "reply_to_post_number": 6,
+          "url": "https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/8",
+          "content_text": "Really appreciate the support, Riko. I’m looking forward to making QuotaCell easier for other builders to use in their own applications too.",
+          "content_html": "<p>Really appreciate the support, Riko. I’m looking forward to making QuotaCell easier for other builders to use in their own applications too.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11396,
+      "title": "Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery",
+      "slug": "spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery",
+      "url": "https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396",
+      "created_at": "2026-11-30T08:15:55.746000+00:00",
+      "last_posted_at": "2026-12-12T07:07:37.500000+00:00",
+      "category_id": 77,
+      "tags": [
+        "Pending"
+      ],
+      "posters": [
+        "Original Poster, Most Recent Poster",
+        "Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28255,
+          "post_number": 4,
+          "topic_id": 11396,
+          "topic_title": "Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery",
+          "topic_slug": "spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery",
+          "author": "xingtianchunyan",
+          "created_at": "2026-12-11T12:39:18.039000+00:00",
+          "updated_at": "2026-12-11T12:39:18.039000+00:00",
+          "reply_to_post_number": 3,
+          "url": "https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396/4",
+          "content_text": "Hi @Dangbaty2004,\nThank you for your reply.\nThe review of the FiberContinuity grant application remains pending, pending further clarification and revision of the proposal.\nThe committee acknowledges the supplementary materials submitted so far (including SDK, React components, integration examples, documentation, and tests). However, two points from the previous review round still require your attention:\nThe full proposal content should be moved into the main post of the forum thread.\nThe current front-end design is not intuitive enough for general users. Please clarify whether a user-facing interface is intended—for example, allowing users to sync a single Fiber wallet across devices (phone and computer), which would then allow the committee to test the idea directly through that front end. If this direction is acceptable, please add this deliverable to the proposal.\nPlease update the proposal main post accordingly and clarify the front-end deliverable as requested. Once these points are addressed, the committee will proceed with the re-review of the application.\nWe appreciate your time throughout this review.\nBest,\nxingtian\nOn behalf of the Spark Program Committee",
+          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/dangbaty2004\">@Dangbaty2004</a>,</p>\n<p>Thank you for your reply.</p>\n<p>The review of the FiberContinuity grant application remains <strong>pending</strong>, pending further clarification and revision of the proposal.</p>\n<p>The committee acknowledges the supplementary materials submitted so far (including SDK, React components, integration examples, documentation, and tests). However, two points from the previous review round still require your attention:</p>\n<ol>\n<li>The full proposal content should be moved into the main post of the forum thread.</li>\n<li>The current front-end design is not intuitive enough for general users. Please clarify whether a user-facing interface is intended—for example, allowing users to sync a single Fiber wallet across devices (phone and computer), which would then allow the committee to test the idea directly through that front end. If this direction is acceptable, please add this deliverable to the proposal.</li>\n</ol>\n<p>Please update the proposal main post accordingly and clarify the front-end deliverable as requested. Once these points are addressed, the committee will proceed with the re-review of the application.</p>\n<p>We appreciate your time throughout this review.</p>\n<p>Best,<br>\nxingtian<br>\nOn behalf of the Spark Program Committee</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28264,
+          "post_number": 5,
+          "topic_id": 11396,
+          "topic_title": "Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery",
+          "topic_slug": "spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery",
+          "author": "Dangbaty2004",
+          "created_at": "2026-12-12T07:07:37.500000+00:00",
+          "updated_at": "2026-12-12T07:07:37.500000+00:00",
+          "reply_to_post_number": 4,
+          "url": "https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396/5",
+          "content_text": "Hi @xingtianchunyan,\nThank you and the Spark Program Committee for the constructive feedback.\nI have addressed both outstanding recommendations:\n1. Complete proposal in the main post\nThe original forum post has been updated with the complete revised proposal, including the user-facing application, technical architecture, deliverables, development roadmap, and acceptance criteria.\n2. User-facing interface and multi-device synchronization\nFiberContinuity has been substantially improved with a redesigned, responsive wallet interface that supports encrypted multi-device synchronization across computers and mobile devices, automatic wallet information updates, device management, and secure backup and recovery.\nThe updated application has been successfully deployed to Vercel. All automated tests, production build checks, GitHub Actions workflows, and desktop/mobile synchronization tests have passed successfully.\nThe committee can now directly evaluate the updated application:\nLive application: https://fiber-continuity.vercel.app/\nGitHub: GitHub - tydeptrai21042004/FiberContinuity · GitHub\nCI verification: All Workflow Runs · GitHub\nThe existing developer SDK, React components, integration examples, and comprehensive documentation remain available.\nThe funding request remains $300, with the original four-week duration.\nI appreciate the committee’s recommendations, which have helped FiberContinuity evolve into a more accessible application for both general users and developers. I would be grateful if the committee could proceed with the re-review of the revised proposal.\nThank you for your time and support!\nBest regards,\nDang Ba Ty",
+          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/xingtianchunyan\">@xingtianchunyan</a>,</p>\n<p>Thank you and the Spark Program Committee for the constructive feedback.</p>\n<p>I have addressed both outstanding recommendations:</p>\n<p><strong>1. Complete proposal in the main post</strong></p>\n<p>The original forum post has been updated with the complete revised proposal, including the user-facing application, technical architecture, deliverables, development roadmap, and acceptance criteria.</p>\n<p><strong>2. User-facing interface and multi-device synchronization</strong></p>\n<p>FiberContinuity has been substantially improved with a redesigned, responsive wallet interface that supports encrypted multi-device synchronization across computers and mobile devices, automatic wallet information updates, device management, and secure backup and recovery.</p>\n<p>The updated application has been successfully deployed to Vercel. All automated tests, production build checks, GitHub Actions workflows, and desktop/mobile synchronization tests have passed successfully.</p>\n<p>The committee can now directly evaluate the updated application:</p>\n<ul>\n<li>\n<p><strong>Live application:</strong> <a href=\"https://fiber-continuity.vercel.app/\" rel=\"noopener nofollow ugc\">https://fiber-continuity.vercel.app/</a></p>\n</li>\n<li>\n<p><strong>GitHub:</strong> <a href=\"https://github.com/tydeptrai21042004/FiberContinuity\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">GitHub - tydeptrai21042004/FiberContinuity · GitHub</a></p>\n</li>\n<li>\n<p><strong>CI verification:</strong> <a href=\"https://github.com/tydeptrai21042004/FiberContinuity/actions\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">All Workflow Runs · GitHub</a></p>\n</li>\n</ul>\n<p>The existing developer SDK, React components, integration examples, and comprehensive documentation remain available.</p>\n<p>The funding request remains $300, with the original four-week duration.</p>\n<p>I appreciate the committee’s recommendations, which have helped FiberContinuity evolve into a more accessible application for both general users and developers. I would be grateful if the committee could proceed with the re-review of the revised proposal.</p>\n<p>Thank you for your time and support!</p>\n<p>Best regards,<br>\nDang Ba Ty</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 10997,
+      "title": "[Spark Program] SeedsSpark Program | Seedsong: On-Chain Generative Music with Spore DOB and light-client-wasmong 种子唱片：基于 Spore DOB 与 light-client-wasm 的链上生成音乐",
+      "slug": "spark-program-seedsspark-program-seedsong-on-chain-generative-music-with-spore-dob-and-light-client-wasmong-spore-dob-light-client-wasm",
+      "url": "https://talk.nervos.org/t/spark-program-seedsspark-program-seedsong-on-chain-generative-music-with-spore-dob-and-light-client-wasmong-spore-dob-light-client-wasm/10997",
+      "created_at": "2026-10-15T08:36:28.840000+00:00",
+      "last_posted_at": "2026-12-11T23:19:36.937000+00:00",
+      "category_id": 77,
+      "tags": [
+        "In-Progress",
+        "Spark-Program"
+      ],
+      "posters": [
+        "Original Poster, Most Recent Poster",
+        "Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28254,
+          "post_number": 16,
+          "topic_id": 10997,
+          "topic_title": "[Spark Program] SeedsSpark Program | Seedsong: On-Chain Generative Music with Spore DOB and light-client-wasmong 种子唱片：基于 Spore DOB 与 light-client-wasm 的链上生成音乐",
+          "topic_slug": "spark-program-seedsspark-program-seedsong-on-chain-generative-music-with-spore-dob-and-light-client-wasmong-spore-dob-light-client-wasm",
+          "author": "xingtianchunyan",
+          "created_at": "2026-12-11T12:37:06.644000+00:00",
+          "updated_at": "2026-12-11T12:37:06.644000+00:00",
+          "reply_to_post_number": 15,
+          "url": "https://talk.nervos.org/t/spark-program-seedsspark-program-seedsong-on-chain-generative-music-with-spore-dob-and-light-client-wasmong-spore-dob-light-client-wasm/10997/16",
+          "content_text": "Hi @Officeyutong,\nThank you for your reply.\nWe have reviewed the Seedsong milestone delivery against the current project plan.\nDuring testing, the committee encountered a prolonged wait time (exceeding 3 minutes, still incomplete) when minting, with the issue appearing to originate from light-node synchronization.\nTo move forward, please address the following:\nClarify whether light-node synchronization is required for the minting process due to specific technical considerations, or if an alternative synchronization mechanism can be adopted to reduce wait times.\nProvide a reproducible test path for the Mint flow so the committee can verify the fix.\nIf you can provide shareable content or make a post about the Listening Room, the committee may consider helping to forward it; otherwise, please specify what user feedback you need and how it will be incorporated into the M4 acceptance.\nWe appreciate your time throughout this review.\nBest,\nxingtian\nOn behalf of the Spark Program Committee",
+          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/officeyutong\">@Officeyutong</a>,</p>\n<p>Thank you for your reply.</p>\n<p>We have reviewed the Seedsong milestone delivery against the current project plan.</p>\n<p>During testing, the committee encountered a prolonged wait time (exceeding 3 minutes, still incomplete) when minting, with the issue appearing to originate from light-node synchronization.</p>\n<p>To move forward, please address the following:</p>\n<ol>\n<li>Clarify whether light-node synchronization is required for the minting process due to specific technical considerations, or if an alternative synchronization mechanism can be adopted to reduce wait times.</li>\n<li>Provide a reproducible test path for the Mint flow so the committee can verify the fix.</li>\n<li>If you can provide shareable content or make a post about the Listening Room, the committee may consider helping to forward it; otherwise, please specify what user feedback you need and how it will be incorporated into the M4 acceptance.</li>\n</ol>\n<p>We appreciate your time throughout this review.</p>\n<p>Best,<br>\nxingtian<br>\nOn behalf of the Spark Program Committee</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28263,
+          "post_number": 17,
+          "topic_id": 10997,
+          "topic_title": "[Spark Program] SeedsSpark Program | Seedsong: On-Chain Generative Music with Spore DOB and light-client-wasmong 种子唱片：基于 Spore DOB 与 light-client-wasm 的链上生成音乐",
+          "topic_slug": "spark-program-seedsspark-program-seedsong-on-chain-generative-music-with-spore-dob-and-light-client-wasmong-spore-dob-light-client-wasm",
+          "author": "Officeyutong",
+          "created_at": "2026-12-11T23:19:36.937000+00:00",
+          "updated_at": "2026-12-11T23:19:36.937000+00:00",
+          "reply_to_post_number": 16,
+          "url": "https://talk.nervos.org/t/spark-program-seedsspark-program-seedsong-on-chain-generative-music-with-spore-dob-and-light-client-wasmong-spore-dob-light-client-wasm/10997/17",
+          "content_text": "你好，感谢委员会复测并指出首次铸造的等待问题。\n我们已在 Chromium 中复现。新浏览器环境使用默认起始高度时，原有 Mint 准备流程约 181 秒后在 Cluster 查询阶段超时。当时区块头已同步，相关脚本仍有约 36 万个高度待扫描。轻客户端后续仍继续推进，因此首次历史脚本扫描确实是这次等待的主要原因。网络和节点状况也会影响耗时。\nSpore 铸造协议本身没有要求每个应用使用轻客户端。Seedsong 选择通过浏览器中的轻客户端核验 Cluster、钱包资金和公开铸造授权 Cell，保持提案中的 P2P 数据路径。历史扫描用于检查这些 Cell 是否仍可使用。\n针对应用侧的问题，本地版本已做以下调整：\n- 轻客户端启动时提前订阅 Cluster 和公开铸造授权脚本。\n- 钱包连接后尽早注册钱包锁脚本，使所需历史扫描可以同时推进。\n- Mint 准备阶段统一等待这几个索引，展示每个脚本的扫描高度、目标和剩余范围。\n- 首次同步超过三分钟时继续等待，用户可在弹窗内取消准备；后台扫描和已有进度保留。\n- 重新准备或重连时保留已有覆盖范围，避免在起始高度未改变的情况下重复重置扫描。\n浏览器复测中，三个脚本确实同时推进，超过原三分钟时限后仍持续等待。取消准备后，再次准备也从已有扫描进度继续。本次测试从首次准备开始到三个历史索引就绪，约需 11.1 分钟，其中包含一次取消和立即继续；索引追上后，再次等待索引就绪耗时约 14.3 秒。后者仅是同步就绪检查，不代表完整铸造耗时。\n这说明改动减少了串行启动扫描和重复等待，也修复了同步仍在推进时过早超时的体验问题；轻客户端首次历史同步仍较慢。我们尚未更改轻客户端 SDK 的同步算法，不承诺首次铸造三分钟内完成。本次使用只读 signer 验证准备流程，已进入资金和公共授权检查，随后在需要钱包提供 prepareTransaction 时停止。当前结果属于本地测试，公开部署更新与委员会钱包签名、链上确认仍需复测。\n建议按以下路径复测，并分别记录首次与再次使用的结果：\n1. 使用独立测试浏览器环境，记录演示网址、版本、浏览器、钱包、网络/代理和起始高度。\n2. 在 Settings 加载 Bundled with this website，连接测试网轻客户端。\n3. 在 Mint 连接有足够测试网 CKB 的普通钱包。资金早于默认起始高度时，需要覆盖其资金历史的扫描范围。\n4. 使用单张铸造，点击 Prepare 1 record。观察 Cluster、公开授权及钱包脚本的并行进度。部署范围的进度达到 100% 后，钱包或授权历史仍可能继续同步。\n5. 如需中断，点击 Cancel preparation。保持轻客户端连接，稍后再次准备，核对扫描从已有进度继续。\n6. 预览完成后核对 DNA、接收地址、容量和手续费，再由测试者在钱包中批准签名。请以 Committed 作为链上确认，随后在 Gallery 查看并播放唱片。\n关于 M4 用户反馈，我们已准备 Listening room。参与者无需钱包，可从固定的 100 首随机曲目中选择若干试听；封面和音乐由浏览器本地生成。我们希望收集 1–5 分可听度评分、是否听完、最喜欢和最不喜欢曲目的原因、铸造意愿，以及体验 Remix/Ensemble 后是否更愿意收集。\n评分在浏览器本地保存，参与者可导出 Markdown 或复制回复，手动贴到本帖。我们将公布实际参与人数、曲目覆盖、平均评分、低分曲目比例和铸造意愿，并总结据此做出的调整。提案目标为平均评分至少 3.5/5、低分曲目占比不超过 10%、愿意铸造的参与者至少 30%。未达到目标时也会如实报告。\n随附英文招募文案可供委员会转发。发布时会同时提供已更新的公开演示地址和版本，方便复测。\n# Try Seedsong and help improve its music\nSeedsong turns a 32-byte DNA into a cover and a complete piece of music.\nWe invite you to try **Listening room** in the Seedsong demo.\nChoose a few tracks from the fixed collection of 100 randomly generated pieces.\nClick **Generate music**, listen, and give each track a rating from 1 (hard to\nlisten to) to 5 (would listen again). Tell us whether you listened to the end,\nwhich pieces you liked most and least, why, and whether you would mint a record.\nIf you have tried Remix or Ensemble, tell us whether either feature makes you\nmore interested in collecting.\nYou can rate any number of tracks and skip questions. No wallet is needed.\nMusic and covers are generated in your browser. Your responses stay in this\nbrowser until you choose **Copy forum reply** or **Export Markdown**. Paste the\nresult under the Seedsong proposal on Nervos Talk:\nhttps://talk.nervos.org/t/10997\nWe will publish the actual response count, ratings and minting interest, summarize\nrecurring suggestions, and explain how the feedback informs the final milestone.\nPlease post one combined response per listener so repeat exports can be\ndeduplicated. Browser IDs do not establish unique people.\nBefore this invitation is posted publicly, attach the tested deployment URL and\nrevision. The synchronization optimization is currently being verified locally.\n网站仍然部署在：https://seedsong-ui.officeyutong.workers.dev/",
+          "content_html": "<p>你好，感谢委员会复测并指出首次铸造的等待问题。</p>\n<p>我们已在 Chromium 中复现。新浏览器环境使用默认起始高度时，原有 Mint 准备流程约 181 秒后在 Cluster 查询阶段超时。当时区块头已同步，相关脚本仍有约 36 万个高度待扫描。轻客户端后续仍继续推进，因此首次历史脚本扫描确实是这次等待的主要原因。网络和节点状况也会影响耗时。</p>\n<p>Spore 铸造协议本身没有要求每个应用使用轻客户端。Seedsong 选择通过浏览器中的轻客户端核验 Cluster、钱包资金和公开铸造授权 Cell，保持提案中的 P2P 数据路径。历史扫描用于检查这些 Cell 是否仍可使用。</p>\n<p>针对应用侧的问题，本地版本已做以下调整：</p>\n<p>- 轻客户端启动时提前订阅 Cluster 和公开铸造授权脚本。</p>\n<p>- 钱包连接后尽早注册钱包锁脚本，使所需历史扫描可以同时推进。</p>\n<p>- Mint 准备阶段统一等待这几个索引，展示每个脚本的扫描高度、目标和剩余范围。</p>\n<p>- 首次同步超过三分钟时继续等待，用户可在弹窗内取消准备；后台扫描和已有进度保留。</p>\n<p>- 重新准备或重连时保留已有覆盖范围，避免在起始高度未改变的情况下重复重置扫描。</p>\n<p>浏览器复测中，三个脚本确实同时推进，超过原三分钟时限后仍持续等待。取消准备后，再次准备也从已有扫描进度继续。本次测试从首次准备开始到三个历史索引就绪，约需 11.1 分钟，其中包含一次取消和立即继续；索引追上后，再次等待索引就绪耗时约 14.3 秒。后者仅是同步就绪检查，不代表完整铸造耗时。</p>\n<p>这说明改动减少了串行启动扫描和重复等待，也修复了同步仍在推进时过早超时的体验问题；轻客户端首次历史同步仍较慢。我们尚未更改轻客户端 SDK 的同步算法，不承诺首次铸造三分钟内完成。本次使用只读 signer 验证准备流程，已进入资金和公共授权检查，随后在需要钱包提供 prepareTransaction 时停止。当前结果属于本地测试，公开部署更新与委员会钱包签名、链上确认仍需复测。</p>\n<p>建议按以下路径复测，并分别记录首次与再次使用的结果：</p>\n<p>1. 使用独立测试浏览器环境，记录演示网址、版本、浏览器、钱包、网络/代理和起始高度。</p>\n<p>2. 在 Settings 加载 Bundled with this website，连接测试网轻客户端。</p>\n<p>3. 在 Mint 连接有足够测试网 CKB 的普通钱包。资金早于默认起始高度时，需要覆盖其资金历史的扫描范围。</p>\n<p>4. 使用单张铸造，点击 Prepare 1 record。观察 Cluster、公开授权及钱包脚本的并行进度。部署范围的进度达到 100% 后，钱包或授权历史仍可能继续同步。</p>\n<p>5. 如需中断，点击 Cancel preparation。保持轻客户端连接，稍后再次准备，核对扫描从已有进度继续。</p>\n<p>6. 预览完成后核对 DNA、接收地址、容量和手续费，再由测试者在钱包中批准签名。请以 Committed 作为链上确认，随后在 Gallery 查看并播放唱片。</p>\n<p>关于 M4 用户反馈，我们已准备 Listening room。参与者无需钱包，可从固定的 100 首随机曲目中选择若干试听；封面和音乐由浏览器本地生成。我们希望收集 1–5 分可听度评分、是否听完、最喜欢和最不喜欢曲目的原因、铸造意愿，以及体验 Remix/Ensemble 后是否更愿意收集。</p>\n<p>评分在浏览器本地保存，参与者可导出 Markdown 或复制回复，手动贴到本帖。我们将公布实际参与人数、曲目覆盖、平均评分、低分曲目比例和铸造意愿，并总结据此做出的调整。提案目标为平均评分至少 3.5/5、低分曲目占比不超过 10%、愿意铸造的参与者至少 30%。未达到目标时也会如实报告。</p>\n<p>随附英文招募文案可供委员会转发。发布时会同时提供已更新的公开演示地址和版本，方便复测。</p>\n<pre><code class=\"lang-auto\">\n# Try Seedsong and help improve its music\n\nSeedsong turns a 32-byte DNA into a cover and a complete piece of music.\nWe invite you to try **Listening room** in the Seedsong demo.\n\nChoose a few tracks from the fixed collection of 100 randomly generated pieces.\nClick **Generate music**, listen, and give each track a rating from 1 (hard to\nlisten to) to 5 (would listen again). Tell us whether you listened to the end,\nwhich pieces you liked most and least, why, and whether you would mint a record.\nIf you have tried Remix or Ensemble, tell us whether either feature makes you\nmore interested in collecting.\n\nYou can rate any number of tracks and skip questions. No wallet is needed.\nMusic and covers are generated in your browser. Your responses stay in this\nbrowser until you choose **Copy forum reply** or **Export Markdown**. Paste the\nresult under the Seedsong proposal on Nervos Talk:\n\nhttps://talk.nervos.org/t/10997\n\nWe will publish the actual response count, ratings and minting interest, summarize\nrecurring suggestions, and explain how the feedback informs the final milestone.\nPlease post one combined response per listener so repeat exports can be\ndeduplicated. Browser IDs do not establish unique people.\n\nBefore this invitation is posted publicly, attach the tested deployment URL and\nrevision. The synchronization optimization is currently being verified locally.\n\n</code></pre>\n<p>网站仍然部署在：<a href=\"https://seedsong-ui.officeyutong.workers.dev/\" rel=\"noopener nofollow ugc\">https://seedsong-ui.officeyutong.workers.dev/</a></p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11258,
+      "title": "[DIS] KeyMe — CKB's PSBT: Open Air-Gapped Signing and the First DIY Hardware",
+      "slug": "dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware",
+      "url": "https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258",
+      "created_at": "2026-11-18T19:03:55.522000+00:00",
+      "last_posted_at": "2026-12-11T22:24:06.747000+00:00",
+      "category_id": 65,
+      "tags": [],
+      "posters": [
+        "Original Poster",
+        "Frequent Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28259,
+          "post_number": 24,
+          "topic_id": 11258,
+          "topic_title": "[DIS] KeyMe — CKB's PSBT: Open Air-Gapped Signing and the First DIY Hardware",
+          "topic_slug": "dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware",
+          "author": "apltang.bit",
+          "created_at": "2026-12-11T20:05:11.075000+00:00",
+          "updated_at": "2026-12-11T20:05:11.075000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258/24",
+          "content_text": "Congratulations on the approval! Best of luck, we are all looking forward to this!",
+          "content_html": "<p>Congratulations on the approval! Best of luck, we are all looking forward to this!</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28262,
+          "post_number": 25,
+          "topic_id": 11258,
+          "topic_title": "[DIS] KeyMe — CKB's PSBT: Open Air-Gapped Signing and the First DIY Hardware",
+          "topic_slug": "dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware",
+          "author": "duongja",
+          "created_at": "2026-12-11T22:24:06.747000+00:00",
+          "updated_at": "2026-12-12T07:37:31.597000+00:00",
+          "reply_to_post_number": 23,
+          "url": "https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258/25",
+          "content_text": "Hi team, to address pending issues.\nOn Dular and the 400,584 CKB:\nThe Dular Spark grant was approved on 20 May 2026 for $2,000, fixed at 1,408,451 CKB at the approval rate of about $0.00142 per CKB. It was paid in CKB in four tranches as the price fell: 281,800 CKB, 431,800 on 17 June, 400,001 on 28 July, and 695,400 on 16 September, for a total of 1,809,001 CKB.\nBecause the tranches were sent over several months while the CKB price was dropping, I understood the higher CKB total as preserving the dollar value of the $2,000 grant, which is why it came to 1,809,001 CKB instead of the 1,408,451 CKB fixed at approval. I came to understand the committee’s rule is that the CKB amount is fixed at approval and not re-priced at each disbursement, so the difference the committee cites, 400,584 CKB, is an overpayment. I have received the committee’s message asking for it to be returned, and I will return it not later than January 2027, won’t give this burden to anyone else.\nAbout KeyMe. Wuododhis came to me in November 2026 and explained what he wanted to build: an open air-gapped signer for CKB, with a spec and the tooling around it. I liked the idea. It was genuinely interesting work. I was also short on money at the time, so getting paid, even a small amount, made a real difference. So I said yes. I took the job because the project was interesting and because the payment helped.\nI wrote the PSCT spec and the reference implementation, the verifier, the coordinator, the signer and the tests. That work is mine and I stand by it. I did not write the grant application or the team page. I am not on the KeyMe team, I am not in the budget, and I will not receive any part of the $9,500.",
+          "content_html": "<p>Hi team, to address pending issues.</p>\n<p>On Dular and the 400,584 CKB:<br>\nThe Dular Spark grant was approved on 20 May 2026 for $2,000, fixed at 1,408,451 CKB at the approval rate of about $0.00142 per CKB. It was paid in CKB in four tranches as the price fell: 281,800 CKB, 431,800 on 17 June, 400,001 on 28 July, and 695,400 on 16 September, for a total of 1,809,001 CKB.<br>\nBecause the tranches were sent over several months while the CKB price was dropping, I understood the higher CKB total as preserving the dollar value of the $2,000 grant, which is why it came to 1,809,001 CKB instead of the 1,408,451 CKB fixed at approval. I came to  understand the committee’s rule is that the CKB amount is fixed at approval and not re-priced at each disbursement, so the difference the committee cites, 400,584 CKB, is an overpayment. I have received the committee’s message asking for it to be returned, and I will return it not later than January 2027, won’t give this burden to anyone else.</p>\n<p>About KeyMe. Wuododhis came to me in November 2026 and explained what he wanted to build: an open air-gapped signer for CKB, with a spec and the tooling around it. I liked the idea. It was genuinely interesting work. I was also short on money at the time, so getting paid, even a small amount, made a real difference. So I said yes. I took the job because the project was interesting and because the payment helped.<br>\nI wrote the PSCT spec and the reference implementation, the verifier, the coordinator, the signer and the tests. That work is mine and I stand by it. I did not write the grant application or the team page.  I am not on the KeyMe team, I am not in the budget, and I will not receive any part of the $9,500.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11460,
+      "title": "RFC / Feedback: Non-custodial Fiber mobile wallet (on-device `fnn` + embedded CKB light client) & Studio LSP",
+      "slug": "rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp",
+      "url": "https://talk.nervos.org/t/rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp/11460",
+      "created_at": "2026-12-11T20:15:11.489000+00:00",
+      "last_posted_at": "2026-12-11T21:30:01.653000+00:00",
+      "category_id": 76,
+      "tags": [
+        "CKB",
+        "fiber"
+      ],
+      "posters": [
+        "Original Poster",
+        "Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28260,
+          "post_number": 1,
+          "topic_id": 11460,
+          "topic_title": "RFC / Feedback: Non-custodial Fiber mobile wallet (on-device `fnn` + embedded CKB light client) & Studio LSP",
+          "topic_slug": "rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp",
+          "author": "ebubedev",
+          "created_at": "2026-12-11T20:15:11.592000+00:00",
+          "updated_at": "2026-12-11T20:15:11.592000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp/11460/1",
+          "content_text": "Hi everyone,\nI’m planning to build a non-custodial Fiber Network mobile wallet (iOS & Android) paired with an LSP (Studio LSP), and I’d love candid technical feedback from Fiber devs and the CKB community before locking down the architecture.\nWhat i want to build\nOn-device Fiber node + embedded CKB light client: Run fnn directly on the phone via fiber-ffi (SQLite store) paired with an embedded ckb-light-client gateway (similar to the approach in joii2020/fiber-ffi’s dev.ckb-light-cli branch) for trust-minimized chain access—balances, tx broadcasts, and funding confirmations—without depending on a centralized CKB full-node RPC.\nJIT channel onboarding & trampoline routing: Pair the wallet with Studio LSP using JIT channels (nervosnetwork/fiber#1766) for both CKB and UDT (jit_udt_*), plus wallet-funded opens and trampoline routing through the LSP with sync_network_graph disabled on mobile.\nMobile lifecycle & recovery: Foreground send/receive, background payment wake-ups (Android FCM + short foreground service; iOS APNs + Notification Service Extension), and encrypted peer-storage-style channel backup aligned with nervosnetwork/fiber#1086.\nLiquidity management: Loop In/Out (nervosnetwork/fiber#1643) for CKB and UDTs, and channel splicing (nervosnetwork/fiber#1835) so mobile users can resize channels without closing them.\nWhere I’d really value feedback\nOn-device node vs. hosted LSP (#1623): Upstream built the hosted multi-tenant LSP largely because phones go offline and can miss closures. Does an on-device fnn + embedded light client + JIT LSP model make sense alongside it, and what protocol or operational pitfalls would you warn against?\nWatchtower & offline safety: We’re not trying to rely on the phone as a 24/7 watchtower—phones sleep too much, and ckb-light-client doesn’t natively cover everything fnn’s watchtower needs (get_live_cell, get_header_by_number, and 36-byte commitment-cell prefix lookup). Right now JIT opens pass commitment_delay_epoch: None (1 epoch, ~4 h target). For mobile, is raising the JIT commitment delay (within the 1–84 epoch range and the ≥ 2/3 tlc_expiry_delta trade-off) plus periodic checks when the app opens viable, or should mobile wallets pair with an external standalone_watchtower_rpc_url?\n0-CKB first receive (receiver reserve): From reading network.rs, accepting a CKB JIT open sets funding_amount = reserved_capacity (99 CKB cell space + 1 CKB shutdown fee ≈ 100 CKB) from the receiver’s own lock, which looks like it prevents a 0-CKB wallet from accepting its first CKB JIT channel (still need to confirm on testnet). Would maintainers and the community be open to letting the LSP fund the receiver’s reserve, or is requiring ~100 CKB on-chain first the expected model?\nBackup & recovery (Stale quarantine / #1086): Restoring a local DB backup currently marks penalty-risk channels Stale (no closing or local force-close), leaving recovery dependent on the peer force-closing. What’s the cleanest direction for mobile backup/restore so users aren’t stuck with manual DB copies?\nRoadmap alignment (#1643, #1835): Where do Loop In/Out and channel splicing sit on the Fiber roadmap, and how can we coordinate so this work stays aligned with upstream instead of diverging?\nAppreciate any blunt technical feedback—especially if you think any part of this design has a flaw or shouldn’t be built this way.",
+          "content_html": "<p>Hi everyone,</p>\n<p>I’m planning to build a non-custodial Fiber Network mobile wallet (iOS &amp; Android) paired with an LSP (<a href=\"https://github.com/chukwuma619/studio-lsp\" rel=\"noopener nofollow ugc\">Studio LSP</a>), and I’d love candid technical feedback from Fiber devs and the CKB community before locking down the architecture.</p>\n<h3><a name=\"p-28260-what-i-want-to-build-1\" class=\"anchor\" href=\"#p-28260-what-i-want-to-build-1\" aria-label=\"Heading link\"></a>What i want to build</h3>\n<ul>\n<li><strong>On-device Fiber node + embedded CKB light client:</strong> Run <code>fnn</code> directly on the phone via <code>fiber-ffi</code> (SQLite store) paired with an embedded <code>ckb-light-client</code> gateway (similar to the approach in <code>joii2020/fiber-ffi</code>’s <code>dev.ckb-light-cli</code> branch) for trust-minimized chain access—balances, tx broadcasts, and funding confirmations—without depending on a centralized CKB full-node RPC.</li>\n<li><strong>JIT channel onboarding &amp; trampoline routing:</strong> Pair the wallet with Studio LSP using JIT channels (<a href=\"https://github.com/nervosnetwork/fiber/pull/1766\" rel=\"noopener nofollow ugc\">nervosnetwork/fiber#1766</a>) for both CKB and UDT (<code>jit_udt_*</code>), plus wallet-funded opens and trampoline routing through the LSP with <code>sync_network_graph</code> disabled on mobile.</li>\n<li><strong>Mobile lifecycle &amp; recovery:</strong> Foreground send/receive, background payment wake-ups (Android FCM + short foreground service; iOS APNs + Notification Service Extension), and encrypted peer-storage-style channel backup aligned with <a href=\"https://github.com/nervosnetwork/fiber/issues/1086\" rel=\"noopener nofollow ugc\">nervosnetwork/fiber#1086</a>.</li>\n<li><strong>Liquidity management:</strong> Loop In/Out (<a href=\"https://github.com/nervosnetwork/fiber/pull/1643\" rel=\"noopener nofollow ugc\">nervosnetwork/fiber#1643</a>) for CKB and UDTs, and channel splicing (<a href=\"https://github.com/nervosnetwork/fiber/issues/1835\" rel=\"noopener nofollow ugc\">nervosnetwork/fiber#1835</a>) so mobile users can resize channels without closing them.</li>\n</ul>\n<h3><a name=\"p-28260-where-id-really-value-feedback-2\" class=\"anchor\" href=\"#p-28260-where-id-really-value-feedback-2\" aria-label=\"Heading link\"></a>Where I’d really value feedback</h3>\n<ol>\n<li><strong>On-device node vs. hosted LSP (<a href=\"https://github.com/nervosnetwork/fiber/pull/1623\" rel=\"noopener nofollow ugc\">#1623</a>):</strong> Upstream built the hosted multi-tenant LSP largely because phones go offline and can miss closures. Does an on-device <code>fnn</code> + embedded light client + JIT LSP model make sense alongside it, and what protocol or operational pitfalls would you warn against?</li>\n<li><strong>Watchtower &amp; offline safety:</strong> We’re not trying to rely on the phone as a 24/7 watchtower—phones sleep too much, and <code>ckb-light-client</code> doesn’t natively cover everything <code>fnn</code>’s watchtower needs (<code>get_live_cell</code>, <code>get_header_by_number</code>, and 36-byte commitment-cell prefix lookup). Right now JIT opens pass <code>commitment_delay_epoch: None</code> (1 epoch, ~4 h target). For mobile, is raising the JIT commitment delay (within the 1–84 epoch range and the ≥ 2/3 <code>tlc_expiry_delta</code> trade-off) plus periodic checks when the app opens viable, or should mobile wallets pair with an external <code>standalone_watchtower_rpc_url</code>?</li>\n<li><strong>0-CKB first receive (receiver reserve):</strong> From reading <code>network.rs</code>, accepting a CKB JIT open sets <code>funding_amount = reserved_capacity</code> (99 CKB cell space + 1 CKB shutdown fee ≈ 100 CKB) from the receiver’s own lock, which looks like it prevents a 0-CKB wallet from accepting its first CKB JIT channel (still need to confirm on testnet). Would maintainers and the community be open to letting the LSP fund the receiver’s reserve, or is requiring ~100 CKB on-chain first the expected model?</li>\n<li><strong>Backup &amp; recovery (<code>Stale</code> quarantine / <a href=\"https://github.com/nervosnetwork/fiber/issues/1086\" rel=\"noopener nofollow ugc\">#1086</a>):</strong> Restoring a local DB backup currently marks penalty-risk channels <code>Stale</code> (no closing or local force-close), leaving recovery dependent on the peer force-closing. What’s the cleanest direction for mobile backup/restore so users aren’t stuck with manual DB copies?</li>\n<li><strong>Roadmap alignment (<a href=\"https://github.com/nervosnetwork/fiber/pull/1643\" rel=\"noopener nofollow ugc\">#1643</a>, <a href=\"https://github.com/nervosnetwork/fiber/issues/1835\" rel=\"noopener nofollow ugc\">#1835</a>):</strong> Where do Loop In/Out and channel splicing sit on the Fiber roadmap, and how can we coordinate so this work stays aligned with upstream instead of diverging?</li>\n</ol>\n<p>Appreciate any blunt technical feedback—especially if you think any part of this design has a flaw or shouldn’t be built this way.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28261,
+          "post_number": 2,
+          "topic_id": 11460,
+          "topic_title": "RFC / Feedback: Non-custodial Fiber mobile wallet (on-device `fnn` + embedded CKB light client) & Studio LSP",
+          "topic_slug": "rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp",
+          "author": "Ticoworld",
+          "created_at": "2026-12-11T21:30:01.653000+00:00",
+          "updated_at": "2026-12-11T21:30:01.653000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp/11460/2",
+          "content_text": "Hey Ebube, interesting direction.\nI’m curious about the recovery flow when a user comes back online after being offline for several days. Would the wallet wait for both the light client and channel state to catch up before allowing normal channel operations?\nFrom my previous work on the CKB light client, chain synchronization and watched-script synchronization don’t necessarily progress together. I think how the wallet handles that gap would be worth considering, particularly during recovery.",
+          "content_html": "<p>Hey Ebube, interesting direction.</p>\n<p>I’m curious about the recovery flow when a user comes back online after being offline for several days. Would the wallet wait for both the light client and channel state to catch up before allowing normal channel operations?</p>\n<p>From my previous work on the CKB light client, chain synchronization and watched-script synchronization don’t necessarily progress together. I think how the wallet handles that gap would be worth considering, particularly during recovery.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 10739,
+      "title": "[DIS] RIVET: Decentralized GitHub Backup, Timestamping and Restore on CKB",
+      "slug": "dis-rivet-decentralized-github-backup-timestamping-and-restore-on-ckb",
+      "url": "https://talk.nervos.org/t/dis-rivet-decentralized-github-backup-timestamping-and-restore-on-ckb/10739",
+      "created_at": "2026-09-22T15:53:43.356000+00:00",
+      "last_posted_at": "2026-12-11T14:19:21.084000+00:00",
+      "category_id": 65,
+      "tags": [
+        "CKB"
+      ],
+      "posters": [
+        "Original Poster",
+        "Frequent Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28256,
+          "post_number": 18,
+          "topic_id": 10739,
+          "topic_title": "[DIS] RIVET: Decentralized GitHub Backup, Timestamping and Restore on CKB",
+          "topic_slug": "dis-rivet-decentralized-github-backup-timestamping-and-restore-on-ckb",
+          "author": "zz_tovarishch",
+          "created_at": "2026-12-11T14:19:21.084000+00:00",
+          "updated_at": "2026-12-11T14:19:21.084000+00:00",
+          "reply_to_post_number": 17,
+          "url": "https://talk.nervos.org/t/dis-rivet-decentralized-github-backup-timestamping-and-restore-on-ckb/10739/18",
+          "content_text": "M2 Payment\n$2,500/$0.0013 = 1,923,077 CKB\nhttps://explorer.nervos.org/transaction/0xab3b262c55bee4248f724ad9eacc23fb24b76c2806e044971a6dbb866918d839",
+          "content_html": "<p>M2 Payment</p>\n<p>$2,500/$0.0013 = 1,923,077 CKB</p>\n<p><a href=\"https://explorer.nervos.org/transaction/0xab3b262c55bee4248f724ad9eacc23fb24b76c2806e044971a6dbb866918d839\" class=\"onebox\" target=\"_blank\" rel=\"noopener\">https://explorer.nervos.org/transaction/0xab3b262c55bee4248f724ad9eacc23fb24b76c2806e044971a6dbb866918d839</a></p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11188,
+      "title": "Ckbup: one installer for CKB command-line tools (early progress, feedback welcome)",
+      "slug": "ckbup-one-installer-for-ckb-command-line-tools-early-progress-feedback-welcome",
+      "url": "https://talk.nervos.org/t/ckbup-one-installer-for-ckb-command-line-tools-early-progress-feedback-welcome/11188",
+      "created_at": "2026-11-11T19:01:14.707000+00:00",
+      "last_posted_at": "2026-12-11T12:05:17.875000+00:00",
+      "category_id": 69,
+      "tags": [
+        "CKB",
+        "Infrastructure",
+        "dev-tool",
+        "fiber",
+        "rust"
+      ],
+      "posters": [
+        "Original Poster, Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28253,
+          "post_number": 5,
+          "topic_id": 11188,
+          "topic_title": "Ckbup: one installer for CKB command-line tools (early progress, feedback welcome)",
+          "topic_slug": "ckbup-one-installer-for-ckb-command-line-tools-early-progress-feedback-welcome",
+          "author": "Steven_Hert",
+          "created_at": "2026-12-11T12:05:17.875000+00:00",
+          "updated_at": "2026-12-11T12:05:17.875000+00:00",
+          "reply_to_post_number": 4,
+          "url": "https://talk.nervos.org/t/ckbup-one-installer-for-ckb-command-line-tools-early-progress-feedback-welcome/11188/5",
+          "content_text": "Update: ckbup now installs moleculec, and builds from source where there’s no binary.\nThe fifth step is merged. ckbup install moleculec builds the Molecule compiler with cargo, and on the platforms where a project publishes no binary, ckbup now builds that tool from source instead of stopping.\ncargo install --git https://github.com/steven3002/ckbup\nckbup install moleculec # builds the latest stable release with cargo\nckbup list --available moleculec # versions from crates.io\n$ ckbup install moleculec\nBuilding moleculec v0.9.2 from source with cargo. This can take 2 minutes or more and needs about 0.4 GB of free disk space.\nRunning cargo install moleculec --version 0.9.2 --locked --root ...\n...\nmoleculec v0.9.2 is active: .../bin/moleculec, .../bin/moleculec-c, .../bin/moleculec-rust, .../bin/moleculec-rust-lazy-reader\n$ ckbup list --available moleculec\nmoleculec (crates.io/crates/moleculec), newest stable releases for linux/x86_64:\nv0.9.2 2025-11-21 active, builds from source (needs cargo)\nv0.9.1 2025-07-25 builds from source (needs cargo)\nv0.9.0 2025-03-17 builds from source (needs cargo)\n...\nWhat changed:\nmoleculec. It has no prebuilt binaries, so ckbup builds the crates.io release with cargo install --locked. Its four executables (moleculec and the C, Rust and lazy-reader plugins) are installed and switched together. moleculec finds its plugins on PATH, so a plugin left from another version would quietly generate code stamped with its own version. Yanked versions are refused.\nSource builds where there’s no binary. ckb-light-client on Linux and macOS arm64, and ckb-debugger on Intel Macs, are now built from source. ckb-debugger comes from its crates.io package and the light client from its git tag, with the exact commit recorded. (ckb-debugger v1.1.2 has no Intel Mac archive because its macOS x64 release job waited 24 hours for a macos-13 runner and was cancelled.)\nThe project’s own Rust version. Each project pins a Rust version, and ckbup builds with it. If it’s missing, ckbup installs it with rustup’s minimal profile, without updating rustup itself, and tells you how to remove it:\nInstalling Rust 1.95.0 with rustup (minimal profile, about 120 MB to download, 0.6 GB on disk)\n...\nRust 1.95.0 stays installed for later builds. Remove it with: rustup toolchain uninstall 1.95.0\nPrerequisites are checked first. Before downloading anything, ckbup checks what the build needs: cargo, and depending on the tool a C/C++ compiler, perl, make, protoc or git. It prints the install command for your OS:\n$ ckbup install moleculec\nerror: cannot build moleculec from source; it needs these, which are missing:\nRust (cargo)\ncurl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh\nInstall them and run the same command again. Nothing was downloaded.\nA failed or interrupted build keeps its folder for the next run of the same command, and build folders left behind are removed after 7 days. The light client takes about 17 minutes on a 2-CPU machine.\nGCC 15. ckb-light-client v0.5.4 doesn’t compile with GCC 15, the compiler on Ubuntu 26.04: its bundled RocksDB misses a <cstdint> include. ckbup adds -include cstdint to CXXFLAGS for that build.\nWindows on Arm. ckbup installs the x64 builds, which Windows 11 runs under emulation, and checks once that the installed tool starts. Windows 10 on Arm can’t run x64 programs, so ckbup stops there before downloading anything.\nckbup list now covers six tools.\nTested on Windows 11 x86_64 and Ubuntu 26.04 x86_64, including real builds of moleculec on both and of ckb-debugger and ckb-light-client on Ubuntu. macOS, Linux arm64 and Windows on Arm aren’t tested yet.\nNext: automated tests on Linux, macOS and Windows, on x86_64 and arm64, and release builds of ckbup itself.\nIf you build CKB tools on an arm64 machine, I’d like to hear how the build goes for you.",
+          "content_html": "<p><strong>Update: ckbup now installs moleculec, and builds from source where there’s no binary.</strong></p>\n<p>The fifth step is merged. <code>ckbup install moleculec</code> builds the Molecule compiler with cargo, and on the platforms where a project publishes no binary, ckbup now builds that tool from source instead of stopping.</p>\n<pre><code class=\"lang-auto\">cargo install --git https://github.com/steven3002/ckbup\nckbup install moleculec              # builds the latest stable release with cargo\nckbup list --available moleculec     # versions from crates.io\n</code></pre>\n<pre><code class=\"lang-auto\">$ ckbup install moleculec\nBuilding moleculec v0.9.2 from source with cargo. This can take 2 minutes or more and needs about 0.4 GB of free disk space.\nRunning cargo install moleculec --version 0.9.2 --locked --root ...\n...\nmoleculec v0.9.2 is active: .../bin/moleculec, .../bin/moleculec-c, .../bin/moleculec-rust, .../bin/moleculec-rust-lazy-reader\n\n$ ckbup list --available moleculec\nmoleculec (crates.io/crates/moleculec), newest stable releases for linux/x86_64:\n  v0.9.2  2025-11-21  active, builds from source (needs cargo)\n  v0.9.1  2025-07-25  builds from source (needs cargo)\n  v0.9.0  2025-03-17  builds from source (needs cargo)\n  ...\n</code></pre>\n<p>What changed:</p>\n<ul>\n<li>\n<p><strong>moleculec.</strong> It has no prebuilt binaries, so ckbup builds the <a href=\"http://crates.io\" rel=\"noopener nofollow ugc\">crates.io</a> release with <code>cargo install --locked</code>. Its four executables (<code>moleculec</code> and the C, Rust and lazy-reader plugins) are installed and switched together. <code>moleculec</code> finds its plugins on PATH, so a plugin left from another version would quietly generate code stamped with its own version. Yanked versions are refused.</p>\n</li>\n<li>\n<p><strong>Source builds where there’s no binary.</strong> ckb-light-client on Linux and macOS arm64, and ckb-debugger on Intel Macs, are now built from source. ckb-debugger comes from its <a href=\"http://crates.io\" rel=\"noopener nofollow ugc\">crates.io</a> package and the light client from its git tag, with the exact commit recorded. (ckb-debugger v1.1.2 has no Intel Mac archive because its macOS x64 release job waited 24 hours for a <code>macos-13</code> runner and was cancelled.)</p>\n</li>\n<li>\n<p><strong>The project’s own Rust version.</strong> Each project pins a Rust version, and ckbup builds with it. If it’s missing, ckbup installs it with rustup’s minimal profile, without updating rustup itself, and tells you how to remove it:</p>\n<pre><code class=\"lang-auto\">Installing Rust 1.95.0 with rustup (minimal profile, about 120 MB to download, 0.6 GB on disk)\n...\nRust 1.95.0 stays installed for later builds. Remove it with: rustup toolchain uninstall 1.95.0\n</code></pre>\n</li>\n<li>\n<p><strong>Prerequisites are checked first.</strong> Before downloading anything, ckbup checks what the build needs: cargo, and depending on the tool a C/C++ compiler, perl, make, protoc or git. It prints the install command for your OS:</p>\n<pre><code class=\"lang-auto\">$ ckbup install moleculec\nerror: cannot build moleculec from source; it needs these, which are missing:\n\n  Rust (cargo)\n    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh\n\nInstall them and run the same command again. Nothing was downloaded.\n</code></pre>\n</li>\n<li>\n<p><strong>A failed or interrupted build keeps its folder</strong> for the next run of the same command, and build folders left behind are removed after 7 days. The light client takes about 17 minutes on a 2-CPU machine.</p>\n</li>\n<li>\n<p><strong>GCC 15.</strong> ckb-light-client v0.5.4 doesn’t compile with GCC 15, the compiler on Ubuntu 26.04: its bundled RocksDB misses a <code>&lt;cstdint&gt;</code> include. ckbup adds <code>-include cstdint</code> to <code>CXXFLAGS</code> for that build.</p>\n</li>\n<li>\n<p><strong>Windows on Arm.</strong> ckbup installs the x64 builds, which Windows 11 runs under emulation, and checks once that the installed tool starts. Windows 10 on Arm can’t run x64 programs, so ckbup stops there before downloading anything.</p>\n</li>\n<li>\n<p><strong><code>ckbup list</code> now covers six tools.</strong></p>\n</li>\n</ul>\n<p>Tested on Windows 11 x86_64 and Ubuntu 26.04 x86_64, including real builds of moleculec on both and of ckb-debugger and ckb-light-client on Ubuntu. macOS, Linux arm64 and Windows on Arm aren’t tested yet.</p>\n<p><strong>Next:</strong> automated tests on Linux, macOS and Windows, on x86_64 and arm64, and release builds of ckbup itself.</p>\n<p>If you build CKB tools on an arm64 machine, I’d like to hear how the build goes for you.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11218,
+      "title": "Spark Program | ShareCut: referral payouts for small shops over Fiber (testnet)",
+      "slug": "spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet",
+      "url": "https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218",
+      "created_at": "2026-11-15T09:19:31.179000+00:00",
+      "last_posted_at": "2026-12-11T11:04:29.289000+00:00",
+      "category_id": 77,
+      "tags": [
+        "Pending"
+      ],
+      "posters": [
+        "Original Poster, Most Recent Poster",
+        "Recent Poster",
+        "Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28252,
+          "post_number": 10,
+          "topic_id": 11218,
+          "topic_title": "Spark Program | ShareCut: referral payouts for small shops over Fiber (testnet)",
+          "topic_slug": "spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet",
+          "author": "abdul",
+          "created_at": "2026-12-11T11:04:29.289000+00:00",
+          "updated_at": "2026-12-11T11:04:29.289000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218/10",
+          "content_text": "Hi @xingtianchunyan, thank you for the third review. I’ve revised the proposal on both points:\nUser feedback as actionable insights: the Final Report no longer lists raw feedback. Interview answers, field notes and logged issues are tagged with a fixed codebook, then written up as 5–8 findings. Each finding states its evidence (at least two sources, or marked “single source”) and one concrete change for the next iteration, with a priority. Raw notes are published separately in the repo. Section 8 (D4) and its done-when check now reflect this.\nGoing in with questions, structured with AI: section 4 now has a field pilot research plan, drafted with an AI assistant and reviewed by me:\nsix research questions, each with the data that answers it and what it decides next (for example, which outreach channel actually produces sales)\nmy ground-level outreach steps, from shortlisting shops to exit interviews, plus a promoter’s step-by-step chain\na data collection plan: what is recorded, from where, when, and in what file\ninterview guides for owners and promoters\nThe plan, the AI drafts and my edited versions are published in research/ before the pilot starts.\nThe budget is unchanged at $687. Thanks again for the guidance.",
+          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/xingtianchunyan\">@xingtianchunyan</a>, thank you for the third review. I’ve revised the proposal on both points:</p>\n<ol>\n<li>\n<p><strong>User feedback as actionable insights:</strong> the Final Report no longer lists raw feedback. Interview answers, field notes and logged issues are tagged with a fixed codebook, then written up as 5–8 findings. Each finding states its evidence (at least two sources, or marked “single source”) and one concrete change for the next iteration, with a priority. Raw notes are published separately in the repo. Section 8 (D4) and its done-when check now reflect this.</p>\n</li>\n<li>\n<p><strong>Going in with questions, structured with AI:</strong> section 4 now has a field pilot research plan, drafted with an AI assistant and reviewed by me:</p>\n<ul>\n<li>six research questions, each with the data that answers it and what it decides next (for example, which outreach channel actually produces sales)</li>\n<li>my ground-level outreach steps, from shortlisting shops to exit interviews, plus a promoter’s step-by-step chain</li>\n<li>a data collection plan: what is recorded, from where, when, and in what file</li>\n<li>interview guides for owners and promoters</li>\n</ul>\n<p>The plan, the AI drafts and my edited versions are published in <code>research/</code> before the pilot starts.</p>\n</li>\n</ol>\n<p>The budget is unchanged at $687. Thanks again for the guidance.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 10937,
+      "title": "[DIS] CrowdCell: From Testnet Demo to a Crowdfunding Product on CKB | CrowdCell：把 CKB 测试网上的免信任众筹做成产品",
+      "slug": "dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb",
+      "url": "https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937",
+      "created_at": "2026-10-12T08:26:15.402000+00:00",
+      "last_posted_at": "2026-12-11T10:16:50.453000+00:00",
+      "category_id": 65,
+      "tags": [
+        "lang-en"
+      ],
+      "posters": [
+        "Original Poster, Most Recent Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28251,
+          "post_number": 25,
+          "topic_id": 10937,
+          "topic_title": "[DIS] CrowdCell: From Testnet Demo to a Crowdfunding Product on CKB | CrowdCell：把 CKB 测试网上的免信任众筹做成产品",
+          "topic_slug": "dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb",
+          "author": "Ayoub_Lesfer",
+          "created_at": "2026-12-11T10:16:50.453000+00:00",
+          "updated_at": "2026-12-11T10:16:50.453000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937/25",
+          "content_text": "[Status Update] M2: creator identity is live\nM2 is done and live on testnet at crowdcell.vercel.app.\nWhat shipped:\n.cell names on the dashboards, next to the short hash, for creators and backers. Cellula’s PR (CrowdCell#10, by LusoCryptoLabs) put them on cards and campaign pages in October. The lookup now goes through our indexer with a short cache, so visitors’ browsers never contact a third party.\nVellum identity: a creator can attach their did:ckb when creating a campaign, and the campaign page links to their Vellum profile. The indexer only shows a DID that the creator’s wallet actually controls.\nA crowdcell.campaign-funded.v1 claim is issued from CrowdCell’s issuer DID when a campaign with a creator DID is finalized as funded. The schema is published in Vellum (truthixify/vellum#69).\nA “✓ N funded” badge next to the creator on campaign cards and the campaign page, counted from those claims (only ones issued by CrowdCell).\nThe Vellum integration was built by truthixify (CrowdCell#13); we reviewed and deployed it. Thanks to truthixify and to LusoCryptoLabs.\nOne limit worth saying: the v1 claim states that a campaign reached its goal and was finalized. It doesn’t prove the backers were other people, since a creator can pledge to their own campaign. A v2 can carry the distinct backer count and the creator-funded amount, so anyone reading the claim can judge for themselves.\nAlso merged in this period: two pledge reliability PRs from Tùng (luongthanhtung03): an opt-in pledge session, so a pledge that has to be resent doesn’t ask the wallet again (#14), and waiting for a rival pending pledge instead of failing (#15).\nNext is M3: shareable campaign pages with link previews, a creator guide, mobile QA, and the first campaigns run by people outside the project.\nFeedback welcome here or on GitHub.",
+          "content_html": "<p>[Status Update] M2: creator identity is live</p>\n<p>M2 is done and live on testnet at crowdcell.vercel.app.</p>\n<p>What shipped:</p>\n<ul>\n<li><code>.cell</code> names on the dashboards, next to the short hash, for creators and backers. Cellula’s PR (CrowdCell#10, by LusoCryptoLabs) put them on cards and campaign pages in October. The lookup now goes through our indexer with a short cache, so visitors’ browsers never contact a third party.</li>\n<li>Vellum identity: a creator can attach their did:ckb when creating a campaign, and the campaign page links to their Vellum profile. The indexer only shows a DID that the creator’s wallet actually controls.</li>\n<li>A <code>crowdcell.campaign-funded.v1</code> claim is issued from CrowdCell’s issuer DID when a campaign with a creator DID is finalized as funded. The schema is published in Vellum (truthixify/vellum#69).</li>\n<li>A “✓ N funded” badge next to the creator on campaign cards and the campaign page, counted from those claims (only ones issued by CrowdCell).</li>\n</ul>\n<p>The Vellum integration was built by truthixify (CrowdCell#13); we reviewed and deployed it. Thanks to truthixify and to LusoCryptoLabs.</p>\n<p>One limit worth saying: the v1 claim states that a campaign reached its goal and was finalized. It doesn’t prove the backers were other people, since a creator can pledge to their own campaign. A v2 can carry the distinct backer count and the creator-funded amount, so anyone reading the claim can judge for themselves.</p>\n<p>Also merged in this period: two pledge reliability PRs from Tùng (luongthanhtung03): an opt-in pledge session, so a pledge that has to be resent doesn’t ask the wallet again (<span class=\"hashtag-raw\">#14</span>), and waiting for a rival pending pledge instead of failing (<span class=\"hashtag-raw\">#15</span>).</p>\n<p>Next is M3: shareable campaign pages with link previews, a creator guide, mobile QA, and the first campaigns run by people outside the project.</p>\n<p>Feedback welcome here or on GitHub.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11041,
+      "title": "Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments",
+      "slug": "spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments",
+      "url": "https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041",
+      "created_at": "2026-10-24T09:20:12.046000+00:00",
+      "last_posted_at": "2026-12-11T09:29:24.657000+00:00",
+      "category_id": 77,
+      "tags": [
+        "In-Progress"
+      ],
+      "posters": [
+        "Original Poster, Most Recent Poster",
+        "Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28250,
+          "post_number": 18,
+          "topic_id": 11041,
+          "topic_title": "Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments",
+          "topic_slug": "spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments",
+          "author": "Timilehin_Olowu",
+          "created_at": "2026-12-11T09:29:24.657000+00:00",
+          "updated_at": "2026-12-11T09:29:24.657000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041/18",
+          "content_text": "Hi @xingtianchunyan, MeterNet’s final report (week 6) is ready.\nReport: meternet/REPORT.md at main · Timi16/meternet · GitHub\nResults\nPass if\nResult\nH1\n≥ 95% of 2 MB payments settle < 5 s\nPass: 99.7% of 932 (median 322 ms)\nH2\n100% of unpaid sessions closed < 15 s\nPass: 200 / 200 cuts; failure lab 18 / 18 runs\nH3\n≤ 2 manual liquidity actions over 14 days, ≥ 500 payments\nPass: 681 payments, 0 actions (14-day accelerated stress test)\nH4\nmedian user reuses one channel ≥ 3 sessions\nNot met: median 1.5 over 4 browsers on the public MVP\nEvery number rebuilds from the published logs:\nnode meterd/bin/meternet.mjs report evidence\nnode meterd/bin/meternet.mjs verify evidence # 932 preimages vs payment hashes\nUser feedback (5 in-person interviews and exit surveys)\nI asked each person these questions in person, one to one. 2 had tried MeterNet on the public MVP; 3 watched a demo.\nQuestions\nDid you try it yourself, or just watch the demo/video?\nHow clear was it how it works? (1–5)\nIf you tried it: how smooth was it? (1–5)\nWould you pay for Wi-Fi this way (by the MB, stops when you stop paying)?\nWhat did you like most?\nWhat confused you or what would you change?\nAnswers (names replaced with User A–E)\nUser\nTried / watched\nClear\nSmooth\nWould pay\nLiked most\nWould change\nA\nwatched\n4/5\n–\nyes\n“I like the idea of paying only for the data I actually use.”\n“A short explanation of how the MB usage is calculated would help.”\nB\ntried\n5/5\n4/5\nyes\n“The flexibility and ability to control how much I spend.”\n“The dashboard could make the remaining data balance more visible.”\nC\nwatched\n3/5\n–\nmaybe\n“I like that the Wi-Fi does not require a fixed subscription.”\n“I would like more information about how payments work and how sessions end.”\nD\ntried\n4/5\n4/5\nyes\n“Being charged based on actual usage instead of paying for a whole subscription.”\n“The connection and usage updates could be explained more clearly.”\nE\nwatched\n4/5\n–\nmaybe\n“It seems useful for people who only need internet occasionally.”\n“I would like to see different payment options and a clearer breakdown of pricing.”\nSummary\nWould pay this way: 3 yes, 2 maybe, 0 no. Both people who tried it said yes.\nClarity: median 4/5. Smoothness (those who tried): 4/5 and 4/5.\nLiked most: paying only for what you use, with no subscription (4 of 5).\nWant changed: a clearer meter, meaning data left, how usage and price are counted, and why a session ended (all 5).\nTakeaway: people understood and liked the pay-per-use model. The next improvement is showing the meter itself more clearly.\nThe answers are in the repo: meternet/evidence/feedback at main · Timi16/meternet · GitHub\nChanges from the proposal\nNo hardware budget: the 14-day pilot ran as an accelerated stress test on the real box\nFewer outside users than planned: real users came through the public web MVP, with fewer than the 10 the proposal planned.\nH4 is still open: more repeat users are needed to settle it.\nAll logs, the survey answers (anonymised) and the code are in the repo.\nThank you to the committee for the support through all six weeks. I’d be glad to answer any questions.",
+          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/xingtianchunyan\">@xingtianchunyan</a>, MeterNet’s final report (week 6) is ready.</p>\n<p><strong>Report:</strong> <a href=\"https://github.com/Timi16/meternet/blob/main/REPORT.md\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">meternet/REPORT.md at main · Timi16/meternet · GitHub</a></p>\n<h2><a name=\"p-28250-results-1\" class=\"anchor\" href=\"#p-28250-results-1\" aria-label=\"Heading link\"></a>Results</h2>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th></th>\n<th>Pass if</th>\n<th>Result</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>H1</td>\n<td>≥ 95% of 2 MB payments settle &lt; 5 s</td>\n<td><strong>Pass:</strong> 99.7% of 932 (median 322 ms)</td>\n</tr>\n<tr>\n<td>H2</td>\n<td>100% of unpaid sessions closed &lt; 15 s</td>\n<td><strong>Pass:</strong> 200 / 200 cuts; failure lab 18 / 18 runs</td>\n</tr>\n<tr>\n<td>H3</td>\n<td>≤ 2 manual liquidity actions over 14 days, ≥ 500 payments</td>\n<td><strong>Pass:</strong> 681 payments, 0 actions (14-day accelerated stress test)</td>\n</tr>\n<tr>\n<td>H4</td>\n<td>median user reuses one channel ≥ 3 sessions</td>\n<td><strong>Not met:</strong> median 1.5 over 4 browsers on the public MVP</td>\n</tr>\n</tbody>\n</table>\n</div><p>Every number rebuilds from the published logs:</p>\n<pre><code class=\"lang-auto\">node meterd/bin/meternet.mjs report evidence\nnode meterd/bin/meternet.mjs verify evidence   # 932 preimages vs payment hashes\n</code></pre>\n<h2><a name=\"p-28250-user-feedback-5-in-person-interviews-and-exit-surveys-2\" class=\"anchor\" href=\"#p-28250-user-feedback-5-in-person-interviews-and-exit-surveys-2\" aria-label=\"Heading link\"></a>User feedback (5 in-person interviews and exit surveys)</h2>\n<p>I asked each person these questions in person, one to one. 2 had tried MeterNet on the public MVP; 3 watched a demo.</p>\n<p><strong>Questions</strong></p>\n<ol>\n<li>Did you try it yourself, or just watch the demo/video?</li>\n<li>How clear was it how it works? (1–5)</li>\n<li>If you tried it: how smooth was it? (1–5)</li>\n<li>Would you pay for Wi-Fi this way (by the MB, stops when you stop paying)?</li>\n<li>What did you like most?</li>\n<li>What confused you or what would you change?</li>\n</ol>\n<p><strong>Answers</strong> (names replaced with User A–E)</p>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th>User</th>\n<th>Tried / watched</th>\n<th>Clear</th>\n<th>Smooth</th>\n<th>Would pay</th>\n<th>Liked most</th>\n<th>Would change</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>A</td>\n<td>watched</td>\n<td>4/5</td>\n<td>–</td>\n<td>yes</td>\n<td>“I like the idea of paying only for the data I actually use.”</td>\n<td>“A short explanation of how the MB usage is calculated would help.”</td>\n</tr>\n<tr>\n<td>B</td>\n<td>tried</td>\n<td>5/5</td>\n<td>4/5</td>\n<td>yes</td>\n<td>“The flexibility and ability to control how much I spend.”</td>\n<td>“The dashboard could make the remaining data balance more visible.”</td>\n</tr>\n<tr>\n<td>C</td>\n<td>watched</td>\n<td>3/5</td>\n<td>–</td>\n<td>maybe</td>\n<td>“I like that the Wi-Fi does not require a fixed subscription.”</td>\n<td>“I would like more information about how payments work and how sessions end.”</td>\n</tr>\n<tr>\n<td>D</td>\n<td>tried</td>\n<td>4/5</td>\n<td>4/5</td>\n<td>yes</td>\n<td>“Being charged based on actual usage instead of paying for a whole subscription.”</td>\n<td>“The connection and usage updates could be explained more clearly.”</td>\n</tr>\n<tr>\n<td>E</td>\n<td>watched</td>\n<td>4/5</td>\n<td>–</td>\n<td>maybe</td>\n<td>“It seems useful for people who only need internet occasionally.”</td>\n<td>“I would like to see different payment options and a clearer breakdown of pricing.”</td>\n</tr>\n</tbody>\n</table>\n</div><p><strong>Summary</strong></p>\n<ul>\n<li><strong>Would pay this way:</strong> 3 yes, 2 maybe, 0 no. Both people who tried it said yes.</li>\n<li><strong>Clarity:</strong> median 4/5. <strong>Smoothness</strong> (those who tried): 4/5 and 4/5.</li>\n<li><strong>Liked most:</strong> paying only for what you use, with no subscription (4 of 5).</li>\n<li><strong>Want changed:</strong> a clearer meter, meaning data left, how usage and price are counted, and why a session ended (all 5).</li>\n<li><strong>Takeaway:</strong> people understood and liked the pay-per-use model. The next improvement is showing the meter itself more clearly.</li>\n</ul>\n<p>The answers are in the repo: <a href=\"https://github.com/Timi16/meternet/tree/main/evidence/feedback\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">meternet/evidence/feedback at main · Timi16/meternet · GitHub</a></p>\n<h2><a name=\"p-28250-changes-from-the-proposal-3\" class=\"anchor\" href=\"#p-28250-changes-from-the-proposal-3\" aria-label=\"Heading link\"></a>Changes from the proposal</h2>\n<ul>\n<li><strong>No hardware budget:</strong> the 14-day pilot ran as an accelerated stress test on the real box</li>\n<li><strong>Fewer outside users than planned:</strong> real users came through the public web MVP, with fewer than the 10 the proposal planned.</li>\n<li><strong>H4 is still open:</strong> more repeat users are needed to settle it.</li>\n</ul>\n<p>All logs, the survey answers (anonymised) and the code are in the repo.</p>\n<p>Thank you to the committee for the support through all six weeks. I’d be glad to answer any questions.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 10736,
+      "title": "[DIS] Kaze X CKB Unitour Continuation Proposal",
+      "slug": "dis-kaze-x-ckb-unitour-continuation-proposal",
+      "url": "https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736",
+      "created_at": "2026-09-22T05:39:35.772000+00:00",
+      "last_posted_at": "2026-12-11T08:36:37.056000+00:00",
+      "category_id": 65,
+      "tags": [
+        "CKB",
+        "CKB-VM",
+        "Grant",
+        "Nervos-项目动态",
+        "appchain",
+        "dapp"
+      ],
+      "posters": [
+        "Original Poster",
+        "Frequent Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28249,
+          "post_number": 37,
+          "topic_id": 10736,
+          "topic_title": "[DIS] Kaze X CKB Unitour Continuation Proposal",
+          "topic_slug": "dis-kaze-x-ckb-unitour-continuation-proposal",
+          "author": "Barsil_Nzola",
+          "created_at": "2026-12-11T08:36:37.056000+00:00",
+          "updated_at": "2026-12-11T08:36:37.056000+00:00",
+          "reply_to_post_number": 35,
+          "url": "https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736/37",
+          "content_text": "For planning purposes, is there a specific timeline for this??",
+          "content_html": "<p>For planning purposes, is there a specific timeline for this??</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    }
+  ]
+}

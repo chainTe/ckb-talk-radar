@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CKB Talk Radar Daily Brief</title>
+  <link rel="canonical" href="https://chainte.github.io/ckb-talk-radar/">
+  <link rel="alternate" type="application/rss+xml" title="CKB Talk Radar RSS" href="https://chainte.github.io/ckb-talk-radar/rss.xml">
+  <meta name="description" content="Nervos Talk 最近 24 小时社区日报、活跃话题和 RSS 订阅。">
+  <style>
+    :root {
+      --bg: #f2eee6;
+      --paper: rgba(255, 251, 244, 0.78);
+      --ink: #1b160f;
+      --muted: #6a5d4b;
+      --accent: #b84d1a;
+      --accent-soft: rgba(184, 77, 26, 0.14);
+      --line: rgba(27, 22, 15, 0.12);
+      --shadow: 0 28px 60px rgba(71, 47, 22, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(184, 77, 26, 0.18), transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(33, 119, 101, 0.15), transparent 25%),
+        linear-gradient(180deg, #f8f2e8 0%, var(--bg) 100%);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(27, 22, 15, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(27, 22, 15, 0.03) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.38), transparent 78%);
+    }
+    a { color: inherit; }
+    .shell {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+      position: relative;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .hero-panel, .side-panel, .section {
+      background: var(--paper);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: var(--shadow);
+      border-radius: 28px;
+    }
+    .hero-panel {
+      padding: 34px;
+      min-height: 340px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-panel::after {
+      content: "Daily Brief";
+      position: absolute;
+      right: -12px;
+      bottom: 6px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(52px, 10vw, 120px);
+      color: rgba(27, 22, 15, 0.06);
+      letter-spacing: -0.06em;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: currentColor;
+    }
+    h1 {
+      margin: 18px 0 14px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(44px, 5vw, 76px);
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+      max-width: 8ch;
+    }
+    .lede {
+      margin: 0;
+      max-width: 54ch;
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .hero-meta span {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .side-panel {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--line);
+      min-height: 116px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stat-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 11px;
+    }
+    .stat-value {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+    }
+    .feed-box {
+      border-radius: 22px;
+      background: linear-gradient(135deg, #1d3d38, #28554c 62%, #17312c);
+      color: #f6f0e5;
+      padding: 18px 20px;
+    }
+    .feed-box p {
+      margin: 0 0 14px;
+      line-height: 1.6;
+      color: rgba(246, 240, 229, 0.78);
+    }
+    .feed-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .feed-links a {
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .section {
+      padding: 24px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: 30px;
+      letter-spacing: -0.04em;
+    }
+    .section-header span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .summary-panel {
+      line-height: 1.72;
+      color: #2f281f;
+    }
+    .summary-panel h3 {
+      margin: 18px 0 10px;
+      font-size: 18px;
+    }
+    .summary-panel ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel p {
+      margin: 0 0 10px;
+    }
+    .summary-panel code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(27, 22, 15, 0.08);
+      font-size: 0.95em;
+    }
+    .summary-panel .citations {
+      font-size: 0.92em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .summary-panel .citations a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .source-index {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .source-index h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .source-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .source-list li {
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.58);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .source-list code {
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    .source-meta {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .topic-list {
+      display: grid;
+      gap: 14px;
+    }
+    .topic-card {
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.58));
+      display: grid;
+      gap: 10px;
+    }
+    .topic-card header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+    }
+    .topic-card h3 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+    .count-pill {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .excerpt {
+      margin: 0;
+      color: #463a2c;
+      line-height: 1.68;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag-row span {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(29, 61, 56, 0.08);
+      color: #28554c;
+      font-size: 12px;
+    }
+    .side-stack {
+      display: grid;
+      gap: 20px;
+    }
+    .mini-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .mini-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      color: #43372a;
+    }
+    .mini-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .mini-list span {
+      color: var(--muted);
+    }
+    .mini-list strong {
+      font-size: 14px;
+    }
+    .keyword-cloud {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .keyword-cloud li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(184, 77, 26, 0.08);
+      color: #6b2c11;
+      font-size: 13px;
+    }
+    .keyword-cloud span {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(184, 77, 26, 0.14);
+      font-size: 11px;
+    }
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+    .timeline-row {
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.7);
+    }
+    .timeline-row time {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .timeline-row strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .timeline-row p {
+      margin: 0;
+      color: #473c2f;
+      line-height: 1.66;
+    }
+    .footer {
+      padding: 20px 2px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 980px) {
+      .hero, .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .shell {
+        width: min(100vw - 20px, 1180px);
+        padding-top: 12px;
+      }
+      .hero-panel, .side-panel, .section {
+        border-radius: 24px;
+      }
+      .hero-panel {
+        padding: 24px;
+      }
+      .stat-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <article class="hero-panel">
+        <div class="eyebrow">CKB Talk Radar</div>
+        <h1>Daily community pulse.</h1>
+        <p class="lede">把 Nervos Talk 最近 24 小时的讨论浓缩成一页日报。左手看 AI 总结，右手看主题热度、关键词和作者活跃度，底部顺手订阅 RSS。</p>
+        <div class="hero-meta">
+          <span>统计窗口 2026-12-11 16:34:08 CST - 2026-12-12 16:34:08 CST</span>
+          <span>生成时间 2026-12-12 16:34:20 CST</span>
+          <span>总结模式 ai:openai-compatible</span>
+        </div>
+      </article>
+      <aside class="side-panel">
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-label">Active Topics</span><strong class="stat-value">11</strong></article>
+<article class="stat-card"><span class="stat-label">Posts</span><strong class="stat-value">18</strong></article>
+<article class="stat-card"><span class="stat-label">Authors</span><strong class="stat-value">15</strong></article>
+<article class="stat-card"><span class="stat-label">Window</span><strong class="stat-value">24h</strong></article>
+        </div>
+        <section class="feed-box">
+          <p>稳定入口已经写到 <code>outputs/latest/</code>。本地服务启动后，首页会指向这份最新日报，RSS 也会同步刷新。</p>
+          <div class="feed-links">
+            <a href="./rss.xml">订阅 RSS</a>
+            <a href="./history/">历史归档</a>
+            <a href="./report.md">查看 Markdown</a>
+            <a href="./snapshot.json">查看 JSON</a>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="main-grid">
+      <article class="section">
+        <div class="section-header">
+          <h2>今天发生了什么</h2>
+          <span>ai:openai-compatible</span>
+        </div>
+        <div class="summary-panel">
+          <h2>今日发生了什么</h2>
+<p>今天论坛的主线是几个进行中提案和资助项目的推进：QuotaCell 继续讨论共享支出账户的设计细节，Spark 项目则集中出现评审和交付更新。<span class="citations">[<a href="#source-s01">S01</a>, <a href="#source-s03">S03</a>, <a href="#source-s05">S05</a>, <a href="#source-s07">S07</a>, <a href="#source-s15">S15</a>, <a href="#source-s17">S17</a>]</span> 同时，新的非托管 Fiber 手机钱包 RFC 开始征求架构反馈，CrowdCell 也宣布 M2 创作者身份上线测试网。<span class="citations">[<a href="#source-s11">S11</a>, <a href="#source-s16">S16</a>]</span> 整体看，今天不是单一爆点新闻，而是多条产品、资助和工具线并行推进。<span class="citations">[<a href="#source-s01">S01</a>, <a href="#source-s05">S05</a>, <a href="#source-s11">S11</a>, <a href="#source-s16">S16</a>]</span></p>
+<h2>重点话题</h2>
+<ul>
+<li>QuotaCell 讨论继续升温：社区认为给团队和应用受控支出权限能解决金库痛点，初版已在 Pudge 上线；讨论集中在 bot 授权不必闲置资金、把共享预算分到 channel、未用 channel 资金回流 Pocket，以及探索 Morph 链下模式。<span class="citations">[<a href="#source-s01">S01</a>, <a href="#source-s02">S02</a>, <a href="#source-s03">S03</a>, <a href="#source-s04">S04</a>]</span></li>
+<li>多个 Spark 申请在评审沟通中推进：FiberContinuity 的申请仍待进一步澄清和修订，委员会认可已提交的补充材料，申请者称已按两项建议更新主贴中的完整修订提案；ShareCut 则按第三次评审意见修订了最终报告的反馈处理方式。<span class="citations">[<a href="#source-s05">S05</a>, <a href="#source-s06">S06</a>, <a href="#source-s15">S15</a>]</span></li>
+<li>Seedsong 首次铸造等待问题被复测：委员会遇到超过 3 分钟仍未完成的铸造等待；团队复现称约 181 秒后 Cluster 查询超时，相关脚本仍有约 36 万高度待扫描，首次历史脚本扫描是主因，网络和节点也会影响耗时。<span class="citations">[<a href="#source-s07">S07</a>, <a href="#source-s08">S08</a>]</span></li>
+<li>新 RFC 提出非托管 Fiber 手机钱包：计划做 iOS/Android 端上 fnn 加嵌入式 CKB light client，并配 Studio LSP，先征求技术反馈；社区追问用户离线数日后恢复时，是否要等 light client 和 channel state 追平再允许正常通道操作。<span class="citations">[<a href="#source-s11">S11</a>, <a href="#source-s12">S12</a>]</span></li>
+<li>其他项目与工具进展：CrowdCell M2 创作者身份已上线测试网并显示 .cell 名称；MeterNet 第六周报告称 99.7% 的 932 笔支付在 5 秒内结算、中位 322ms；ckbup 现在可安装 moleculec 并在无二进制时源码构建；RIVET 发布 M2 付款交易；KeyMe 获批收到祝贺，Kaze 延续提案被问具体时间线。<span class="citations">[<a href="#source-s09">S09</a>, <a href="#source-s13">S13</a>, <a href="#source-s14">S14</a>, <a href="#source-s16">S16</a>, <a href="#source-s17">S17</a>, <a href="#source-s18">S18</a>]</span></li>
+</ul>
+<h2>值得继续跟进</h2>
+<ul>
+<li>QuotaCell 后续要看 channel 资金如何回流 Pocket，以及 Morph 链下方案是否进入实际设计。<span class="citations">[<a href="#source-s01">S01</a>, <a href="#source-s03">S03</a>]</span></li>
+<li>FiberContinuity 修订后的提案能否通过 Spark 评审，ShareCut 的反馈处理修订是否被接受，也值得看。<span class="citations">[<a href="#source-s05">S05</a>, <a href="#source-s06">S06</a>, <a href="#source-s15">S15</a>]</span></li>
+<li>Seedsong 首次铸造的历史脚本扫描耗时能否优化，以及这是否影响里程碑验收；新 Fiber 手机钱包的离线恢复流程也需要社区继续给架构意见。<span class="citations">[<a href="#source-s07">S07</a>, <a href="#source-s08">S08</a>, <a href="#source-s11">S11</a>, <a href="#source-s12">S12</a>]</span></li>
+</ul>
+          <div class="source-index">
+            <h3>来源索引</h3>
+            <ul class="source-list"><li id="source-s01"><div><code>S01</code><a href="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/5">[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB</a></div><div class="source-meta">ArthurZhang · 2026-12-12 15:11:54 CST</div><div>I like the 10,000 CKB example. Giving a bot permission to spend up to 3,000 CKB doesn’t mean you have to leave 3,000 CKB sitting idle in its wallet. I think that is quite useful in practice. Longer term, I’d be curious to explore an off-chain model with Morph. Say the bot pays...</div></li><li id="source-s02"><div><code>S02</code><a href="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/6">[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB</a></div><div class="source-meta">RikoKurnia · 2026-12-12 15:17:44 CST</div><div>Really solid proposal @Ticoworld! Giving teams and apps controlled spending permissions directly on CKB through Pockets solves a very real treasury pain point, and it’s great to see an initial version already live on Pudge. The scope and timeline look super clear and...</div></li><li id="source-s03"><div><code>S03</code><a href="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/7">[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB</a></div><div class="source-meta">Ticoworld · 2026-12-12 15:44:10 CST</div><div>Thanks, @ArthurZhang. I particularly like the idea of allocating part of the shared budget to a channel so frequent payments don’t interfere with other spenders. It would be interesting to explore how unused channel funds could return to the Pocket and how that would affect...</div></li><li id="source-s04"><div><code>S04</code><a href="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/8">[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB</a></div><div class="source-meta">Ticoworld · 2026-12-12 15:44:37 CST</div><div>Really appreciate the support, Riko. I’m looking forward to making QuotaCell easier for other builders to use in their own applications too.</div></li><li id="source-s05"><div><code>S05</code><a href="https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396/4">Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery</a></div><div class="source-meta">xingtianchunyan · 2026-12-11 20:39:18 CST</div><div>Hi @Dangbaty2004, Thank you for your reply. The review of the FiberContinuity grant application remains pending, pending further clarification and revision of the proposal. The committee acknowledges the supplementary materials submitted so far (including SDK, React...</div></li><li id="source-s06"><div><code>S06</code><a href="https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396/5">Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery</a></div><div class="source-meta">Dangbaty2004 · 2026-12-12 15:07:37 CST</div><div>Hi @xingtianchunyan, Thank you and the Spark Program Committee for the constructive feedback. I have addressed both outstanding recommendations: 1. Complete proposal in the main post The original forum post has been updated with the complete revised proposal, including the...</div></li><li id="source-s07"><div><code>S07</code><a href="https://talk.nervos.org/t/spark-program-seedsspark-program-seedsong-on-chain-generative-music-with-spore-dob-and-light-client-wasmong-spore-dob-light-client-wasm/10997/16">[Spark Program] SeedsSpark Program | Seedsong: On-Chain Generative Music with Spore DOB and light-client-wasmong 种子唱片：基于 Spore DOB 与 light-client-wasm 的链上生成音乐</a></div><div class="source-meta">xingtianchunyan · 2026-12-11 20:37:06 CST</div><div>Hi @Officeyutong, Thank you for your reply. We have reviewed the Seedsong milestone delivery against the current project plan. During testing, the committee encountered a prolonged wait time (exceeding 3 minutes, still incomplete) when minting, with the issue appearing to...</div></li><li id="source-s08"><div><code>S08</code><a href="https://talk.nervos.org/t/spark-program-seedsspark-program-seedsong-on-chain-generative-music-with-spore-dob-and-light-client-wasmong-spore-dob-light-client-wasm/10997/17">[Spark Program] SeedsSpark Program | Seedsong: On-Chain Generative Music with Spore DOB and light-client-wasmong 种子唱片：基于 Spore DOB 与 light-client-wasm 的链上生成音乐</a></div><div class="source-meta">Officeyutong · 2026-12-12 07:19:36 CST</div><div>你好，感谢委员会复测并指出首次铸造的等待问题。 我们已在 Chromium 中复现。新浏览器环境使用默认起始高度时，原有 Mint 准备流程约 181 秒后在 Cluster 查询阶段超时。当时区块头已同步，相关脚本仍有约 36 万个高度待扫描。轻客户端后续仍继续推进，因此首次历史脚本扫描确实是这次等待的主要原因。网络和节点状况也会影响耗时。 Spore 铸造协议本身没有要求每个应用使用轻客户端。Seedsong 选择通过浏览器中的轻客户端核验 Cluster、钱包资金和公开铸造授权 Cell，保持提案中的 P2P 数据路径。历史扫描用于检查这些...</div></li><li id="source-s09"><div><code>S09</code><a href="https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258/24">[DIS] KeyMe — CKB&#x27;s PSBT: Open Air-Gapped Signing and the First DIY Hardware</a></div><div class="source-meta">apltang.bit · 2026-12-12 04:05:11 CST</div><div>Congratulations on the approval! Best of luck, we are all looking forward to this!</div></li><li id="source-s10"><div><code>S10</code><a href="https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258/25">[DIS] KeyMe — CKB&#x27;s PSBT: Open Air-Gapped Signing and the First DIY Hardware</a></div><div class="source-meta">duongja · 2026-12-12 06:24:06 CST</div><div>Hi team, to address pending issues. On Dular and the 400,584 CKB: The Dular Spark grant was approved on 20 May 2026 for $2,000, fixed at 1,408,451 CKB at the approval rate of about $0.00142 per CKB. It was paid in CKB in four tranches as the price fell: 281,800 CKB, 431,800 on...</div></li><li id="source-s11"><div><code>S11</code><a href="https://talk.nervos.org/t/rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp/11460/1">RFC / Feedback: Non-custodial Fiber mobile wallet (on-device `fnn` + embedded CKB light client) &amp; Studio LSP</a></div><div class="source-meta">ebubedev · 2026-12-12 04:15:11 CST</div><div>Hi everyone, I’m planning to build a non-custodial Fiber Network mobile wallet (iOS &amp; Android) paired with an LSP (Studio LSP), and I’d love candid technical feedback from Fiber devs and the CKB community before locking down the architecture. What i want to build On-device...</div></li><li id="source-s12"><div><code>S12</code><a href="https://talk.nervos.org/t/rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp/11460/2">RFC / Feedback: Non-custodial Fiber mobile wallet (on-device `fnn` + embedded CKB light client) &amp; Studio LSP</a></div><div class="source-meta">Ticoworld · 2026-12-12 05:30:01 CST</div><div>Hey Ebube, interesting direction. I’m curious about the recovery flow when a user comes back online after being offline for several days. Would the wallet wait for both the light client and channel state to catch up before allowing normal channel operations? From my previous...</div></li><li id="source-s13"><div><code>S13</code><a href="https://talk.nervos.org/t/dis-rivet-decentralized-github-backup-timestamping-and-restore-on-ckb/10739/18">[DIS] RIVET: Decentralized GitHub Backup, Timestamping and Restore on CKB</a></div><div class="source-meta">zz_tovarishch · 2026-12-11 22:19:21 CST</div><div>M2 Payment $2,500/$0.0013 = 1,923,077 CKB https://explorer.nervos.org/transaction/0xab3b262c55bee4248f724ad9eacc23fb24b76c2806e044971a6dbb866918d839</div></li><li id="source-s14"><div><code>S14</code><a href="https://talk.nervos.org/t/ckbup-one-installer-for-ckb-command-line-tools-early-progress-feedback-welcome/11188/5">Ckbup: one installer for CKB command-line tools (early progress, feedback welcome)</a></div><div class="source-meta">Steven_Hert · 2026-12-11 20:05:17 CST</div><div>Update: ckbup now installs moleculec, and builds from source where there’s no binary. The fifth step is merged. ckbup install moleculec builds the Molecule compiler with cargo, and on the platforms where a project publishes no binary, ckbup now builds that tool from source...</div></li><li id="source-s15"><div><code>S15</code><a href="https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218/10">Spark Program | ShareCut: referral payouts for small shops over Fiber (testnet)</a></div><div class="source-meta">abdul · 2026-12-11 19:04:29 CST</div><div>Hi @xingtianchunyan, thank you for the third review. I’ve revised the proposal on both points: User feedback as actionable insights: the Final Report no longer lists raw feedback. Interview answers, field notes and logged issues are tagged with a fixed codebook, then written...</div></li><li id="source-s16"><div><code>S16</code><a href="https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937/25">[DIS] CrowdCell: From Testnet Demo to a Crowdfunding Product on CKB | CrowdCell：把 CKB 测试网上的免信任众筹做成产品</a></div><div class="source-meta">Ayoub_Lesfer · 2026-12-11 18:16:50 CST</div><div>[Status Update] M2: creator identity is live M2 is done and live on testnet at crowdcell.vercel.app. What shipped: .cell names on the dashboards, next to the short hash, for creators and backers. Cellula’s PR (CrowdCell#10, by LusoCryptoLabs) put them on cards and campaign...</div></li><li id="source-s17"><div><code>S17</code><a href="https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041/18">Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments</a></div><div class="source-meta">Timilehin_Olowu · 2026-12-11 17:29:24 CST</div><div>Hi @xingtianchunyan, MeterNet’s final report (week 6) is ready. Report: meternet/REPORT.md at main · Timi16/meternet · GitHub Results Pass if Result H1 ≥ 95% of 2 MB payments settle &lt; 5 s Pass: 99.7% of 932 (median 322 ms) H2 100% of unpaid sessions closed &lt; 15 s Pass: 200 /...</div></li><li id="source-s18"><div><code>S18</code><a href="https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736/37">[DIS] Kaze X CKB Unitour Continuation Proposal</a></div><div class="source-meta">Barsil_Nzola · 2026-12-11 16:36:37 CST</div><div>For planning purposes, is there a specific timeline for this??</div></li></ul>
+          </div>
+        </div>
+      </article>
+
+      <aside class="side-stack">
+        <section class="section">
+          <div class="section-header">
+            <h2>Theme Split</h2>
+            <span>topic intent</span>
+          </div>
+          <ul class="mini-list"><li><span>技术开发</span><strong>9</strong></li><li><span>生态进展</span><strong>6</strong></li><li><span>社区互动</span><strong>2</strong></li><li><span>其他</span><strong>1</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Top Authors</h2>
+            <span>recent participants</span>
+          </div>
+          <ul class="mini-list"><li><span>@Ticoworld</span><strong>3</strong></li><li><span>@xingtianchunyan</span><strong>2</strong></li><li><span>@RikoKurnia</span><strong>1</strong></li><li><span>@ArthurZhang</span><strong>1</strong></li><li><span>@Dangbaty2004</span><strong>1</strong></li><li><span>@Officeyutong</span><strong>1</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Keywords</h2>
+            <span>conversation texture</span>
+          </div>
+          <ul class="keyword-cloud"><li>ckb<span>35</span></li><li>you<span>30</span></li><li>ckbup<span>18</span></li><li>how<span>17</span></li><li>moleculec<span>17</span></li><li>can<span>16</span></li><li>committee<span>16</span></li><li>are<span>16</span></li></ul>
+        </section>
+      </aside>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Active Topics</h2>
+        <span>sorted by recent post volume</span>
+      </div>
+      <div class="topic-list"><article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447">[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB</a></h3><span class="count-pill">4 posts</span></header><div class="meta-line"><span>Latest 2026-12-12 15:44:37 CST</span><span>ArthurZhang, RikoKurnia, Ticoworld</span></div><p class="excerpt">I like the 10,000 CKB example. Giving a bot permission to spend up to 3,000 CKB doesn’t mean you have to leave 3,000 CKB sitting idle in its wallet. I think that is quite useful in practice. Longer term, I’d be curious to explore an off-chain model with...</p><div class="tag-row"><span>CKB</span><span>Grant</span><span>dapp</span><span>lang-en</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396">Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-12 15:07:37 CST</span><span>Dangbaty2004, xingtianchunyan</span></div><p class="excerpt">Hi @Dangbaty2004, Thank you for your reply. The review of the FiberContinuity grant application remains pending, pending further clarification and revision of the proposal. The committee acknowledges the supplementary materials submitted so far (including...</p><div class="tag-row"><span>Pending</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-seedsspark-program-seedsong-on-chain-generative-music-with-spore-dob-and-light-client-wasmong-spore-dob-light-client-wasm/10997">[Spark Program] SeedsSpark Program | Seedsong: On-Chain Generative Music with Spore DOB and light-client-wasmong 种子唱片：基于 Spore DOB 与 light-client-wasm 的链上生成音乐</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-12 07:19:36 CST</span><span>Officeyutong, xingtianchunyan</span></div><p class="excerpt">Hi @Officeyutong, Thank you for your reply. We have reviewed the Seedsong milestone delivery against the current project plan. During testing, the committee encountered a prolonged wait time (exceeding 3 minutes, still incomplete) when minting, with the...</p><div class="tag-row"><span>In-Progress</span><span>Spark-Program</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258">[DIS] KeyMe — CKB&#x27;s PSBT: Open Air-Gapped Signing and the First DIY Hardware</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-12 06:24:06 CST</span><span>apltang.bit, duongja</span></div><p class="excerpt">Congratulations on the approval! Best of luck, we are all looking forward to this! Hi team, to address pending issues. On Dular and the 400,584 CKB: The Dular Spark grant was approved on 20 May 2026 for $2,000, fixed at 1,408,451 CKB at the approval rate of...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp/11460">RFC / Feedback: Non-custodial Fiber mobile wallet (on-device `fnn` + embedded CKB light client) &amp; Studio LSP</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-12 05:30:01 CST</span><span>Ticoworld, ebubedev</span></div><p class="excerpt">Hi everyone, I’m planning to build a non-custodial Fiber Network mobile wallet (iOS &amp; Android) paired with an LSP (Studio LSP), and I’d love candid technical feedback from Fiber devs and the CKB community before locking down the architecture. What i want to...</p><div class="tag-row"><span>CKB</span><span>fiber</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-rivet-decentralized-github-backup-timestamping-and-restore-on-ckb/10739">[DIS] RIVET: Decentralized GitHub Backup, Timestamping and Restore on CKB</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-11 22:19:21 CST</span><span>zz_tovarishch</span></div><p class="excerpt">M2 Payment $2,500/$0.0013 = 1,923,077 CKB https://explorer.nervos.org/transaction/0xab3b262c55bee4248f724ad9eacc23fb24b76c2806e044971a6dbb866918d839</p><div class="tag-row"><span>CKB</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/ckbup-one-installer-for-ckb-command-line-tools-early-progress-feedback-welcome/11188">Ckbup: one installer for CKB command-line tools (early progress, feedback welcome)</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-11 20:05:17 CST</span><span>Steven_Hert</span></div><p class="excerpt">Update: ckbup now installs moleculec, and builds from source where there’s no binary. The fifth step is merged. ckbup install moleculec builds the Molecule compiler with cargo, and on the platforms where a project publishes no binary, ckbup now builds that...</p><div class="tag-row"><span>CKB</span><span>Infrastructure</span><span>dev-tool</span><span>fiber</span><span>rust</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218">Spark Program | ShareCut: referral payouts for small shops over Fiber (testnet)</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-11 19:04:29 CST</span><span>abdul</span></div><p class="excerpt">Hi @xingtianchunyan, thank you for the third review. I’ve revised the proposal on both points: User feedback as actionable insights: the Final Report no longer lists raw feedback. Interview answers, field notes and logged issues are tagged with a fixed...</p><div class="tag-row"><span>Pending</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937">[DIS] CrowdCell: From Testnet Demo to a Crowdfunding Product on CKB | CrowdCell：把 CKB 测试网上的免信任众筹做成产品</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-11 18:16:50 CST</span><span>Ayoub_Lesfer</span></div><p class="excerpt">[Status Update] M2: creator identity is live M2 is done and live on testnet at crowdcell.vercel.app. What shipped: .cell names on the dashboards, next to the short hash, for creators and backers. Cellula’s PR (CrowdCell#10, by LusoCryptoLabs) put them on...</p><div class="tag-row"><span>lang-en</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041">Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-11 17:29:24 CST</span><span>Timilehin_Olowu</span></div><p class="excerpt">Hi @xingtianchunyan, MeterNet’s final report (week 6) is ready. Report: meternet/REPORT.md at main · Timi16/meternet · GitHub Results Pass if Result H1 ≥ 95% of 2 MB payments settle &lt; 5 s Pass: 99.7% of 932 (median 322 ms) H2 100% of unpaid sessions closed...</p><div class="tag-row"><span>In-Progress</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736">[DIS] Kaze X CKB Unitour Continuation Proposal</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-11 16:36:37 CST</span><span>Barsil_Nzola</span></div><p class="excerpt">For planning purposes, is there a specific timeline for this??</p><div class="tag-row"><span>CKB</span><span>CKB-VM</span><span>Grant</span><span>Nervos-项目动态</span><span>appchain</span><span>dapp</span></div></article></div>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Recent Timeline</h2>
+        <span>latest 18 posts</span>
+      </div>
+      <div class="timeline"><article class="timeline-row"><time>2026-12-12 15:44:37 CST</time><strong><a href="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/8">[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB</a> · @Ticoworld</strong><p>Really appreciate the support, Riko. I’m looking forward to making QuotaCell easier for other builders to use in their own applications too.</p></article>
+<article class="timeline-row"><time>2026-12-12 15:44:10 CST</time><strong><a href="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/7">[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB</a> · @Ticoworld</strong><p>Thanks, @ArthurZhang. I particularly like the idea of allocating part of the shared budget to a channel so frequent payments don’t interfere with other spenders. It would be interesting to explore how unused channel...</p></article>
+<article class="timeline-row"><time>2026-12-12 15:17:44 CST</time><strong><a href="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/6">[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB</a> · @RikoKurnia</strong><p>Really solid proposal @Ticoworld! Giving teams and apps controlled spending permissions directly on CKB through Pockets solves a very real treasury pain point, and it’s great to see an initial version already live on...</p></article>
+<article class="timeline-row"><time>2026-12-12 15:11:54 CST</time><strong><a href="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/5">[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB</a> · @ArthurZhang</strong><p>I like the 10,000 CKB example. Giving a bot permission to spend up to 3,000 CKB doesn’t mean you have to leave 3,000 CKB sitting idle in its wallet. I think that is quite useful in practice. Longer term, I’d be...</p></article>
+<article class="timeline-row"><time>2026-12-12 15:07:37 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396/5">Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery</a> · @Dangbaty2004</strong><p>Hi @xingtianchunyan, Thank you and the Spark Program Committee for the constructive feedback. I have addressed both outstanding recommendations: 1. Complete proposal in the main post The original forum post has been...</p></article>
+<article class="timeline-row"><time>2026-12-12 07:19:36 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-seedsspark-program-seedsong-on-chain-generative-music-with-spore-dob-and-light-client-wasmong-spore-dob-light-client-wasm/10997/17">[Spark Program] SeedsSpark Program | Seedsong: On-Chain Generative Music with Spore DOB and light-client-wasmong 种子唱片：基于 Spore DOB 与 light-client-wasm 的链上生成音乐</a> · @Officeyutong</strong><p>你好，感谢委员会复测并指出首次铸造的等待问题。 我们已在 Chromium 中复现。新浏览器环境使用默认起始高度时，原有 Mint 准备流程约 181 秒后在 Cluster 查询阶段超时。当时区块头已同步，相关脚本仍有约 36 万个高度待扫描。轻客户端后续仍继续推进，因此首次历史脚本扫描确实是这次等待的主要原因。网络和节点状况也会影响耗时。 Spore 铸造协议本身没有要求每个应用使用轻客户端。Seedsong...</p></article>
+<article class="timeline-row"><time>2026-12-12 06:24:06 CST</time><strong><a href="https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258/25">[DIS] KeyMe — CKB&#x27;s PSBT: Open Air-Gapped Signing and the First DIY Hardware</a> · @duongja</strong><p>Hi team, to address pending issues. On Dular and the 400,584 CKB: The Dular Spark grant was approved on 20 May 2026 for $2,000, fixed at 1,408,451 CKB at the approval rate of about $0.00142 per CKB. It was paid in CKB...</p></article>
+<article class="timeline-row"><time>2026-12-12 05:30:01 CST</time><strong><a href="https://talk.nervos.org/t/rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp/11460/2">RFC / Feedback: Non-custodial Fiber mobile wallet (on-device `fnn` + embedded CKB light client) &amp; Studio LSP</a> · @Ticoworld</strong><p>Hey Ebube, interesting direction. I’m curious about the recovery flow when a user comes back online after being offline for several days. Would the wallet wait for both the light client and channel state to catch up...</p></article>
+<article class="timeline-row"><time>2026-12-12 04:15:11 CST</time><strong><a href="https://talk.nervos.org/t/rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp/11460/1">RFC / Feedback: Non-custodial Fiber mobile wallet (on-device `fnn` + embedded CKB light client) &amp; Studio LSP</a> · @ebubedev</strong><p>Hi everyone, I’m planning to build a non-custodial Fiber Network mobile wallet (iOS &amp; Android) paired with an LSP (Studio LSP), and I’d love candid technical feedback from Fiber devs and the CKB community before...</p></article>
+<article class="timeline-row"><time>2026-12-12 04:05:11 CST</time><strong><a href="https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258/24">[DIS] KeyMe — CKB&#x27;s PSBT: Open Air-Gapped Signing and the First DIY Hardware</a> · @apltang.bit</strong><p>Congratulations on the approval! Best of luck, we are all looking forward to this!</p></article>
+<article class="timeline-row"><time>2026-12-11 22:19:21 CST</time><strong><a href="https://talk.nervos.org/t/dis-rivet-decentralized-github-backup-timestamping-and-restore-on-ckb/10739/18">[DIS] RIVET: Decentralized GitHub Backup, Timestamping and Restore on CKB</a> · @zz_tovarishch</strong><p>M2 Payment $2,500/$0.0013 = 1,923,077 CKB https://explorer.nervos.org/transaction/0xab3b262c55bee4248f724ad9eacc23fb24b76c2806e044971a6dbb866918d839</p></article>
+<article class="timeline-row"><time>2026-12-11 20:39:18 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396/4">Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery</a> · @xingtianchunyan</strong><p>Hi @Dangbaty2004, Thank you for your reply. The review of the FiberContinuity grant application remains pending, pending further clarification and revision of the proposal. The committee acknowledges the supplementary...</p></article>
+<article class="timeline-row"><time>2026-12-11 20:37:06 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-seedsspark-program-seedsong-on-chain-generative-music-with-spore-dob-and-light-client-wasmong-spore-dob-light-client-wasm/10997/16">[Spark Program] SeedsSpark Program | Seedsong: On-Chain Generative Music with Spore DOB and light-client-wasmong 种子唱片：基于 Spore DOB 与 light-client-wasm 的链上生成音乐</a> · @xingtianchunyan</strong><p>Hi @Officeyutong, Thank you for your reply. We have reviewed the Seedsong milestone delivery against the current project plan. During testing, the committee encountered a prolonged wait time (exceeding 3 minutes,...</p></article>
+<article class="timeline-row"><time>2026-12-11 20:05:17 CST</time><strong><a href="https://talk.nervos.org/t/ckbup-one-installer-for-ckb-command-line-tools-early-progress-feedback-welcome/11188/5">Ckbup: one installer for CKB command-line tools (early progress, feedback welcome)</a> · @Steven_Hert</strong><p>Update: ckbup now installs moleculec, and builds from source where there’s no binary. The fifth step is merged. ckbup install moleculec builds the Molecule compiler with cargo, and on the platforms where a project...</p></article>
+<article class="timeline-row"><time>2026-12-11 19:04:29 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218/10">Spark Program | ShareCut: referral payouts for small shops over Fiber (testnet)</a> · @abdul</strong><p>Hi @xingtianchunyan, thank you for the third review. I’ve revised the proposal on both points: User feedback as actionable insights: the Final Report no longer lists raw feedback. Interview answers, field notes and...</p></article>
+<article class="timeline-row"><time>2026-12-11 18:16:50 CST</time><strong><a href="https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937/25">[DIS] CrowdCell: From Testnet Demo to a Crowdfunding Product on CKB | CrowdCell：把 CKB 测试网上的免信任众筹做成产品</a> · @Ayoub_Lesfer</strong><p>[Status Update] M2: creator identity is live M2 is done and live on testnet at crowdcell.vercel.app. What shipped: .cell names on the dashboards, next to the short hash, for creators and backers. Cellula’s PR...</p></article>
+<article class="timeline-row"><time>2026-12-11 17:29:24 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041/18">Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments</a> · @Timilehin_Olowu</strong><p>Hi @xingtianchunyan, MeterNet’s final report (week 6) is ready. Report: meternet/REPORT.md at main · Timi16/meternet · GitHub Results Pass if Result H1 ≥ 95% of 2 MB payments settle &lt; 5 s Pass: 99.7% of 932 (median...</p></article>
+<article class="timeline-row"><time>2026-12-11 16:36:37 CST</time><strong><a href="https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736/37">[DIS] Kaze X CKB Unitour Continuation Proposal</a> · @Barsil_Nzola</strong><p>For planning purposes, is there a specific timeline for this??</p></article></div>
+    </section>
+
+    <footer class="footer">
+      Built from Discourse JSON endpoints on https://talk.nervos.org.
+    </footer>
+  </main>
+</body>
+</html>
