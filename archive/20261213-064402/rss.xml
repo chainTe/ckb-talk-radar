@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>CKB Talk Radar Daily Brief</title>
+  <link>https://chainte.github.io/ckb-talk-radar/</link>
+  <description>Daily Nervos Talk community briefing and latest active topics.</description>
+  <language>zh-cn</language>
+  <lastBuildDate>Sat, 12 Dec 2026 23:42:11 +0000</lastBuildDate>
+  <atom:link href="https://chainte.github.io/ckb-talk-radar/rss.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>CKB Talk Daily Brief - 2026-12-13</title>
+    <link>https://chainte.github.io/ckb-talk-radar/</link>
+    <guid>tag:ckb-talk-radar,2026-12-13:daily-brief</guid>
+    <pubDate>Sun, 13 Dec 2026 06:44:05 +0000</pubDate>
+    <description>## 今日发生了什么 今天论坛最集中的讨论是 Fiber 非托管移动钱包 RFC，围绕轻客户端同步门槛、测试网准备金和 hosted LSP 经验继续细化。[S01, S02, S03, S04] 同时，Shared State、QuotaCell 和 Spark FiberContinuity 等提案都有新回复，Kaze X CKB Unitour 提案下则出现付款进度询问。[S05, S06, S09, S10, S11, S12, S13, S07, S08] 整体上，今天更像是在研提案的反馈和推进日，而非集中发布新内容。[S01, S05, S09, S13] ## 重点话题 Fiber 非托管移动钱包 RFC：ebubedev 认为钱包应等链头和所有被监视脚本同步完成后再开放发送、开通道等正常操作，而不只看 `get_tip_header`。[S01] LusoCryptoLabs 分享自十月在测试网运行 fiber#1623 hosted LSP、签名放在钱包里的经验。[S02] 讨论中还确认测试网 100 CKB reserve 由钱包自己的 CKB 在开通道充值中支出，尚未尝试让 LSP 承担。[S03, S04] Shared State：ArthurZhang 说自己在做 L2 设计时也考虑同一问题，并提出把共享 Cell 的持久身份与当前 OutPoint 分离，让用户可提前授权状态转换。[S05] Ayoub_Lesfer 以 CrowdCell 为例指出，并发 pledge 会导致后一个用户等待前一个 commit、重建和签名。[S06]...</description>
+  </item>
+  <item>
+    <title>RFC / Feedback: Non-custodial Fiber mobile wallet (on-device `fnn` + embedded CKB light client) &amp; Studio LSP (4 posts)</title>
+    <link>https://talk.nervos.org/t/rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp/11460</link>
+    <guid>https://talk.nervos.org/t/rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp/11460#recent-4</guid>
+    <pubDate>Sat, 12 Dec 2026 23:42:11 +0000</pubDate>
+    <description>Good catch—yes, the wallet should gate normal channel operations (sends, new opens, etc.) until both chain headers and all watched scripts have caught up, not just get_tip_header. Because SyncProtocol and FilterProtocol progress independently in ckb-light-client, the recovery flow when coming back after days offline needs to: Stay in a read-only syncing state while headers and every watched script in get_scripts() (wallet funding lock + active channel funding locks) catch up to tip—clamping the operational tip to the slowest watched script and rejecting script-index lag (similar to how Joii’s dev.ckb-light-cli branch handles indexed_tip_number and CkbReadiness). Check on-chain state once...</description>
+  </item>
+  <item>
+    <title>Revisiting Shared State (2 posts)</title>
+    <link>https://talk.nervos.org/t/revisiting-shared-state/11456</link>
+    <guid>https://talk.nervos.org/t/revisiting-shared-state/11456#recent-2</guid>
+    <pubDate>Sat, 12 Dec 2026 17:23:46 +0000</pubDate>
+    <description>I was thinking about the very same problem while working on an L2 design, and also looked at how Sui handles shared objects. I wonder if we could separate the persistent identity of a shared Cell from its current OutPoint, allowing users to authorise state transitions before the exact input Cell is known. Could something along these lines be a possible intermediate step between Level 2 and Level 3? shared-cell-resolution(1)960×620 4.24 KB I’d have a use for this on CrowdCell. Every pledge spends and recreates the campaign cell, so when two people pledge at once the second one has to wait for the first to commit, rebuild and sign again. The campaign cell itself doesn’t need a signature,...</description>
+  </item>
+  <item>
+    <title>[DIS] Kaze X CKB Unitour Continuation Proposal (2 posts)</title>
+    <link>https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736</link>
+    <guid>https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736#recent-2</guid>
+    <pubDate>Sat, 12 Dec 2026 16:26:55 +0000</pubDate>
+    <description>好的，周一应该发送转账2分钟就可以到账哈，谢谢配合 @zz_tovarishch mentioned it was milestone one payment request, we are still waiting to hear from the team.</description>
+  </item>
+  <item>
+    <title>[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB (4 posts)</title>
+    <link>https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447</link>
+    <guid>https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447#recent-4</guid>
+    <pubDate>Sat, 12 Dec 2026 07:44:37 +0000</pubDate>
+    <description>I like the 10,000 CKB example. Giving a bot permission to spend up to 3,000 CKB doesn’t mean you have to leave 3,000 CKB sitting idle in its wallet. I think that is quite useful in practice. Longer term, I’d be curious to explore an off-chain model with Morph. Say the bot pays an API provider a few thousand times a day. The Pocket could allocate 100 CKB to a channel with that provider, deducting it from both allowances upfront. Subsequent payments happen off-chain, so the community manager doesn’t have to compete with a rather busy bot for the same Cell Really glad to see how far you’ve taken this since our first discussion, @Ticoworld. Really solid proposal @Ticoworld! Giving teams and...</description>
+  </item>
+  <item>
+    <title>Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396</link>
+    <guid>https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396#recent-1</guid>
+    <pubDate>Sat, 12 Dec 2026 07:07:37 +0000</pubDate>
+    <description>Hi @xingtianchunyan, Thank you and the Spark Program Committee for the constructive feedback. I have addressed both outstanding recommendations: 1. Complete proposal in the main post The original forum post has been updated with the complete revised proposal, including the user-facing application, technical architecture, deliverables, development roadmap, and acceptance criteria. 2. User-facing interface and multi-device synchronization FiberContinuity has been substantially improved with a redesigned, responsive wallet interface that supports encrypted multi-device synchronization across computers and mobile devices, automatic wallet information updates, device management, and secure...</description>
+  </item>
+</channel>
+</rss>

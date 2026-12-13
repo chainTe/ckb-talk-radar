@@ -1,0 +1,322 @@
+{
+  "base_url": "https://talk.nervos.org",
+  "generated_at": "2026-12-13T06:44:05.991324+00:00",
+  "since": "2026-12-12T06:44:02.400260+00:00",
+  "until": "2026-12-13T06:44:02.400260+00:00",
+  "window_hours": 24,
+  "topics": [
+    {
+      "topic_id": 11460,
+      "title": "RFC / Feedback: Non-custodial Fiber mobile wallet (on-device `fnn` + embedded CKB light client) & Studio LSP",
+      "slug": "rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp",
+      "url": "https://talk.nervos.org/t/rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp/11460",
+      "created_at": "2026-12-11T20:15:11.489000+00:00",
+      "last_posted_at": "2026-12-12T23:42:11.933000+00:00",
+      "category_id": 76,
+      "tags": [
+        "CKB",
+        "fiber"
+      ],
+      "posters": [
+        "Original Poster",
+        "Recent Poster",
+        "Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28269,
+          "post_number": 3,
+          "topic_id": 11460,
+          "topic_title": "RFC / Feedback: Non-custodial Fiber mobile wallet (on-device `fnn` + embedded CKB light client) & Studio LSP",
+          "topic_slug": "rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp",
+          "author": "ebubedev",
+          "created_at": "2026-12-12T09:29:57.893000+00:00",
+          "updated_at": "2026-12-12T09:29:57.893000+00:00",
+          "reply_to_post_number": 2,
+          "url": "https://talk.nervos.org/t/rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp/11460/3",
+          "content_text": "Good catch—yes, the wallet should gate normal channel operations (sends, new opens, etc.) until both chain headers and all watched scripts have caught up, not just get_tip_header.\nBecause SyncProtocol and FilterProtocol progress independently in ckb-light-client, the recovery flow when coming back after days offline needs to:\nStay in a read-only syncing state while headers and every watched script in get_scripts() (wallet funding lock + active channel funding locks) catch up to tip—clamping the operational tip to the slowest watched script and rejecting script-index lag (similar to how Joii’s dev.ckb-light-cli branch handles indexed_tip_number and CkbReadiness).\nCheck on-chain state once watched scripts are at tip (including registering/scanning any newly discovered commitment lock if a funding cell was spent while offline).\nReconnect to the LSP and finish channel state reconciliation before re-enabling normal operations.",
+          "content_html": "<p>Good catch—yes, the wallet should gate normal channel operations (sends, new opens, etc.) until both chain headers and all watched scripts have caught up, not just get_tip_header.</p>\n<p>Because SyncProtocol and FilterProtocol progress independently in ckb-light-client, the recovery flow when coming back after days offline needs to:</p>\n<ol>\n<li>Stay in a read-only syncing state while headers and every watched script in get_scripts() (wallet funding lock + active channel funding locks) catch up to tip—clamping the operational tip to the slowest watched script and rejecting script-index lag (similar to how Joii’s dev.ckb-light-cli branch handles indexed_tip_number and CkbReadiness).</li>\n<li>Check on-chain state once watched scripts are at tip (including registering/scanning any newly discovered commitment lock if a funding cell was spent while offline).</li>\n<li>Reconnect to the LSP and finish channel state reconciliation before re-enabling normal operations.</li>\n</ol>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28274,
+          "post_number": 4,
+          "topic_id": 11460,
+          "topic_title": "RFC / Feedback: Non-custodial Fiber mobile wallet (on-device `fnn` + embedded CKB light client) & Studio LSP",
+          "topic_slug": "rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp",
+          "author": "LusoCryptoLabs",
+          "created_at": "2026-12-12T19:00:43.816000+00:00",
+          "updated_at": "2026-12-12T19:00:43.816000+00:00",
+          "reply_to_post_number": 1,
+          "url": "https://talk.nervos.org/t/rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp/11460/4",
+          "content_text": "Hi Ebube, nice to see someone else working on this. We’ve been running the hosted LSP from fiber#1623 on testnet since October, with the signing done in the wallet, so a few of your questions overlap with things we’ve seen.\nOn the phone being offline: with a hosted LSP the channel lives on the LSP node and the wallet only signs. When we paid a wallet that was closed, the LSP held the payment and delivered it once the wallet came back, within the invoice expiry.\nOn watchtowers: in that setup the LSP is also the wallet’s channel peer, so the LSP’s own watchtower can’t protect the wallet against the LSP. You’d want one running somewhere else.\nOn the receiver reserve: your reading of network.rs matches what we saw. Each side locks 100 CKB outside its balance and gets it back at close, so the wallet does need its own 100 CKB.\nOn backups: with the hosted model there’s no channel DB on the phone to restore, since the state sits on the LSP node.",
+          "content_html": "<p>Hi Ebube, nice to see someone else working on this. We’ve been running the hosted LSP from fiber#1623 on testnet since October, with the signing done in the wallet, so a few of your questions overlap with things we’ve seen.</p>\n<p>On the phone being offline: with a hosted LSP the channel lives on the LSP node and the wallet only signs. When we paid a wallet that was closed, the LSP held the payment and delivered it once the wallet came back, within the invoice expiry.</p>\n<p>On watchtowers: in that setup the LSP is also the wallet’s channel peer, so the LSP’s own watchtower can’t protect the wallet against the LSP. You’d want one running somewhere else.</p>\n<p>On the receiver reserve: your reading of network.rs matches what we saw. Each side locks 100 CKB outside its balance and gets it back at close, so the wallet does need its own 100 CKB.</p>\n<p>On backups: with the hosted model there’s no channel DB on the phone to restore, since the state sits on the LSP node.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28277,
+          "post_number": 5,
+          "topic_id": 11460,
+          "topic_title": "RFC / Feedback: Non-custodial Fiber mobile wallet (on-device `fnn` + embedded CKB light client) & Studio LSP",
+          "topic_slug": "rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp",
+          "author": "ebubedev",
+          "created_at": "2026-12-12T23:14:59.769000+00:00",
+          "updated_at": "2026-12-12T23:14:59.769000+00:00",
+          "reply_to_post_number": 4,
+          "url": "https://talk.nervos.org/t/rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp/11460/5",
+          "content_text": "Appreciate you sharing this, especially confirming the 100 CKB reserve on testnet. I’d only seen it in network.rs, so good to know it actually hits in practice.\nYeah, #1623 definitely makes offline receives and backups way cleaner. I’m mostly trying to see how far we can push keeping the node and channel state on the phone itself without making the UX painful.\nCurious how you handle the 100 CKB for new users on testnet right now, do they have to fund on-chain first?",
+          "content_html": "<p>Appreciate you sharing this, especially confirming the 100 CKB reserve on testnet. I’d only seen it in <code>network.rs</code>, so good to know it actually hits in practice.</p>\n<p>Yeah, <code>#1623</code> definitely makes offline receives and backups way cleaner. I’m mostly trying to see how far we can push keeping the node and channel state on the phone itself without making the UX painful.</p>\n<p>Curious how you handle the 100 CKB for new users on testnet right now, do they have to fund on-chain first?</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28278,
+          "post_number": 6,
+          "topic_id": 11460,
+          "topic_title": "RFC / Feedback: Non-custodial Fiber mobile wallet (on-device `fnn` + embedded CKB light client) & Studio LSP",
+          "topic_slug": "rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp",
+          "author": "LusoCryptoLabs",
+          "created_at": "2026-12-12T23:42:11.933000+00:00",
+          "updated_at": "2026-12-12T23:42:11.933000+00:00",
+          "reply_to_post_number": 5,
+          "url": "https://talk.nervos.org/t/rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp/11460/6",
+          "content_text": "Yes, on testnet the wallet funds it on-chain first. The reserve comes out of the same top-up that opens the channel, from the wallet’s own CKB. We haven’t tried having the LSP cover it.",
+          "content_html": "<p>Yes, on testnet the wallet funds it on-chain first. The reserve comes out of the same top-up that opens the channel, from the wallet’s own CKB. We haven’t tried having the LSP cover it.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11456,
+      "title": "Revisiting Shared State",
+      "slug": "revisiting-shared-state",
+      "url": "https://talk.nervos.org/t/revisiting-shared-state/11456",
+      "created_at": "2026-12-10T23:42:17.131000+00:00",
+      "last_posted_at": "2026-12-12T17:23:46.310000+00:00",
+      "category_id": 69,
+      "tags": [],
+      "posters": [
+        "Original Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28271,
+          "post_number": 3,
+          "topic_id": 11456,
+          "topic_title": "Revisiting Shared State",
+          "topic_slug": "revisiting-shared-state",
+          "author": "ArthurZhang",
+          "created_at": "2026-12-12T14:55:00.046000+00:00",
+          "updated_at": "2026-12-12T14:55:00.046000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/revisiting-shared-state/11456/3",
+          "content_text": "I was thinking about the very same problem while working on an L2 design, and also looked at how Sui handles shared objects.\nI wonder if we could separate the persistent identity of a shared Cell from its current OutPoint, allowing users to authorise state transitions before the exact input Cell is known.\nCould something along these lines be a possible intermediate step between Level 2 and Level 3?\nshared-cell-resolution(1)960×620 4.24 KB",
+          "content_html": "<p>I was thinking about the very same problem while working on an L2 design, and also looked at how Sui handles shared objects.</p>\n<p>I wonder if we could separate the persistent identity of a shared Cell from its current OutPoint, allowing users to authorise state transitions before the exact input Cell is known.</p>\n<p>Could something along these lines be a possible intermediate step between Level 2 and Level 3?</p>\n<p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://talk.nervos.org/uploads/default/original/2X/6/6ede8f5a30b3a4544aef0e8f6219b179fcf84c2d.svg\" data-download-href=\"https://talk.nervos.org/uploads/default/6ede8f5a30b3a4544aef0e8f6219b179fcf84c2d\" title=\"shared-cell-resolution(1)\"><img src=\"https://talk.nervos.org/uploads/default/original/2X/6/6ede8f5a30b3a4544aef0e8f6219b179fcf84c2d.svg\" alt=\"shared-cell-resolution(1)\" data-base62-sha1=\"fONlXSf5HlDJFpy83bkIpEfncmN\" width=\"690\" height=\"445\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">shared-cell-resolution(1)</span><span class=\"informations\">960×620 4.24 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div></p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28273,
+          "post_number": 4,
+          "topic_id": 11456,
+          "topic_title": "Revisiting Shared State",
+          "topic_slug": "revisiting-shared-state",
+          "author": "Ayoub_Lesfer",
+          "created_at": "2026-12-12T17:23:46.310000+00:00",
+          "updated_at": "2026-12-12T17:23:46.310000+00:00",
+          "reply_to_post_number": 3,
+          "url": "https://talk.nervos.org/t/revisiting-shared-state/11456/4",
+          "content_text": "I’d have a use for this on CrowdCell. Every pledge spends and recreates the campaign cell, so when two people pledge at once the second one has to wait for the first to commit, rebuild and sign again. The campaign cell itself doesn’t need a signature, but the backer’s signature covers the whole tx, including that out point. The waiting is ok, it’s the second wallet prompt that confuses people. If a backer could sign “add 100 CKB to this campaign” without fixing the out point, that prompt would go away. How would you stop the same authorisation being used twice?",
+          "content_html": "<p>I’d have a use for this on CrowdCell. Every pledge spends and recreates the campaign cell, so when two people pledge at once the second one has to wait for the first to commit, rebuild and sign again. The campaign cell itself doesn’t need a signature, but the backer’s signature covers the whole tx, including that out point. The waiting is ok, it’s the second wallet prompt that confuses people. If a backer could sign “add 100 CKB to this campaign” without fixing the out point, that prompt would go away. How would you stop the same authorisation being used twice?</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 10736,
+      "title": "[DIS] Kaze X CKB Unitour Continuation Proposal",
+      "slug": "dis-kaze-x-ckb-unitour-continuation-proposal",
+      "url": "https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736",
+      "created_at": "2026-09-22T05:39:35.772000+00:00",
+      "last_posted_at": "2026-12-12T16:26:55.650000+00:00",
+      "category_id": 65,
+      "tags": [
+        "CKB",
+        "CKB-VM",
+        "Grant",
+        "Nervos-项目动态",
+        "appchain",
+        "dapp"
+      ],
+      "posters": [
+        "Original Poster",
+        "Frequent Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28270,
+          "post_number": 38,
+          "topic_id": 10736,
+          "topic_title": "[DIS] Kaze X CKB Unitour Continuation Proposal",
+          "topic_slug": "dis-kaze-x-ckb-unitour-continuation-proposal",
+          "author": "Tact_To",
+          "created_at": "2026-12-12T13:57:12.135000+00:00",
+          "updated_at": "2026-12-12T13:57:12.135000+00:00",
+          "reply_to_post_number": 35,
+          "url": "https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736/38",
+          "content_text": "好的，周一应该发送转账2分钟就可以到账哈，谢谢配合",
+          "content_html": "<p>好的，周一应该发送转账2分钟就可以到账哈，谢谢配合</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28272,
+          "post_number": 39,
+          "topic_id": 10736,
+          "topic_title": "[DIS] Kaze X CKB Unitour Continuation Proposal",
+          "topic_slug": "dis-kaze-x-ckb-unitour-continuation-proposal",
+          "author": "Barsil_Nzola",
+          "created_at": "2026-12-12T16:26:55.650000+00:00",
+          "updated_at": "2026-12-12T16:26:55.650000+00:00",
+          "reply_to_post_number": 38,
+          "url": "https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736/39",
+          "content_text": "@zz_tovarishch mentioned it was milestone one payment request, we are still waiting to hear from the team.",
+          "content_html": "<p><a class=\"mention\" href=\"/u/zz_tovarishch\">@zz_tovarishch</a> mentioned it was milestone one payment request, we are still waiting to hear from the team.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11447,
+      "title": "[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB",
+      "slug": "dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb",
+      "url": "https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447",
+      "created_at": "2026-12-07T12:22:37.518000+00:00",
+      "last_posted_at": "2026-12-12T07:44:37.136000+00:00",
+      "category_id": 65,
+      "tags": [
+        "CKB",
+        "Grant",
+        "dapp",
+        "lang-en"
+      ],
+      "posters": [
+        "Original Poster, Most Recent Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28265,
+          "post_number": 5,
+          "topic_id": 11447,
+          "topic_title": "[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB",
+          "topic_slug": "dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb",
+          "author": "ArthurZhang",
+          "created_at": "2026-12-12T07:11:54.740000+00:00",
+          "updated_at": "2026-12-12T07:11:54.740000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/5",
+          "content_text": "I like the 10,000 CKB example. Giving a bot permission to spend up to 3,000 CKB doesn’t mean you have to leave 3,000 CKB sitting idle in its wallet. I think that is quite useful in practice.\nLonger term, I’d be curious to explore an off-chain model with Morph. Say the bot pays an API provider a few thousand times a day. The Pocket could allocate 100 CKB to a channel with that provider, deducting it from both allowances upfront. Subsequent payments happen off-chain, so the community manager doesn’t have to compete with a rather busy bot for the same Cell\nReally glad to see how far you’ve taken this since our first discussion, @Ticoworld.",
+          "content_html": "<p>I like the 10,000 CKB example. Giving a bot permission to spend up to 3,000 CKB doesn’t mean you have to leave 3,000 CKB sitting idle in its wallet. I think that is quite useful in practice.</p>\n<p>Longer term, I’d be curious to explore an off-chain model with Morph. Say the bot pays an API provider a few thousand times a day. The Pocket could allocate 100 CKB to a channel with that provider, deducting it from both allowances upfront. Subsequent payments happen off-chain, so the community manager doesn’t have to compete with a rather busy bot for the same Cell <img src=\"https://talk.nervos.org/images/emoji/apple/slight_smile.png?v=15\" title=\":slight_smile:\" class=\"emoji\" alt=\":slight_smile:\" loading=\"lazy\" width=\"20\" height=\"20\"></p>\n<p>Really glad to see how far you’ve taken this since our first discussion, <a class=\"mention\" href=\"/u/ticoworld\">@Ticoworld</a>.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28266,
+          "post_number": 6,
+          "topic_id": 11447,
+          "topic_title": "[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB",
+          "topic_slug": "dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb",
+          "author": "RikoKurnia",
+          "created_at": "2026-12-12T07:17:44.283000+00:00",
+          "updated_at": "2026-12-12T07:17:44.283000+00:00",
+          "reply_to_post_number": 2,
+          "url": "https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/6",
+          "content_text": "Really solid proposal @Ticoworld! Giving teams and apps controlled spending\npermissions directly on CKB through Pockets solves a very real treasury\npain point, and it’s great to see an initial version already live on Pudge.\nThe scope and timeline look super clear and practical—especially adding\ndeveloper tools so other CKB apps can integrate it too. Full support from\nme, looking forward to seeing this move forward!",
+          "content_html": "<p>Really solid proposal <a class=\"mention\" href=\"/u/ticoworld\">@Ticoworld</a>! Giving teams and apps controlled spending<br>\npermissions directly on CKB through Pockets solves a very real treasury<br>\npain point, and it’s great to see an initial version already live on Pudge.</p>\n<p>The scope and timeline look super clear and practical—especially adding<br>\ndeveloper tools so other CKB apps can integrate it too. Full support from<br>\nme, looking forward to seeing this move forward!</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28267,
+          "post_number": 7,
+          "topic_id": 11447,
+          "topic_title": "[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB",
+          "topic_slug": "dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb",
+          "author": "Ticoworld",
+          "created_at": "2026-12-12T07:44:10.612000+00:00",
+          "updated_at": "2026-12-12T07:44:10.612000+00:00",
+          "reply_to_post_number": 5,
+          "url": "https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/7",
+          "content_text": "Thanks, @ArthurZhang. I particularly like the idea of allocating part of the shared budget to a channel so frequent payments don’t interfere with other spenders. It would be interesting to explore how unused channel funds could return to the Pocket and how that would affect the allowances.",
+          "content_html": "<p>Thanks, <a class=\"mention\" href=\"/u/arthurzhang\">@ArthurZhang</a>. I particularly like the idea of allocating part of the shared budget to a channel so frequent payments don’t interfere with other spenders. It would be interesting to explore how unused channel funds could return to the Pocket and how that would affect the allowances.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28268,
+          "post_number": 8,
+          "topic_id": 11447,
+          "topic_title": "[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB",
+          "topic_slug": "dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb",
+          "author": "Ticoworld",
+          "created_at": "2026-12-12T07:44:37.136000+00:00",
+          "updated_at": "2026-12-12T07:44:37.136000+00:00",
+          "reply_to_post_number": 6,
+          "url": "https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/8",
+          "content_text": "Really appreciate the support, Riko. I’m looking forward to making QuotaCell easier for other builders to use in their own applications too.",
+          "content_html": "<p>Really appreciate the support, Riko. I’m looking forward to making QuotaCell easier for other builders to use in their own applications too.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11396,
+      "title": "Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery",
+      "slug": "spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery",
+      "url": "https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396",
+      "created_at": "2026-11-30T08:15:55.746000+00:00",
+      "last_posted_at": "2026-12-12T07:07:37.500000+00:00",
+      "category_id": 77,
+      "tags": [
+        "Pending"
+      ],
+      "posters": [
+        "Original Poster, Most Recent Poster",
+        "Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28264,
+          "post_number": 5,
+          "topic_id": 11396,
+          "topic_title": "Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery",
+          "topic_slug": "spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery",
+          "author": "Dangbaty2004",
+          "created_at": "2026-12-12T07:07:37.500000+00:00",
+          "updated_at": "2026-12-12T07:07:37.500000+00:00",
+          "reply_to_post_number": 4,
+          "url": "https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396/5",
+          "content_text": "Hi @xingtianchunyan,\nThank you and the Spark Program Committee for the constructive feedback.\nI have addressed both outstanding recommendations:\n1. Complete proposal in the main post\nThe original forum post has been updated with the complete revised proposal, including the user-facing application, technical architecture, deliverables, development roadmap, and acceptance criteria.\n2. User-facing interface and multi-device synchronization\nFiberContinuity has been substantially improved with a redesigned, responsive wallet interface that supports encrypted multi-device synchronization across computers and mobile devices, automatic wallet information updates, device management, and secure backup and recovery.\nThe updated application has been successfully deployed to Vercel. All automated tests, production build checks, GitHub Actions workflows, and desktop/mobile synchronization tests have passed successfully.\nThe committee can now directly evaluate the updated application:\nLive application: https://fiber-continuity.vercel.app/\nGitHub: GitHub - tydeptrai21042004/FiberContinuity · GitHub\nCI verification: All Workflow Runs · GitHub\nThe existing developer SDK, React components, integration examples, and comprehensive documentation remain available.\nThe funding request remains $300, with the original four-week duration.\nI appreciate the committee’s recommendations, which have helped FiberContinuity evolve into a more accessible application for both general users and developers. I would be grateful if the committee could proceed with the re-review of the revised proposal.\nThank you for your time and support!\nBest regards,\nDang Ba Ty",
+          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/xingtianchunyan\">@xingtianchunyan</a>,</p>\n<p>Thank you and the Spark Program Committee for the constructive feedback.</p>\n<p>I have addressed both outstanding recommendations:</p>\n<p><strong>1. Complete proposal in the main post</strong></p>\n<p>The original forum post has been updated with the complete revised proposal, including the user-facing application, technical architecture, deliverables, development roadmap, and acceptance criteria.</p>\n<p><strong>2. User-facing interface and multi-device synchronization</strong></p>\n<p>FiberContinuity has been substantially improved with a redesigned, responsive wallet interface that supports encrypted multi-device synchronization across computers and mobile devices, automatic wallet information updates, device management, and secure backup and recovery.</p>\n<p>The updated application has been successfully deployed to Vercel. All automated tests, production build checks, GitHub Actions workflows, and desktop/mobile synchronization tests have passed successfully.</p>\n<p>The committee can now directly evaluate the updated application:</p>\n<ul>\n<li>\n<p><strong>Live application:</strong> <a href=\"https://fiber-continuity.vercel.app/\" rel=\"noopener nofollow ugc\">https://fiber-continuity.vercel.app/</a></p>\n</li>\n<li>\n<p><strong>GitHub:</strong> <a href=\"https://github.com/tydeptrai21042004/FiberContinuity\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">GitHub - tydeptrai21042004/FiberContinuity · GitHub</a></p>\n</li>\n<li>\n<p><strong>CI verification:</strong> <a href=\"https://github.com/tydeptrai21042004/FiberContinuity/actions\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">All Workflow Runs · GitHub</a></p>\n</li>\n</ul>\n<p>The existing developer SDK, React components, integration examples, and comprehensive documentation remain available.</p>\n<p>The funding request remains $300, with the original four-week duration.</p>\n<p>I appreciate the committee’s recommendations, which have helped FiberContinuity evolve into a more accessible application for both general users and developers. I would be grateful if the committee could proceed with the re-review of the revised proposal.</p>\n<p>Thank you for your time and support!</p>\n<p>Best regards,<br>\nDang Ba Ty</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    }
+  ]
+}
