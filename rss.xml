@@ -5,49 +5,91 @@
   <link>https://chainte.github.io/ckb-talk-radar/</link>
   <description>Daily Nervos Talk community briefing and latest active topics.</description>
   <language>zh-cn</language>
-  <lastBuildDate>Sat, 12 Dec 2026 23:42:11 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 06:19:30 +0000</lastBuildDate>
   <atom:link href="https://chainte.github.io/ckb-talk-radar/rss.xml" rel="self" type="application/rss+xml" />
   <item>
-    <title>CKB Talk Daily Brief - 2026-12-13</title>
+    <title>CKB Talk Daily Brief - 2026-12-14</title>
     <link>https://chainte.github.io/ckb-talk-radar/</link>
-    <guid>tag:ckb-talk-radar,2026-12-13:daily-brief</guid>
-    <pubDate>Sun, 13 Dec 2026 06:44:05 +0000</pubDate>
-    <description>## 今日发生了什么 今天论坛最集中的讨论是 Fiber 非托管移动钱包 RFC，围绕轻客户端同步门槛、测试网准备金和 hosted LSP 经验继续细化。[S01, S02, S03, S04] 同时，Shared State、QuotaCell 和 Spark FiberContinuity 等提案都有新回复，Kaze X CKB Unitour 提案下则出现付款进度询问。[S05, S06, S09, S10, S11, S12, S13, S07, S08] 整体上，今天更像是在研提案的反馈和推进日，而非集中发布新内容。[S01, S05, S09, S13] ## 重点话题 Fiber 非托管移动钱包 RFC：ebubedev 认为钱包应等链头和所有被监视脚本同步完成后再开放发送、开通道等正常操作，而不只看 `get_tip_header`。[S01] LusoCryptoLabs 分享自十月在测试网运行 fiber#1623 hosted LSP、签名放在钱包里的经验。[S02] 讨论中还确认测试网 100 CKB reserve 由钱包自己的 CKB 在开通道充值中支出，尚未尝试让 LSP 承担。[S03, S04] Shared State：ArthurZhang 说自己在做 L2 设计时也考虑同一问题，并提出把共享 Cell 的持久身份与当前 OutPoint 分离，让用户可提前授权状态转换。[S05] Ayoub_Lesfer 以 CrowdCell 为例指出，并发 pledge 会导致后一个用户等待前一个 commit、重建和签名。[S06]...</description>
+    <guid>tag:ckb-talk-radar,2026-12-14:daily-brief</guid>
+    <pubDate>Mon, 14 Dec 2026 06:54:52 +0000</pubDate>
+    <description>## 今日发生了什么 从最近 24 小时的帖子看，论坛主要围绕 CellScript/协议设计和 Spark Program 项目审核两条线展开。[S01, S04, S06, S09, S11] 技术侧有 Recipes 新讨论、CellScript Roadmap 完成更新，以及一篇关于表达性成本的讨论。[S01, S04, S06] 项目侧则有多个 Spark Program 审核回复，以及 Unitour、Vellum 和 Pocket Node 等社区事项更新。[S03, S08, S09, S10, S11, S12, S13] ## 重点话题 ArthurZhang 根据 @matt_ckb 上周提到的 Recipes 想法，做了一个 CellScript 版本。[S01] 他同时提醒，Recipe 可能通过 planner 的所有兼容性检查，甚至每个参与的 Type Script 都经过审计，仍然不安全。[S02] 因此他认为 Recipes 需要自己的安全审查。[S02] CellScript Roadmap 帖子更新称 Parts 3–5 已完成，11 个对应 issue 已关闭，并记录了实现和可执行验收证据。[S06] 其中 Part 3 是集中流动性（#61–#65）。[S06] ArthurZhang 还发了《What Else Could a Cell Become? [S04, S05] [2]》，讨论 covenants、可组合性以及知道在哪里停下，并在帖中 @phroi。[S04, S05] Spark Program...</description>
   </item>
   <item>
-    <title>RFC / Feedback: Non-custodial Fiber mobile wallet (on-device `fnn` + embedded CKB light client) &amp; Studio LSP (4 posts)</title>
-    <link>https://talk.nervos.org/t/rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp/11460</link>
-    <guid>https://talk.nervos.org/t/rfc-feedback-non-custodial-fiber-mobile-wallet-on-device-fnn-embedded-ckb-light-client-studio-lsp/11460#recent-4</guid>
-    <pubDate>Sat, 12 Dec 2026 23:42:11 +0000</pubDate>
-    <description>Good catch—yes, the wallet should gate normal channel operations (sends, new opens, etc.) until both chain headers and all watched scripts have caught up, not just get_tip_header. Because SyncProtocol and FilterProtocol progress independently in ckb-light-client, the recovery flow when coming back after days offline needs to: Stay in a read-only syncing state while headers and every watched script in get_scripts() (wallet funding lock + active channel funding locks) catch up to tip—clamping the operational tip to the slowest watched script and rejecting script-index lag (similar to how Joii’s dev.ckb-light-cli branch handles indexed_tip_number and CkbReadiness). Check on-chain state once...</description>
+    <title>CellScript Recipes: Declarative Composition for CKB (2 posts)</title>
+    <link>https://talk.nervos.org/t/cellscript-recipes-declarative-composition-for-ckb/11464</link>
+    <guid>https://talk.nervos.org/t/cellscript-recipes-declarative-composition-for-ckb/11464#recent-2</guid>
+    <pubDate>Mon, 14 Dec 2026 06:19:30 +0000</pubDate>
+    <description>Last week, @matt_ckb mentioned the idea of Recipes for organising combinations of CKB Type Scripts in our discussion on cryptographic agility. I’ve spent the past few days building a version of this idea in CellScript, using much of what we already have in ProtocolBundle, ProofPlan and the effect system. I’ve also started migrating the DeFi contract suite to use Recipes. Why Recipes? When writing a CKB application, much of the work involved in composing protocols ends up in the transaction builder. Developers need to know which Cells belong to which protocol, how to arrange them, which witnesses each Script expects, and how the assets move between them. A Recipe describes which actions a...</description>
   </item>
   <item>
-    <title>Revisiting Shared State (2 posts)</title>
-    <link>https://talk.nervos.org/t/revisiting-shared-state/11456</link>
-    <guid>https://talk.nervos.org/t/revisiting-shared-state/11456#recent-2</guid>
-    <pubDate>Sat, 12 Dec 2026 17:23:46 +0000</pubDate>
-    <description>I was thinking about the very same problem while working on an L2 design, and also looked at how Sui handles shared objects. I wonder if we could separate the persistent identity of a shared Cell from its current OutPoint, allowing users to authorise state transitions before the exact input Cell is known. Could something along these lines be a possible intermediate step between Level 2 and Level 3? shared-cell-resolution(1)960×620 4.24 KB I’d have a use for this on CrowdCell. Every pledge spends and recreates the campaign cell, so when two people pledge at once the second one has to wait for the first to commit, rebuild and sign again. The campaign cell itself doesn’t need a signature,...</description>
-  </item>
-  <item>
-    <title>[DIS] Kaze X CKB Unitour Continuation Proposal (2 posts)</title>
+    <title>[DIS] Kaze X CKB Unitour Continuation Proposal (1 posts)</title>
     <link>https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736</link>
-    <guid>https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736#recent-2</guid>
-    <pubDate>Sat, 12 Dec 2026 16:26:55 +0000</pubDate>
-    <description>好的，周一应该发送转账2分钟就可以到账哈，谢谢配合 @zz_tovarishch mentioned it was milestone one payment request, we are still waiting to hear from the team.</description>
+    <guid>https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736#recent-1</guid>
+    <pubDate>Mon, 14 Dec 2026 06:11:15 +0000</pubDate>
+    <description>@zz_tovarishch GM GM, It’s getting quite hard to lay out a plan with no specified timeline for this, we are in limbo.</description>
   </item>
   <item>
-    <title>[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB (4 posts)</title>
-    <link>https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447</link>
-    <guid>https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447#recent-4</guid>
-    <pubDate>Sat, 12 Dec 2026 07:44:37 +0000</pubDate>
-    <description>I like the 10,000 CKB example. Giving a bot permission to spend up to 3,000 CKB doesn’t mean you have to leave 3,000 CKB sitting idle in its wallet. I think that is quite useful in practice. Longer term, I’d be curious to explore an off-chain model with Morph. Say the bot pays an API provider a few thousand times a day. The Pocket could allocate 100 CKB to a channel with that provider, deducting it from both allowances upfront. Subsequent payments happen off-chain, so the community manager doesn’t have to compete with a rather busy bot for the same Cell Really glad to see how far you’ve taken this since our first discussion, @Ticoworld. Really solid proposal @Ticoworld! Giving teams and...</description>
+    <title>What Else Could a Cell Become? [2] : The Price of Expressiveness (2 posts)</title>
+    <link>https://talk.nervos.org/t/what-else-could-a-cell-become-2-the-price-of-expressiveness/11465</link>
+    <guid>https://talk.nervos.org/t/what-else-could-a-cell-become-2-the-price-of-expressiveness/11465#recent-2</guid>
+    <pubDate>Mon, 14 Dec 2026 05:26:37 +0000</pubDate>
+    <description>On covenants, composability, and knowing where to stop. I. A rather sophisticated brick Towards the end of my previous article, I made a somewhat flippant observation about Polytype/Metatype: three perfectly respectable protocols, each behaving exactly as intended, could quite easily leave us with an asset that nobody could ever spend. I have since become rather interested in that brick. One of the appealing features of the original Cell model is its optional Type. An ordinary payment needs little more than Capacity and a Lock. An asset may acquire a Type, a spending policy or a further contractual obligation as the need arises. Each change consumes the old Cell and creates a successor,...</description>
   </item>
   <item>
-    <title>Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396</link>
-    <guid>https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396#recent-1</guid>
-    <pubDate>Sat, 12 Dec 2026 07:07:37 +0000</pubDate>
-    <description>Hi @xingtianchunyan, Thank you and the Spark Program Committee for the constructive feedback. I have addressed both outstanding recommendations: 1. Complete proposal in the main post The original forum post has been updated with the complete revised proposal, including the user-facing application, technical architecture, deliverables, development roadmap, and acceptance criteria. 2. User-facing interface and multi-device synchronization FiberContinuity has been substantially improved with a redesigned, responsive wallet interface that supports encrypted multi-device synchronization across computers and mobile devices, automatic wallet information updates, device management, and secure...</description>
+    <title>CellScript Roadmap: Expanding the Frontier of CKB-Native DeFi (1 posts)</title>
+    <link>https://talk.nervos.org/t/cellscript-roadmap-expanding-the-frontier-of-ckb-native-defi/10936</link>
+    <guid>https://talk.nervos.org/t/cellscript-roadmap-expanding-the-frontier-of-ckb-native-defi/10936#recent-1</guid>
+    <pubDate>Mon, 14 Dec 2026 04:14:52 +0000</pubDate>
+    <description>Parts 3–5 completed Parts 3–5 are now complete. All eleven corresponding issues have been closed as completed, with implementation and executable acceptance evidence recorded for the supported profiles. [x] Part 3 — Concentrated liquidity (#61–#65) [x] Part 4 — Multi-operation accounting, claims and native CKB (#66–#68) [x] Part 5 — Hooks, dynamic fees and custom accounting (#69–#71) These parts establish the foundations for Uniswap v3-style concentrated liquidity, transaction-local capital reuse and Uniswap v4-inspired programmable markets on CKB. The financial rules live in ordinary CellScript protocol packages; the compiler, generated SDKs and verification infrastructure remain...</description>
+  </item>
+  <item>
+    <title>[DIS] Decentralized privacy order-book appchain based on CKB L1 - 2026.phase-1 (1 posts)</title>
+    <link>https://talk.nervos.org/t/dis-decentralized-privacy-order-book-appchain-based-on-ckb-l1-2026-phase-1/10015</link>
+    <guid>https://talk.nervos.org/t/dis-decentralized-privacy-order-book-appchain-based-on-ckb-l1-2026-phase-1/10015#recent-1</guid>
+    <pubDate>Mon, 14 Dec 2026 02:19:01 +0000</pubDate>
+    <description>周报 2026.12.8 ~ 2026.12.20 休息两周</description>
+  </item>
+  <item>
+    <title>Spark Program Proposal: Corven cloud-native IDE (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807</link>
+    <guid>https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807#recent-1</guid>
+    <pubDate>Sun, 13 Dec 2026 21:28:38 +0000</pubDate>
+    <description>Hello @lestonEth, Thank you for publishing the Thika event report and explaining how you collected the event logs and participant feedback. Regarding the Week 3 review, the report itself has already been published in this post. We’d like you to store the report and its raw data in a GitHub repository, rather than only on a standalone page. This deliverable is not just material for the committee; it should remain in the community as a record of knowledge for members to consult. More importantly, although the linked materials currently present a lot of information, the page defaults to showing platform-wide account and action counts. Readers can’t tell from the records how many of Thika’s...</description>
+  </item>
+  <item>
+    <title>Spark Program | CKB Lending Validation Kit: A Reusable Test Harness for Cell-Based Lending Markets (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-ckb-lending-validation-kit-a-reusable-test-harness-for-cell-based-lending-markets/11411</link>
+    <guid>https://talk.nervos.org/t/spark-program-ckb-lending-validation-kit-a-reusable-test-harness-for-cell-based-lending-markets/11411#recent-1</guid>
+    <pubDate>Sun, 13 Dec 2026 21:27:40 +0000</pubDate>
+    <description>Hi @NOrththebear, Thank you for your continued interest in the Spark Program and for submitting the CKB Lending Validation Kit proposal. After careful review and discussion, the committee has decided to decline the CKB Lending Validation Kit proposal at this time. We appreciate that you have addressed our previous feedback by removing the frontend work from the revised scope. We also recognize the potential technical value of a dedicated validation tool for lending scenarios. Regarding reusability and ecosystem demand The proposal’s core premise of providing shared infrastructure for multiple CKB lending teams is not yet supported by demonstrated demand from multiple independent projects....</description>
+  </item>
+  <item>
+    <title>Spark Program | PagePay: pay only for the pages that actually print, settled per page over Fiber (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-pagepay-pay-only-for-the-pages-that-actually-print-settled-per-page-over-fiber/11403</link>
+    <guid>https://talk.nervos.org/t/spark-program-pagepay-pay-only-for-the-pages-that-actually-print-settled-per-page-over-fiber/11403#recent-1</guid>
+    <pubDate>Sun, 13 Dec 2026 19:52:43 +0000</pubDate>
+    <description>Hi @Rendevor, Thank you for submitting your detailed proposal and for the working end-to-end prototype on a local Fiber Devnet. We appreciate the effort you have put into demonstrating a concrete use case for Fiber Hold Invoices — paying only for pages that actually print is a meaningful improvement over traditional prepaid or minimum-charge models. Committee Decision Following the initial review, the committee has decided to hold the grant approval pending additional information. This is not a rejection. The proposal shows clear potential, but there are open questions regarding real-device verification and pilot readiness that we would like to see addressed before making a final...</description>
+  </item>
+  <item>
+    <title>Spark Program | CellSweep (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-cellsweep/11410</link>
+    <guid>https://talk.nervos.org/t/spark-program-cellsweep/11410#recent-1</guid>
+    <pubDate>Sun, 13 Dec 2026 19:46:10 +0000</pubDate>
+    <description>Hi @Carl, Thank you for your continued interest in the Spark Program and for submitting the CellSweep proposal. The committee has completed its review and, after careful discussion, regrets to reject the CellSweep proposal at this time. The main reason is that several of CellSweep’s core capabilities—including asset consolidation, Cell cleanup, and asset destruction—are already available in existing CKB ecosystem products such as Omiga.io. We see potential value in helping users protect valuable cells during cleanup. As your proposal explains, the current Burn Guard checks the transaction plan, while checking the final transaction before signing is still planned. Across the proposed...</description>
+  </item>
+  <item>
+    <title>[DIS] Vellum: Reputation Extension on did:ckb (1 posts)</title>
+    <link>https://talk.nervos.org/t/dis-vellum-reputation-extension-on-did-ckb/10613</link>
+    <guid>https://talk.nervos.org/t/dis-vellum-reputation-extension-on-did-ckb/10613#recent-1</guid>
+    <pubDate>Sun, 13 Dec 2026 15:08:17 +0000</pubDate>
+    <description>M3 Payment $1,750/$0.0013 = 1,346,154 CKB https://explorer.nervos.org/transaction/0x5d015c654519e96da8415accf8f89f356b3f2cd47b77a45e096e2402a804a1cc</description>
+  </item>
+  <item>
+    <title>Pocket Node for iPhone: testers wanted for the TestFlight beta (1 posts)</title>
+    <link>https://talk.nervos.org/t/pocket-node-for-iphone-testers-wanted-for-the-testflight-beta/11463</link>
+    <guid>https://talk.nervos.org/t/pocket-node-for-iphone-testers-wanted-for-the-testflight-beta/11463#recent-1</guid>
+    <pubDate>Sun, 13 Dec 2026 09:03:32 +0000</pubDate>
+    <description>Hi everyone, The iPhone version of Pocket Node is ready for community testing. This is the iOS build funded by the Community Fund DAO. It brings the same idea as the Android app to iPhone. What this beta is iPhone only, through Apple TestFlight. Testnet only. No real CKB is involved, so you can’t lose anything. Get free testnet CKB from https://faucet.nervos.org. A bug hunt before the App Store release, not the release itself. What we’d like you to try Create a wallet, back up the recovery phrase, set a PIN. Import a wallet from a recovery phrase. Receive testnet CKB and send some back. Try small, large and “MAX” amounts. Watch the sync on Home and Node Status. Activity, Nervos DAO...</description>
   </item>
 </channel>
 </rss>
