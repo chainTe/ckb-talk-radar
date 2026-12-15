@@ -5,91 +5,105 @@
   <link>https://chainte.github.io/ckb-talk-radar/</link>
   <description>Daily Nervos Talk community briefing and latest active topics.</description>
   <language>zh-cn</language>
-  <lastBuildDate>Mon, 14 Dec 2026 06:19:30 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 10:54:15 +0000</lastBuildDate>
   <atom:link href="https://chainte.github.io/ckb-talk-radar/rss.xml" rel="self" type="application/rss+xml" />
   <item>
-    <title>CKB Talk Daily Brief - 2026-12-14</title>
+    <title>CKB Talk Daily Brief - 2026-12-15</title>
     <link>https://chainte.github.io/ckb-talk-radar/</link>
-    <guid>tag:ckb-talk-radar,2026-12-14:daily-brief</guid>
-    <pubDate>Mon, 14 Dec 2026 06:54:52 +0000</pubDate>
-    <description>## 今日发生了什么 从最近 24 小时的帖子看，论坛主要围绕 CellScript/协议设计和 Spark Program 项目审核两条线展开。[S01, S04, S06, S09, S11] 技术侧有 Recipes 新讨论、CellScript Roadmap 完成更新，以及一篇关于表达性成本的讨论。[S01, S04, S06] 项目侧则有多个 Spark Program 审核回复，以及 Unitour、Vellum 和 Pocket Node 等社区事项更新。[S03, S08, S09, S10, S11, S12, S13] ## 重点话题 ArthurZhang 根据 @matt_ckb 上周提到的 Recipes 想法，做了一个 CellScript 版本。[S01] 他同时提醒，Recipe 可能通过 planner 的所有兼容性检查，甚至每个参与的 Type Script 都经过审计，仍然不安全。[S02] 因此他认为 Recipes 需要自己的安全审查。[S02] CellScript Roadmap 帖子更新称 Parts 3–5 已完成，11 个对应 issue 已关闭，并记录了实现和可执行验收证据。[S06] 其中 Part 3 是集中流动性（#61–#65）。[S06] ArthurZhang 还发了《What Else Could a Cell Become? [S04, S05] [2]》，讨论 covenants、可组合性以及知道在哪里停下，并在帖中 @phroi。[S04, S05] Spark Program...</description>
+    <guid>tag:ckb-talk-radar,2026-12-15:daily-brief</guid>
+    <pubDate>Tue, 15 Dec 2026 13:08:42 +0000</pubDate>
+    <description>## 今日发生了什么 过去 24 小时论坛最受关注的是 QuotaCell 提案：讨论期已经结束，投票已在 MetaForo 开放 [S08]，同时有社区成员对这笔 7,000 美元 / 10 周的社区基金资助提出疑问并引发争论 [S09, S11]。资金往来方面，Kaze X CKB Unitour 续期提案确认已收到 M1 付款，并给出了链上交易 [S01, S02]。Spark Program 相关话题也比较密集：新出现了 FiberTap 申请，CellCat 提交了 M2 进度更新，PagePay 也在逐条回应审查意见 [S04, S07, S18]。 ## 重点话题 **QuotaCell 进入投票，但支持与质疑并存**：提案方表示已通过讨论阶段、投票在 MetaForo 开放，并呼吁在 Nervos DAO 中存有 CKB 的用户参与投票 [S08]。反对意见集中在提案方自己承认的缺口，例如没有经过审计的安全路径、没有确定集成方，以及上一个 3,000 美元 FiberLatch 资助没有形成生产采用 [S11]；提案方则回应称本提案建立在已有应用和合约之上，SDK 只是其中一部分 [S10]。另一位成员提出，社区基金规则下应区分探索性资助、里程碑式开发资助、RFP 与追溯性资助，并认为 QuotaCell 属于第二类 [S12]。 **Kaze X CKB Unitour 付款确认与延迟说明**：项目方确认「We received the payment」[S01]，M1 的 1,000 美元按 0.0013 折算为 769,231...</description>
   </item>
   <item>
-    <title>CellScript Recipes: Declarative Composition for CKB (2 posts)</title>
-    <link>https://talk.nervos.org/t/cellscript-recipes-declarative-composition-for-ckb/11464</link>
-    <guid>https://talk.nervos.org/t/cellscript-recipes-declarative-composition-for-ckb/11464#recent-2</guid>
-    <pubDate>Mon, 14 Dec 2026 06:19:30 +0000</pubDate>
-    <description>Last week, @matt_ckb mentioned the idea of Recipes for organising combinations of CKB Type Scripts in our discussion on cryptographic agility. I’ve spent the past few days building a version of this idea in CellScript, using much of what we already have in ProtocolBundle, ProofPlan and the effect system. I’ve also started migrating the DeFi contract suite to use Recipes. Why Recipes? When writing a CKB application, much of the work involved in composing protocols ends up in the transaction builder. Developers need to know which Cells belong to which protocol, how to arrange them, which witnesses each Script expects, and how the assets move between them. A Recipe describes which actions a...</description>
-  </item>
-  <item>
-    <title>[DIS] Kaze X CKB Unitour Continuation Proposal (1 posts)</title>
+    <title>[DIS] Kaze X CKB Unitour Continuation Proposal (3 posts)</title>
     <link>https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736</link>
-    <guid>https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736#recent-1</guid>
-    <pubDate>Mon, 14 Dec 2026 06:11:15 +0000</pubDate>
-    <description>@zz_tovarishch GM GM, It’s getting quite hard to lay out a plan with no specified timeline for this, we are in limbo.</description>
+    <guid>https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736#recent-3</guid>
+    <pubDate>Tue, 15 Dec 2026 10:54:15 +0000</pubDate>
+    <description>We received the payment. M1 Payment $1000/$0.0013 = 769,231 CKB https://explorer.nervos.org/transaction/0x12e103d1527eb877c3fa918273749616090233a06b1e3f8bc8639dd9f2fd218d @zz_tovarishch First of all, thank you to the team for the continued support. We genuinely appreciate it. Forgot to mention that internally we operate on offline addresses, so our Finance team missed yesterday’s account credit notification and only identified the funds 10hrs+ later, after the market price had shifted. Going forward, an immediate notification upon transaction initiation would help us track incoming funds and capture the value closer to the transaction timestamp. We experienced an approximate $84 market-...</description>
+  </item>
+  <item>
+    <title>Spark Program | FiberTap: Consumption-Side Pay-Per-Call Micro-Utility Studio &amp; Autonomous Agent Endpoint Metered by Fiber L402 (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-fibertap-consumption-side-pay-per-call-micro-utility-studio-autonomous-agent-endpoint-metered-by-fiber-l402/11474</link>
+    <guid>https://talk.nervos.org/t/spark-program-fibertap-consumption-side-pay-per-call-micro-utility-studio-autonomous-agent-endpoint-metered-by-fiber-l402/11474#recent-1</guid>
+    <pubDate>Tue, 15 Dec 2026 09:19:29 +0000</pubDate>
+    <description>1. Project Overview Project Name: FiberTap One-Sentence Summary: A consumption-side pay-per-call micro-utility studio and autonomous AI-agent HTTP/MCP endpoint that meters real single-purpose utilities (CSV invoice auditing, bilingual business translation, prompt security checks, and metered API proxying) at 0.02–0.05 CKB per call over Nervos Fiber Network (v0.10.1) using L402 cryptographic preimage proofs. Project Category: Consumption-Side Web MVP (Public Pudge Testnet) + Autonomous Agent CLI Client + Structured 10-Day User &amp; Failure-Mode Pilot Funding Requested: $950 USD (100% in CKB; payout address shared in-thread upon approval) Duration: 4 weeks Positioning note: FiberTap is a...</description>
   </item>
   <item>
     <title>What Else Could a Cell Become? [2] : The Price of Expressiveness (2 posts)</title>
     <link>https://talk.nervos.org/t/what-else-could-a-cell-become-2-the-price-of-expressiveness/11465</link>
     <guid>https://talk.nervos.org/t/what-else-could-a-cell-become-2-the-price-of-expressiveness/11465#recent-2</guid>
-    <pubDate>Mon, 14 Dec 2026 05:26:37 +0000</pubDate>
-    <description>On covenants, composability, and knowing where to stop. I. A rather sophisticated brick Towards the end of my previous article, I made a somewhat flippant observation about Polytype/Metatype: three perfectly respectable protocols, each behaving exactly as intended, could quite easily leave us with an asset that nobody could ever spend. I have since become rather interested in that brick. One of the appealing features of the original Cell model is its optional Type. An ordinary payment needs little more than Capacity and a Lock. An asset may acquire a Type, a spending policy or a further contractual obligation as the need arises. Each change consumes the old Cell and creates a successor,...</description>
+    <pubDate>Tue, 15 Dec 2026 03:59:01 +0000</pubDate>
+    <description>The cost the cap adds to each payment (102 bytes, about 261k cycles) is the easy one to see. the one I’d watch just as closely is what retirement leaves behind, the capacity that stays occupied after the obligation is done. Your quotacell numbers show it well. the original profile keeps 134 CKB after closure. the conventional and metatype alternatives keep zero, but they get there with an owner recovery authority that can also withdraw while the policy is still active, which as you say changes the original guarantees. To me that looks like a real trade-off and not an implementation detail. a cell that has to keep refusing something after it’s closed needs to stay on chain, and on CKB that...</description>
   </item>
   <item>
-    <title>CellScript Roadmap: Expanding the Frontier of CKB-Native DeFi (1 posts)</title>
-    <link>https://talk.nervos.org/t/cellscript-roadmap-expanding-the-frontier-of-ckb-native-defi/10936</link>
-    <guid>https://talk.nervos.org/t/cellscript-roadmap-expanding-the-frontier-of-ckb-native-defi/10936#recent-1</guid>
-    <pubDate>Mon, 14 Dec 2026 04:14:52 +0000</pubDate>
-    <description>Parts 3–5 completed Parts 3–5 are now complete. All eleven corresponding issues have been closed as completed, with implementation and executable acceptance evidence recorded for the supported profiles. [x] Part 3 — Concentrated liquidity (#61–#65) [x] Part 4 — Multi-operation accounting, claims and native CKB (#66–#68) [x] Part 5 — Hooks, dynamic fees and custom accounting (#69–#71) These parts establish the foundations for Uniswap v3-style concentrated liquidity, transaction-local capital reuse and Uniswap v4-inspired programmable markets on CKB. The financial rules live in ordinary CellScript protocol packages; the compiler, generated SDKs and verification infrastructure remain...</description>
+    <title>Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫 (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-cellcat-ckb/11308</link>
+    <guid>https://talk.nervos.org/t/spark-program-cellcat-ckb/11308#recent-1</guid>
+    <pubDate>Tue, 15 Dec 2026 03:58:15 +0000</pubDate>
+    <description>Hi @xingtianchunyan and the Spark Program Committee, 以下是 CellCat 本周进度更新（M2：合约加固、Testnet 部署与内测版上线）： 1. CKB Testnet 合约与配置部署（已完成） 4 个 Rust 合约及链上 ConfigCell 已部署至 CKB Testnet (Pudge)，均可在 Explorer 核验： 模块 code_hash 部署交易哈希（OutPoint TxHash） cat-type 0x7815f4ad420b827668031be017140f9ef5442d79bc3c21b74a2906a764d64846 0x03cf9956...59cf egg-type 0xc73a4a09aa7131b2cdfb80af3b23dbbff5a6dbf3682ef1d7fb817637755020b7 0x46a0fdd9...eddb sale-lock 0xd701ffbe36bb3c715116c2e1b2f8c49e138fb15888e1ce34138535aeaaaa9433 0x5958c471...db67 config-type 0x99f55803a4d7e1a91111f9d0c2ad12365b33b30315263f9e7ca88516e1dad1a9 0x1d799371...8319 Config Cell：0x5807a39b...45d8（scriptHash:...</description>
   </item>
   <item>
-    <title>[DIS] Decentralized privacy order-book appchain based on CKB L1 - 2026.phase-1 (1 posts)</title>
-    <link>https://talk.nervos.org/t/dis-decentralized-privacy-order-book-appchain-based-on-ckb-l1-2026-phase-1/10015</link>
-    <guid>https://talk.nervos.org/t/dis-decentralized-privacy-order-book-appchain-based-on-ckb-l1-2026-phase-1/10015#recent-1</guid>
-    <pubDate>Mon, 14 Dec 2026 02:19:01 +0000</pubDate>
-    <description>周报 2026.12.8 ~ 2026.12.20 休息两周</description>
+    <title>[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB (5 posts)</title>
+    <link>https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447</link>
+    <guid>https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447#recent-5</guid>
+    <pubDate>Tue, 15 Dec 2026 03:56:09 +0000</pubDate>
+    <description>QuotaCell has passed the discussion stage and voting is now open on MetaForo. Thanks to everyone who took the time to read, provide feedback and support the proposal. If you have CKB deposited in the Nervos DAO, I’d appreciate your participation in the vote. https://dao.ckb.community/thread/vot-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb-82449 Really appreciate the work you have put into QuotaCell on Pudge and your upstream CKB contributions, @Ticoworld. You clearly ship real code, and the Cell-model design is interesting. That said, I have a few concerns about funding this as a $7,000 / 10-week Community Fund DAO grant right now: Still unaudited and testnet-only...</description>
   </item>
   <item>
-    <title>Spark Program Proposal: Corven cloud-native IDE (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807</link>
-    <guid>https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807#recent-1</guid>
-    <pubDate>Sun, 13 Dec 2026 21:28:38 +0000</pubDate>
-    <description>Hello @lestonEth, Thank you for publishing the Thika event report and explaining how you collected the event logs and participant feedback. Regarding the Week 3 review, the report itself has already been published in this post. We’d like you to store the report and its raw data in a GitHub repository, rather than only on a standalone page. This deliverable is not just material for the committee; it should remain in the community as a record of knowledge for members to consult. More importantly, although the linked materials currently present a lot of information, the page defaults to showing platform-wide account and action counts. Readers can’t tell from the records how many of Thika’s...</description>
-  </item>
-  <item>
-    <title>Spark Program | CKB Lending Validation Kit: A Reusable Test Harness for Cell-Based Lending Markets (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-ckb-lending-validation-kit-a-reusable-test-harness-for-cell-based-lending-markets/11411</link>
-    <guid>https://talk.nervos.org/t/spark-program-ckb-lending-validation-kit-a-reusable-test-harness-for-cell-based-lending-markets/11411#recent-1</guid>
-    <pubDate>Sun, 13 Dec 2026 21:27:40 +0000</pubDate>
-    <description>Hi @NOrththebear, Thank you for your continued interest in the Spark Program and for submitting the CKB Lending Validation Kit proposal. After careful review and discussion, the committee has decided to decline the CKB Lending Validation Kit proposal at this time. We appreciate that you have addressed our previous feedback by removing the frontend work from the revised scope. We also recognize the potential technical value of a dedicated validation tool for lending scenarios. Regarding reusability and ecosystem demand The proposal’s core premise of providing shared infrastructure for multiple CKB lending teams is not yet supported by demonstrated demand from multiple independent projects....</description>
+    <title>Can't include link in post (5 posts)</title>
+    <link>https://talk.nervos.org/t/cant-include-link-in-post/11468</link>
+    <guid>https://talk.nervos.org/t/cant-include-link-in-post/11468#recent-5</guid>
+    <pubDate>Tue, 15 Dec 2026 01:23:46 +0000</pubDate>
+    <description>Hello @zz_tovarishch I want to post but I’m unable to add links to my post. How can I fix this? Nervos Talk的底层采用的是Discoruse，因此用户等级0级时有诸多限制 Discourse – 25 Jun 18 Understanding Discourse Trust Levels The user trust system is a fundamental cornerstone of Discourse. Trust levels are a way of… 您可以通过完成基本的浏览、点赞以及等操作，即可自动将等级提升到1级，获得完整的发帖（带图片、链接）功能。我也非常鼓励，新加入的成员通过熟悉社区的方式，将自身等级提升到1级 当然，如果您有非常迫切的发帖需求，也可以联系我，帮您把等级提升到1级 Best, Thanks @zz_tovarishch! I want to share feedback with reference links on a Community Fund DAO proposal. Could you please help upgrade my account to Trust Level 1 so I can post? Appreciate it! image1938×1060 169 KB Adjusted Thank you.</description>
   </item>
   <item>
     <title>Spark Program | PagePay: pay only for the pages that actually print, settled per page over Fiber (1 posts)</title>
     <link>https://talk.nervos.org/t/spark-program-pagepay-pay-only-for-the-pages-that-actually-print-settled-per-page-over-fiber/11403</link>
     <guid>https://talk.nervos.org/t/spark-program-pagepay-pay-only-for-the-pages-that-actually-print-settled-per-page-over-fiber/11403#recent-1</guid>
-    <pubDate>Sun, 13 Dec 2026 19:52:43 +0000</pubDate>
-    <description>Hi @Rendevor, Thank you for submitting your detailed proposal and for the working end-to-end prototype on a local Fiber Devnet. We appreciate the effort you have put into demonstrating a concrete use case for Fiber Hold Invoices — paying only for pages that actually print is a meaningful improvement over traditional prepaid or minimum-charge models. Committee Decision Following the initial review, the committee has decided to hold the grant approval pending additional information. This is not a rejection. The proposal shows clear potential, but there are open questions regarding real-device verification and pilot readiness that we would like to see addressed before making a final...</description>
+    <pubDate>Mon, 14 Dec 2026 21:49:41 +0000</pubDate>
+    <description>Hi @xingtianchunyan, thank you for the detailed review and for holding rather than rejecting. I’m addressing all four points: Real printer: I’m changing the adapter to submit each page as its own print job, so each invoice maps to one IPP job state rather than a cumulative counter. I’ll test it on a specific printer model at a local print shop, covering normal printing, a jam, a cancellation and a reprint, and post the results. Pilot partner: I’m confirming a print venue and will share their confirmation. Upfront locking: moving to a rolling lock (about 5 pages ahead), so the liquidity needed is capped regardless of job size. Trust model: I’ll add a short per-page “bad page” window and a...</description>
   </item>
   <item>
-    <title>Spark Program | CellSweep (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-cellsweep/11410</link>
-    <guid>https://talk.nervos.org/t/spark-program-cellsweep/11410#recent-1</guid>
-    <pubDate>Sun, 13 Dec 2026 19:46:10 +0000</pubDate>
-    <description>Hi @Carl, Thank you for your continued interest in the Spark Program and for submitting the CellSweep proposal. The committee has completed its review and, after careful discussion, regrets to reject the CellSweep proposal at this time. The main reason is that several of CellSweep’s core capabilities—including asset consolidation, Cell cleanup, and asset destruction—are already available in existing CKB ecosystem products such as Omiga.io. We see potential value in helping users protect valuable cells during cleanup. As your proposal explains, the current Burn Guard checks the transaction plan, while checking the final transaction before signing is still planned. Across the proposed...</description>
+    <title>Try Oppalix: swap CKB and cWBTC on Fiber (Testnet) (1 posts)</title>
+    <link>https://talk.nervos.org/t/try-oppalix-swap-ckb-and-cwbtc-on-fiber-testnet/11470</link>
+    <guid>https://talk.nervos.org/t/try-oppalix-swap-ckb-and-cwbtc-on-fiber-testnet/11470#recent-1</guid>
+    <pubDate>Mon, 14 Dec 2026 21:07:18 +0000</pubDate>
+    <description>Oppalix is a non-custodial exchange built on Fiber Network. You swap CKB for cWBTC (wrapped Bitcoin on CKB) through payment channels, and you keep control of your funds the whole time. It runs on CKB Testnet, so no real money is involved. I’m looking for a few people to try it from start to finish and tell me what broke or confused you. You’ll need: Chrome or Edge on a computer (other browsers aren’t supported yet), and about 15 minutes. Steps Open https://oppalix.felabs.dev and click Connect JoyID. If you don’t have a JoyID wallet yet, the popup creates one with a passkey. Copy your address from the wallet menu at the top right (Copy address). Then claim test CKB at...</description>
   </item>
   <item>
-    <title>[DIS] Vellum: Reputation Extension on did:ckb (1 posts)</title>
-    <link>https://talk.nervos.org/t/dis-vellum-reputation-extension-on-did-ckb/10613</link>
-    <guid>https://talk.nervos.org/t/dis-vellum-reputation-extension-on-did-ckb/10613#recent-1</guid>
-    <pubDate>Sun, 13 Dec 2026 15:08:17 +0000</pubDate>
-    <description>M3 Payment $1,750/$0.0013 = 1,346,154 CKB https://explorer.nervos.org/transaction/0x5d015c654519e96da8415accf8f89f356b3f2cd47b77a45e096e2402a804a1cc</description>
+    <title>CellScript Roadmap: Expanding the Frontier of CKB-Native DeFi (1 posts)</title>
+    <link>https://talk.nervos.org/t/cellscript-roadmap-expanding-the-frontier-of-ckb-native-defi/10936</link>
+    <guid>https://talk.nervos.org/t/cellscript-roadmap-expanding-the-frontier-of-ckb-native-defi/10936#recent-1</guid>
+    <pubDate>Mon, 14 Dec 2026 18:46:55 +0000</pubDate>
+    <description>Great progress Arthur ! Native DeFi is something CKB really needs and CellScript seems to be laying very solid foundations for it. Hopefully we’ll see more projects building on top of it in 2027. All the best.</description>
   </item>
   <item>
-    <title>Pocket Node for iPhone: testers wanted for the TestFlight beta (1 posts)</title>
-    <link>https://talk.nervos.org/t/pocket-node-for-iphone-testers-wanted-for-the-testflight-beta/11463</link>
-    <guid>https://talk.nervos.org/t/pocket-node-for-iphone-testers-wanted-for-the-testflight-beta/11463#recent-1</guid>
-    <pubDate>Sun, 13 Dec 2026 09:03:32 +0000</pubDate>
-    <description>Hi everyone, The iPhone version of Pocket Node is ready for community testing. This is the iOS build funded by the Community Fund DAO. It brings the same idea as the Android app to iPhone. What this beta is iPhone only, through Apple TestFlight. Testnet only. No real CKB is involved, so you can’t lose anything. Get free testnet CKB from https://faucet.nervos.org. A bug hunt before the App Store release, not the release itself. What we’d like you to try Create a wallet, back up the recovery phrase, set a PIN. Import a wallet from a recovery phrase. Receive testnet CKB and send some back. Try small, large and “MAX” amounts. Watch the sync on Home and Node Status. Activity, Nervos DAO...</description>
+    <title>FiberCircle PoC — Five wallets, five rounds and 20 Fiber payments on CKB Testnet (1 posts)</title>
+    <link>https://talk.nervos.org/t/fibercircle-poc-five-wallets-five-rounds-and-20-fiber-payments-on-ckb-testnet/11469</link>
+    <guid>https://talk.nervos.org/t/fibercircle-poc-five-wallets-five-rounds-and-20-fiber-payments-on-ckb-testnet/11469#recent-1</guid>
+    <pubDate>Mon, 14 Dec 2026 16:47:10 +0000</pubDate>
+    <description>Hi CKB community, What happens if someone receives the first payout in a savings circle and then stops contributing? And what if they actually paid, but the recipient went offline before confirming it? I’m building FiberCircle in CellRoute to explore both questions. The first is about collateral. The second is about what a CKB contract can safely conclude from a payment made over Fiber. I’d like the community’s help reviewing where to draw that line. Explore the sample circle · Read the technical overview How a savings circle works In Vietnam, we call this arrangement hụi. It’s a form of rotating savings and credit association (ROSCA). Imagine five people who agree to contribute 1 CKB...</description>
+  </item>
+  <item>
+    <title>Poker with no dealer and no custody on CKB: a case study (1 posts)</title>
+    <link>https://talk.nervos.org/t/poker-with-no-dealer-and-no-custody-on-ckb-a-case-study/11467</link>
+    <guid>https://talk.nervos.org/t/poker-with-no-dealer-and-no-custody-on-ckb-a-case-study/11467#recent-1</guid>
+    <pubDate>Mon, 14 Dec 2026 15:18:46 +0000</pubDate>
+    <description>A case study, on testnet only. Nothing here is on mainnet, and nothing here is a product launch: the stakes tables play with faucet CKB. In short Holdem Bulls V1 (t/10310, May 2026) held players’ CKB in a treasury and put only a commit and a reveal of each deck on chain. We rebuilt it so that no one holds the money: each table is a cell, and its type script is the only thing that can pay anyone. Nobody deals. The players’ browsers shuffle together (mental poker), and if a hand ends in a dispute, the showdown runs on chain: card shares checked with Chaum-Pedersen proofs inside CKB-VM, the hands ranked and the pot paid by the script, in under 50 M cycles a step. Around the table: rooms are...</description>
+  </item>
+  <item>
+    <title>Spark Program Proposal: Corven cloud-native IDE (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807</link>
+    <guid>https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807#recent-1</guid>
+    <pubDate>Mon, 14 Dec 2026 14:36:43 +0000</pubDate>
+    <description>lestonEth: conversations produced the main feedback in our Week 3 report: Wallet connection in the installed app: when Corven is installed as a PWA or desktop app, it doesn’t connect to a wallet, so users have to go back to the browser to sign and deploy. An MCP server: developers want to use Corven’s compile and deploy features from VS Code and AI coding assistants. Mainnet deployment: participants want to move from testnet to shipping real applications. Hi @xingtianchunyan and the Spark Program committee, Thanks for the review and for testing. Point by point: 1. Report and raw data Report + anonymised per-action data (events.csv, one row per action, labels P01–P25 / W01–W26, no names,...</description>
+  </item>
+  <item>
+    <title>Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041</link>
+    <guid>https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041#recent-1</guid>
+    <pubDate>Mon, 14 Dec 2026 13:47:01 +0000</pubDate>
+    <description>Hi @xingtianchunyan, The final report is ready: meternet/REPORT.md at main · Timi16/meternet · GitHub I’d like to request the final installment (40%, 232,280 CKB), to the same address as before. The funds would really help me right now, so could you let me know roughly when the review will be done? Happy to answer any questions or do a live walkthrough. Thank you, Timilehin</description>
   </item>
 </channel>
 </rss>

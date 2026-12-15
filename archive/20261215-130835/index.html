@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CKB Talk Radar Daily Brief</title>
+  <link rel="canonical" href="https://chainte.github.io/ckb-talk-radar/">
+  <link rel="alternate" type="application/rss+xml" title="CKB Talk Radar RSS" href="https://chainte.github.io/ckb-talk-radar/rss.xml">
+  <meta name="description" content="Nervos Talk 最近 24 小时社区日报、活跃话题和 RSS 订阅。">
+  <style>
+    :root {
+      --bg: #f2eee6;
+      --paper: rgba(255, 251, 244, 0.78);
+      --ink: #1b160f;
+      --muted: #6a5d4b;
+      --accent: #b84d1a;
+      --accent-soft: rgba(184, 77, 26, 0.14);
+      --line: rgba(27, 22, 15, 0.12);
+      --shadow: 0 28px 60px rgba(71, 47, 22, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(184, 77, 26, 0.18), transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(33, 119, 101, 0.15), transparent 25%),
+        linear-gradient(180deg, #f8f2e8 0%, var(--bg) 100%);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(27, 22, 15, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(27, 22, 15, 0.03) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.38), transparent 78%);
+    }
+    a { color: inherit; }
+    .shell {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+      position: relative;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .hero-panel, .side-panel, .section {
+      background: var(--paper);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: var(--shadow);
+      border-radius: 28px;
+    }
+    .hero-panel {
+      padding: 34px;
+      min-height: 340px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-panel::after {
+      content: "Daily Brief";
+      position: absolute;
+      right: -12px;
+      bottom: 6px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(52px, 10vw, 120px);
+      color: rgba(27, 22, 15, 0.06);
+      letter-spacing: -0.06em;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: currentColor;
+    }
+    h1 {
+      margin: 18px 0 14px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(44px, 5vw, 76px);
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+      max-width: 8ch;
+    }
+    .lede {
+      margin: 0;
+      max-width: 54ch;
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .hero-meta span {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .side-panel {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--line);
+      min-height: 116px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stat-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 11px;
+    }
+    .stat-value {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+    }
+    .feed-box {
+      border-radius: 22px;
+      background: linear-gradient(135deg, #1d3d38, #28554c 62%, #17312c);
+      color: #f6f0e5;
+      padding: 18px 20px;
+    }
+    .feed-box p {
+      margin: 0 0 14px;
+      line-height: 1.6;
+      color: rgba(246, 240, 229, 0.78);
+    }
+    .feed-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .feed-links a {
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .section {
+      padding: 24px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: 30px;
+      letter-spacing: -0.04em;
+    }
+    .section-header span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .summary-panel {
+      line-height: 1.72;
+      color: #2f281f;
+    }
+    .summary-panel h3 {
+      margin: 18px 0 10px;
+      font-size: 18px;
+    }
+    .summary-panel ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel p {
+      margin: 0 0 10px;
+    }
+    .summary-panel code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(27, 22, 15, 0.08);
+      font-size: 0.95em;
+    }
+    .summary-panel .citations {
+      font-size: 0.92em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .summary-panel .citations a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .source-index {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .source-index h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .source-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .source-list li {
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.58);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .source-list code {
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    .source-meta {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .topic-list {
+      display: grid;
+      gap: 14px;
+    }
+    .topic-card {
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.58));
+      display: grid;
+      gap: 10px;
+    }
+    .topic-card header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+    }
+    .topic-card h3 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+    .count-pill {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .excerpt {
+      margin: 0;
+      color: #463a2c;
+      line-height: 1.68;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag-row span {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(29, 61, 56, 0.08);
+      color: #28554c;
+      font-size: 12px;
+    }
+    .side-stack {
+      display: grid;
+      gap: 20px;
+    }
+    .mini-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .mini-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      color: #43372a;
+    }
+    .mini-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .mini-list span {
+      color: var(--muted);
+    }
+    .mini-list strong {
+      font-size: 14px;
+    }
+    .keyword-cloud {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .keyword-cloud li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(184, 77, 26, 0.08);
+      color: #6b2c11;
+      font-size: 13px;
+    }
+    .keyword-cloud span {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(184, 77, 26, 0.14);
+      font-size: 11px;
+    }
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+    .timeline-row {
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.7);
+    }
+    .timeline-row time {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .timeline-row strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .timeline-row p {
+      margin: 0;
+      color: #473c2f;
+      line-height: 1.66;
+    }
+    .footer {
+      padding: 20px 2px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 980px) {
+      .hero, .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .shell {
+        width: min(100vw - 20px, 1180px);
+        padding-top: 12px;
+      }
+      .hero-panel, .side-panel, .section {
+        border-radius: 24px;
+      }
+      .hero-panel {
+        padding: 24px;
+      }
+      .stat-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <article class="hero-panel">
+        <div class="eyebrow">CKB Talk Radar</div>
+        <h1>Daily community pulse.</h1>
+        <p class="lede">把 Nervos Talk 最近 24 小时的讨论浓缩成一页日报。左手看 AI 总结，右手看主题热度、关键词和作者活跃度，底部顺手订阅 RSS。</p>
+        <div class="hero-meta">
+          <span>统计窗口 2026-12-14 21:08:35 CST - 2026-12-15 21:08:35 CST</span>
+          <span>生成时间 2026-12-15 21:08:42 CST</span>
+          <span>总结模式 ai:openai-compatible</span>
+        </div>
+      </article>
+      <aside class="side-panel">
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-label">Active Topics</span><strong class="stat-value">13</strong></article>
+<article class="stat-card"><span class="stat-label">Posts</span><strong class="stat-value">24</strong></article>
+<article class="stat-card"><span class="stat-label">Authors</span><strong class="stat-value">15</strong></article>
+<article class="stat-card"><span class="stat-label">Window</span><strong class="stat-value">24h</strong></article>
+        </div>
+        <section class="feed-box">
+          <p>稳定入口已经写到 <code>outputs/latest/</code>。本地服务启动后，首页会指向这份最新日报，RSS 也会同步刷新。</p>
+          <div class="feed-links">
+            <a href="./rss.xml">订阅 RSS</a>
+            <a href="./history/">历史归档</a>
+            <a href="./report.md">查看 Markdown</a>
+            <a href="./snapshot.json">查看 JSON</a>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="main-grid">
+      <article class="section">
+        <div class="section-header">
+          <h2>今天发生了什么</h2>
+          <span>ai:openai-compatible</span>
+        </div>
+        <div class="summary-panel">
+          <h2>今日发生了什么</h2>
+<p>过去 24 小时论坛最受关注的是 QuotaCell 提案：讨论期已经结束，投票已在 MetaForo 开放 <span class="citations">[<a href="#source-s08">S08</a>]</span>，同时有社区成员对这笔 7,000 美元 / 10 周的社区基金资助提出疑问并引发争论 <span class="citations">[<a href="#source-s09">S09</a>, <a href="#source-s11">S11</a>]</span>。资金往来方面，Kaze X CKB Unitour 续期提案确认已收到 M1 付款，并给出了链上交易 <span class="citations">[<a href="#source-s01">S01</a>, <a href="#source-s02">S02</a>]</span>。Spark Program 相关话题也比较密集：新出现了 FiberTap 申请，CellCat 提交了 M2 进度更新，PagePay 也在逐条回应审查意见 <span class="citations">[<a href="#source-s04">S04</a>, <a href="#source-s07">S07</a>, <a href="#source-s18">S18</a>]</span>。</p>
+<h2>重点话题</h2>
+<ul>
+<li><strong>QuotaCell 进入投票，但支持与质疑并存</strong>：提案方表示已通过讨论阶段、投票在 MetaForo 开放，并呼吁在 Nervos DAO 中存有 CKB 的用户参与投票 <span class="citations">[<a href="#source-s08">S08</a>]</span>。反对意见集中在提案方自己承认的缺口，例如没有经过审计的安全路径、没有确定集成方，以及上一个 3,000 美元 FiberLatch 资助没有形成生产采用 <span class="citations">[<a href="#source-s11">S11</a>]</span>；提案方则回应称本提案建立在已有应用和合约之上，SDK 只是其中一部分 <span class="citations">[<a href="#source-s10">S10</a>]</span>。另一位成员提出，社区基金规则下应区分探索性资助、里程碑式开发资助、RFP 与追溯性资助，并认为 QuotaCell 属于第二类 <span class="citations">[<a href="#source-s12">S12</a>]</span>。</li>
+</ul>
+<ul>
+<li><strong>Kaze X CKB Unitour 付款确认与延迟说明</strong>：项目方确认「We received the payment」<span class="citations">[<a href="#source-s01">S01</a>]</span>，M1 的 1,000 美元按 0.0013 折算为 769,231 CKB，并附上了浏览器交易链接 <span class="citations">[<a href="#source-s02">S02</a>]</span>。项目方随后解释，其内部使用离线地址，财务团队漏看了前一天的到账通知，发现资金时已过去 10 小时以上 <span class="citations">[<a href="#source-s03">S03</a>]</span>。</li>
+</ul>
+<ul>
+<li><strong>Spark Program 动态活跃</strong>：新增的 FiberTap 申请定位为按调用付费的微工具工作室，以及面向 AI 智能体的 HTTP/MCP 端点，并用 Fiber L402 计量 <span class="citations">[<a href="#source-s04">S04</a>]</span>。CellCat（暖暖猫舍）提交了 M2 周报，称 4 个 Rust 合约和链上 ConfigCell 已部署到 CKB Testnet（Pudge），并可在浏览器核验 <span class="citations">[<a href="#source-s07">S07</a>]</span>。PagePay 作者表示正在处理审查中提出的四点意见，包括把适配器改为每一页提交一个独立打印任务 <span class="citations">[<a href="#source-s18">S18</a>]</span>。Corven 云端 IDE 的周报也列出了社区反馈的问题，例如通过 PWA 或桌面端安装后无法连接钱包、需要浏览器签名部署 <span class="citations">[<a href="#source-s23">S23</a>]</span>。</li>
+</ul>
+<ul>
+<li><strong>论坛发帖权限问题得到处理</strong>：一位用户（vera）反映无法在帖子中插入链接 <span class="citations">[<a href="#source-s13">S13</a>]</span>；版主解释 Nervos Talk 基于 Discourse，0 级用户有多项限制 <span class="citations">[<a href="#source-s14">S14</a>]</span>。该用户随即请求升级到 Trust Level 1 以便在社区基金提案讨论中附带参考链接 <span class="citations">[<a href="#source-s15">S15</a>]</span>，之后版主完成了调整 <span class="citations">[<a href="#source-s16">S16</a>]</span>，用户致谢 <span class="citations">[<a href="#source-s17">S17</a>]</span>。</li>
+</ul>
+<ul>
+<li><strong>Cell 模型与生态小项目的讨论</strong>：在「What Else Could a Cell Become <span class="citations">[<a href="#source-s05">S05</a>]</span>? [2]」的讨论中，有帖子提到 cap 为每笔支付增加的成本（102 字节、约 261k cycles）容易看到，但同样值得关注的是「义务结束后仍被占用的容量」，并以 quotacell 的数据为例 <span class="citations">[<a href="#source-s05">S05</a>]</span>。另外，CellScript 路线图收到正面反馈，被评价为 CKB 原生 DeFi 的扎实基础 <span class="citations">[<a href="#source-s20">S20</a>]</span>。</li>
+</ul>
+<h2>值得继续跟进</h2>
+<ul>
+<li><strong>QuotaCell 的投票结果</strong>：社区基金成员会在投票中如何在「代码交付可信」与「缺少审计、主网路径和集成方」之间权衡，值得留意 <span class="citations">[<a href="#source-s09">S09</a>, <a href="#source-s11">S11</a>, <a href="#source-s12">S12</a>]</span>。</li>
+</ul>
+<ul>
+<li><strong>Spark Program 各申请的评审去向</strong>：FiberTap 新申请、CellCat 的 M2 部署与 PagePay 的逐条回应目前都还在进行中，尚未见最终结论 <span class="citations">[<a href="#source-s04">S04</a>, <a href="#source-s07">S07</a>, <a href="#source-s18">S18</a>]</span>。</li>
+</ul>
+<ul>
+<li><strong>论坛新用户权限流程是否顺畅</strong>：本次投票讨论期间，反对意见者正是因为等级限制才无法一开始就附上参考链接 <span class="citations">[<a href="#source-s13">S13</a>, <a href="#source-s15">S15</a>, <a href="#source-s14">S14</a>]</span>，这类问题可能影响提案讨论质量 <span class="citations">[<a href="#source-s15">S15</a>]</span>。</li>
+</ul>
+          <div class="source-index">
+            <h3>来源索引</h3>
+            <ul class="source-list"><li id="source-s01"><div><code>S01</code><a href="https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736/42">[DIS] Kaze X CKB Unitour Continuation Proposal</a></div><div class="source-meta">Barsil_Nzola · 2026-12-15 15:18:41 CST</div><div>We received the payment.</div></li><li id="source-s02"><div><code>S02</code><a href="https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736/43">[DIS] Kaze X CKB Unitour Continuation Proposal</a></div><div class="source-meta">zz_tovarishch · 2026-12-15 15:27:41 CST</div><div>M1 Payment $1000/$0.0013 = 769,231 CKB https://explorer.nervos.org/transaction/0x12e103d1527eb877c3fa918273749616090233a06b1e3f8bc8639dd9f2fd218d</div></li><li id="source-s03"><div><code>S03</code><a href="https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736/44">[DIS] Kaze X CKB Unitour Continuation Proposal</a></div><div class="source-meta">Barsil_Nzola · 2026-12-15 18:54:15 CST</div><div>@zz_tovarishch First of all, thank you to the team for the continued support. We genuinely appreciate it. Forgot to mention that internally we operate on offline addresses, so our Finance team missed yesterday’s account credit notification and only identified the funds 10hrs+...</div></li><li id="source-s04"><div><code>S04</code><a href="https://talk.nervos.org/t/spark-program-fibertap-consumption-side-pay-per-call-micro-utility-studio-autonomous-agent-endpoint-metered-by-fiber-l402/11474/1">Spark Program | FiberTap: Consumption-Side Pay-Per-Call Micro-Utility Studio &amp; Autonomous Agent Endpoint Metered by Fiber L402</a></div><div class="source-meta">Sealkeeper · 2026-12-15 17:19:29 CST</div><div>1. Project Overview Project Name: FiberTap One-Sentence Summary: A consumption-side pay-per-call micro-utility studio and autonomous AI-agent HTTP/MCP endpoint that meters real single-purpose utilities (CSV invoice auditing, bilingual business translation, prompt security...</div></li><li id="source-s05"><div><code>S05</code><a href="https://talk.nervos.org/t/what-else-could-a-cell-become-2-the-price-of-expressiveness/11465/3">What Else Could a Cell Become? [2] : The Price of Expressiveness</a></div><div class="source-meta">LusoCryptoLabs · 2026-12-15 02:20:54 CST</div><div>The cost the cap adds to each payment (102 bytes, about 261k cycles) is the easy one to see. the one I’d watch just as closely is what retirement leaves behind, the capacity that stays occupied after the obligation is done. Your quotacell numbers show it well. the original...</div></li><li id="source-s06"><div><code>S06</code><a href="https://talk.nervos.org/t/what-else-could-a-cell-become-2-the-price-of-expressiveness/11465/4">What Else Could a Cell Become? [2] : The Price of Expressiveness</a></div><div class="source-meta">ArthurZhang · 2026-12-15 11:59:01 CST</div><div>(post deleted by author)</div></li><li id="source-s07"><div><code>S07</code><a href="https://talk.nervos.org/t/spark-program-cellcat-ckb/11308/19">Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫</a></div><div class="source-meta">cool007zqw · 2026-12-15 11:58:15 CST</div><div>Hi @xingtianchunyan and the Spark Program Committee, 以下是 CellCat 本周进度更新（M2：合约加固、Testnet 部署与内测版上线）： 1. CKB Testnet 合约与配置部署（已完成） 4 个 Rust 合约及链上 ConfigCell 已部署至 CKB Testnet (Pudge)，均可在 Explorer 核验： 模块 code_hash 部署交易哈希（OutPoint TxHash） cat-type...</div></li><li id="source-s08"><div><code>S08</code><a href="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/9">[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB</a></div><div class="source-meta">Ticoworld · 2026-12-15 08:12:22 CST</div><div>QuotaCell has passed the discussion stage and voting is now open on MetaForo. Thanks to everyone who took the time to read, provide feedback and support the proposal. If you have CKB deposited in the Nervos DAO, I’d appreciate your participation in the vote....</div></li><li id="source-s09"><div><code>S09</code><a href="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/10">[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB</a></div><div class="source-meta">vera · 2026-12-15 09:24:49 CST</div><div>Really appreciate the work you have put into QuotaCell on Pudge and your upstream CKB contributions, @Ticoworld. You clearly ship real code, and the Cell-model design is interesting. That said, I have a few concerns about funding this as a $7,000 / 10-week Community Fund DAO...</div></li><li id="source-s10"><div><code>S10</code><a href="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/11">[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB</a></div><div class="source-meta">Ticoworld · 2026-12-15 10:20:14 CST</div><div>Thanks for taking the time to review the proposal and the repository, @vera. I appreciate the feedback. 1. Development scope and security The proposal builds on the existing QuotaCell application and its underlying contracts. The SDK is one component of that work. Flexible...</div></li><li id="source-s11"><div><code>S11</code><a href="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/12">[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB</a></div><div class="source-meta">vera · 2026-12-15 11:10:00 CST</div><div>Your reply confirms all three points: no secured audit or mainnet path, no confirmed integrators, and no live production adoption from the previous $3,000 FiberLatch grant. What is hard to justify from a DAO standpoint is acknowledging those exact gaps upfront while still...</div></li><li id="source-s12"><div><code>S12</code><a href="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/13">[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB</a></div><div class="source-meta">ArthurZhang · 2026-12-15 11:56:09 CST</div><div>Maybe we should distinguish between exploratory grants, milestone-based development grants, RFPs and retroactive funding here. Under the existing Community Fund DAO rules, QuotaCell clearly falls into the second category. Most healthy ecosystems allow room for experimentation,...</div></li><li id="source-s13"><div><code>S13</code><a href="https://talk.nervos.org/t/cant-include-link-in-post/11468/1">Can&#x27;t include link in post</a></div><div class="source-meta">vera · 2026-12-15 00:08:32 CST</div><div>Hello @zz_tovarishch I want to post but I’m unable to add links to my post. How can I fix this?</div></li><li id="source-s14"><div><code>S14</code><a href="https://talk.nervos.org/t/cant-include-link-in-post/11468/2">Can&#x27;t include link in post</a></div><div class="source-meta">zz_tovarishch · 2026-12-15 08:34:39 CST</div><div>Nervos Talk的底层采用的是Discoruse，因此用户等级0级时有诸多限制 Discourse – 25 Jun 18 Understanding Discourse Trust Levels The user trust system is a fundamental cornerstone of Discourse. Trust levels are a way of…...</div></li><li id="source-s15"><div><code>S15</code><a href="https://talk.nervos.org/t/cant-include-link-in-post/11468/3">Can&#x27;t include link in post</a></div><div class="source-meta">vera · 2026-12-15 08:48:46 CST</div><div>Thanks @zz_tovarishch! I want to share feedback with reference links on a Community Fund DAO proposal. Could you please help upgrade my account to Trust Level 1 so I can post? Appreciate it!</div></li><li id="source-s16"><div><code>S16</code><a href="https://talk.nervos.org/t/cant-include-link-in-post/11468/4">Can&#x27;t include link in post</a></div><div class="source-meta">zz_tovarishch · 2026-12-15 08:54:21 CST</div><div>image1938×1060 169 KB Adjusted</div></li><li id="source-s17"><div><code>S17</code><a href="https://talk.nervos.org/t/cant-include-link-in-post/11468/5">Can&#x27;t include link in post</a></div><div class="source-meta">vera · 2026-12-15 09:23:46 CST</div><div>Thank you.</div></li><li id="source-s18"><div><code>S18</code><a href="https://talk.nervos.org/t/spark-program-pagepay-pay-only-for-the-pages-that-actually-print-settled-per-page-over-fiber/11403/3">Spark Program | PagePay: pay only for the pages that actually print, settled per page over Fiber</a></div><div class="source-meta">Rendevor · 2026-12-15 05:49:41 CST</div><div>Hi @xingtianchunyan, thank you for the detailed review and for holding rather than rejecting. I’m addressing all four points: Real printer: I’m changing the adapter to submit each page as its own print job, so each invoice maps to one IPP job state rather than a cumulative...</div></li><li id="source-s19"><div><code>S19</code><a href="https://talk.nervos.org/t/try-oppalix-swap-ckb-and-cwbtc-on-fiber-testnet/11470/1">Try Oppalix: swap CKB and cWBTC on Fiber (Testnet)</a></div><div class="source-meta">felabs · 2026-12-15 05:07:18 CST</div><div>Oppalix is a non-custodial exchange built on Fiber Network. You swap CKB for cWBTC (wrapped Bitcoin on CKB) through payment channels, and you keep control of your funds the whole time. It runs on CKB Testnet, so no real money is involved. I’m looking for a few people to try it...</div></li><li id="source-s20"><div><code>S20</code><a href="https://talk.nervos.org/t/cellscript-roadmap-expanding-the-frontier-of-ckb-native-defi/10936/8">CellScript Roadmap: Expanding the Frontier of CKB-Native DeFi</a></div><div class="source-meta">Ophiuchus · 2026-12-15 02:46:55 CST</div><div>Great progress Arthur ! Native DeFi is something CKB really needs and CellScript seems to be laying very solid foundations for it. Hopefully we’ll see more projects building on top of it in 2027. All the best.</div></li><li id="source-s21"><div><code>S21</code><a href="https://talk.nervos.org/t/fibercircle-poc-five-wallets-five-rounds-and-20-fiber-payments-on-ckb-testnet/11469/1">FiberCircle PoC — Five wallets, five rounds and 20 Fiber payments on CKB Testnet</a></div><div class="source-meta">Dat_Nguyen_Tu · 2026-12-15 00:47:10 CST</div><div>Hi CKB community, What happens if someone receives the first payout in a savings circle and then stops contributing? And what if they actually paid, but the recipient went offline before confirming it? I’m building FiberCircle in CellRoute to explore both questions. The first...</div></li><li id="source-s22"><div><code>S22</code><a href="https://talk.nervos.org/t/poker-with-no-dealer-and-no-custody-on-ckb-a-case-study/11467/1">Poker with no dealer and no custody on CKB: a case study</a></div><div class="source-meta">T_Silva · 2026-12-14 23:18:46 CST</div><div>A case study, on testnet only. Nothing here is on mainnet, and nothing here is a product launch: the stakes tables play with faucet CKB. In short Holdem Bulls V1 (t/10310, May 2026) held players’ CKB in a treasury and put only a commit and a reveal of each deck on chain. We...</div></li><li id="source-s23"><div><code>S23</code><a href="https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807/41">Spark Program Proposal: Corven cloud-native IDE</a></div><div class="source-meta">lestonEth · 2026-12-14 22:36:43 CST</div><div>lestonEth: conversations produced the main feedback in our Week 3 report: Wallet connection in the installed app: when Corven is installed as a PWA or desktop app, it doesn’t connect to a wallet, so users have to go back to the browser to sign and deploy. An MCP server:...</div></li></ul>
+          </div>
+        </div>
+      </article>
+
+      <aside class="side-stack">
+        <section class="section">
+          <div class="section-header">
+            <h2>Theme Split</h2>
+            <span>topic intent</span>
+          </div>
+          <ul class="mini-list"><li><span>技术开发</span><strong>13</strong></li><li><span>其他</span><strong>6</strong></li><li><span>生态进展</span><strong>2</strong></li><li><span>社区互动</span><strong>2</strong></li><li><span>市场与传播</span><strong>1</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Top Authors</h2>
+            <span>recent participants</span>
+          </div>
+          <ul class="mini-list"><li><span>@vera</span><strong>5</strong></li><li><span>@zz_tovarishch</span><strong>3</strong></li><li><span>@Barsil_Nzola</span><strong>2</strong></li><li><span>@ArthurZhang</span><strong>2</strong></li><li><span>@Ticoworld</span><strong>2</strong></li><li><span>@Sealkeeper</span><strong>1</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Keywords</h2>
+            <span>conversation texture</span>
+          </div>
+          <ul class="keyword-cloud"><li>ckb<span>84</span></li><li>fiber<span>56</span></li><li>live<span>41</span></li><li>testnet<span>39</span></li><li>can<span>38</span></li><li>one<span>37</span></li><li>table<span>35</span></li><li>pudge<span>34</span></li></ul>
+        </section>
+      </aside>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Active Topics</h2>
+        <span>sorted by recent post volume</span>
+      </div>
+      <div class="topic-list"><article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447">[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB</a></h3><span class="count-pill">5 posts</span></header><div class="meta-line"><span>Latest 2026-12-15 11:56:09 CST</span><span>ArthurZhang, Ticoworld, vera</span></div><p class="excerpt">QuotaCell has passed the discussion stage and voting is now open on MetaForo. Thanks to everyone who took the time to read, provide feedback and support the proposal. If you have CKB deposited in the Nervos DAO, I’d appreciate your participation in the...</p><div class="tag-row"><span>CKB</span><span>Grant</span><span>dapp</span><span>lang-en</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/cant-include-link-in-post/11468">Can&#x27;t include link in post</a></h3><span class="count-pill">5 posts</span></header><div class="meta-line"><span>Latest 2026-12-15 09:23:46 CST</span><span>vera, zz_tovarishch</span></div><p class="excerpt">Hello @zz_tovarishch I want to post but I’m unable to add links to my post. How can I fix this? Nervos Talk的底层采用的是Discoruse，因此用户等级0级时有诸多限制 Discourse – 25 Jun 18 Understanding Discourse Trust Levels The user trust system is a fundamental cornerstone of...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736">[DIS] Kaze X CKB Unitour Continuation Proposal</a></h3><span class="count-pill">3 posts</span></header><div class="meta-line"><span>Latest 2026-12-15 18:54:15 CST</span><span>Barsil_Nzola, zz_tovarishch</span></div><p class="excerpt">We received the payment. M1 Payment $1000/$0.0013 = 769,231 CKB https://explorer.nervos.org/transaction/0x12e103d1527eb877c3fa918273749616090233a06b1e3f8bc8639dd9f2fd218d</p><div class="tag-row"><span>CKB</span><span>CKB-VM</span><span>Grant</span><span>Nervos-项目动态</span><span>appchain</span><span>dapp</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/what-else-could-a-cell-become-2-the-price-of-expressiveness/11465">What Else Could a Cell Become? [2] : The Price of Expressiveness</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-15 11:59:01 CST</span><span>ArthurZhang, LusoCryptoLabs</span></div><p class="excerpt">The cost the cap adds to each payment (102 bytes, about 261k cycles) is the easy one to see. the one I’d watch just as closely is what retirement leaves behind, the capacity that stays occupied after the obligation is done. Your quotacell numbers show it...</p><div class="tag-row"><span>CKB</span><span>Cell</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-fibertap-consumption-side-pay-per-call-micro-utility-studio-autonomous-agent-endpoint-metered-by-fiber-l402/11474">Spark Program | FiberTap: Consumption-Side Pay-Per-Call Micro-Utility Studio &amp; Autonomous Agent Endpoint Metered by Fiber L402</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-15 17:19:29 CST</span><span>Sealkeeper</span></div><p class="excerpt">1. Project Overview Project Name: FiberTap One-Sentence Summary: A consumption-side pay-per-call micro-utility studio and autonomous AI-agent HTTP/MCP endpoint that meters real single-purpose utilities (CSV invoice auditing, bilingual business translation,...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-cellcat-ckb/11308">Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-15 11:58:15 CST</span><span>cool007zqw</span></div><p class="excerpt">Hi @xingtianchunyan and the Spark Program Committee, 以下是 CellCat 本周进度更新（M2：合约加固、Testnet 部署与内测版上线）： 1. CKB Testnet 合约与配置部署（已完成） 4 个 Rust 合约及链上 ConfigCell 已部署至 CKB Testnet (Pudge)，均可在 Explorer 核验： 模块 code_hash 部署交易哈希（OutPoint TxHash） cat-type...</p><div class="tag-row"><span>In-Progress</span><span>Spark-Program</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-pagepay-pay-only-for-the-pages-that-actually-print-settled-per-page-over-fiber/11403">Spark Program | PagePay: pay only for the pages that actually print, settled per page over Fiber</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-15 05:49:41 CST</span><span>Rendevor</span></div><p class="excerpt">Hi @xingtianchunyan, thank you for the detailed review and for holding rather than rejecting. I’m addressing all four points: Real printer: I’m changing the adapter to submit each page as its own print job, so each invoice maps to one IPP job state rather...</p><div class="tag-row"><span>CKB</span><span>Pending</span><span>Spark-Program</span><span>lang-en</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/try-oppalix-swap-ckb-and-cwbtc-on-fiber-testnet/11470">Try Oppalix: swap CKB and cWBTC on Fiber (Testnet)</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-15 05:07:18 CST</span><span>felabs</span></div><p class="excerpt">Oppalix is a non-custodial exchange built on Fiber Network. You swap CKB for cWBTC (wrapped Bitcoin on CKB) through payment channels, and you keep control of your funds the whole time. It runs on CKB Testnet, so no real money is involved. I’m looking for a...</p><div class="tag-row"><span>CKB</span><span>testnet</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/cellscript-roadmap-expanding-the-frontier-of-ckb-native-defi/10936">CellScript Roadmap: Expanding the Frontier of CKB-Native DeFi</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-15 02:46:55 CST</span><span>Ophiuchus</span></div><p class="excerpt">Great progress Arthur ! Native DeFi is something CKB really needs and CellScript seems to be laying very solid foundations for it. Hopefully we’ll see more projects building on top of it in 2027. All the best.</p><div class="tag-row"><span>CKB</span><span>CellScript</span><span>DeFi</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/fibercircle-poc-five-wallets-five-rounds-and-20-fiber-payments-on-ckb-testnet/11469">FiberCircle PoC — Five wallets, five rounds and 20 Fiber payments on CKB Testnet</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-15 00:47:10 CST</span><span>Dat_Nguyen_Tu</span></div><p class="excerpt">Hi CKB community, What happens if someone receives the first payout in a savings circle and then stops contributing? And what if they actually paid, but the recipient went offline before confirming it? I’m building FiberCircle in CellRoute to explore both...</p><div class="tag-row"><span>CKB</span><span>dapp</span><span>fiber</span><span>lang-en</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/poker-with-no-dealer-and-no-custody-on-ckb-a-case-study/11467">Poker with no dealer and no custody on CKB: a case study</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-14 23:18:46 CST</span><span>T_Silva</span></div><p class="excerpt">A case study, on testnet only. Nothing here is on mainnet, and nothing here is a product launch: the stakes tables play with faucet CKB. In short Holdem Bulls V1 (t/10310, May 2026) held players’ CKB in a treasury and put only a commit and a reveal of each...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807">Spark Program Proposal: Corven cloud-native IDE</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-14 22:36:43 CST</span><span>lestonEth</span></div><p class="excerpt">lestonEth: conversations produced the main feedback in our Week 3 report: Wallet connection in the installed app: when Corven is installed as a PWA or desktop app, it doesn’t connect to a wallet, so users have to go back to the browser to sign and deploy....</p><div class="tag-row"><span>CKB</span><span>Grant</span><span>In-Progress</span><span>Spark-Program</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041">Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-14 21:47:01 CST</span><span>Timilehin_Olowu</span></div><p class="excerpt">Hi @xingtianchunyan, The final report is ready: meternet/REPORT.md at main · Timi16/meternet · GitHub I’d like to request the final installment (40%, 232,280 CKB), to the same address as before. The funds would really help me right now, so could you let me...</p><div class="tag-row"><span>In-Progress</span></div></article></div>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Recent Timeline</h2>
+        <span>latest 18 posts</span>
+      </div>
+      <div class="timeline"><article class="timeline-row"><time>2026-12-15 18:54:15 CST</time><strong><a href="https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736/44">[DIS] Kaze X CKB Unitour Continuation Proposal</a> · @Barsil_Nzola</strong><p>@zz_tovarishch First of all, thank you to the team for the continued support. We genuinely appreciate it. Forgot to mention that internally we operate on offline addresses, so our Finance team missed yesterday’s...</p></article>
+<article class="timeline-row"><time>2026-12-15 17:19:29 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-fibertap-consumption-side-pay-per-call-micro-utility-studio-autonomous-agent-endpoint-metered-by-fiber-l402/11474/1">Spark Program | FiberTap: Consumption-Side Pay-Per-Call Micro-Utility Studio &amp; Autonomous Agent Endpoint Metered by Fiber L402</a> · @Sealkeeper</strong><p>1. Project Overview Project Name: FiberTap One-Sentence Summary: A consumption-side pay-per-call micro-utility studio and autonomous AI-agent HTTP/MCP endpoint that meters real single-purpose utilities (CSV invoice...</p></article>
+<article class="timeline-row"><time>2026-12-15 15:27:41 CST</time><strong><a href="https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736/43">[DIS] Kaze X CKB Unitour Continuation Proposal</a> · @zz_tovarishch</strong><p>M1 Payment $1000/$0.0013 = 769,231 CKB https://explorer.nervos.org/transaction/0x12e103d1527eb877c3fa918273749616090233a06b1e3f8bc8639dd9f2fd218d</p></article>
+<article class="timeline-row"><time>2026-12-15 15:18:41 CST</time><strong><a href="https://talk.nervos.org/t/dis-kaze-x-ckb-unitour-continuation-proposal/10736/42">[DIS] Kaze X CKB Unitour Continuation Proposal</a> · @Barsil_Nzola</strong><p>We received the payment.</p></article>
+<article class="timeline-row"><time>2026-12-15 11:59:01 CST</time><strong><a href="https://talk.nervos.org/t/what-else-could-a-cell-become-2-the-price-of-expressiveness/11465/4">What Else Could a Cell Become? [2] : The Price of Expressiveness</a> · @ArthurZhang</strong><p>(post deleted by author)</p></article>
+<article class="timeline-row"><time>2026-12-15 11:58:15 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-cellcat-ckb/11308/19">Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫</a> · @cool007zqw</strong><p>Hi @xingtianchunyan and the Spark Program Committee, 以下是 CellCat 本周进度更新（M2：合约加固、Testnet 部署与内测版上线）： 1. CKB Testnet 合约与配置部署（已完成） 4 个 Rust 合约及链上 ConfigCell 已部署至 CKB Testnet (Pudge)，均可在 Explorer 核验： 模块 code_hash...</p></article>
+<article class="timeline-row"><time>2026-12-15 11:56:09 CST</time><strong><a href="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/13">[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB</a> · @ArthurZhang</strong><p>Maybe we should distinguish between exploratory grants, milestone-based development grants, RFPs and retroactive funding here. Under the existing Community Fund DAO rules, QuotaCell clearly falls into the second...</p></article>
+<article class="timeline-row"><time>2026-12-15 11:10:00 CST</time><strong><a href="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/12">[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB</a> · @vera</strong><p>Your reply confirms all three points: no secured audit or mainnet path, no confirmed integrators, and no live production adoption from the previous $3,000 FiberLatch grant. What is hard to justify from a DAO...</p></article>
+<article class="timeline-row"><time>2026-12-15 10:20:14 CST</time><strong><a href="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/11">[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB</a> · @Ticoworld</strong><p>Thanks for taking the time to review the proposal and the repository, @vera. I appreciate the feedback. 1. Development scope and security The proposal builds on the existing QuotaCell application and its underlying...</p></article>
+<article class="timeline-row"><time>2026-12-15 09:24:49 CST</time><strong><a href="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/10">[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB</a> · @vera</strong><p>Really appreciate the work you have put into QuotaCell on Pudge and your upstream CKB contributions, @Ticoworld. You clearly ship real code, and the Cell-model design is interesting. That said, I have a few concerns...</p></article>
+<article class="timeline-row"><time>2026-12-15 09:23:46 CST</time><strong><a href="https://talk.nervos.org/t/cant-include-link-in-post/11468/5">Can&#x27;t include link in post</a> · @vera</strong><p>Thank you.</p></article>
+<article class="timeline-row"><time>2026-12-15 08:54:21 CST</time><strong><a href="https://talk.nervos.org/t/cant-include-link-in-post/11468/4">Can&#x27;t include link in post</a> · @zz_tovarishch</strong><p>image1938×1060 169 KB Adjusted</p></article>
+<article class="timeline-row"><time>2026-12-15 08:48:46 CST</time><strong><a href="https://talk.nervos.org/t/cant-include-link-in-post/11468/3">Can&#x27;t include link in post</a> · @vera</strong><p>Thanks @zz_tovarishch! I want to share feedback with reference links on a Community Fund DAO proposal. Could you please help upgrade my account to Trust Level 1 so I can post? Appreciate it!</p></article>
+<article class="timeline-row"><time>2026-12-15 08:34:39 CST</time><strong><a href="https://talk.nervos.org/t/cant-include-link-in-post/11468/2">Can&#x27;t include link in post</a> · @zz_tovarishch</strong><p>Nervos Talk的底层采用的是Discoruse，因此用户等级0级时有诸多限制 Discourse – 25 Jun 18 Understanding Discourse Trust Levels The user trust system is a fundamental cornerstone of Discourse. Trust levels are a way of…...</p></article>
+<article class="timeline-row"><time>2026-12-15 08:12:22 CST</time><strong><a href="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/9">[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB</a> · @Ticoworld</strong><p>QuotaCell has passed the discussion stage and voting is now open on MetaForo. Thanks to everyone who took the time to read, provide feedback and support the proposal. If you have CKB deposited in the Nervos DAO, I’d...</p></article>
+<article class="timeline-row"><time>2026-12-15 05:49:41 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-pagepay-pay-only-for-the-pages-that-actually-print-settled-per-page-over-fiber/11403/3">Spark Program | PagePay: pay only for the pages that actually print, settled per page over Fiber</a> · @Rendevor</strong><p>Hi @xingtianchunyan, thank you for the detailed review and for holding rather than rejecting. I’m addressing all four points: Real printer: I’m changing the adapter to submit each page as its own print job, so each...</p></article>
+<article class="timeline-row"><time>2026-12-15 05:07:18 CST</time><strong><a href="https://talk.nervos.org/t/try-oppalix-swap-ckb-and-cwbtc-on-fiber-testnet/11470/1">Try Oppalix: swap CKB and cWBTC on Fiber (Testnet)</a> · @felabs</strong><p>Oppalix is a non-custodial exchange built on Fiber Network. You swap CKB for cWBTC (wrapped Bitcoin on CKB) through payment channels, and you keep control of your funds the whole time. It runs on CKB Testnet, so no...</p></article>
+<article class="timeline-row"><time>2026-12-15 02:46:55 CST</time><strong><a href="https://talk.nervos.org/t/cellscript-roadmap-expanding-the-frontier-of-ckb-native-defi/10936/8">CellScript Roadmap: Expanding the Frontier of CKB-Native DeFi</a> · @Ophiuchus</strong><p>Great progress Arthur ! Native DeFi is something CKB really needs and CellScript seems to be laying very solid foundations for it. Hopefully we’ll see more projects building on top of it in 2027. All the best.</p></article></div>
+    </section>
+
+    <footer class="footer">
+      Built from Discourse JSON endpoints on https://talk.nervos.org.
+    </footer>
+  </main>
+</body>
+</html>
