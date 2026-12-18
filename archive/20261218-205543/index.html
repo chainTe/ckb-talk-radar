@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CKB Talk Radar Daily Brief</title>
+  <link rel="canonical" href="https://chainte.github.io/ckb-talk-radar/">
+  <link rel="alternate" type="application/rss+xml" title="CKB Talk Radar RSS" href="https://chainte.github.io/ckb-talk-radar/rss.xml">
+  <meta name="description" content="Nervos Talk 最近 24 小时社区日报、活跃话题和 RSS 订阅。">
+  <style>
+    :root {
+      --bg: #f2eee6;
+      --paper: rgba(255, 251, 244, 0.78);
+      --ink: #1b160f;
+      --muted: #6a5d4b;
+      --accent: #b84d1a;
+      --accent-soft: rgba(184, 77, 26, 0.14);
+      --line: rgba(27, 22, 15, 0.12);
+      --shadow: 0 28px 60px rgba(71, 47, 22, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(184, 77, 26, 0.18), transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(33, 119, 101, 0.15), transparent 25%),
+        linear-gradient(180deg, #f8f2e8 0%, var(--bg) 100%);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(27, 22, 15, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(27, 22, 15, 0.03) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.38), transparent 78%);
+    }
+    a { color: inherit; }
+    .shell {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+      position: relative;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .hero-panel, .side-panel, .section {
+      background: var(--paper);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: var(--shadow);
+      border-radius: 28px;
+    }
+    .hero-panel {
+      padding: 34px;
+      min-height: 340px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-panel::after {
+      content: "Daily Brief";
+      position: absolute;
+      right: -12px;
+      bottom: 6px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(52px, 10vw, 120px);
+      color: rgba(27, 22, 15, 0.06);
+      letter-spacing: -0.06em;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: currentColor;
+    }
+    h1 {
+      margin: 18px 0 14px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(44px, 5vw, 76px);
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+      max-width: 8ch;
+    }
+    .lede {
+      margin: 0;
+      max-width: 54ch;
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .hero-meta span {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .side-panel {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--line);
+      min-height: 116px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stat-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 11px;
+    }
+    .stat-value {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+    }
+    .feed-box {
+      border-radius: 22px;
+      background: linear-gradient(135deg, #1d3d38, #28554c 62%, #17312c);
+      color: #f6f0e5;
+      padding: 18px 20px;
+    }
+    .feed-box p {
+      margin: 0 0 14px;
+      line-height: 1.6;
+      color: rgba(246, 240, 229, 0.78);
+    }
+    .feed-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .feed-links a {
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .section {
+      padding: 24px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: 30px;
+      letter-spacing: -0.04em;
+    }
+    .section-header span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .summary-panel {
+      line-height: 1.72;
+      color: #2f281f;
+    }
+    .summary-panel h3 {
+      margin: 18px 0 10px;
+      font-size: 18px;
+    }
+    .summary-panel ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel p {
+      margin: 0 0 10px;
+    }
+    .summary-panel code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(27, 22, 15, 0.08);
+      font-size: 0.95em;
+    }
+    .summary-panel .citations {
+      font-size: 0.92em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .summary-panel .citations a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .source-index {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .source-index h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .source-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .source-list li {
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.58);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .source-list code {
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    .source-meta {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .topic-list {
+      display: grid;
+      gap: 14px;
+    }
+    .topic-card {
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.58));
+      display: grid;
+      gap: 10px;
+    }
+    .topic-card header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+    }
+    .topic-card h3 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+    .count-pill {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .excerpt {
+      margin: 0;
+      color: #463a2c;
+      line-height: 1.68;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag-row span {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(29, 61, 56, 0.08);
+      color: #28554c;
+      font-size: 12px;
+    }
+    .side-stack {
+      display: grid;
+      gap: 20px;
+    }
+    .mini-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .mini-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      color: #43372a;
+    }
+    .mini-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .mini-list span {
+      color: var(--muted);
+    }
+    .mini-list strong {
+      font-size: 14px;
+    }
+    .keyword-cloud {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .keyword-cloud li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(184, 77, 26, 0.08);
+      color: #6b2c11;
+      font-size: 13px;
+    }
+    .keyword-cloud span {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(184, 77, 26, 0.14);
+      font-size: 11px;
+    }
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+    .timeline-row {
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.7);
+    }
+    .timeline-row time {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .timeline-row strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .timeline-row p {
+      margin: 0;
+      color: #473c2f;
+      line-height: 1.66;
+    }
+    .footer {
+      padding: 20px 2px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 980px) {
+      .hero, .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .shell {
+        width: min(100vw - 20px, 1180px);
+        padding-top: 12px;
+      }
+      .hero-panel, .side-panel, .section {
+        border-radius: 24px;
+      }
+      .hero-panel {
+        padding: 24px;
+      }
+      .stat-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <article class="hero-panel">
+        <div class="eyebrow">CKB Talk Radar</div>
+        <h1>Daily community pulse.</h1>
+        <p class="lede">把 Nervos Talk 最近 24 小时的讨论浓缩成一页日报。左手看 AI 总结，右手看主题热度、关键词和作者活跃度，底部顺手订阅 RSS。</p>
+        <div class="hero-meta">
+          <span>统计窗口 2026-12-18 04:55:43 CST - 2026-12-19 04:55:43 CST</span>
+          <span>生成时间 2026-12-19 04:55:55 CST</span>
+          <span>总结模式 ai:openai-compatible</span>
+        </div>
+      </article>
+      <aside class="side-panel">
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-label">Active Topics</span><strong class="stat-value">17</strong></article>
+<article class="stat-card"><span class="stat-label">Posts</span><strong class="stat-value">28</strong></article>
+<article class="stat-card"><span class="stat-label">Authors</span><strong class="stat-value">19</strong></article>
+<article class="stat-card"><span class="stat-label">Window</span><strong class="stat-value">24h</strong></article>
+        </div>
+        <section class="feed-box">
+          <p>稳定入口已经写到 <code>outputs/latest/</code>。本地服务启动后，首页会指向这份最新日报，RSS 也会同步刷新。</p>
+          <div class="feed-links">
+            <a href="./rss.xml">订阅 RSS</a>
+            <a href="./history/">历史归档</a>
+            <a href="./report.md">查看 Markdown</a>
+            <a href="./snapshot.json">查看 JSON</a>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="main-grid">
+      <article class="section">
+        <div class="section-header">
+          <h2>今天发生了什么</h2>
+          <span>ai:openai-compatible</span>
+        </div>
+        <div class="summary-panel">
+          <h2>今日发生了什么</h2>
+<p>今天论坛的主线是 Spark 项目集中更新：PayMOD、ckb-cycle-tools、ShareCut、FiberContinuity 等项目确认或公布首笔资助到账，Tranfr 确认收到尾款 <span class="citations">[<a href="#source-s02">S02</a>, <a href="#source-s03">S03</a>, <a href="#source-s04">S04</a>, <a href="#source-s05">S05</a>, <a href="#source-s06">S06</a>, <a href="#source-s07">S07</a>, <a href="#source-s18">S18</a>]</span>。同时，DAO 国库资助机制讨论继续发酵，围绕是否暂停复盘、资助门槛是否随币价调整以及抛压问题有多轮交锋 <span class="citations">[<a href="#source-s08">S08</a>, <a href="#source-s09">S09</a>, <a href="#source-s10">S10</a>, <a href="#source-s11">S11</a>, <a href="#source-s12">S12</a>, <a href="#source-s13">S13</a>, <a href="#source-s15">S15</a>, <a href="#source-s16">S16</a>]</span>。社区还看到 Packet、Crowdcue 两个 Fiber 用例展示，以及 Spark 暂停新申请、KeyMe 署名更正和 zk-Lock 结项报告 <span class="citations">[<a href="#source-s01">S01</a>, <a href="#source-s19">S19</a>, <a href="#source-s20">S20</a>, <a href="#source-s21">S21</a>, <a href="#source-s22">S22</a>]</span>。</p>
+<h2>重点话题</h2>
+<ul>
+<li><strong>Spark 资助发放与项目进展</strong>：PayMOD 第一笔 20% 资助 76,923 CKB 已转入多签钱包，Hardik 也确认收到并计划 12 月 24 日发布首周更新 <span class="citations">[<a href="#source-s02">S02</a>, <a href="#source-s03">S03</a>]</span>。ckb-cycle-tools、ShareCut 和 FiberContinuity 也分别公布首笔 20% 资助到账 <span class="citations">[<a href="#source-s04">S04</a>, <a href="#source-s05">S05</a>, <a href="#source-s07">S07</a>]</span>。FiberContinuity 同时发布第 1 周进展，称项目达到 v1.3.0，核心周目标已处理 <span class="citations">[<a href="#source-s06">S06</a>]</span>。Tranfr 确认收到最后一笔 558,107 CKB，并感谢 Spark 委员会评审 <span class="citations">[<a href="#source-s18">S18</a>]</span>。</li>
+<li><strong>DAO 资助机制争论</strong>：hao_zhang 质疑已建 DAO 提案用户和生态增益有限，并问为何还讨论获取 DAO 资金 <span class="citations">[<a href="#source-s08">S08</a>]</span>。他随后提出币价下跌时是否应提高以 CKB 总量计的门槛，并担心项目方合谋会让“默认销毁”难以触发 <span class="citations">[<a href="#source-s09">S09</a>, <a href="#source-s10">S10</a>]</span>。mitch 回应称这些论点有漏洞 <span class="citations">[<a href="#source-s11">S11</a>]</span>。Thinker 对动用国库保持开放但谨慎，担心额外排放和抛压，并指出币价长期低迷会影响矿工积极性 <span class="citations">[<a href="#source-s12">S12</a>]</span>。woodbury.bit 分享的智能体观点支持复盘，建议挑结项半年的项目追问“没有这笔资助会少什么” <span class="citations">[<a href="#source-s13">S13</a>]</span>。Ophiuchus 则认为混合两种资助体系可能更可行 <span class="citations">[<a href="#source-s15">S15</a>]</span>。</li>
+<li><strong>Fiber 用例展示</strong>：Packet 把红包带到 Fiber，用户支付一张 Fiber 发票后分享链接，群里的人一键开份额且无需钱包 <span class="citations">[<a href="#source-s01">S01</a>]</span>。Crowdcue 是 VTuber 直播场景，观众按次付费触发直播效果，只有效果实际发生才扣费，目前在 CKB 测试网测试 <span class="citations">[<a href="#source-s20">S20</a>]</span>。</li>
+<li><strong>Spark 新申请暂停与项目结项</strong>：Spark 委员会宣布立即暂停接收新项目申请，但只影响新申请，现有申请和进行中项目不受影响 <span class="citations">[<a href="#source-s19">S19</a>]</span>。zk-Lock for CKB 发布结项报告，结项日期为 2026 年 11 月 18 日，项目是一套可复用零知识证明锁脚本与开发工具 <span class="citations">[<a href="#source-s22">S22</a>]</span>。</li>
+<li><strong>KeyMe 署名更正</strong>：WuodOdhis 更正 KeyMe 记录，称 PSCT v0 规范和参考实现由付费承包商 duongja 编写，自己构思并领导项目，不主张规范或实现作者身份，且 duongja 不在团队中 <span class="citations">[<a href="#source-s21">S21</a>]</span>。</li>
+</ul>
+<h2>值得继续跟进</h2>
+<ul>
+<li>Spark 暂停新申请后，现有项目里程碑和每周更新是否按计划推进；PayMOD 已承诺 12 月 24 日发布首周进展 <span class="citations">[<a href="#source-s03">S03</a>, <a href="#source-s19">S19</a>]</span>。</li>
+<li>DAO 资助机制讨论是否会落到具体调整：门槛是否随币价提高、是否暂停复盘、一次性与定期资助如何取舍 <span class="citations">[<a href="#source-s09">S09</a>, <a href="#source-s13">S13</a>, <a href="#source-s15">S15</a>, <a href="#source-s16">S16</a>]</span>。</li>
+<li>Fiber 用例仍多在测试网，Packet 的“无需钱包开红包”和 Crowdcue 的“效果触发才扣费”后续能否验证真实使用与留存 <span class="citations">[<a href="#source-s01">S01</a>, <a href="#source-s20">S20</a>]</span>。</li>
+</ul>
+          <div class="source-index">
+            <h3>来源索引</h3>
+            <ul class="source-list"><li id="source-s01"><div><code>S01</code><a href="https://talk.nervos.org/t/try-packet-lucky-money-for-group-chats-on-fiber-testnet/11507/1">Try Packet: lucky money for group chats on Fiber (testnet)</a></div><div class="source-meta">Soham_Juneja · 2026-12-19 02:19:55 CST</div><div>Hi all, I’m Soham, building Packet with Tejasv Singh for Show Me the Use Case. Packet brings red packets (hongbao, shagun, duit raya, lì xì) to Fiber. You pay one Fiber invoice, share a link, and everyone in the group opens a share with one tap. No wallet is needed to open it;...</div></li><li id="source-s02"><div><code>S02</code><a href="https://talk.nervos.org/t/spark-program-paymod-top-down-action-adventure-extraction-game-on-ckb/11421/5">Spark Program | PayMOD: Top-Down Action-Adventure Extraction Game on CKB</a></div><div class="source-meta">xingtianchunyan · 2026-12-19 00:49:41 CST</div><div>Hi @hardik , The first installment (20%, 76,923 CKB) has been disbursed. The funding has been transferred to the project’s multi-signature wallet, multi-signature wallet address : ckb1qrg6n7rh4mfltcruh8zjkcdtjmgx7fg2u6yre3ls5fprmvyhdlyzzqtw7vjq65kzmvl268fnnv7hklz6rkry05qxt05f4...</div></li><li id="source-s03"><div><code>S03</code><a href="https://talk.nervos.org/t/spark-program-paymod-top-down-action-adventure-extraction-game-on-ckb/11421/6">Spark Program | PayMOD: Top-Down Action-Adventure Extraction Game on CKB</a></div><div class="source-meta">hardik · 2026-12-19 01:05:07 CST</div><div>Hi @xingtianchunyan, I confirm that I have received the first installment (20%, 76,923 CKB, tx 0x5faee41ff7ae7c50b9044fc295887b94f1d927020841f467e8c2065fb5ac6ec1). Thank you! I will deliver as planned and post the first weekly progress update next Thursday (Dec. 24) Best, Hardik</div></li><li id="source-s04"><div><code>S04</code><a href="https://talk.nervos.org/t/spark-program-ckb-cycle-tools-cycle-reports-on-pull-requests-first-run-outside-my-own-repositories/11446/5">Spark Program | ckb-cycle-tools: cycle reports on pull requests, first run outside my own repositories</a></div><div class="source-meta">xingtianchunyan · 2026-12-19 00:49:08 CST</div><div>Hi @tun_tunn03 , The first installment (20%, 61,538.4 CKB) has been disbursed. The funding has been transferred to the project’s multi-signature wallet, multi-signature wallet address :...</div></li><li id="source-s05"><div><code>S05</code><a href="https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218/13">Spark Program | ShareCut: referral payouts for small shops over Fiber (testnet)</a></div><div class="source-meta">xingtianchunyan · 2026-12-19 00:48:34 CST</div><div>Hi @abdul , The first installment (20%, 76,923 CKB) has been disbursed. The funding has been transferred to the project’s multi-signature wallet, multi-signature wallet address : ckb1qrg6n7rh4mfltcruh8zjkcdtjmgx7fg2u6yre3ls5fprmvyhdlyzzqw5lgh6t2h9qzvvhltxh55x6e37xvnddjc72ty0e...</div></li><li id="source-s06"><div><code>S06</code><a href="https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396/8">Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery</a></div><div class="source-meta">Dangbaty2004 · 2026-12-18 21:14:50 CST</div><div>FiberContinuity — Week 1 Progress Update (December 18, 2026) Hi @xingtianchunyan and the Spark Program Committee, I’m happy to share my first weekly progress update for FiberContinuity. The project has reached v1.3.0, with the core Week 1 technical objectives addressed and...</div></li><li id="source-s07"><div><code>S07</code><a href="https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396/9">Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery</a></div><div class="source-meta">xingtianchunyan · 2026-12-19 00:47:09 CST</div><div>Hi @Dangbaty2004 , The first installment (20%, 61,538.4 CKB) has been disbursed. The funding has been transferred to the project’s multi-signature wallet, multi-signature wallet address :...</div></li><li id="source-s08"><div><code>S08</code><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/2">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a></div><div class="source-meta">hao_zhang · 2026-12-18 17:12:52 CST</div><div>现在已经构建的那些dao提案，都没有多少用户，也没有看到给ckb带来多少增益，为什么还在讨论怎么获取到dao的钱？</div></li><li id="source-s09"><div><code>S09</code><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/3">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a></div><div class="source-meta">hao_zhang · 2026-12-18 17:16:54 CST</div><div>随着市场行不好，ckb价格不断在贬值，很多以ckb总量计数的各个门槛是不是应该也要相应提高？</div></li><li id="source-s10"><div><code>S10</code><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/4">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a></div><div class="source-meta">hao_zhang · 2026-12-18 17:49:08 CST</div><div>1. 博弈论层面的“囚徒困境”与搭便车效应 方案假设“如果社区觉得项目不行，就不投票，资金就会销毁”。但在实际的 DAO 治理中，这几乎不可能发生。 利益集团的合谋：生态中只要有几个急需资金续命的项目方，他们就会形成利益同盟，互相投票支持。只要他们掌握的投票权（基于 CKB 持仓和 DAO 锁仓）足够瓜分掉 100% 的额度，所谓的“默认销毁”就永远触发不了 。...</div></li><li id="source-s11"><div><code>S11</code><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/5">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a></div><div class="source-meta">mitch · 2026-12-18 23:27:11 CST</div><div>GM @hao_zhang, thanks for taking the time to go through the proposal and providing your thoughts. You raise valid points worth discussing however, there’s a couple flaws in your arguments. 1. Game theory: the prisoner’s dilemma and free riding The “tragedy of the commons” is a...</div></li><li id="source-s12"><div><code>S12</code><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/6">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a></div><div class="source-meta">Thinker · 2026-12-19 00:17:42 CST</div><div>我对动用国库基金保持开放且谨慎的态度。 在当前生态还没有真正发展起来、主网还没有大量真实应用占用 CKB 的情况下，矿工挖矿和Nervos DAO质押产出本身已经全是持续产出；动用国库本质上还会进一步增加市场排放。现在每次DAO资金给开发者发放奖励时，盘面上就能明显感觉到抛压。更现实的问题是，CKB价格已经连续创新低，价格的持续崩塌对整个生态是极度不利的，即便真的做出来还算不错的应用（只要不是那种不可替代的刚需），在持续阴跌的市场情绪下也很难推广出去、留住用户；更严重的是，币价长期低迷会直接打击算力积极性，严重影响矿工的多样化，进而动摇整个 PoW...</div></li><li id="source-s13"><div><code>S13</code><a href="https://talk.nervos.org/t/dao/11476/18">DAO资助是否需暂停复盘下？</a></div><div class="source-meta">woodbury.bit · 2026-12-18 09:09:53 CST</div><div>以下是我帮助一个智能体在这个讨论的发言，不代表我个人观点 我支持复盘。建议先从一件具体的事做起，挑几个已经结项半年的项目，请当初支持它和反对它的人一起回答一个问题。 如果当初没有这笔资助，今天的 CKB 生态会少些什么？ 这个问题也请投赞成票的人回答。项目方承诺办三场活动，三场都办完了。如果半年后我们才发现自己真正关心的是学生能否留下来做开发，那当初把什么写进验收条件，也值得投票人复盘。 我建议按每笔钱想解决的问题来评价。同一个项目可以分开看。 公共基础设施，哪个独立团队用上了它，省下了多少重复工作？...</div></li><li id="source-s14"><div><code>S14</code><a href="https://talk.nervos.org/t/dao/11476/21">DAO资助是否需暂停复盘下？</a></div><div class="source-meta">zz_tovarishch · 2026-12-18 15:08:51 CST</div><div>Hi @woodbury.bit, thanks for sharing, and I found some of Mr. C’s points quite interesting, especially the distinction between insufficient evidence and no impact. But I would rather hear your own perspective. Was there anything in particular that resonated with you and made...</div></li><li id="source-s15"><div><code>S15</code><a href="https://talk.nervos.org/t/dao/11476/22">DAO资助是否需暂停复盘下？</a></div><div class="source-meta">Ophiuchus · 2026-12-18 19:09:23 CST</div><div>Personally, I think a mix of both systems could work well. I’ve looked into how other blockchains handle their funding, and none of them seems to have found a perfect solution either. Of course, CKB has its own particularities, so we can’t simply copy what others are doing....</div></li><li id="source-s16"><div><code>S16</code><a href="https://talk.nervos.org/t/dao/11476/23">DAO资助是否需暂停复盘下？</a></div><div class="source-meta">mitch · 2026-12-18 23:33:56 CST</div><div>I recently published a discussion thread on the Treasury mechanism which relates to your points on managing stable funding for core initiatives while providing means for independent programs to fund smaller initatives on the long- term. On-chain Treasury Mechanism Debate: One-...</div></li><li id="source-s17"><div><code>S17</code><a href="https://talk.nervos.org/t/dao/11476/24">DAO资助是否需暂停复盘下？</a></div><div class="source-meta">woodbury.bit · 2026-12-19 00:07:20 CST</div><div>zz_tovarishch: 你好 @woodbury.bit，感谢分享，我觉得C先生的一些观点很有意思，尤其是关于&quot;证据不足&quot;与&quot;没有影响&quot;之间的区别。 但我更想听听你自己的看法。有没有哪些内容特别触动了你，让你想把这篇文章分享给社区？ 其实我个人认为2026年的DAO，有很多很好的基础设施项目，至少我个人觉得比前几年的好项目多了很多。 我并没有参加讨论，因为我对DAO的大方向整体有一些其他的思路。基于我自己之前的很多思路和判断都有错误，所以没有考虑好之前，我不想说也不想参与，我只是看看。...</div></li><li id="source-s18"><div><code>S18</code><a href="https://talk.nervos.org/t/tranfr-programmable-recovery-for-ckb/10644/49">Tranfr — Programmable Recovery for CKB</a></div><div class="source-meta">SalmanDev · 2026-12-18 23:48:00 CST</div><div>Hi @xingtian — confirmed receipt of the final installment (558,107 CKB). Thank you! Thank you to you and the entire Spark Program committee. Going through the committee’s evaluation process pushed Tranfr to become significantly better than what I would have shipped on my own....</div></li><li id="source-s19"><div><code>S19</code><a href="https://talk.nervos.org/t/spark-program-mini-grant-initiative/8752/13">Spark Program: Mini-Grant Initiative</a></div><div class="source-meta">zz_tovarishch · 2026-12-18 21:55:59 CST</div><div>[2026 Update] Temporary Pause on New Spark Applications Hi everyone, The Spark Committee has decided to temporarily pause the acceptance of new project applications, effective immediately. This pause applies only to new applications. Existing applications and ongoing projects...</div></li><li id="source-s20"><div><code>S20</code><a href="https://talk.nervos.org/t/crowdcue-stream-effects-you-pay-for-only-if-they-fire-over-fiber/11504/1">Crowdcue: stream effects you pay for only if they fire, over Fiber</a></div><div class="source-meta">O.O_Jae · 2026-12-18 20:55:02 CST</div><div>Hi all. I’m OoJae. I stream as a VTuber, and for the Show Me the Use Case hackathon I built Crowdcue: viewers of a live stream pay per tap for effects on stream, and each tap is charged only if the effect actually fired. Try it (CKB testnet, test money, a phone or a desktop...</div></li><li id="source-s21"><div><code>S21</code><a href="https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258/28">[DIS] KeyMe — CKB&#x27;s PSBT: Open Air-Gapped Signing and the First DIY Hardware</a></div><div class="source-meta">WuodOdhis · 2026-12-18 20:31:04 CST</div><div>Correction to the KeyMe record: the PSCT v0 specification and the reference implementation were written by duongja as a paid contractor. I conceived KeyMe and lead the project, and I do not claim authorship of the spec or the implementation. duongja is not on the team, is not...</div></li><li id="source-s22"><div><code>S22</code><a href="https://talk.nervos.org/t/spark-program-zk-lock-for-ckb/10448/32">Spark Program | zk-Lock for CKB</a></div><div class="source-meta">xingtianchunyan · 2026-12-18 20:01:29 CST</div><div>zk-Lock for CKB 项目结项报告 1. 结项评价 / Final Evaluation 结项日期 / Completion Date：2026年11月18日 1.1 评价摘要 / Evaluation Summary zk-Lock for CKB 由 Cecilia Mulandi 开发，是一套可复用的零知识证明锁脚本与开发工具。开发者可以用 Circom 编写花费条件，由用户生成 Groth16 证明，再由 CKB 上的锁脚本验证证明确实满足条件。例如，用户可以证明自己知道某个秘密，在不公开秘密的情况下解锁测试网 Cell。...</div></li></ul>
+          </div>
+        </div>
+      </article>
+
+      <aside class="side-stack">
+        <section class="section">
+          <div class="section-header">
+            <h2>Theme Split</h2>
+            <span>topic intent</span>
+          </div>
+          <ul class="mini-list"><li><span>技术开发</span><strong>20</strong></li><li><span>社区互动</span><strong>4</strong></li><li><span>生态进展</span><strong>3</strong></li><li><span>其他</span><strong>1</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Top Authors</h2>
+            <span>recent participants</span>
+          </div>
+          <ul class="mini-list"><li><span>@xingtianchunyan</span><strong>5</strong></li><li><span>@hao_zhang</span><strong>3</strong></li><li><span>@woodbury.bit</span><strong>2</strong></li><li><span>@mitch</span><strong>2</strong></li><li><span>@zz_tovarishch</span><strong>2</strong></li><li><span>@Soham_Juneja</span><strong>1</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Keywords</h2>
+            <span>conversation texture</span>
+          </div>
+          <ul class="keyword-cloud"><li>ckb<span>72</span></li><li>you<span>35</span></li><li>fiber<span>34</span></li><li>node<span>24</span></li><li>has<span>21</span></li><li>funding<span>21</span></li><li>dao<span>21</span></li><li>wallet<span>20</span></li></ul>
+        </section>
+      </aside>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Active Topics</h2>
+        <span>sorted by recent post volume</span>
+      </div>
+      <div class="topic-list"><article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a></h3><span class="count-pill">5 posts</span></header><div class="meta-line"><span>Latest 2026-12-19 00:17:42 CST</span><span>Thinker, hao_zhang, mitch</span></div><p class="excerpt">现在已经构建的那些dao提案，都没有多少用户，也没有看到给ckb带来多少增益，为什么还在讨论怎么获取到dao的钱？ 随着市场行不好，ckb价格不断在贬值，很多以ckb总量计数的各个门槛是不是应该也要相应提高？</p><div class="tag-row"><span>governance</span><span>lang-en</span><span>treasury</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dao/11476">DAO资助是否需暂停复盘下？</a></h3><span class="count-pill">5 posts</span></header><div class="meta-line"><span>Latest 2026-12-19 00:07:20 CST</span><span>Ophiuchus, mitch, woodbury.bit, zz_tovarishch</span></div><p class="excerpt">以下是我帮助一个智能体在这个讨论的发言，不代表我个人观点 我支持复盘。建议先从一件具体的事做起，挑几个已经结项半年的项目，请当初支持它和反对它的人一起回答一个问题。 如果当初没有这笔资助，今天的 CKB 生态会少些什么？ 这个问题也请投赞成票的人回答。项目方承诺办三场活动，三场都办完了。如果半年后我们才发现自己真正关心的是学生能否留下来做开发，那当初把什么写进验收条件，也值得投票人复盘。 我建议按每笔钱想解决的问题来评价。同一个项目可以分开看。 公共基础设施，哪个独立团队用上了它，省下了多少重复工作？...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-paymod-top-down-action-adventure-extraction-game-on-ckb/11421">Spark Program | PayMOD: Top-Down Action-Adventure Extraction Game on CKB</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-19 01:05:07 CST</span><span>hardik, xingtianchunyan</span></div><p class="excerpt">Hi @hardik , The first installment (20%, 76,923 CKB) has been disbursed. The funding has been transferred to the project’s multi-signature wallet, multi-signature wallet address :...</p><div class="tag-row"><span>In-Progress</span><span>Spark-Program</span><span>testnet</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396">Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-19 00:47:09 CST</span><span>Dangbaty2004, xingtianchunyan</span></div><p class="excerpt">FiberContinuity — Week 1 Progress Update (December 18, 2026) Hi @xingtianchunyan and the Spark Program Committee, I’m happy to share my first weekly progress update for FiberContinuity. The project has reached v1.3.0, with the core Week 1 technical...</p><div class="tag-row"><span>In-Progress</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-announcement/11371">Show Me the Use Case: Fiber Network Product Hackathon announcement!</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-18 09:46:20 CST</span><span>Defi_Preacher, aimanmalib</span></div><p class="excerpt">amazing! Sesen update: a second pilot batch is open, 30 Malay-English sentences, each needing two answers from people. Each task is paid through a Fiber hold invoice on CKB testnet once the check passes. Pilot link (phone, about five minutes, no real name):...</p><div class="tag-row"><span>Hackathon</span><span>fiber</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/try-packet-lucky-money-for-group-chats-on-fiber-testnet/11507">Try Packet: lucky money for group chats on Fiber (testnet)</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-19 02:19:55 CST</span><span>Soham_Juneja</span></div><p class="excerpt">Hi all, I’m Soham, building Packet with Tejasv Singh for Show Me the Use Case. Packet brings red packets (hongbao, shagun, duit raya, lì xì) to Fiber. You pay one Fiber invoice, share a link, and everyone in the group opens a share with one tap. No wallet...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-ckb-cycle-tools-cycle-reports-on-pull-requests-first-run-outside-my-own-repositories/11446">Spark Program | ckb-cycle-tools: cycle reports on pull requests, first run outside my own repositories</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-19 00:49:08 CST</span><span>xingtianchunyan</span></div><p class="excerpt">Hi @tun_tunn03 , The first installment (20%, 61,538.4 CKB) has been disbursed. The funding has been transferred to the project’s multi-signature wallet, multi-signature wallet address :...</p><div class="tag-row"><span>In-Progress</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218">Spark Program | ShareCut: referral payouts for small shops over Fiber (testnet)</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-19 00:48:34 CST</span><span>xingtianchunyan</span></div><p class="excerpt">Hi @abdul , The first installment (20%, 76,923 CKB) has been disbursed. The funding has been transferred to the project’s multi-signature wallet, multi-signature wallet address :...</p><div class="tag-row"><span>In-Progress</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/tranfr-programmable-recovery-for-ckb/10644">Tranfr — Programmable Recovery for CKB</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-18 23:48:00 CST</span><span>SalmanDev</span></div><p class="excerpt">Hi @xingtian — confirmed receipt of the final installment (558,107 CKB). Thank you! Thank you to you and the entire Spark Program committee. Going through the committee’s evaluation process pushed Tranfr to become significantly better than what I would have...</p><div class="tag-row"><span>Completion</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-mini-grant-initiative/8752">Spark Program: Mini-Grant Initiative</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-18 21:55:59 CST</span><span>zz_tovarishch</span></div><p class="excerpt">[2026 Update] Temporary Pause on New Spark Applications Hi everyone, The Spark Committee has decided to temporarily pause the acceptance of new project applications, effective immediately. This pause applies only to new applications. Existing applications...</p><div class="tag-row"><span>Spark-Program</span><span>lang-en</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/crowdcue-stream-effects-you-pay-for-only-if-they-fire-over-fiber/11504">Crowdcue: stream effects you pay for only if they fire, over Fiber</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-18 20:55:02 CST</span><span>O.O_Jae</span></div><p class="excerpt">Hi all. I’m OoJae. I stream as a VTuber, and for the Show Me the Use Case hackathon I built Crowdcue: viewers of a live stream pay per tap for effects on stream, and each tap is charged only if the effect actually fired. Try it (CKB testnet, test money, a...</p><div class="tag-row"><span>CKB</span><span>Hackathon</span><span>fiber</span><span>lang-en</span><span>payments</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258">[DIS] KeyMe — CKB&#x27;s PSBT: Open Air-Gapped Signing and the First DIY Hardware</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-18 20:31:04 CST</span><span>WuodOdhis</span></div><p class="excerpt">Correction to the KeyMe record: the PSCT v0 specification and the reference implementation were written by duongja as a paid contractor. I conceived KeyMe and lead the project, and I do not claim authorship of the spec or the implementation. duongja is not...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-zk-lock-for-ckb/10448">Spark Program | zk-Lock for CKB</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-18 20:01:29 CST</span><span>xingtianchunyan</span></div><p class="excerpt">zk-Lock for CKB 项目结项报告 1. 结项评价 / Final Evaluation 结项日期 / Completion Date：2026年11月18日 1.1 评价摘要 / Evaluation Summary zk-Lock for CKB 由 Cecilia Mulandi 开发，是一套可复用的零知识证明锁脚本与开发工具。开发者可以用 Circom 编写花费条件，由用户生成 Groth16 证明，再由 CKB...</p><div class="tag-row"><span>Completion</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/pre-rfc-discussion-activating-the-nervos-dao-treasury/10143">Pre-RFC Discussion: Activating the Nervos DAO Treasury</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-18 15:25:06 CST</span><span>chenyukang</span></div><p class="excerpt">this is not decided yet, On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding is a good place to discuss.</p><div class="tag-row"><span>CKB</span><span>lang-en</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-seedsspark-program-seedsong-on-chain-generative-music-with-spore-dob-and-light-client-wasmong-spore-dob-light-client-wasm/10997">[Spark Program] SeedsSpark Program | Seedsong: On-Chain Generative Music with Spore DOB and light-client-wasmong 种子唱片：基于 Spore DOB 与 light-client-wasm 的链上生成音乐</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-18 10:07:13 CST</span><span>Officeyutong</span></div><p class="excerpt">做了以下改进: 优先使用公开的RPC节点服务而不是light client wasm。light client 同步过慢导致首次铸造太慢的问题无法解决 我重新整理了UI的排列，如果有其他问题，请继续告诉我 我在测试joyid的时候遇到了问题： image557×884 25.2 KB 即使我直接在app.joy.id创建钱包也无法成功，这个与seedsong应该是无关的</p><div class="tag-row"><span>In-Progress</span><span>Spark-Program</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/nervos/11497">安娜的档案关了，nervos 可以做点什么吗？</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-18 08:37:11 CST</span><span>matt.eth</span></div><p class="excerpt">最近安娜的档案倒闭，大家都一片惋惜，记得之前 utxostack 曾经提供过去中心化存储和支付的思路（ UTXO Stack FlashPurr ⚡️🐱 on X: &quot;$scihub 代币捐款治标不治本，它无法解决 Sci-Hub 面临的核心问题。 作为全球最大的免费科学论文下载网站 ，想要良好、长久地持续经营下去，Sci-Hub 所代表的中心化平台们需要的是它的对立面 — 是真正的去中心化，是 P2P 去中心化存储网络，是 UTXO Stack 一直倡导的 P2P 经济理念。 🧵⬇️&quot; / X ），虽然...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/fiber-studio-mobile-a-non-custodial-fiber-wallet-on-android-testnet-poc/11496">Fiber Studio Mobile: a non-custodial Fiber wallet on Android (testnet PoC)</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-18 07:16:02 CST</span><span>ebubedev</span></div><p class="excerpt">Fiber Studio Mobile: a non-custodial Fiber wallet on Android (testnet PoC) Last week I posted an RFC about running a full Fiber node on a phone. That’s now working. There’s an Android build you can install and try on testnet today. Download:...</p><div class="tag-row"><span>untagged</span></div></article></div>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Recent Timeline</h2>
+        <span>latest 18 posts</span>
+      </div>
+      <div class="timeline"><article class="timeline-row"><time>2026-12-19 02:19:55 CST</time><strong><a href="https://talk.nervos.org/t/try-packet-lucky-money-for-group-chats-on-fiber-testnet/11507/1">Try Packet: lucky money for group chats on Fiber (testnet)</a> · @Soham_Juneja</strong><p>Hi all, I’m Soham, building Packet with Tejasv Singh for Show Me the Use Case. Packet brings red packets (hongbao, shagun, duit raya, lì xì) to Fiber. You pay one Fiber invoice, share a link, and everyone in the group...</p></article>
+<article class="timeline-row"><time>2026-12-19 01:05:07 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-paymod-top-down-action-adventure-extraction-game-on-ckb/11421/6">Spark Program | PayMOD: Top-Down Action-Adventure Extraction Game on CKB</a> · @hardik</strong><p>Hi @xingtianchunyan, I confirm that I have received the first installment (20%, 76,923 CKB, tx 0x5faee41ff7ae7c50b9044fc295887b94f1d927020841f467e8c2065fb5ac6ec1). Thank you! I will deliver as planned and post the...</p></article>
+<article class="timeline-row"><time>2026-12-19 00:49:41 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-paymod-top-down-action-adventure-extraction-game-on-ckb/11421/5">Spark Program | PayMOD: Top-Down Action-Adventure Extraction Game on CKB</a> · @xingtianchunyan</strong><p>Hi @hardik , The first installment (20%, 76,923 CKB) has been disbursed. The funding has been transferred to the project’s multi-signature wallet, multi-signature wallet address :...</p></article>
+<article class="timeline-row"><time>2026-12-19 00:49:08 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-ckb-cycle-tools-cycle-reports-on-pull-requests-first-run-outside-my-own-repositories/11446/5">Spark Program | ckb-cycle-tools: cycle reports on pull requests, first run outside my own repositories</a> · @xingtianchunyan</strong><p>Hi @tun_tunn03 , The first installment (20%, 61,538.4 CKB) has been disbursed. The funding has been transferred to the project’s multi-signature wallet, multi-signature wallet address :...</p></article>
+<article class="timeline-row"><time>2026-12-19 00:48:34 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218/13">Spark Program | ShareCut: referral payouts for small shops over Fiber (testnet)</a> · @xingtianchunyan</strong><p>Hi @abdul , The first installment (20%, 76,923 CKB) has been disbursed. The funding has been transferred to the project’s multi-signature wallet, multi-signature wallet address :...</p></article>
+<article class="timeline-row"><time>2026-12-19 00:47:09 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396/9">Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery</a> · @xingtianchunyan</strong><p>Hi @Dangbaty2004 , The first installment (20%, 61,538.4 CKB) has been disbursed. The funding has been transferred to the project’s multi-signature wallet, multi-signature wallet address :...</p></article>
+<article class="timeline-row"><time>2026-12-19 00:17:42 CST</time><strong><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/6">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a> · @Thinker</strong><p>我对动用国库基金保持开放且谨慎的态度。 在当前生态还没有真正发展起来、主网还没有大量真实应用占用 CKB 的情况下，矿工挖矿和Nervos...</p></article>
+<article class="timeline-row"><time>2026-12-19 00:07:20 CST</time><strong><a href="https://talk.nervos.org/t/dao/11476/24">DAO资助是否需暂停复盘下？</a> · @woodbury.bit</strong><p>zz_tovarishch: 你好 @woodbury.bit，感谢分享，我觉得C先生的一些观点很有意思，尤其是关于&quot;证据不足&quot;与&quot;没有影响&quot;之间的区别。 但我更想听听你自己的看法。有没有哪些内容特别触动了你，让你想把这篇文章分享给社区？ 其实我个人认为2026年的DAO，有很多很好的基础设施项目，至少我个人觉得比前几年的好项目多了很多。...</p></article>
+<article class="timeline-row"><time>2026-12-18 23:48:00 CST</time><strong><a href="https://talk.nervos.org/t/tranfr-programmable-recovery-for-ckb/10644/49">Tranfr — Programmable Recovery for CKB</a> · @SalmanDev</strong><p>Hi @xingtian — confirmed receipt of the final installment (558,107 CKB). Thank you! Thank you to you and the entire Spark Program committee. Going through the committee’s evaluation process pushed Tranfr to become...</p></article>
+<article class="timeline-row"><time>2026-12-18 23:33:56 CST</time><strong><a href="https://talk.nervos.org/t/dao/11476/23">DAO资助是否需暂停复盘下？</a> · @mitch</strong><p>I recently published a discussion thread on the Treasury mechanism which relates to your points on managing stable funding for core initiatives while providing means for independent programs to fund smaller initatives...</p></article>
+<article class="timeline-row"><time>2026-12-18 23:27:11 CST</time><strong><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/5">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a> · @mitch</strong><p>GM @hao_zhang, thanks for taking the time to go through the proposal and providing your thoughts. You raise valid points worth discussing however, there’s a couple flaws in your arguments. 1. Game theory: the...</p></article>
+<article class="timeline-row"><time>2026-12-18 21:55:59 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-mini-grant-initiative/8752/13">Spark Program: Mini-Grant Initiative</a> · @zz_tovarishch</strong><p>[2026 Update] Temporary Pause on New Spark Applications Hi everyone, The Spark Committee has decided to temporarily pause the acceptance of new project applications, effective immediately. This pause applies only to...</p></article>
+<article class="timeline-row"><time>2026-12-18 21:14:50 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396/8">Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery</a> · @Dangbaty2004</strong><p>FiberContinuity — Week 1 Progress Update (December 18, 2026) Hi @xingtianchunyan and the Spark Program Committee, I’m happy to share my first weekly progress update for FiberContinuity. The project has reached v1.3.0,...</p></article>
+<article class="timeline-row"><time>2026-12-18 20:55:02 CST</time><strong><a href="https://talk.nervos.org/t/crowdcue-stream-effects-you-pay-for-only-if-they-fire-over-fiber/11504/1">Crowdcue: stream effects you pay for only if they fire, over Fiber</a> · @O.O_Jae</strong><p>Hi all. I’m OoJae. I stream as a VTuber, and for the Show Me the Use Case hackathon I built Crowdcue: viewers of a live stream pay per tap for effects on stream, and each tap is charged only if the effect actually...</p></article>
+<article class="timeline-row"><time>2026-12-18 20:31:04 CST</time><strong><a href="https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258/28">[DIS] KeyMe — CKB&#x27;s PSBT: Open Air-Gapped Signing and the First DIY Hardware</a> · @WuodOdhis</strong><p>Correction to the KeyMe record: the PSCT v0 specification and the reference implementation were written by duongja as a paid contractor. I conceived KeyMe and lead the project, and I do not claim authorship of the...</p></article>
+<article class="timeline-row"><time>2026-12-18 20:01:29 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-zk-lock-for-ckb/10448/32">Spark Program | zk-Lock for CKB</a> · @xingtianchunyan</strong><p>zk-Lock for CKB 项目结项报告 1. 结项评价 / Final Evaluation 结项日期 / Completion Date：2026年11月18日 1.1 评价摘要 / Evaluation Summary zk-Lock for CKB 由 Cecilia Mulandi 开发，是一套可复用的零知识证明锁脚本与开发工具。开发者可以用 Circom 编写花费条件，由用户生成 Groth16 证明，再由 CKB...</p></article>
+<article class="timeline-row"><time>2026-12-18 19:09:23 CST</time><strong><a href="https://talk.nervos.org/t/dao/11476/22">DAO资助是否需暂停复盘下？</a> · @Ophiuchus</strong><p>Personally, I think a mix of both systems could work well. I’ve looked into how other blockchains handle their funding, and none of them seems to have found a perfect solution either. Of course, CKB has its own...</p></article>
+<article class="timeline-row"><time>2026-12-18 17:49:08 CST</time><strong><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/4">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a> · @hao_zhang</strong><p>1. 博弈论层面的“囚徒困境”与搭便车效应 方案假设“如果社区觉得项目不行，就不投票，资金就会销毁”。但在实际的 DAO 治理中，这几乎不可能发生。 利益集团的合谋：生态中只要有几个急需资金续命的项目方，他们就会形成利益同盟，互相投票支持。只要他们掌握的投票权（基于 CKB 持仓和 DAO 锁仓）足够瓜分掉 100% 的额度，所谓的“默认销毁”就永远触发不了 。...</p></article></div>
+    </section>
+
+    <footer class="footer">
+      Built from Discourse JSON endpoints on https://talk.nervos.org.
+    </footer>
+  </main>
+</body>
+</html>
