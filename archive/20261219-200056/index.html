@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CKB Talk Radar Daily Brief</title>
+  <link rel="canonical" href="https://chainte.github.io/ckb-talk-radar/">
+  <link rel="alternate" type="application/rss+xml" title="CKB Talk Radar RSS" href="https://chainte.github.io/ckb-talk-radar/rss.xml">
+  <meta name="description" content="Nervos Talk 最近 24 小时社区日报、活跃话题和 RSS 订阅。">
+  <style>
+    :root {
+      --bg: #f2eee6;
+      --paper: rgba(255, 251, 244, 0.78);
+      --ink: #1b160f;
+      --muted: #6a5d4b;
+      --accent: #b84d1a;
+      --accent-soft: rgba(184, 77, 26, 0.14);
+      --line: rgba(27, 22, 15, 0.12);
+      --shadow: 0 28px 60px rgba(71, 47, 22, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(184, 77, 26, 0.18), transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(33, 119, 101, 0.15), transparent 25%),
+        linear-gradient(180deg, #f8f2e8 0%, var(--bg) 100%);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(27, 22, 15, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(27, 22, 15, 0.03) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.38), transparent 78%);
+    }
+    a { color: inherit; }
+    .shell {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+      position: relative;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .hero-panel, .side-panel, .section {
+      background: var(--paper);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: var(--shadow);
+      border-radius: 28px;
+    }
+    .hero-panel {
+      padding: 34px;
+      min-height: 340px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-panel::after {
+      content: "Daily Brief";
+      position: absolute;
+      right: -12px;
+      bottom: 6px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(52px, 10vw, 120px);
+      color: rgba(27, 22, 15, 0.06);
+      letter-spacing: -0.06em;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: currentColor;
+    }
+    h1 {
+      margin: 18px 0 14px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(44px, 5vw, 76px);
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+      max-width: 8ch;
+    }
+    .lede {
+      margin: 0;
+      max-width: 54ch;
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .hero-meta span {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .side-panel {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--line);
+      min-height: 116px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stat-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 11px;
+    }
+    .stat-value {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+    }
+    .feed-box {
+      border-radius: 22px;
+      background: linear-gradient(135deg, #1d3d38, #28554c 62%, #17312c);
+      color: #f6f0e5;
+      padding: 18px 20px;
+    }
+    .feed-box p {
+      margin: 0 0 14px;
+      line-height: 1.6;
+      color: rgba(246, 240, 229, 0.78);
+    }
+    .feed-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .feed-links a {
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .section {
+      padding: 24px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: 30px;
+      letter-spacing: -0.04em;
+    }
+    .section-header span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .summary-panel {
+      line-height: 1.72;
+      color: #2f281f;
+    }
+    .summary-panel h3 {
+      margin: 18px 0 10px;
+      font-size: 18px;
+    }
+    .summary-panel ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel p {
+      margin: 0 0 10px;
+    }
+    .summary-panel code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(27, 22, 15, 0.08);
+      font-size: 0.95em;
+    }
+    .summary-panel .citations {
+      font-size: 0.92em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .summary-panel .citations a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .source-index {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .source-index h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .source-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .source-list li {
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.58);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .source-list code {
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    .source-meta {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .topic-list {
+      display: grid;
+      gap: 14px;
+    }
+    .topic-card {
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.58));
+      display: grid;
+      gap: 10px;
+    }
+    .topic-card header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+    }
+    .topic-card h3 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+    .count-pill {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .excerpt {
+      margin: 0;
+      color: #463a2c;
+      line-height: 1.68;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag-row span {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(29, 61, 56, 0.08);
+      color: #28554c;
+      font-size: 12px;
+    }
+    .side-stack {
+      display: grid;
+      gap: 20px;
+    }
+    .mini-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .mini-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      color: #43372a;
+    }
+    .mini-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .mini-list span {
+      color: var(--muted);
+    }
+    .mini-list strong {
+      font-size: 14px;
+    }
+    .keyword-cloud {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .keyword-cloud li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(184, 77, 26, 0.08);
+      color: #6b2c11;
+      font-size: 13px;
+    }
+    .keyword-cloud span {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(184, 77, 26, 0.14);
+      font-size: 11px;
+    }
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+    .timeline-row {
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.7);
+    }
+    .timeline-row time {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .timeline-row strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .timeline-row p {
+      margin: 0;
+      color: #473c2f;
+      line-height: 1.66;
+    }
+    .footer {
+      padding: 20px 2px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 980px) {
+      .hero, .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .shell {
+        width: min(100vw - 20px, 1180px);
+        padding-top: 12px;
+      }
+      .hero-panel, .side-panel, .section {
+        border-radius: 24px;
+      }
+      .hero-panel {
+        padding: 24px;
+      }
+      .stat-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <article class="hero-panel">
+        <div class="eyebrow">CKB Talk Radar</div>
+        <h1>Daily community pulse.</h1>
+        <p class="lede">把 Nervos Talk 最近 24 小时的讨论浓缩成一页日报。左手看 AI 总结，右手看主题热度、关键词和作者活跃度，底部顺手订阅 RSS。</p>
+        <div class="hero-meta">
+          <span>统计窗口 2026-12-19 04:00:56 CST - 2026-12-20 04:00:56 CST</span>
+          <span>生成时间 2026-12-20 04:01:06 CST</span>
+          <span>总结模式 ai:openai-compatible</span>
+        </div>
+      </article>
+      <aside class="side-panel">
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-label">Active Topics</span><strong class="stat-value">15</strong></article>
+<article class="stat-card"><span class="stat-label">Posts</span><strong class="stat-value">34</strong></article>
+<article class="stat-card"><span class="stat-label">Authors</span><strong class="stat-value">17</strong></article>
+<article class="stat-card"><span class="stat-label">Window</span><strong class="stat-value">24h</strong></article>
+        </div>
+        <section class="feed-box">
+          <p>稳定入口已经写到 <code>outputs/latest/</code>。本地服务启动后，首页会指向这份最新日报，RSS 也会同步刷新。</p>
+          <div class="feed-links">
+            <a href="./rss.xml">订阅 RSS</a>
+            <a href="./history/">历史归档</a>
+            <a href="./report.md">查看 Markdown</a>
+            <a href="./snapshot.json">查看 JSON</a>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="main-grid">
+      <article class="section">
+        <div class="section-header">
+          <h2>今天发生了什么</h2>
+          <span>ai:openai-compatible</span>
+        </div>
+        <div class="summary-panel">
+          <h2>今日发生了什么</h2>
+<p>过去约24小时，Nervos Talk 的讨论主要围绕三条线：Nervos All-Stars 公开召集帖从 Telegram 转到论坛并开始讨论推进节奏，<span class="citations">[<a href="#source-s02">S02</a>, <a href="#source-s03">S03</a>]</span>；链上 treasury 机制争论继续，焦点是一次性提案与固定期限经常性资助之争，以及是否应解锁原本要销毁的 CKB，<span class="citations">[<a href="#source-s04">S04</a>, <a href="#source-s08">S08</a>, <a href="#source-s09">S09</a>]</span>；同时 CKB 后量子迁移的假设与实现风险、以及一批 Fiber 生态项目进展也有更新。<span class="citations">[<a href="#source-s10">S10</a>, <a href="#source-s15">S15</a>, <a href="#source-s19">S19</a>]</span> 整体看，论坛当天不算冷清，机制讨论和产品进展同时出现。<span class="citations">[<a href="#source-s02">S02</a>, <a href="#source-s04">S04</a>, <a href="#source-s19">S19</a>]</span></p>
+<h2>重点话题</h2>
+<ul>
+<li>Nervos All-Stars：T_Silva 发帖说明这是 12 月 18 日 Telegram General 邀请后的正式讨论落点，向任何人开放，Telegram 里提到的名字只是例子、不是团队，并承诺每条贡献都会记名。<span class="citations">[<a href="#source-s02">S02</a>]</span> ArthurZhang 回应称认同方向，但建议先“慢一点”，认为可组合性本身是值得多篇论文的研究问题，并提到 OTX、CoBuild 和他主导的 CellScript 工作。<span class="citations">[<a href="#source-s03">S03</a>]</span></li>
+<li>Treasury 机制争论：hao_zhang 连续质疑 treasury 讨论，问是否已经没钱发工资、还能撑多久，认为 CKB 只有输出没有正向输入，担心解锁原本要销毁的部分会影响价格和投资者信心，并呼吁有人像 CFO 一样算账。<span class="citations">[<a href="#source-s04">S04</a>, <a href="#source-s06">S06</a>]</span> matt_ckb 回应称距离提议真正开启还很远，并强调“是否开启/如何设计 treasury”与“是否不销毁 CKB”是两个话题。<span class="citations">[<a href="#source-s05">S05</a>, <a href="#source-s08">S08</a>]</span> jm9k 则认为在启动前时间有限的情况下，经常性资助更现实。<span class="citations">[<a href="#source-s09">S09</a>]</span></li>
+<li>后量子迁移讨论：ArthurZhang 开帖讨论 CKB 后量子迁移是否应假设所有公钥已经公开，并追问有 PQ 花费路径的输出是否还应允许 secp256k1 签名花费。<span class="citations">[<a href="#source-s10">S10</a>]</span> 后续讨论提到 Arbitrary Multisig 已有部分机制、签名消息与签名验证分离，<span class="citations">[<a href="#source-s12">S12</a>]</span> OWK50GA 提醒 classical + PQ 的 AND 混合锁若任一密钥丢失，资金就没了，<span class="citations">[<a href="#source-s13">S13</a>]</span> ebubedev 则认为对钱包设计和迁移时点判断而言，假设经典公钥可能已公开是合理的，链上花费扫描只是下限。<span class="citations">[<a href="#source-s15">S15</a>]</span></li>
+<li>Fiber 生态与 hackathon 项目：Ownd 宣布已在 CKB testnet 和 mainnet 上线，模式是游戏前 10 分钟免费、之后浏览器按分钟通过 Fiber 付费。<span class="citations">[<a href="#source-s19">S19</a>]</span> Vowd 也宣布可退款的 RSVP 押金产品上线 Fiber testnet 和 mainnet。<span class="citations">[<a href="#source-s23">S23</a>]</span> Proba 上线 CKB 主网并提交 Show Me the Use Case，向 Cellula 提议把其测试计划变成付费步骤；Cellula 回复称已在 Telegram 联系、后续在那边继续。<span class="citations">[<a href="#source-s16">S16</a>, <a href="#source-s17">S17</a>, <a href="#source-s24">S24</a>]</span></li>
+<li>Spark 资助与其他进展：FiberContinuity 确认收到首笔 61,538.4 CKB（获批资助的 20%）到项目多签钱包，并已发布 Week 1 进展；<span class="citations">[<a href="#source-s18">S18</a>]</span> ShareCut 确认收到首笔 76,923 CKB，并称首次周报将在周六发布。<span class="citations">[<a href="#source-s20">S20</a>]</span> Fiber Studio Mobile 用通俗说明解释非托管 Android Fiber 钱包的意义：目前非托管使用 Fiber 需要跑桌面节点、预充通道并自行管理流动性。<span class="citations">[<a href="#source-s22">S22</a>]</span> 在“安娜的档案关了”话题下，ArthurZhang 提出较轻方案：CKB + BitTorrent，由 BT 负责复制分发，CKB 维护可验证目录承诺并可能协调长期做种资金。<span class="citations">[<a href="#source-s01">S01</a>]</span></li>
+</ul>
+<h2>值得继续跟进</h2>
+<ul>
+<li>Nervos All-Stars 是否会从公开召集变成实际协作机制，以及 ArthurZhang 的“先慢下来”建议会不会影响推进节奏；帖子里说每条贡献都会记名，但材料中未见具体分工。<span class="citations">[<a href="#source-s02">S02</a>, <a href="#source-s03">S03</a>]</span></li>
+<li>Treasury 争论能否回到“是否开启/如何设计”与“是否不销毁 CKB”两条线的区分；hao_zhang 已把价格、正向输入和开发者工资绑在一起，后续讨论可能继续围绕这些风险展开。<span class="citations">[<a href="#source-s04">S04</a>, <a href="#source-s06">S06</a>, <a href="#source-s08">S08</a>]</span></li>
+<li>后量子迁移的工程取舍仍需观察：混合锁的密钥丢失风险、是否从同一 seed 派生两套密钥、以及迁移完成标准如何设定，链上扫描目前只是下限。<span class="citations">[<a href="#source-s13">S13</a>, <a href="#source-s14">S14</a>, <a href="#source-s15">S15</a>]</span></li>
+</ul>
+          <div class="source-index">
+            <h3>来源索引</h3>
+            <ul class="source-list"><li id="source-s01"><div><code>S01</code><a href="https://talk.nervos.org/t/nervos/11497/2">安娜的档案关了，nervos 可以做点什么吗？</a></div><div class="source-meta">ArthurZhang · 2026-12-20 01:23:28 CST</div><div>A lighter approach might be CKB + BitTorrent, building on Anna’s Archive’s existing torrent infrastructure. BT could handle replication and distribution, while CKB maintains verifiable catalogue commitments and potentially coordinates funding for long-term seeding.</div></li><li id="source-s02"><div><code>S02</code><a href="https://talk.nervos.org/t/nervos-all-stars-an-open-call-to-build-something-together/11518/1">Nervos All-Stars: an open call to build something together</a></div><div class="source-meta">T_Silva · 2026-12-19 21:19:18 CST</div><div>Nervos All-Stars880×482 422 KB Following the invite in Telegram General on 18 Dec. This topic is where it lives from now on, so nothing gets lost in chat. In short Open to anyone. The names mentioned in Telegram were examples, not a team. Every contribution is credited: code,...</div></li><li id="source-s03"><div><code>S03</code><a href="https://talk.nervos.org/t/nervos-all-stars-an-open-call-to-build-something-together/11518/2">Nervos All-Stars: an open call to build something together</a></div><div class="source-meta">ArthurZhang · 2026-12-20 01:03:31 CST</div><div>Thank you for posting this. While I agree with the direction, I’d actually suggest we slow down a little. For reasons. Composability alone is arguably a research problem worthy of several papers. OTX, CoBuild, and the work I’ve been leading on with CellScript, including...</div></li><li id="source-s04"><div><code>S04</code><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/7">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a></div><div class="source-meta">hao_zhang · 2026-12-19 06:25:22 CST</div><div>1.已经没钱给你们发工资了？ 2.大概多久没有钱？ 3.问题点在于只有输出，没有输入，ckb没有获得任何正向输入，只看不到不断产出，现在销毁的部分也想解锁，所以你们看不到ckb的价格，中国有句古话，皮之不存，毛将焉附，在这个时候是不是必须讨论这点了？，保证了持续开发了，能保证ckb活下去吗？还有人敢投资ckb吗？看着不断加零的价格？</div></li><li id="source-s05"><div><code>S05</code><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/8">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a></div><div class="source-meta">matt_ckb · 2026-12-19 06:30:28 CST</div><div>mitch: We’re still a long way from proposing to turn this thing on. @hao_zhang this is a post about proposing designs for the long term sustainability of CKB as laid out in the positioning paper. It is a completion of widely known and agreed objectives, in the interest of CKB...</div></li><li id="source-s06"><div><code>S06</code><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/9">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a></div><div class="source-meta">hao_zhang · 2026-12-19 06:31:11 CST</div><div>如果还有人说什么我们不应该讨论价格，那真的太可笑了，本来价格就是反应现态现状，也是促进生态发展的因素之一，不关心价格，投资者从哪里来？，玩家从哪里来？，保证了开发者，开发出来的是有人用的产品吗？ 我们假设一个场景:维持现有的开发不要动+确保不会被AI攻击，是不是看起来保证现有的钱，暂时不需要开发者再开发了，好像更能度过熊市，我觉得你们需要一个CFO，应该算算账，而不是只是支出支出，需要工资！</div></li><li id="source-s07"><div><code>S07</code><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/10">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a></div><div class="source-meta">hao_zhang · 2026-12-19 06:33:09 CST</div><div>当然，我讨论的就是这点，如果ckb的核心开发者的存活不需要解锁本应该销毁的！那么在提案没有看到任何用户激增或者玩家大量使用之前，我觉得没有任何必要去在这个时候讨论让销毁的ckb不销毁</div></li><li id="source-s08"><div><code>S08</code><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/11">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a></div><div class="source-meta">matt_ckb · 2026-12-19 06:36:00 CST</div><div>hao_zhang: don’t think there’s any need to discuss at this point whether the CKB that was meant to be burned should not be burned. We can debate if the treasury should be turned on or not. We can debate the design of the treasury. These are 2 different subjects. For the work...</div></li><li id="source-s09"><div><code>S09</code><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/12">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a></div><div class="source-meta">jm9k · 2026-12-19 07:08:40 CST</div><div>mitch: Should the Treasury provide one-off grants or recurring funding for a fixed term? Ideally the Treasury would support both, but with limited time before launch, committing to one model is more realistic. From what’s been presented, recurring funding is the better fit,...</div></li><li id="source-s10"><div><code>S10</code><a href="https://talk.nervos.org/t/should-ckb-s-post-quantum-migration-assume-that-all-public-keys-are-already-public/11514/1">Should CKB’s Post-Quantum Migration Assume That All Public Keys Are Already Public?</a></div><div class="source-meta">ArthurZhang · 2026-12-19 14:15:03 CST</div><div>So in a recent thread on Delving Bitcoin, Jordi asks whether Bitcoin wallets and protocols can realistically keep public keys confidential. In other words, if an output has a post-quantum (PQ) spending path, should its owner still be able to spend it with a secp256k1 signature...</div></li><li id="source-s11"><div><code>S11</code><a href="https://talk.nervos.org/t/should-ckb-s-post-quantum-migration-assume-that-all-public-keys-are-already-public/11514/2">Should CKB’s Post-Quantum Migration Assume That All Public Keys Are Already Public?</a></div><div class="source-meta">ArthurZhang · 2026-12-19 14:41:47 CST</div><div>(post deleted by author)</div></li><li id="source-s12"><div><code>S12</code><a href="https://talk.nervos.org/t/should-ckb-s-post-quantum-migration-assume-that-all-public-keys-are-already-public/11514/3">Should CKB’s Post-Quantum Migration Assume That All Public Keys Are Already Public?</a></div><div class="source-meta">ArthurZhang · 2026-12-19 15:38:02 CST</div><div>Having read through Xuejie’s Arbitrary Multisig proposal again, I think we already have much of the machinery for what Jan and Hanssen suggested in the Q-Day thread, as Ebube also pointed out. The proposal already separates the signing message from signature verification,...</div></li><li id="source-s13"><div><code>S13</code><a href="https://talk.nervos.org/t/should-ckb-s-post-quantum-migration-assume-that-all-public-keys-are-already-public/11514/4">Should CKB’s Post-Quantum Migration Assume That All Public Keys Are Already Public?</a></div><div class="source-meta">OWK50GA · 2026-12-19 15:38:09 CST</div><div>For the hybrid lock, there is an additional (maybe minor) risk. Using AND for a classical lock and a PQ lock together, if either of the keys is lost, the funds are gone. Though I guess this is a reasonable tradeoff. Is it? Maybe there should be different levels/stages of...</div></li><li id="source-s14"><div><code>S14</code><a href="https://talk.nervos.org/t/should-ckb-s-post-quantum-migration-assume-that-all-public-keys-are-already-public/11514/5">Should CKB’s Post-Quantum Migration Assume That All Public Keys Are Already Public?</a></div><div class="source-meta">ArthurZhang · 2026-12-19 15:46:00 CST</div><div>Good point about key loss. seems @janx also raised the possibility of deriving both key pairs from the same seed, which could simplify backup and recovery considerably. Also i’d suggest assessing L4 and L5 at the protocol level. In Fiber or Morph, for instance, you’d have to...</div></li><li id="source-s15"><div><code>S15</code><a href="https://talk.nervos.org/t/should-ckb-s-post-quantum-migration-assume-that-all-public-keys-are-already-public/11514/6">Should CKB’s Post-Quantum Migration Assume That All Public Keys Are Already Public?</a></div><div class="source-meta">ebubedev · 2026-12-19 18:42:11 CST</div><div>Yes, for wallet design and deciding when funds count as migrated, assuming classical keys could already be public makes sense. An on-chain spend scan is only a lower bound. It can’t tell if a key was shared off-chain via an xpub, co-signer, or Fiber channel open, so an unspent...</div></li><li id="source-s16"><div><code>S16</code><a href="https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089/34">[DIS] Cellula on Fiber: a wallet, a checkout and an AI agent on a public mainnet LSP</a></div><div class="source-meta">Emad_Qureshi · 2026-12-19 05:42:20 CST</div><div>Hi Cellula team, Emad here from Proba, which we just entered in the Nervos Fiber hackathon. Your structured test plan stood out to us, and Proba could make it pay its testers. When your Android wallet opens to testers, you could turn each part of the plan into a paid step:...</div></li><li id="source-s17"><div><code>S17</code><a href="https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089/35">[DIS] Cellula on Fiber: a wallet, a checkout and an AI agent on a public mainnet LSP</a></div><div class="source-meta">LusoCryptoLabs · 2026-12-19 17:08:30 CST</div><div>Hi Emad, thanks for reaching out and for the detailed offer, much appreciated. We’re well connected on Telegram, so we can continue the conversation there.</div></li><li id="source-s18"><div><code>S18</code><a href="https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396/10">Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery</a></div><div class="source-meta">Dangbaty2004 · 2026-12-19 16:24:38 CST</div><div>Hi @xingtianchunyan, Thank you for the update! I confirm that the first installment of 61,538.4 CKB (20% of the approved grant) has been received in the project’s multi-signature wallet. I have also posted the Week 1 progress update above and will continue working on the Week...</div></li><li id="source-s19"><div><code>S19</code><a href="https://talk.nervos.org/t/ownd-play-free-for-10-minutes-then-pay-per-minute-over-fiber-toward-owning-the-game-live-on-mainnet/11516/1">Ownd: play free for 10 minutes, then pay per minute over Fiber toward owning the game (live on mainnet)</a></div><div class="source-meta">AliyaanNasir · 2026-12-19 15:28:31 CST</div><div>Hi everyone We’re the team behind Ownd, built for the Fiber hackathon. It’s live on both CKB testnet and mainnet. The idea You shouldn’t have to pay for a game before you know you like it. On Ownd you play any game free for 10 minutes. If you keep going, your browser pays a...</div></li><li id="source-s20"><div><code>S20</code><a href="https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218/14">Spark Program | ShareCut: referral payouts for small shops over Fiber (testnet)</a></div><div class="source-meta">abdul · 2026-12-19 09:20:52 CST</div><div>Hi @xingtianchunyan, Confirming receipt of the first installment: 76,923 CKB in transaction 0x3a2d4c1df3ad8935514f164d9ac60ba9ec2182a7e3a0ac4488947e736b1a89a4. Thank you to the Spark Program Committee. My first weekly update will be posted here on Saturday by 10pm WAT.</div></li><li id="source-s21"><div><code>S21</code><a href="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-announcement/11371/14">Show Me the Use Case: Fiber Network Product Hackathon announcement!</a></div><div class="source-meta">yung_dynamic · 2026-12-19 08:04:17 CST</div><div>Omo my chances may be low now drey has entered</div></li><li id="source-s22"><div><code>S22</code><a href="https://talk.nervos.org/t/fiber-studio-mobile-a-non-custodial-fiber-wallet-on-android-testnet-poc/11496/2">Fiber Studio Mobile: a non-custodial Fiber wallet on Android (testnet PoC)</a></div><div class="source-meta">ebubedev · 2026-12-19 07:32:46 CST</div><div>Quick note in plain English for anyone who isn’t deep into Fiber internals, since a few people asked why this matters: Right now, using Fiber non-custodially means running a desktop node, funding channels up front, and managing liquidity yourself—which makes it hard for...</div></li><li id="source-s23"><div><code>S23</code><a href="https://talk.nervos.org/t/vowd-refundable-rsvp-holds-for-free-events-live-on-fiber-testnet-and-mainnet/11512/1">Vowd: refundable RSVP holds for free events, live on Fiber testnet and mainnet</a></div><div class="source-meta">AnasKaleem · 2026-12-19 07:21:57 CST</div><div>Hi everyone, I’m Anas. Together with Arham Khan, I built Vowd for the Fiber Network Product Hackathon. Arham leads the Fiber and backend side, and I look after the product, outreach and growth. We wanted to share what we built, what we learned, and ask for your help with one...</div></li><li id="source-s24"><div><code>S24</code><a href="https://talk.nervos.org/t/proba-get-paid-to-test-apps-or-get-real-testers-for-yours-live-on-ckb-mainnet-ckb/11510/1">Proba | Get Paid to Test Apps, or Get Real Testers for Yours | Live on CKB Mainnet / 按步骤付费的真人测试平台，现已上线 CKB 主网</a></div><div class="source-meta">Emad_Qureshi · 2026-12-19 06:27:12 CST</div><div>Hi everyone, I’m Emad. My team and I (Ibrahim and Seher) just submitted Proba to the Show Me the Use Case hackathon, and I wanted to share it properly here, since this community is pretty much where the idea came from. If you’ve spent any time in the builder chats, you’ve seen...</div></li></ul>
+          </div>
+        </div>
+      </article>
+
+      <aside class="side-stack">
+        <section class="section">
+          <div class="section-header">
+            <h2>Theme Split</h2>
+            <span>topic intent</span>
+          </div>
+          <ul class="mini-list"><li><span>技术开发</span><strong>24</strong></li><li><span>其他</span><strong>5</strong></li><li><span>生态进展</span><strong>4</strong></li><li><span>市场与传播</span><strong>1</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Top Authors</h2>
+            <span>recent participants</span>
+          </div>
+          <ul class="mini-list"><li><span>@ArthurZhang</span><strong>6</strong></li><li><span>@hao_zhang</span><strong>5</strong></li><li><span>@Emad_Qureshi</span><strong>4</strong></li><li><span>@matt_ckb</span><strong>3</strong></li><li><span>@mitch</span><strong>3</strong></li><li><span>@ebubedev</span><strong>2</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Keywords</h2>
+            <span>conversation texture</span>
+          </div>
+          <ul class="keyword-cloud"><li>you<span>90</span></li><li>ckb<span>68</span></li><li>can<span>63</span></li><li>fiber<span>45</span></li><li>lock<span>25</span></li><li>one<span>24</span></li><li>every<span>21</span></li><li>pay<span>20</span></li></ul>
+        </section>
+      </aside>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Active Topics</h2>
+        <span>sorted by recent post volume</span>
+      </div>
+      <div class="topic-list"><article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a></h3><span class="count-pill">13 posts</span></header><div class="meta-line"><span>Latest 2026-12-20 00:25:48 CST</span><span>9527, hao_zhang, jm9k, matt_ckb, mitch</span></div><p class="excerpt">1.已经没钱给你们发工资了？ 2.大概多久没有钱？ 3.问题点在于只有输出，没有输入，ckb没有获得任何正向输入，只看不到不断产出，现在销毁的部分也想解锁，所以你们看不到ckb的价格，中国有句古话，皮之不存，毛将焉附，在这个时候是不是必须讨论这点了？，保证了持续开发了，能保证ckb活下去吗？还有人敢投资ckb吗？看着不断加零的价格？ mitch: We’re still a long way from proposing to turn this thing on. @hao_zhang this is a...</p><div class="tag-row"><span>governance</span><span>lang-en</span><span>treasury</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/should-ckb-s-post-quantum-migration-assume-that-all-public-keys-are-already-public/11514">Should CKB’s Post-Quantum Migration Assume That All Public Keys Are Already Public?</a></h3><span class="count-pill">6 posts</span></header><div class="meta-line"><span>Latest 2026-12-19 18:42:11 CST</span><span>ArthurZhang, OWK50GA, ebubedev</span></div><p class="excerpt">So in a recent thread on Delving Bitcoin, Jordi asks whether Bitcoin wallets and protocols can realistically keep public keys confidential. In other words, if an output has a post-quantum (PQ) spending path, should its owner still be able to spend it with a...</p><div class="tag-row"><span>Lock-Script</span><span>PQC</span><span>quantum</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/nervos-all-stars-an-open-call-to-build-something-together/11518">Nervos All-Stars: an open call to build something together</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-20 01:03:31 CST</span><span>ArthurZhang, T_Silva</span></div><p class="excerpt">Nervos All-Stars880×482 422 KB Following the invite in Telegram General on 18 Dec. This topic is where it lives from now on, so nothing gets lost in chat. In short Open to anyone. The names mentioned in Telegram were examples, not a team. Every contribution...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089">[DIS] Cellula on Fiber: a wallet, a checkout and an AI agent on a public mainnet LSP</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-19 17:08:30 CST</span><span>Emad_Qureshi, LusoCryptoLabs</span></div><p class="excerpt">Hi Cellula team, Emad here from Proba, which we just entered in the Nervos Fiber hackathon. Your structured test plan stood out to us, and Proba could make it pay its testers. When your Android wallet opens to testers, you could turn each part of the plan...</p><div class="tag-row"><span>CKB</span><span>Grant</span><span>Nervos-项目动态</span><span>dapp</span><span>fiber</span><span>lang-en</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/nervos/11497">安娜的档案关了，nervos 可以做点什么吗？</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-20 01:23:28 CST</span><span>ArthurZhang</span></div><p class="excerpt">A lighter approach might be CKB + BitTorrent, building on Anna’s Archive’s existing torrent infrastructure. BT could handle replication and distribution, while CKB maintains verifiable catalogue commitments and potentially coordinates funding for long-term...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396">Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-19 16:24:38 CST</span><span>Dangbaty2004</span></div><p class="excerpt">Hi @xingtianchunyan, Thank you for the update! I confirm that the first installment of 61,538.4 CKB (20% of the approved grant) has been received in the project’s multi-signature wallet. I have also posted the Week 1 progress update above and will continue...</p><div class="tag-row"><span>In-Progress</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/ownd-play-free-for-10-minutes-then-pay-per-minute-over-fiber-toward-owning-the-game-live-on-mainnet/11516">Ownd: play free for 10 minutes, then pay per minute over Fiber toward owning the game (live on mainnet)</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-19 15:28:31 CST</span><span>AliyaanNasir</span></div><p class="excerpt">Hi everyone We’re the team behind Ownd, built for the Fiber hackathon. It’s live on both CKB testnet and mainnet. The idea You shouldn’t have to pay for a game before you know you like it. On Ownd you play any game free for 10 minutes. If you keep going,...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218">Spark Program | ShareCut: referral payouts for small shops over Fiber (testnet)</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-19 09:20:52 CST</span><span>abdul</span></div><p class="excerpt">Hi @xingtianchunyan, Confirming receipt of the first installment: 76,923 CKB in transaction 0x3a2d4c1df3ad8935514f164d9ac60ba9ec2182a7e3a0ac4488947e736b1a89a4. Thank you to the Spark Program Committee. My first weekly update will be posted here on Saturday...</p><div class="tag-row"><span>In-Progress</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-announcement/11371">Show Me the Use Case: Fiber Network Product Hackathon announcement!</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-19 08:04:17 CST</span><span>yung_dynamic</span></div><p class="excerpt">Omo my chances may be low now drey has entered</p><div class="tag-row"><span>Hackathon</span><span>fiber</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/fiber-studio-mobile-a-non-custodial-fiber-wallet-on-android-testnet-poc/11496">Fiber Studio Mobile: a non-custodial Fiber wallet on Android (testnet PoC)</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-19 07:32:46 CST</span><span>ebubedev</span></div><p class="excerpt">Quick note in plain English for anyone who isn’t deep into Fiber internals, since a few people asked why this matters: Right now, using Fiber non-custodially means running a desktop node, funding channels up front, and managing liquidity yourself—which...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/vowd-refundable-rsvp-holds-for-free-events-live-on-fiber-testnet-and-mainnet/11512">Vowd: refundable RSVP holds for free events, live on Fiber testnet and mainnet</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-19 07:21:57 CST</span><span>AnasKaleem</span></div><p class="excerpt">Hi everyone, I’m Anas. Together with Arham Khan, I built Vowd for the Fiber Network Product Hackathon. Arham leads the Fiber and backend side, and I look after the product, outreach and growth. We wanted to share what we built, what we learned, and ask for...</p><div class="tag-row"><span>CKB</span><span>fiber</span><span>lang-en</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/proba-get-paid-to-test-apps-or-get-real-testers-for-yours-live-on-ckb-mainnet-ckb/11510">Proba | Get Paid to Test Apps, or Get Real Testers for Yours | Live on CKB Mainnet / 按步骤付费的真人测试平台，现已上线 CKB 主网</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-19 06:27:12 CST</span><span>Emad_Qureshi</span></div><p class="excerpt">Hi everyone, I’m Emad. My team and I (Ibrahim and Seher) just submitted Proba to the Show Me the Use Case hackathon, and I wanted to share it properly here, since this community is pretty much where the idea came from. If you’ve spent any time in the...</p><div class="tag-row"><span>CKB</span><span>fiber</span><span>lang-en</span><span>lang-zh</span><span>payments</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/swiftlet-send-ckb-by-chat-even-when-the-recipient-is-offline/11509">Swiftlet — Send CKB by chat, even when the recipient is offline</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-19 06:19:57 CST</span><span>RikoKurnia</span></div><p class="excerpt">GM Nervos! You owe Maya 100 CKB for a design bounty. She’s asleep, and all you have is her Telegram handle. How do you pay her? I built Swiftlet for the Fiber Network Product Hackathon so you can leave a payment in the same conversation where the work...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041">Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-19 05:48:50 CST</span><span>Emad_Qureshi</span></div><p class="excerpt">Hi MeterNet team, I’m Emad. We just submitted Proba to the Nervos Fiber hackathon. I read your report and saw that H4 (repeat sessions) fell short, and I think we can help you measure it properly next time. With Proba, you’d set up a campaign where each...</p><div class="tag-row"><span>In-Progress</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937">[DIS] CrowdCell: From Testnet Demo to a Crowdfunding Product on CKB | CrowdCell：把 CKB 测试网上的免信任众筹做成产品</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-19 05:05:17 CST</span><span>Emad_Qureshi</span></div><p class="excerpt">Hi CrowdCell team, I’m Emad. My team just submitted Proba to the Nervos Fiber hackathon. It’s a place to hire real testers and pay them per step over Fiber. Your concurrent-pledge trial looks like a perfect fit. You can set it up yourself in a couple of...</p><div class="tag-row"><span>lang-en</span></div></article></div>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Recent Timeline</h2>
+        <span>latest 18 posts</span>
+      </div>
+      <div class="timeline"><article class="timeline-row"><time>2026-12-20 01:23:28 CST</time><strong><a href="https://talk.nervos.org/t/nervos/11497/2">安娜的档案关了，nervos 可以做点什么吗？</a> · @ArthurZhang</strong><p>A lighter approach might be CKB + BitTorrent, building on Anna’s Archive’s existing torrent infrastructure. BT could handle replication and distribution, while CKB maintains verifiable catalogue commitments and...</p></article>
+<article class="timeline-row"><time>2026-12-20 01:03:31 CST</time><strong><a href="https://talk.nervos.org/t/nervos-all-stars-an-open-call-to-build-something-together/11518/2">Nervos All-Stars: an open call to build something together</a> · @ArthurZhang</strong><p>Thank you for posting this. While I agree with the direction, I’d actually suggest we slow down a little. For reasons. Composability alone is arguably a research problem worthy of several papers. OTX, CoBuild, and the...</p></article>
+<article class="timeline-row"><time>2026-12-20 00:25:48 CST</time><strong><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/19">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a> · @9527</strong><p>不知道你想干什么，难道开发者都走了就合你的心意了？ckb价格就会上涨了？不继续开发你说团队跑路，继续开发你说团队要那里薅。8年了，如果你对团队连信任都没有，那还为什么在这里呢？难道让开发者用爱发电？ 金库或者某种形式的共同基金对于区块链非常必要的，连比特币都需要有人长期维护，更别提智能合约的平台了。否则就面临Cardano这种，创始人也不可能长期用爱发电，只有责任没有激励。</p></article>
+<article class="timeline-row"><time>2026-12-19 21:19:18 CST</time><strong><a href="https://talk.nervos.org/t/nervos-all-stars-an-open-call-to-build-something-together/11518/1">Nervos All-Stars: an open call to build something together</a> · @T_Silva</strong><p>Nervos All-Stars880×482 422 KB Following the invite in Telegram General on 18 Dec. This topic is where it lives from now on, so nothing gets lost in chat. In short Open to anyone. The names mentioned in Telegram were...</p></article>
+<article class="timeline-row"><time>2026-12-19 18:42:11 CST</time><strong><a href="https://talk.nervos.org/t/should-ckb-s-post-quantum-migration-assume-that-all-public-keys-are-already-public/11514/6">Should CKB’s Post-Quantum Migration Assume That All Public Keys Are Already Public?</a> · @ebubedev</strong><p>Yes, for wallet design and deciding when funds count as migrated, assuming classical keys could already be public makes sense. An on-chain spend scan is only a lower bound. It can’t tell if a key was shared off-chain...</p></article>
+<article class="timeline-row"><time>2026-12-19 17:08:30 CST</time><strong><a href="https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089/35">[DIS] Cellula on Fiber: a wallet, a checkout and an AI agent on a public mainnet LSP</a> · @LusoCryptoLabs</strong><p>Hi Emad, thanks for reaching out and for the detailed offer, much appreciated. We’re well connected on Telegram, so we can continue the conversation there.</p></article>
+<article class="timeline-row"><time>2026-12-19 16:24:38 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396/10">Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery</a> · @Dangbaty2004</strong><p>Hi @xingtianchunyan, Thank you for the update! I confirm that the first installment of 61,538.4 CKB (20% of the approved grant) has been received in the project’s multi-signature wallet. I have also posted the Week 1...</p></article>
+<article class="timeline-row"><time>2026-12-19 15:46:00 CST</time><strong><a href="https://talk.nervos.org/t/should-ckb-s-post-quantum-migration-assume-that-all-public-keys-are-already-public/11514/5">Should CKB’s Post-Quantum Migration Assume That All Public Keys Are Already Public?</a> · @ArthurZhang</strong><p>Good point about key loss. seems @janx also raised the possibility of deriving both key pairs from the same seed, which could simplify backup and recovery considerably. Also i’d suggest assessing L4 and L5 at the...</p></article>
+<article class="timeline-row"><time>2026-12-19 15:38:09 CST</time><strong><a href="https://talk.nervos.org/t/should-ckb-s-post-quantum-migration-assume-that-all-public-keys-are-already-public/11514/4">Should CKB’s Post-Quantum Migration Assume That All Public Keys Are Already Public?</a> · @OWK50GA</strong><p>For the hybrid lock, there is an additional (maybe minor) risk. Using AND for a classical lock and a PQ lock together, if either of the keys is lost, the funds are gone. Though I guess this is a reasonable tradeoff....</p></article>
+<article class="timeline-row"><time>2026-12-19 15:38:02 CST</time><strong><a href="https://talk.nervos.org/t/should-ckb-s-post-quantum-migration-assume-that-all-public-keys-are-already-public/11514/3">Should CKB’s Post-Quantum Migration Assume That All Public Keys Are Already Public?</a> · @ArthurZhang</strong><p>Having read through Xuejie’s Arbitrary Multisig proposal again, I think we already have much of the machinery for what Jan and Hanssen suggested in the Q-Day thread, as Ebube also pointed out. The proposal already...</p></article>
+<article class="timeline-row"><time>2026-12-19 15:28:31 CST</time><strong><a href="https://talk.nervos.org/t/ownd-play-free-for-10-minutes-then-pay-per-minute-over-fiber-toward-owning-the-game-live-on-mainnet/11516/1">Ownd: play free for 10 minutes, then pay per minute over Fiber toward owning the game (live on mainnet)</a> · @AliyaanNasir</strong><p>Hi everyone We’re the team behind Ownd, built for the Fiber hackathon. It’s live on both CKB testnet and mainnet. The idea You shouldn’t have to pay for a game before you know you like it. On Ownd you play any game...</p></article>
+<article class="timeline-row"><time>2026-12-19 14:41:47 CST</time><strong><a href="https://talk.nervos.org/t/should-ckb-s-post-quantum-migration-assume-that-all-public-keys-are-already-public/11514/2">Should CKB’s Post-Quantum Migration Assume That All Public Keys Are Already Public?</a> · @ArthurZhang</strong><p>(post deleted by author)</p></article>
+<article class="timeline-row"><time>2026-12-19 14:15:03 CST</time><strong><a href="https://talk.nervos.org/t/should-ckb-s-post-quantum-migration-assume-that-all-public-keys-are-already-public/11514/1">Should CKB’s Post-Quantum Migration Assume That All Public Keys Are Already Public?</a> · @ArthurZhang</strong><p>So in a recent thread on Delving Bitcoin, Jordi asks whether Bitcoin wallets and protocols can realistically keep public keys confidential. In other words, if an output has a post-quantum (PQ) spending path, should...</p></article>
+<article class="timeline-row"><time>2026-12-19 12:12:29 CST</time><strong><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/18">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a> · @matt_ckb</strong><p>hao_zhang: rather than just unlocking the treasury. Maybe this deserves repeating The conversation is about designing the treasury, not activating it If the treasury is designed and implemented in CKB nodes, it can be...</p></article>
+<article class="timeline-row"><time>2026-12-19 09:43:47 CST</time><strong><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/17">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a> · @mitch</strong><p>Great points! I’m glad you took the time to address the key questions I want us to get through. You mention ideally allowing the Treasury to accomodate one-off proposals as well as recurring funding. What kind of...</p></article>
+<article class="timeline-row"><time>2026-12-19 09:39:48 CST</time><strong><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/16">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a> · @mitch</strong><p>@Thinker Thanks for providing us with your detailed thoughts, there’s a lot of merit in the points you’ve touched on. A few things I want to address around your post: 1. Outcomes, rules, and unspent funds I resonate a...</p></article>
+<article class="timeline-row"><time>2026-12-19 09:29:32 CST</time><strong><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/15">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a> · @mitch</strong><p>@hao_zhang Your concerns around CKB price and market impact are valid, and they are worth discussing, however this might not be the right place for that. As @matt_ckb mentioned, deciding on the mechanism and deciding...</p></article>
+<article class="timeline-row"><time>2026-12-19 09:20:52 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218/14">Spark Program | ShareCut: referral payouts for small shops over Fiber (testnet)</a> · @abdul</strong><p>Hi @xingtianchunyan, Confirming receipt of the first installment: 76,923 CKB in transaction 0x3a2d4c1df3ad8935514f164d9ac60ba9ec2182a7e3a0ac4488947e736b1a89a4. Thank you to the Spark Program Committee. My first weekly...</p></article></div>
+    </section>
+
+    <footer class="footer">
+      Built from Discourse JSON endpoints on https://talk.nervos.org.
+    </footer>
+  </main>
+</body>
+</html>

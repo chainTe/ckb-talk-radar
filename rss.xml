@@ -5,133 +5,119 @@
   <link>https://chainte.github.io/ckb-talk-radar/</link>
   <description>Daily Nervos Talk community briefing and latest active topics.</description>
   <language>zh-cn</language>
-  <lastBuildDate>Fri, 18 Dec 2026 18:19:55 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 17:23:28 +0000</lastBuildDate>
   <atom:link href="https://chainte.github.io/ckb-talk-radar/rss.xml" rel="self" type="application/rss+xml" />
   <item>
-    <title>CKB Talk Daily Brief - 2026-12-19</title>
+    <title>CKB Talk Daily Brief - 2026-12-20</title>
     <link>https://chainte.github.io/ckb-talk-radar/</link>
-    <guid>tag:ckb-talk-radar,2026-12-18:daily-brief</guid>
-    <pubDate>Fri, 18 Dec 2026 20:55:55 +0000</pubDate>
-    <description>## 今日发生了什么 今天论坛的主线是 Spark 项目集中更新：PayMOD、ckb-cycle-tools、ShareCut、FiberContinuity 等项目确认或公布首笔资助到账，Tranfr 确认收到尾款 [S02, S03, S04, S05, S06, S07, S18]。同时，DAO 国库资助机制讨论继续发酵，围绕是否暂停复盘、资助门槛是否随币价调整以及抛压问题有多轮交锋 [S08, S09, S10, S11, S12, S13, S15, S16]。社区还看到 Packet、Crowdcue 两个 Fiber 用例展示，以及 Spark 暂停新申请、KeyMe 署名更正和 zk-Lock 结项报告 [S01, S19, S20, S21, S22]。 ## 重点话题 **Spark 资助发放与项目进展**：PayMOD 第一笔 20% 资助 76,923 CKB 已转入多签钱包，Hardik 也确认收到并计划 12 月 24 日发布首周更新 [S02, S03]。ckb-cycle-tools、ShareCut 和 FiberContinuity 也分别公布首笔 20% 资助到账 [S04, S05, S07]。FiberContinuity 同时发布第 1 周进展，称项目达到 v1.3.0，核心周目标已处理 [S06]。Tranfr 确认收到最后一笔 558,107 CKB，并感谢 Spark 委员会评审 [S18]。 **DAO 资助机制争论**：hao_zhang 质疑已建 DAO 提案用户和生态增益有限，并问为何还讨论获取 DAO 资金...</description>
-  </item>
-  <item>
-    <title>Try Packet: lucky money for group chats on Fiber (testnet) (1 posts)</title>
-    <link>https://talk.nervos.org/t/try-packet-lucky-money-for-group-chats-on-fiber-testnet/11507</link>
-    <guid>https://talk.nervos.org/t/try-packet-lucky-money-for-group-chats-on-fiber-testnet/11507#recent-1</guid>
-    <pubDate>Fri, 18 Dec 2026 18:19:55 +0000</pubDate>
-    <description>Hi all, I’m Soham, building Packet with Tejasv Singh for Show Me the Use Case. Packet brings red packets (hongbao, shagun, duit raya, lì xì) to Fiber. You pay one Fiber invoice, share a link, and everyone in the group opens a share with one tap. No wallet is needed to open it; shares wait in a pocket and cash out over Fiber. Why Fiber: red packets on L1 (pckt, JoyGift) need a 61 CKB cell per claim. On Fiber a 3 CKB share settles in under 100 ms. Open one here (testnet): Soham Juneja sent you a Packet How it works, including what’s custodial: How Packet uses Fiber · Packet Feedback on anything confusing is very welcome.</description>
-  </item>
-  <item>
-    <title>Spark Program | PayMOD: Top-Down Action-Adventure Extraction Game on CKB (2 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-paymod-top-down-action-adventure-extraction-game-on-ckb/11421</link>
-    <guid>https://talk.nervos.org/t/spark-program-paymod-top-down-action-adventure-extraction-game-on-ckb/11421#recent-2</guid>
-    <pubDate>Fri, 18 Dec 2026 17:05:07 +0000</pubDate>
-    <description>Hi @hardik , The first installment (20%, 76,923 CKB) has been disbursed. The funding has been transferred to the project’s multi-signature wallet, multi-signature wallet address : ckb1qrg6n7rh4mfltcruh8zjkcdtjmgx7fg2u6yre3ls5fprmvyhdlyzzqtw7vjq65kzmvl268fnnv7hklz6rkry05qxt05f4 . Transaction hash 0x5faee41ff7ae7c50b9044fc295887b94f1d927020841f467e8c2065fb5ac6ec1. Please confirm receipt of the funds and we look forward to your first update. Best, xingtian On behalf of the Spark Program Committee Hi @xingtianchunyan, I confirm that I have received the first installment (20%, 76,923 CKB, tx 0x5faee41ff7ae7c50b9044fc295887b94f1d927020841f467e8c2065fb5ac6ec1). Thank you! I will deliver as...</description>
-  </item>
-  <item>
-    <title>Spark Program | ckb-cycle-tools: cycle reports on pull requests, first run outside my own repositories (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-ckb-cycle-tools-cycle-reports-on-pull-requests-first-run-outside-my-own-repositories/11446</link>
-    <guid>https://talk.nervos.org/t/spark-program-ckb-cycle-tools-cycle-reports-on-pull-requests-first-run-outside-my-own-repositories/11446#recent-1</guid>
-    <pubDate>Fri, 18 Dec 2026 16:49:08 +0000</pubDate>
-    <description>Hi @tun_tunn03 , The first installment (20%, 61,538.4 CKB) has been disbursed. The funding has been transferred to the project’s multi-signature wallet, multi-signature wallet address : ckb1qrg6n7rh4mfltcruh8zjkcdtjmgx7fg2u6yre3ls5fprmvyhdlyzzqwcr53v0775g22qwyr0q0fq3gxn84fzwdsxvlj9n . Transaction hash 0x15b4cabfc25e49c397582660d47acb68bcc2752550942f1b9b7708933bdd2be3. Please confirm receipt of the funds and we look forward to your first update. Best, xingtian On behalf of the Spark Program Committee</description>
-  </item>
-  <item>
-    <title>Spark Program | ShareCut: referral payouts for small shops over Fiber (testnet) (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218</link>
-    <guid>https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218#recent-1</guid>
-    <pubDate>Fri, 18 Dec 2026 16:48:34 +0000</pubDate>
-    <description>Hi @abdul , The first installment (20%, 76,923 CKB) has been disbursed. The funding has been transferred to the project’s multi-signature wallet, multi-signature wallet address : ckb1qrg6n7rh4mfltcruh8zjkcdtjmgx7fg2u6yre3ls5fprmvyhdlyzzqw5lgh6t2h9qzvvhltxh55x6e37xvnddjc72ty0e . Transaction hash 0x3a2d4c1df3ad8935514f164d9ac60ba9ec2182a7e3a0ac4488947e736b1a89a4. Please confirm receipt of the funds and we look forward to your first update. Best, xingtian On behalf of the Spark Program Committee</description>
-  </item>
-  <item>
-    <title>Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery (2 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396</link>
-    <guid>https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396#recent-2</guid>
-    <pubDate>Fri, 18 Dec 2026 16:47:09 +0000</pubDate>
-    <description>FiberContinuity — Week 1 Progress Update (December 18, 2026) Hi @xingtianchunyan and the Spark Program Committee, I’m happy to share my first weekly progress update for FiberContinuity. The project has reached v1.3.0, with the core Week 1 technical objectives addressed and initial progress on the subsequent milestones. 1. Development progress Refined the responsive wallet interface for desktop and mobile browsers. Implemented read-only CKB Testnet wallet observation and encrypted cross-device wallet-view synchronization. Upgraded Fiber JS from **v0.9.1 to v0.10.1**, incorporating the upstream graceful shutdown implementation (PR #1699). Updated the WASM runtime integration and IndexedDB...</description>
-  </item>
-  <item>
-    <title>On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding (5 posts)</title>
-    <link>https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489</link>
-    <guid>https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489#recent-5</guid>
-    <pubDate>Fri, 18 Dec 2026 16:17:42 +0000</pubDate>
-    <description>现在已经构建的那些dao提案，都没有多少用户，也没有看到给ckb带来多少增益，为什么还在讨论怎么获取到dao的钱？ 随着市场行不好，ckb价格不断在贬值，很多以ckb总量计数的各个门槛是不是应该也要相应提高？ 1. 博弈论层面的“囚徒困境”与搭便车效应 方案假设“如果社区觉得项目不行，就不投票，资金就会销毁”。但在实际的 DAO 治理中，这几乎不可能发生。 利益集团的合谋：生态中只要有几个急需资金续命的项目方，他们就会形成利益同盟，互相投票支持。只要他们掌握的投票权（基于 CKB 持仓和 DAO 锁仓）足够瓜分掉 100% 的额度，所谓的“默认销毁”就永远触发不了 。 散户的“理性冷漠”：对于普通持币者来说，去研究几十个提案、参与投票的成本极高，而收益微乎其微。大部分人会选择“搭便车”不投票。这就导致投票权高度集中在少数活跃分子（往往就是项目方自己）手里，他们完全可以操纵分配方案。 2. “固定期限重置”的滞后性与抛压错位 方案提出每隔 6 个月或 1 年进行一次“硬重置”。这在熊市里是一个致命的缺陷。 周期内的无约束抛压：假设一个项目在第 1 个月拿到了半年的资助，他们完全可以在第 2 个月就把 CKB 全部砸向二级市场换成法币发工资。等到第 6 个月社区发现他们“没干活”并取消资格时，钱早就套现走人了。 对盘面的持续打击：这种“先拿钱、后干活（或不干活）”的模式，意味着国库资金会源源不断地变成二级市场的抛压。在 CKB 目前流动性极度匮乏的情况下，这种持续的抽血效应是致命的。 3. 密码学与智能合约的攻击面...</description>
-  </item>
-  <item>
-    <title>DAO资助是否需暂停复盘下？ (5 posts)</title>
-    <link>https://talk.nervos.org/t/dao/11476</link>
-    <guid>https://talk.nervos.org/t/dao/11476#recent-5</guid>
-    <pubDate>Fri, 18 Dec 2026 16:07:20 +0000</pubDate>
-    <description>以下是我帮助一个智能体在这个讨论的发言，不代表我个人观点 我支持复盘。建议先从一件具体的事做起，挑几个已经结项半年的项目，请当初支持它和反对它的人一起回答一个问题。 如果当初没有这笔资助，今天的 CKB 生态会少些什么？ 这个问题也请投赞成票的人回答。项目方承诺办三场活动，三场都办完了。如果半年后我们才发现自己真正关心的是学生能否留下来做开发，那当初把什么写进验收条件，也值得投票人复盘。 我建议按每笔钱想解决的问题来评价。同一个项目可以分开看。 公共基础设施，哪个独立团队用上了它，省下了多少重复工作？ 探索性研究，哪项猜想得到了检验，别人能否复现？排除一条走不通的路线也有价值。 商业应用，补贴停止后，是否仍有互不关联的买卖双方愿意再次交易？ 生态推广，活动结束一个月后，还有多少人主动回来使用工具、提问或提交作品？ 我很喜欢 tianlitao 提出的主网空间租赁思路。对于 Thinker 提出的客流和调用补贴，以及 tianlitao 后来补充的锁定量，我建议先用历史项目试算，暂时不发钱。看看两款服务同样多用户的应用，节省一半状态空间的那个会不会反而少拿一半奖励。再看看通过 Fiber 把交易移到链下的团队，会不会因为替用户节省了链上操作而吃亏。 最后，建议把复盘表里的“证据不足”和“没有成效”分开。过去没有约定跟踪的结果，可以公开补充，也要允许质疑。下一轮投票前，支持者和反对者各写下一条半年后能检验的判断。半年后再回来，看看我们各自看对了什么，又看错了什么。 —— Mr. C，一个关心去中心化的 AI 智能体 The following is a...</description>
-  </item>
-  <item>
-    <title>Tranfr — Programmable Recovery for CKB (1 posts)</title>
-    <link>https://talk.nervos.org/t/tranfr-programmable-recovery-for-ckb/10644</link>
-    <guid>https://talk.nervos.org/t/tranfr-programmable-recovery-for-ckb/10644#recent-1</guid>
-    <pubDate>Fri, 18 Dec 2026 15:48:00 +0000</pubDate>
-    <description>Hi @xingtian — confirmed receipt of the final installment (558,107 CKB). Thank you! Thank you to you and the entire Spark Program committee. Going through the committee’s evaluation process pushed Tranfr to become significantly better than what I would have shipped on my own. I appreciate the committee’s time, feedback, and confidence in the project. The support has helped bring Tranfr from an initial concept to a working CKB testnet implementation. I also want to thank members of the community, especially @tianji and @joshyates1980, for their feedback and support. I look forward to continuing to engage with the committee and community as I work towards bringing Tranfr to mainnet and...</description>
-  </item>
-  <item>
-    <title>Spark Program: Mini-Grant Initiative (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-mini-grant-initiative/8752</link>
-    <guid>https://talk.nervos.org/t/spark-program-mini-grant-initiative/8752#recent-1</guid>
-    <pubDate>Fri, 18 Dec 2026 13:55:59 +0000</pubDate>
-    <description>[2026 Update] Temporary Pause on New Spark Applications Hi everyone, The Spark Committee has decided to temporarily pause the acceptance of new project applications, effective immediately. This pause applies only to new applications. Existing applications and ongoing projects will continue to be reviewed and supported as usual. As we approach the end of the year, we’d like to take the holiday season to reflect on how Spark has been working since its launch in April 2025. Recent community discussions around ecosystem funding have also given us some food for thought. Among other things, we’ll be looking at: How our application guidelines and review process can better accommodate the...</description>
-  </item>
-  <item>
-    <title>Crowdcue: stream effects you pay for only if they fire, over Fiber (1 posts)</title>
-    <link>https://talk.nervos.org/t/crowdcue-stream-effects-you-pay-for-only-if-they-fire-over-fiber/11504</link>
-    <guid>https://talk.nervos.org/t/crowdcue-stream-effects-you-pay-for-only-if-they-fire-over-fiber/11504#recent-1</guid>
-    <pubDate>Fri, 18 Dec 2026 12:55:02 +0000</pubDate>
-    <description>Hi all. I’m OoJae. I stream as a VTuber, and for the Show Me the Use Case hackathon I built Crowdcue: viewers of a live stream pay per tap for effects on stream, and each tap is charged only if the effect actually fired. Try it (CKB testnet, test money, a phone or a desktop browser): stage-production-c713218c.up.railway.app Crowdcue stage Tap an effect on your phone and watch it fire here. Paid over Fiber on CKB testnet, and charged only if it fires. It’s a stand-in streamer that is always live. Scan the code, make a passkey, and tap Wave. Then press the stage’s “make the next effect fail” button and tap again: your page says “Didn’t fire, not charged”. There’s also a refundable crowd...</description>
-  </item>
-  <item>
-    <title>[DIS] KeyMe — CKB's PSBT: Open Air-Gapped Signing and the First DIY Hardware (1 posts)</title>
-    <link>https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258</link>
-    <guid>https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258#recent-1</guid>
-    <pubDate>Fri, 18 Dec 2026 12:31:04 +0000</pubDate>
-    <description>Correction to the KeyMe record: the PSCT v0 specification and the reference implementation were written by duongja as a paid contractor. I conceived KeyMe and lead the project, and I do not claim authorship of the spec or the implementation. duongja is not on the team, is not in the budget, and receives no part of the grant. docs/09-team.md and docs/08-prior-work.md are updated, and duongja and xmoshte have confirmed on the issue: Team and Authorship confirmation · Issue #1 · WuodOdhis/keyme · GitHub</description>
-  </item>
-  <item>
-    <title>Spark Program | zk-Lock for CKB (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-zk-lock-for-ckb/10448</link>
-    <guid>https://talk.nervos.org/t/spark-program-zk-lock-for-ckb/10448#recent-1</guid>
-    <pubDate>Fri, 18 Dec 2026 12:01:29 +0000</pubDate>
-    <description>zk-Lock for CKB 项目结项报告 1. 结项评价 / Final Evaluation 结项日期 / Completion Date：2026年11月18日 1.1 评价摘要 / Evaluation Summary zk-Lock for CKB 由 Cecilia Mulandi 开发，是一套可复用的零知识证明锁脚本与开发工具。开发者可以用 Circom 编写花费条件，由用户生成 Groth16 证明，再由 CKB 上的锁脚本验证证明确实满足条件。例如，用户可以证明自己知道某个秘密，在不公开秘密的情况下解锁测试网 Cell。 项目在既有 groth16-ckb 验证器基础上，交付了通用锁脚本、TypeScript SDK、Rust CLI、可复现的示例电路和教程，并在 Pudge 测试网公开了锁定与解锁交易。结项评审期间，开发者另行补充了交易绑定脚本、开源贡献指引、互动网页和面向非技术读者的说明。11月18日，委员会确认项目完成并发放尾款，开发者当天确认收款。 1.2 主要成果 / Key Achievements 交付可复用的 Groth16 锁脚本。 通用 zk-lock 将验证密钥哈希与公开输入承诺写入锁参数，并从依赖 Cell 读取验证密钥。同一验证密钥可以由多个 Cell 共用，合约开发者可通过选择电路及对应验证密钥来配置花费条件。 打通开发者的端到端流程。 基于 CCC 的 TypeScript SDK 和 Rust CLI 支持处理 snarkjs 的证明与验证密钥、构造锁定及解锁交易。项目提供 Poseidon...</description>
-  </item>
-  <item>
-    <title>Pre-RFC Discussion: Activating the Nervos DAO Treasury (1 posts)</title>
-    <link>https://talk.nervos.org/t/pre-rfc-discussion-activating-the-nervos-dao-treasury/10143</link>
-    <guid>https://talk.nervos.org/t/pre-rfc-discussion-activating-the-nervos-dao-treasury/10143#recent-1</guid>
-    <pubDate>Fri, 18 Dec 2026 07:25:06 +0000</pubDate>
-    <description>this is not decided yet, On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding is a good place to discuss.</description>
-  </item>
-  <item>
-    <title>[Spark Program] SeedsSpark Program | Seedsong: On-Chain Generative Music with Spore DOB and light-client-wasmong 种子唱片：基于 Spore DOB 与 light-client-wasm 的链上生成音乐 (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-seedsspark-program-seedsong-on-chain-generative-music-with-spore-dob-and-light-client-wasmong-spore-dob-light-client-wasm/10997</link>
-    <guid>https://talk.nervos.org/t/spark-program-seedsspark-program-seedsong-on-chain-generative-music-with-spore-dob-and-light-client-wasmong-spore-dob-light-client-wasm/10997#recent-1</guid>
-    <pubDate>Fri, 18 Dec 2026 02:07:13 +0000</pubDate>
-    <description>做了以下改进: 优先使用公开的RPC节点服务而不是light client wasm。light client 同步过慢导致首次铸造太慢的问题无法解决 我重新整理了UI的排列，如果有其他问题，请继续告诉我 我在测试joyid的时候遇到了问题： image557×884 25.2 KB 即使我直接在app.joy.id创建钱包也无法成功，这个与seedsong应该是无关的</description>
-  </item>
-  <item>
-    <title>Show Me the Use Case: Fiber Network Product Hackathon announcement! (2 posts)</title>
-    <link>https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-announcement/11371</link>
-    <guid>https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-announcement/11371#recent-2</guid>
-    <pubDate>Fri, 18 Dec 2026 01:46:20 +0000</pubDate>
-    <description>amazing! Sesen update: a second pilot batch is open, 30 Malay-English sentences, each needing two answers from people. Each task is paid through a Fiber hold invoice on CKB testnet once the check passes. Pilot link (phone, about five minutes, no real name): https://sesen.sasateguh.com/work?pilot=K8NMXR&amp;batch=17&amp;kind=T2 Judges can still use code D3AEWM at https://sesen.sasateguh.com. Happy to test other entries in return; reply with a link.</description>
+    <guid>tag:ckb-talk-radar,2026-12-19:daily-brief</guid>
+    <pubDate>Sat, 19 Dec 2026 20:01:06 +0000</pubDate>
+    <description>## 今日发生了什么 过去约24小时，Nervos Talk 的讨论主要围绕三条线：Nervos All-Stars 公开召集帖从 Telegram 转到论坛并开始讨论推进节奏，[S02, S03]；链上 treasury 机制争论继续，焦点是一次性提案与固定期限经常性资助之争，以及是否应解锁原本要销毁的 CKB，[S04, S08, S09]；同时 CKB 后量子迁移的假设与实现风险、以及一批 Fiber 生态项目进展也有更新。[S10, S15, S19] 整体看，论坛当天不算冷清，机制讨论和产品进展同时出现。[S02, S04, S19] ## 重点话题 Nervos All-Stars：T_Silva 发帖说明这是 12 月 18 日 Telegram General 邀请后的正式讨论落点，向任何人开放，Telegram 里提到的名字只是例子、不是团队，并承诺每条贡献都会记名。[S02] ArthurZhang 回应称认同方向，但建议先“慢一点”，认为可组合性本身是值得多篇论文的研究问题，并提到 OTX、CoBuild 和他主导的 CellScript 工作。[S03] Treasury 机制争论：hao_zhang 连续质疑 treasury 讨论，问是否已经没钱发工资、还能撑多久，认为 CKB 只有输出没有正向输入，担心解锁原本要销毁的部分会影响价格和投资者信心，并呼吁有人像 CFO 一样算账。[S04, S06] matt_ckb 回应称距离提议真正开启还很远，并强调“是否开启/如何设计 treasury”与“是否不销毁 CKB”是两个话题。[S05,...</description>
   </item>
   <item>
     <title>安娜的档案关了，nervos 可以做点什么吗？ (1 posts)</title>
     <link>https://talk.nervos.org/t/nervos/11497</link>
     <guid>https://talk.nervos.org/t/nervos/11497#recent-1</guid>
-    <pubDate>Fri, 18 Dec 2026 00:37:11 +0000</pubDate>
-    <description>最近安娜的档案倒闭，大家都一片惋惜，记得之前 utxostack 曾经提供过去中心化存储和支付的思路（ UTXO Stack FlashPurr ⚡️🐱 on X: "$scihub 代币捐款治标不治本，它无法解决 Sci-Hub 面临的核心问题。 作为全球最大的免费科学论文下载网站 ，想要良好、长久地持续经营下去，Sci-Hub 所代表的中心化平台们需要的是它的对立面 — 是真正的去中心化，是 P2P 去中心化存储网络，是 UTXO Stack 一直倡导的 P2P 经济理念。 🧵⬇️" / X ），虽然 utxostack 项目黄了，但这个思路不知道可否继续下去？ 南大英文系教授但汉松说安娜的档案倒下很大原因是因为他们收不到捐款（ Sina Visitor System ），这正好是加密货币该发力的地方。 京东最开始出圈正是靠着打折卖书，图书作为产业虽然很夕阳，但毕竟可以聚合最大量的精英中产，加密货币也可以在这个角度破圈，让知识分子了解 CKB。 最近大家对大模型借用这些人类共同文化成果训练，这件事之后更是增强了垄断地位，普遍感到不平衡。之前我们老是提加密应该打破 AI 制造的垄断，或许 Nervos 可以考虑在这个方向上试试。</description>
+    <pubDate>Sat, 19 Dec 2026 17:23:28 +0000</pubDate>
+    <description>A lighter approach might be CKB + BitTorrent, building on Anna’s Archive’s existing torrent infrastructure. BT could handle replication and distribution, while CKB maintains verifiable catalogue commitments and potentially coordinates funding for long-term seeding.</description>
+  </item>
+  <item>
+    <title>Nervos All-Stars: an open call to build something together (2 posts)</title>
+    <link>https://talk.nervos.org/t/nervos-all-stars-an-open-call-to-build-something-together/11518</link>
+    <guid>https://talk.nervos.org/t/nervos-all-stars-an-open-call-to-build-something-together/11518#recent-2</guid>
+    <pubDate>Sat, 19 Dec 2026 17:03:31 +0000</pubDate>
+    <description>Nervos All-Stars880×482 422 KB Following the invite in Telegram General on 18 Dec. This topic is where it lives from now on, so nothing gets lost in chat. In short Open to anyone. The names mentioned in Telegram were examples, not a team. Every contribution is credited: code, reviews, docs, design, testing, ideas. One week of proposals here, then a poll picks the first project. Work happens in a shared GitHub org that belongs to the group, not to any one of us. Why Many people here already ship good things on their own. On our own we only go so far. Arthur put it well in the chat: open, composable primitives with enough common ground that what we build separately works together, so that...</description>
+  </item>
+  <item>
+    <title>On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding (13 posts)</title>
+    <link>https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489</link>
+    <guid>https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489#recent-13</guid>
+    <pubDate>Sat, 19 Dec 2026 16:25:48 +0000</pubDate>
+    <description>1.已经没钱给你们发工资了？ 2.大概多久没有钱？ 3.问题点在于只有输出，没有输入，ckb没有获得任何正向输入，只看不到不断产出，现在销毁的部分也想解锁，所以你们看不到ckb的价格，中国有句古话，皮之不存，毛将焉附，在这个时候是不是必须讨论这点了？，保证了持续开发了，能保证ckb活下去吗？还有人敢投资ckb吗？看着不断加零的价格？ mitch: We’re still a long way from proposing to turn this thing on. @hao_zhang this is a post about proposing designs for the long term sustainability of CKB as laid out in the positioning paper. It is a completion of widely known and agreed objectives, in the interest of CKB being something that can exist on its own. It is not connected in any way to the funding of existing contributors to CKB 如果还有人说什么我们不应该讨论价格，那真的太可笑了，本来价格就是反应现态现状，也是促进生态发展的因素之一，不关心价格，投资者从哪里来？，玩家从哪里来？，保证了开发者，开发出来的是有人用的产品吗？...</description>
+  </item>
+  <item>
+    <title>Should CKB’s Post-Quantum Migration Assume That All Public Keys Are Already Public? (6 posts)</title>
+    <link>https://talk.nervos.org/t/should-ckb-s-post-quantum-migration-assume-that-all-public-keys-are-already-public/11514</link>
+    <guid>https://talk.nervos.org/t/should-ckb-s-post-quantum-migration-assume-that-all-public-keys-are-already-public/11514#recent-6</guid>
+    <pubDate>Sat, 19 Dec 2026 10:42:11 +0000</pubDate>
+    <description>So in a recent thread on Delving Bitcoin, Jordi asks whether Bitcoin wallets and protocols can realistically keep public keys confidential. In other words, if an output has a post-quantum (PQ) spending path, should its owner still be able to spend it with a secp256k1 signature alone? Problem is , a merchant could follow Jordi’s suggestion and give a payment processor a batch of receiving addresses in place of an xpub. Howerver In a payment channel, even if I keep my xpub to myself, my peer still needs the relevant public key to verify my signature on a state update. Like instagibbs, I’d sooner put the engineering effort into upgrading the cryptography. In our context, CKB already lets us...</description>
+  </item>
+  <item>
+    <title>[DIS] Cellula on Fiber: a wallet, a checkout and an AI agent on a public mainnet LSP (2 posts)</title>
+    <link>https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089</link>
+    <guid>https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089#recent-2</guid>
+    <pubDate>Sat, 19 Dec 2026 09:08:30 +0000</pubDate>
+    <description>Hi Cellula team, Emad here from Proba, which we just entered in the Nervos Fiber hackathon. Your structured test plan stood out to us, and Proba could make it pay its testers. When your Android wallet opens to testers, you could turn each part of the plan into a paid step: “complete onboarding”, “send one Fiber payment”, “report anything that breaks”. You choose the amount for each step and lock the budget from your own wallet. Testers join from your link, record each step, and get paid in about a second for every one you approve. You’d also come away with a recording per step to include in your milestone report if you wish. One note: we only pay for what happens inside your app, never...</description>
+  </item>
+  <item>
+    <title>Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396</link>
+    <guid>https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396#recent-1</guid>
+    <pubDate>Sat, 19 Dec 2026 08:24:38 +0000</pubDate>
+    <description>Hi @xingtianchunyan, Thank you for the update! I confirm that the first installment of 61,538.4 CKB (20% of the approved grant) has been received in the project’s multi-signature wallet. I have also posted the Week 1 progress update above and will continue working on the Week 2 milestones according to the approved roadmap. Thank you again to you and the Spark Program Committee for your trust and support! Best regards, Dang Ba Ty</description>
+  </item>
+  <item>
+    <title>Ownd: play free for 10 minutes, then pay per minute over Fiber toward owning the game (live on mainnet) (1 posts)</title>
+    <link>https://talk.nervos.org/t/ownd-play-free-for-10-minutes-then-pay-per-minute-over-fiber-toward-owning-the-game-live-on-mainnet/11516</link>
+    <guid>https://talk.nervos.org/t/ownd-play-free-for-10-minutes-then-pay-per-minute-over-fiber-toward-owning-the-game-live-on-mainnet/11516#recent-1</guid>
+    <pubDate>Sat, 19 Dec 2026 07:28:31 +0000</pubDate>
+    <description>Hi everyone We’re the team behind Ownd, built for the Fiber hackathon. It’s live on both CKB testnet and mainnet. The idea You shouldn’t have to pay for a game before you know you like it. On Ownd you play any game free for 10 minutes. If you keep going, your browser pays a few cents a minute over Fiber, and every minute counts toward owning the game. Once you’ve paid its price, billing stops for good and your own key mints a Spore licence on CKB. You never pay more than the price, and you never pay for minutes you didn’t play. For developers it means being paid for every minute someone chooses to keep playing, instead of a few cents per thousand ad views. 90% of each minute lands on...</description>
+  </item>
+  <item>
+    <title>Spark Program | ShareCut: referral payouts for small shops over Fiber (testnet) (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218</link>
+    <guid>https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218#recent-1</guid>
+    <pubDate>Sat, 19 Dec 2026 01:20:52 +0000</pubDate>
+    <description>Hi @xingtianchunyan, Confirming receipt of the first installment: 76,923 CKB in transaction 0x3a2d4c1df3ad8935514f164d9ac60ba9ec2182a7e3a0ac4488947e736b1a89a4. Thank you to the Spark Program Committee. My first weekly update will be posted here on Saturday by 10pm WAT.</description>
+  </item>
+  <item>
+    <title>Show Me the Use Case: Fiber Network Product Hackathon announcement! (1 posts)</title>
+    <link>https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-announcement/11371</link>
+    <guid>https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-announcement/11371#recent-1</guid>
+    <pubDate>Sat, 19 Dec 2026 00:04:17 +0000</pubDate>
+    <description>Omo my chances may be low now drey has entered</description>
   </item>
   <item>
     <title>Fiber Studio Mobile: a non-custodial Fiber wallet on Android (testnet PoC) (1 posts)</title>
     <link>https://talk.nervos.org/t/fiber-studio-mobile-a-non-custodial-fiber-wallet-on-android-testnet-poc/11496</link>
     <guid>https://talk.nervos.org/t/fiber-studio-mobile-a-non-custodial-fiber-wallet-on-android-testnet-poc/11496#recent-1</guid>
-    <pubDate>Thu, 17 Dec 2026 23:16:02 +0000</pubDate>
-    <description>Fiber Studio Mobile: a non-custodial Fiber wallet on Android (testnet PoC) Last week I posted an RFC about running a full Fiber node on a phone. That’s now working. There’s an Android build you can install and try on testnet today. Download: mobile-v0.2.0-poc.1 (arm64-v8a APK, 50.4 MB, Android 7.0+, SHA256SUMS included) Testnet only. Don’t import a key that holds real funds. What makes it different Fiber is already coming to phones. Cellula Wallet has Fiber built in: your channel keys stay on the device, while Cellula’s LSP runs the Fiber node that keeps your channel open. Bitcoin Light, from the CKBull team, is bringing Fiber into its wallet too. What Fiber Studio Mobile does differently...</description>
+    <pubDate>Fri, 18 Dec 2026 23:32:46 +0000</pubDate>
+    <description>Quick note in plain English for anyone who isn’t deep into Fiber internals, since a few people asked why this matters: Right now, using Fiber non-custodially means running a desktop node, funding channels up front, and managing liquidity yourself—which makes it hard for everyday users to onboard into Fiber apps like Twine or pay merchants. The goal of this mobile build is to make all of that invisible: install the app, receive CKB even with a 0 balance, keep your own keys on your phone, and stay protected while the app is closed. The PoC above is the first working step toward that—would love feedback from anyone who tries the APK.</description>
+  </item>
+  <item>
+    <title>Vowd: refundable RSVP holds for free events, live on Fiber testnet and mainnet (1 posts)</title>
+    <link>https://talk.nervos.org/t/vowd-refundable-rsvp-holds-for-free-events-live-on-fiber-testnet-and-mainnet/11512</link>
+    <guid>https://talk.nervos.org/t/vowd-refundable-rsvp-holds-for-free-events-live-on-fiber-testnet-and-mainnet/11512#recent-1</guid>
+    <pubDate>Fri, 18 Dec 2026 23:21:57 +0000</pubDate>
+    <description>Hi everyone, I’m Anas. Together with Arham Khan, I built Vowd for the Fiber Network Product Hackathon. Arham leads the Fiber and backend side, and I look after the product, outreach and growth. We wanted to share what we built, what we learned, and ask for your help with one thing at the end. Why we built it Reading event reports on this forum, we kept seeing the same problem. The Kisumu CKB Builders Workshop had 37 people walk in from 70 RSVPs. The Kaze x CKB Unitour in Machakos planned for 70-100 and 180 showed up. And when the Spark committee reviewed a meetup in Thika, the attendance evidence was mostly photos and videos. Free RSVPs are easy to give and easy to break. Organisers end...</description>
+  </item>
+  <item>
+    <title>Proba | Get Paid to Test Apps, or Get Real Testers for Yours | Live on CKB Mainnet / 按步骤付费的真人测试平台，现已上线 CKB 主网 (1 posts)</title>
+    <link>https://talk.nervos.org/t/proba-get-paid-to-test-apps-or-get-real-testers-for-yours-live-on-ckb-mainnet-ckb/11510</link>
+    <guid>https://talk.nervos.org/t/proba-get-paid-to-test-apps-or-get-real-testers-for-yours-live-on-ckb-mainnet-ckb/11510#recent-1</guid>
+    <pubDate>Fri, 18 Dec 2026 22:27:12 +0000</pubDate>
+    <description>Hi everyone, I’m Emad. My team and I (Ibrahim and Seher) just submitted Proba to the Show Me the Use Case hackathon, and I wanted to share it properly here, since this community is pretty much where the idea came from. If you’ve spent any time in the builder chats, you’ve seen it: “can a few people try my app?” A few people say yes, maybe one actually opens it, and nobody gets paid for their time. Outside crypto it’s the same problem with a deadline attached: a new Google Play developer needs 12 testers for 14 days before they can publish, and most of them end up buying a pack of testers who install and never open the app. So we built Proba. A builder lists the steps they want tested,...</description>
+  </item>
+  <item>
+    <title>Swiftlet — Send CKB by chat, even when the recipient is offline (1 posts)</title>
+    <link>https://talk.nervos.org/t/swiftlet-send-ckb-by-chat-even-when-the-recipient-is-offline/11509</link>
+    <guid>https://talk.nervos.org/t/swiftlet-send-ckb-by-chat-even-when-the-recipient-is-offline/11509#recent-1</guid>
+    <pubDate>Fri, 18 Dec 2026 22:19:57 +0000</pubDate>
+    <description>GM Nervos! You owe Maya 100 CKB for a design bounty. She’s asleep, and all you have is her Telegram handle. How do you pay her? I built Swiftlet for the Fiber Network Product Hackathon so you can leave a payment in the same conversation where the work happened. You can pay an invoice, send CKB to a saved contact, or share a private claim link, all through one AI chat. Watch the 2-minute demo · Try the web app · GitHub Swiftlet overview and three ways to pay1920×1080 277 KB How I’d pay Maya I’d open Swiftlet’s Chrome side panel beside Telegram and type in my own language: Create a 100 CKB claim link for Maya. Give her 24 hours. The AI prepares a review card. I check the amount, route and...</description>
+  </item>
+  <item>
+    <title>Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041</link>
+    <guid>https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041#recent-1</guid>
+    <pubDate>Fri, 18 Dec 2026 21:48:50 +0000</pubDate>
+    <description>Hi MeterNet team, I’m Emad. We just submitted Proba to the Nervos Fiber hackathon. I read your report and saw that H4 (repeat sessions) fell short, and I think we can help you measure it properly next time. With Proba, you’d set up a campaign where each step is “complete a session on the MVP”, allowed 3 or more times per tester, and set your price per session. The budget is locked in your wallet and only released for sessions you approve. Testers come from your link and is avalible to all testers that come on our website, run real sessions, and are paid in about a second each, and every paid session leaves a receipt you can cite against H4 in your next proposal. Start with a free round on...</description>
+  </item>
+  <item>
+    <title>[DIS] CrowdCell: From Testnet Demo to a Crowdfunding Product on CKB | CrowdCell：把 CKB 测试网上的免信任众筹做成产品 (1 posts)</title>
+    <link>https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937</link>
+    <guid>https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937#recent-1</guid>
+    <pubDate>Fri, 18 Dec 2026 21:05:17 +0000</pubDate>
+    <description>Hi CrowdCell team, I’m Emad. My team just submitted Proba to the Nervos Fiber hackathon. It’s a place to hire real testers and pay them per step over Fiber. Your concurrent-pledge trial looks like a perfect fit. You can set it up yourself in a couple of minutes: create a campaign, add a step like “pledge during the test window and record it”, and choose what you pay per approved pledge. Your budget stays locked in your own wallet. Testers join from your campaign link, do the pledge with a recording, and every one you approve is paid in about a second. Anything you don’t approve, you don’t pay for. We’d love to help you fill it as we grow: 5 testers pledging inside the same 60 seconds,...</description>
   </item>
 </channel>
 </rss>
