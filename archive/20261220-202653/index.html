@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CKB Talk Radar Daily Brief</title>
+  <link rel="canonical" href="https://chainte.github.io/ckb-talk-radar/">
+  <link rel="alternate" type="application/rss+xml" title="CKB Talk Radar RSS" href="https://chainte.github.io/ckb-talk-radar/rss.xml">
+  <meta name="description" content="Nervos Talk 最近 24 小时社区日报、活跃话题和 RSS 订阅。">
+  <style>
+    :root {
+      --bg: #f2eee6;
+      --paper: rgba(255, 251, 244, 0.78);
+      --ink: #1b160f;
+      --muted: #6a5d4b;
+      --accent: #b84d1a;
+      --accent-soft: rgba(184, 77, 26, 0.14);
+      --line: rgba(27, 22, 15, 0.12);
+      --shadow: 0 28px 60px rgba(71, 47, 22, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(184, 77, 26, 0.18), transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(33, 119, 101, 0.15), transparent 25%),
+        linear-gradient(180deg, #f8f2e8 0%, var(--bg) 100%);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(27, 22, 15, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(27, 22, 15, 0.03) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.38), transparent 78%);
+    }
+    a { color: inherit; }
+    .shell {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+      position: relative;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .hero-panel, .side-panel, .section {
+      background: var(--paper);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: var(--shadow);
+      border-radius: 28px;
+    }
+    .hero-panel {
+      padding: 34px;
+      min-height: 340px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-panel::after {
+      content: "Daily Brief";
+      position: absolute;
+      right: -12px;
+      bottom: 6px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(52px, 10vw, 120px);
+      color: rgba(27, 22, 15, 0.06);
+      letter-spacing: -0.06em;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: currentColor;
+    }
+    h1 {
+      margin: 18px 0 14px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(44px, 5vw, 76px);
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+      max-width: 8ch;
+    }
+    .lede {
+      margin: 0;
+      max-width: 54ch;
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .hero-meta span {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .side-panel {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--line);
+      min-height: 116px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stat-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 11px;
+    }
+    .stat-value {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+    }
+    .feed-box {
+      border-radius: 22px;
+      background: linear-gradient(135deg, #1d3d38, #28554c 62%, #17312c);
+      color: #f6f0e5;
+      padding: 18px 20px;
+    }
+    .feed-box p {
+      margin: 0 0 14px;
+      line-height: 1.6;
+      color: rgba(246, 240, 229, 0.78);
+    }
+    .feed-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .feed-links a {
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .section {
+      padding: 24px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: 30px;
+      letter-spacing: -0.04em;
+    }
+    .section-header span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .summary-panel {
+      line-height: 1.72;
+      color: #2f281f;
+    }
+    .summary-panel h3 {
+      margin: 18px 0 10px;
+      font-size: 18px;
+    }
+    .summary-panel ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel p {
+      margin: 0 0 10px;
+    }
+    .summary-panel code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(27, 22, 15, 0.08);
+      font-size: 0.95em;
+    }
+    .summary-panel .citations {
+      font-size: 0.92em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .summary-panel .citations a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .source-index {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .source-index h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .source-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .source-list li {
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.58);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .source-list code {
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    .source-meta {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .topic-list {
+      display: grid;
+      gap: 14px;
+    }
+    .topic-card {
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.58));
+      display: grid;
+      gap: 10px;
+    }
+    .topic-card header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+    }
+    .topic-card h3 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+    .count-pill {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .excerpt {
+      margin: 0;
+      color: #463a2c;
+      line-height: 1.68;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag-row span {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(29, 61, 56, 0.08);
+      color: #28554c;
+      font-size: 12px;
+    }
+    .side-stack {
+      display: grid;
+      gap: 20px;
+    }
+    .mini-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .mini-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      color: #43372a;
+    }
+    .mini-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .mini-list span {
+      color: var(--muted);
+    }
+    .mini-list strong {
+      font-size: 14px;
+    }
+    .keyword-cloud {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .keyword-cloud li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(184, 77, 26, 0.08);
+      color: #6b2c11;
+      font-size: 13px;
+    }
+    .keyword-cloud span {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(184, 77, 26, 0.14);
+      font-size: 11px;
+    }
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+    .timeline-row {
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.7);
+    }
+    .timeline-row time {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .timeline-row strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .timeline-row p {
+      margin: 0;
+      color: #473c2f;
+      line-height: 1.66;
+    }
+    .footer {
+      padding: 20px 2px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 980px) {
+      .hero, .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .shell {
+        width: min(100vw - 20px, 1180px);
+        padding-top: 12px;
+      }
+      .hero-panel, .side-panel, .section {
+        border-radius: 24px;
+      }
+      .hero-panel {
+        padding: 24px;
+      }
+      .stat-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <article class="hero-panel">
+        <div class="eyebrow">CKB Talk Radar</div>
+        <h1>Daily community pulse.</h1>
+        <p class="lede">把 Nervos Talk 最近 24 小时的讨论浓缩成一页日报。左手看 AI 总结，右手看主题热度、关键词和作者活跃度，底部顺手订阅 RSS。</p>
+        <div class="hero-meta">
+          <span>统计窗口 2026-12-20 04:26:53 CST - 2026-12-21 04:26:53 CST</span>
+          <span>生成时间 2026-12-21 04:26:58 CST</span>
+          <span>总结模式 ai:openai-compatible</span>
+        </div>
+      </article>
+      <aside class="side-panel">
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-label">Active Topics</span><strong class="stat-value">7</strong></article>
+<article class="stat-card"><span class="stat-label">Posts</span><strong class="stat-value">11</strong></article>
+<article class="stat-card"><span class="stat-label">Authors</span><strong class="stat-value">11</strong></article>
+<article class="stat-card"><span class="stat-label">Window</span><strong class="stat-value">24h</strong></article>
+        </div>
+        <section class="feed-box">
+          <p>稳定入口已经写到 <code>outputs/latest/</code>。本地服务启动后，首页会指向这份最新日报，RSS 也会同步刷新。</p>
+          <div class="feed-links">
+            <a href="./rss.xml">订阅 RSS</a>
+            <a href="./history/">历史归档</a>
+            <a href="./report.md">查看 Markdown</a>
+            <a href="./snapshot.json">查看 JSON</a>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="main-grid">
+      <article class="section">
+        <div class="section-header">
+          <h2>今天发生了什么</h2>
+          <span>ai:openai-compatible</span>
+        </div>
+        <div class="summary-panel">
+          <h2>今日发生了什么</h2>
+<p>今天 Nervos Talk 的主要讨论围绕资助项目问责与真实性审查：CDEX 质疑三个独立注册的 Fiber Hackathon 项目可能相互关联并反复寻求资助 <span class="citations">[<a href="#source-s02">S02</a>, <a href="#source-s03">S03</a>]</span>，随后一名参与者确认三个项目由同一组大学朋友共同构建 <span class="citations">[<a href="#source-s04">S04</a>]</span>。matt_ckb 表示差异已澄清，该主题将在 24 小时后关闭讨论 <span class="citations">[<a href="#source-s05">S05</a>]</span>。此外，Rrypto 贴出了 Phase 2 内容与倡导资助申请 <span class="citations">[<a href="#source-s06">S06</a>]</span>，Spark 相关讨论串里出现进度汇报和催问 <span class="citations">[<a href="#source-s08">S08</a>, <a href="#source-s09">S09</a>]</span>，金库机制辩论也在继续 <span class="citations">[<a href="#source-s10">S10</a>, <a href="#source-s11">S11</a>]</span>。</p>
+<h2>重点话题</h2>
+<ul>
+<li><strong>Fiber Hackathon 三项目关联争议</strong>：CDEX 指出 Proba、Vowd、Ownd 在 12 月 17 日相隔数秒发布 v0.1.0，且仓库 Git 提交时区从 UTC+0 切换到 UTC+3 <span class="citations">[<a href="#source-s02">S02</a>]</span>。neon.bit 认为三者可能关联，并称规则并不禁止提交多个项目，只是更希望只提交一个 <span class="citations">[<a href="#source-s03">S03</a>]</span>。AnasKaleem 确认三者关联，称团队是大学朋友、按三个想法分头开发并共用同一个 Compute <span class="citations">[<a href="#source-s04">S04</a>]</span>。matt_ckb 感谢 CDEX 对生态完整性的关注，称差异已澄清，主题将在 24 小时后关闭 <span class="citations">[<a href="#source-s05">S05</a>]</span>。</li>
+<li><strong>资助问责新帖</strong>：ebubedev 发起“Accountability Goes Both Ways”讨论，聚焦 DAO 与 Spark 讨论串中的资助问责，包括金库资金是否创造真实价值、付款为何流向交易所、受资助项目为何沉寂或未被使用 <span class="citations">[<a href="#source-s01">S01</a>]</span>。作者认为提出这些担忧是健康的 <span class="citations">[<a href="#source-s01">S01</a>]</span>。</li>
+<li><strong>Rrypto Phase 2 申请</strong>：Rrypto 申请 4 个月共 6,000 美元（每月 1,500 美元），以继续并扩大 CKB 内容与倡导活动 <span class="citations">[<a href="#source-s06">S06</a>]</span>。帖子称 Phase 1 在 2026 年 7 月至 11 月交付了 43 篇 CKB 专属帖子和一次 CKCon 演讲 <span class="citations">[<a href="#source-s06">S06</a>]</span>。</li>
+<li><strong>Spark 相关讨论串动态</strong>：FiberContinuity 汇报 v1.4.0 已部署、GitHub Actions 验证任务全部通过，并提到跨设备测试 <span class="citations">[<a href="#source-s08">S08</a>]</span>。Corven 云原生 IDE 提案下有人追问 Spark 委员会是否有更新 <span class="citations">[<a href="#source-s09">S09</a>]</span>。</li>
+<li><strong>金库机制与档案抢救</strong>：金库机制讨论继续围绕一次性提案与固定期限重复资助，jm9k 反问哪些项目适合一次性金库资助、且现有项目或未来 DAO 覆盖不了 <span class="citations">[<a href="#source-s10">S10</a>]</span>。hao_zhang 回应称自己讨论的是时机，并非不要开发者 <span class="citations">[<a href="#source-s11">S11</a>]</span>。安娜的档案讨论串中，matt.eth 称 saveanna.org 的档案抢救做种已有 ATor 方面的人在做，但看起来与区块链无关 <span class="citations">[<a href="#source-s07">S07</a>]</span>。</li>
+</ul>
+<h2>值得继续跟进</h2>
+<ul>
+<li><strong>三项目关联争议的收尾</strong>：matt_ckb 称主题将在 24 小时后关闭，后续是否还有进一步处理值得观察 <span class="citations">[<a href="#source-s05">S05</a>]</span>。</li>
+<li><strong>Rrypto 申请与 Spark 反馈节奏</strong>：Rrypto 的 6,000 美元 Phase 2 申请已贴出，在提供的材料中未见委员会回应 <span class="citations">[<a href="#source-s06">S06</a>]</span>。Corven 提案下有人公开催问 Spark 委员会更新 <span class="citations">[<a href="#source-s09">S09</a>]</span>。FiberContinuity 已汇报部署和验证进展，但跨设备测试的完整结果在材料中被截断 <span class="citations">[<a href="#source-s08">S08</a>]</span>。</li>
+<li><strong>金库机制讨论走向</strong>：讨论仍在一次性提案与固定期限重复资助之间展开，jm9k 追问一次性资助的适用项目，hao_zhang 则强调自己谈的是时机而非排斥开发者 <span class="citations">[<a href="#source-s10">S10</a>, <a href="#source-s11">S11</a>]</span>。</li>
+</ul>
+          <div class="source-index">
+            <h3>来源索引</h3>
+            <ul class="source-list"><li id="source-s01"><div><code>S01</code><a href="https://talk.nervos.org/t/accountability-goes-both-ways-why-ckb-projects-need-community-adoption-after-builders-ship/11524/1">Accountability Goes Both Ways: Why CKB Projects Need Community Adoption After Builders Ship</a></div><div class="source-meta">ebubedev · 2026-12-20 23:52:59 CST</div><div>There has been important discussion lately across DAO and Spark threads about grant accountability: whether treasury funds are creating real value, why payouts move to exchanges, and why funded projects end up quiet or unused. Raising those concerns is healthy. If someone...</div></li><li id="source-s02"><div><code>S02</code><a href="https://talk.nervos.org/t/a-fresh-example-of-repeatedly-seeking-funding-through-small-projects/11521/1">A fresh example of repeatedly seeking funding through small projects</a></div><div class="source-meta">CDEX · 2026-12-20 09:15:44 CST</div><div>On December 17, three separately registered Fiber Hackathon projects released v0.1.0 within nine seconds of each other: Proba at 05:47:38, Vowd at 05:47:42, and Ownd at 05:47:47 (UTC). On December 17, all three repositories switched from UTC+0 to UTC+3 in their Git commit...</div></li><li id="source-s03"><div><code>S03</code><a href="https://talk.nervos.org/t/a-fresh-example-of-repeatedly-seeking-funding-through-small-projects/11521/2">A fresh example of repeatedly seeking funding through small projects</a></div><div class="source-meta">neon.bit · 2026-12-20 13:19:05 CST</div><div>I can see that those three project submissions may be linked, that seems quite possible. There is no rule against submitting multiple projects for the hackathon, and although I prefer people submit just one, I don’t see a major issue with it. In any case, for an online...</div></li><li id="source-s04"><div><code>S04</code><a href="https://talk.nervos.org/t/a-fresh-example-of-repeatedly-seeking-funding-through-small-projects/11521/3">A fresh example of repeatedly seeking funding through small projects</a></div><div class="source-meta">AnasKaleem · 2026-12-20 13:46:19 CST</div><div>Hi, I’m Anas. Thanks @neon.bit for clearing that up. Yes, the three projects are linked. We’re university friends who build together. We had three ideas we liked for this hackathon, so we split the team by who suited each one best. We all build on one shared Compute with the...</div></li><li id="source-s05"><div><code>S05</code><a href="https://talk.nervos.org/t/a-fresh-example-of-repeatedly-seeking-funding-through-small-projects/11521/4">A fresh example of repeatedly seeking funding through small projects</a></div><div class="source-meta">matt_ckb · 2026-12-20 22:40:43 CST</div><div>Feel free to respond @CDEX , your concern for the integrity of the ecosystem is appreciated by myself and I am sure many others. Discrepancy has been clarified, topic will be closed for discussion in 24 hours.</div></li><li id="source-s06"><div><code>S06</code><a href="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523/1">[DIS] Rypto — CKB Content &amp; Advocacy Campaign (Phase 2)</a></div><div class="source-meta">Rypto · 2026-12-20 20:43:53 CST</div><div>Summary This proposal requests a grant of $6,000 over 4 months ($1,500/month) to continue and expand the CKB content and advocacy campaign led by Rypto (@RyptoCrypto). Phase 1 of this campaign (July–November 2026) delivered 43 dedicated CKB posts and a CKCon presentation,...</div></li><li id="source-s07"><div><code>S07</code><a href="https://talk.nervos.org/t/nervos/11497/4">安娜的档案关了，nervos 可以做点什么吗？</a></div><div class="source-meta">matt.eth · 2026-12-20 17:58:51 CST</div><div>saveanna.org 安娜的档案抢救做种 — ATor 有人在做了，不过看上去跟区块链无关。</div></li><li id="source-s08"><div><code>S08</code><a href="https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396/11">Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery</a></div><div class="source-meta">Dangbaty2004 · 2026-12-20 17:54:46 CST</div><div>Hi @xingtianchunyan and the Spark Program Committee, Following my initial Week 1 report, I’m pleased to share an interim progress update. FiberContinuity v1.4.0 has been successfully deployed, all GitHub Actions verification jobs are passing, and cross-device testing on...</div></li><li id="source-s09"><div><code>S09</code><a href="https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807/45">Spark Program Proposal: Corven cloud-native IDE</a></div><div class="source-meta">lestonEth · 2026-12-20 16:36:39 CST</div><div>Any update from the spark committee???</div></li><li id="source-s10"><div><code>S10</code><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/20">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a></div><div class="source-meta">jm9k · 2026-12-20 05:05:35 CST</div><div>mitch: You mention ideally allowing the Treasury to accomodate one-off proposals as well as recurring funding. What kind of projects do you imagine could receive one-off funding from the Treasury that could not be covered by some version of existing programs or a future DAO? A...</div></li><li id="source-s11"><div><code>S11</code><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/21">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a></div><div class="source-meta">hao_zhang · 2026-12-20 08:12:43 CST</div><div>你是不是没搞清楚，我说的是时机？我有说不要开发者的？</div></li></ul>
+          </div>
+        </div>
+      </article>
+
+      <aside class="side-stack">
+        <section class="section">
+          <div class="section-header">
+            <h2>Theme Split</h2>
+            <span>topic intent</span>
+          </div>
+          <ul class="mini-list"><li><span>生态进展</span><strong>5</strong></li><li><span>其他</span><strong>3</strong></li><li><span>技术开发</span><strong>3</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Top Authors</h2>
+            <span>recent participants</span>
+          </div>
+          <ul class="mini-list"><li><span>@ebubedev</span><strong>1</strong></li><li><span>@matt_ckb</span><strong>1</strong></li><li><span>@Rypto</span><strong>1</strong></li><li><span>@matt.eth</span><strong>1</strong></li><li><span>@Dangbaty2004</span><strong>1</strong></li><li><span>@lestonEth</span><strong>1</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Keywords</h2>
+            <span>conversation texture</span>
+          </div>
+          <ul class="keyword-cloud"><li>ckb<span>70</span></li><li>content<span>42</span></li><li>phase<span>25</span></li><li>monthly<span>24</span></li><li>month<span>23</span></li><li>all<span>22</span></li><li>has<span>21</span></li><li>are<span>19</span></li></ul>
+        </section>
+      </aside>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Active Topics</h2>
+        <span>sorted by recent post volume</span>
+      </div>
+      <div class="topic-list"><article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/a-fresh-example-of-repeatedly-seeking-funding-through-small-projects/11521">A fresh example of repeatedly seeking funding through small projects</a></h3><span class="count-pill">4 posts</span></header><div class="meta-line"><span>Latest 2026-12-20 22:40:43 CST</span><span>AnasKaleem, CDEX, matt_ckb, neon.bit</span></div><p class="excerpt">On December 17, three separately registered Fiber Hackathon projects released v0.1.0 within nine seconds of each other: Proba at 05:47:38, Vowd at 05:47:42, and Ownd at 05:47:47 (UTC). On December 17, all three repositories switched from UTC+0 to UTC+3 in...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-20 08:12:43 CST</span><span>hao_zhang, jm9k</span></div><p class="excerpt">mitch: You mention ideally allowing the Treasury to accomodate one-off proposals as well as recurring funding. What kind of projects do you imagine could receive one-off funding from the Treasury that could not be covered by some version of existing...</p><div class="tag-row"><span>governance</span><span>lang-en</span><span>treasury</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/accountability-goes-both-ways-why-ckb-projects-need-community-adoption-after-builders-ship/11524">Accountability Goes Both Ways: Why CKB Projects Need Community Adoption After Builders Ship</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-20 23:52:59 CST</span><span>ebubedev</span></div><p class="excerpt">There has been important discussion lately across DAO and Spark threads about grant accountability: whether treasury funds are creating real value, why payouts move to exchanges, and why funded projects end up quiet or unused. Raising those concerns is...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523">[DIS] Rypto — CKB Content &amp; Advocacy Campaign (Phase 2)</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-20 20:43:53 CST</span><span>Rypto</span></div><p class="excerpt">Summary This proposal requests a grant of $6,000 over 4 months ($1,500/month) to continue and expand the CKB content and advocacy campaign led by Rypto (@RyptoCrypto). Phase 1 of this campaign (July–November 2026) delivered 43 dedicated CKB posts and a...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/nervos/11497">安娜的档案关了，nervos 可以做点什么吗？</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-20 17:58:51 CST</span><span>matt.eth</span></div><p class="excerpt">saveanna.org 安娜的档案抢救做种 — ATor 有人在做了，不过看上去跟区块链无关。</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396">Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-20 17:54:46 CST</span><span>Dangbaty2004</span></div><p class="excerpt">Hi @xingtianchunyan and the Spark Program Committee, Following my initial Week 1 report, I’m pleased to share an interim progress update. FiberContinuity v1.4.0 has been successfully deployed, all GitHub Actions verification jobs are passing, and cross-...</p><div class="tag-row"><span>In-Progress</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807">Spark Program Proposal: Corven cloud-native IDE</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-20 16:36:39 CST</span><span>lestonEth</span></div><p class="excerpt">Any update from the spark committee???</p><div class="tag-row"><span>CKB</span><span>Grant</span><span>In-Progress</span><span>Spark-Program</span></div></article></div>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Recent Timeline</h2>
+        <span>latest 18 posts</span>
+      </div>
+      <div class="timeline"><article class="timeline-row"><time>2026-12-20 23:52:59 CST</time><strong><a href="https://talk.nervos.org/t/accountability-goes-both-ways-why-ckb-projects-need-community-adoption-after-builders-ship/11524/1">Accountability Goes Both Ways: Why CKB Projects Need Community Adoption After Builders Ship</a> · @ebubedev</strong><p>There has been important discussion lately across DAO and Spark threads about grant accountability: whether treasury funds are creating real value, why payouts move to exchanges, and why funded projects end up quiet...</p></article>
+<article class="timeline-row"><time>2026-12-20 22:40:43 CST</time><strong><a href="https://talk.nervos.org/t/a-fresh-example-of-repeatedly-seeking-funding-through-small-projects/11521/4">A fresh example of repeatedly seeking funding through small projects</a> · @matt_ckb</strong><p>Feel free to respond @CDEX , your concern for the integrity of the ecosystem is appreciated by myself and I am sure many others. Discrepancy has been clarified, topic will be closed for discussion in 24 hours.</p></article>
+<article class="timeline-row"><time>2026-12-20 20:43:53 CST</time><strong><a href="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523/1">[DIS] Rypto — CKB Content &amp; Advocacy Campaign (Phase 2)</a> · @Rypto</strong><p>Summary This proposal requests a grant of $6,000 over 4 months ($1,500/month) to continue and expand the CKB content and advocacy campaign led by Rypto (@RyptoCrypto). Phase 1 of this campaign (July–November 2026)...</p></article>
+<article class="timeline-row"><time>2026-12-20 17:58:51 CST</time><strong><a href="https://talk.nervos.org/t/nervos/11497/4">安娜的档案关了，nervos 可以做点什么吗？</a> · @matt.eth</strong><p>saveanna.org 安娜的档案抢救做种 — ATor 有人在做了，不过看上去跟区块链无关。</p></article>
+<article class="timeline-row"><time>2026-12-20 17:54:46 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396/11">Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery</a> · @Dangbaty2004</strong><p>Hi @xingtianchunyan and the Spark Program Committee, Following my initial Week 1 report, I’m pleased to share an interim progress update. FiberContinuity v1.4.0 has been successfully deployed, all GitHub Actions...</p></article>
+<article class="timeline-row"><time>2026-12-20 16:36:39 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807/45">Spark Program Proposal: Corven cloud-native IDE</a> · @lestonEth</strong><p>Any update from the spark committee???</p></article>
+<article class="timeline-row"><time>2026-12-20 13:46:19 CST</time><strong><a href="https://talk.nervos.org/t/a-fresh-example-of-repeatedly-seeking-funding-through-small-projects/11521/3">A fresh example of repeatedly seeking funding through small projects</a> · @AnasKaleem</strong><p>Hi, I’m Anas. Thanks @neon.bit for clearing that up. Yes, the three projects are linked. We’re university friends who build together. We had three ideas we liked for this hackathon, so we split the team by who suited...</p></article>
+<article class="timeline-row"><time>2026-12-20 13:19:05 CST</time><strong><a href="https://talk.nervos.org/t/a-fresh-example-of-repeatedly-seeking-funding-through-small-projects/11521/2">A fresh example of repeatedly seeking funding through small projects</a> · @neon.bit</strong><p>I can see that those three project submissions may be linked, that seems quite possible. There is no rule against submitting multiple projects for the hackathon, and although I prefer people submit just one, I don’t...</p></article>
+<article class="timeline-row"><time>2026-12-20 09:15:44 CST</time><strong><a href="https://talk.nervos.org/t/a-fresh-example-of-repeatedly-seeking-funding-through-small-projects/11521/1">A fresh example of repeatedly seeking funding through small projects</a> · @CDEX</strong><p>On December 17, three separately registered Fiber Hackathon projects released v0.1.0 within nine seconds of each other: Proba at 05:47:38, Vowd at 05:47:42, and Ownd at 05:47:47 (UTC). On December 17, all three...</p></article>
+<article class="timeline-row"><time>2026-12-20 08:12:43 CST</time><strong><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/21">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a> · @hao_zhang</strong><p>你是不是没搞清楚，我说的是时机？我有说不要开发者的？</p></article>
+<article class="timeline-row"><time>2026-12-20 05:05:35 CST</time><strong><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/20">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a> · @jm9k</strong><p>mitch: You mention ideally allowing the Treasury to accomodate one-off proposals as well as recurring funding. What kind of projects do you imagine could receive one-off funding from the Treasury that could not be...</p></article></div>
+    </section>
+
+    <footer class="footer">
+      Built from Discourse JSON endpoints on https://talk.nervos.org.
+    </footer>
+  </main>
+</body>
+</html>

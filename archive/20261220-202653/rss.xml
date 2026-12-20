@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>CKB Talk Radar Daily Brief</title>
+  <link>https://chainte.github.io/ckb-talk-radar/</link>
+  <description>Daily Nervos Talk community briefing and latest active topics.</description>
+  <language>zh-cn</language>
+  <lastBuildDate>Sun, 20 Dec 2026 15:52:59 +0000</lastBuildDate>
+  <atom:link href="https://chainte.github.io/ckb-talk-radar/rss.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>CKB Talk Daily Brief - 2026-12-21</title>
+    <link>https://chainte.github.io/ckb-talk-radar/</link>
+    <guid>tag:ckb-talk-radar,2026-12-20:daily-brief</guid>
+    <pubDate>Sun, 20 Dec 2026 20:26:58 +0000</pubDate>
+    <description>## 今日发生了什么 今天 Nervos Talk 的主要讨论围绕资助项目问责与真实性审查：CDEX 质疑三个独立注册的 Fiber Hackathon 项目可能相互关联并反复寻求资助 [S02,S03]，随后一名参与者确认三个项目由同一组大学朋友共同构建 [S04]。matt_ckb 表示差异已澄清，该主题将在 24 小时后关闭讨论 [S05]。此外，Rrypto 贴出了 Phase 2 内容与倡导资助申请 [S06]，Spark 相关讨论串里出现进度汇报和催问 [S08,S09]，金库机制辩论也在继续 [S10,S11]。 ## 重点话题 **Fiber Hackathon 三项目关联争议**：CDEX 指出 Proba、Vowd、Ownd 在 12 月 17 日相隔数秒发布 v0.1.0，且仓库 Git 提交时区从 UTC+0 切换到 UTC+3 [S02]。neon.bit 认为三者可能关联，并称规则并不禁止提交多个项目，只是更希望只提交一个 [S03]。AnasKaleem 确认三者关联，称团队是大学朋友、按三个想法分头开发并共用同一个 Compute [S04]。matt_ckb 感谢 CDEX 对生态完整性的关注，称差异已澄清，主题将在 24 小时后关闭 [S05]。 **资助问责新帖**：ebubedev 发起“Accountability Goes Both Ways”讨论，聚焦 DAO 与 Spark 讨论串中的资助问责，包括金库资金是否创造真实价值、付款为何流向交易所、受资助项目为何沉寂或未被使用 [S01]。作者认为提出这些担忧是健康的...</description>
+  </item>
+  <item>
+    <title>Accountability Goes Both Ways: Why CKB Projects Need Community Adoption After Builders Ship (1 posts)</title>
+    <link>https://talk.nervos.org/t/accountability-goes-both-ways-why-ckb-projects-need-community-adoption-after-builders-ship/11524</link>
+    <guid>https://talk.nervos.org/t/accountability-goes-both-ways-why-ckb-projects-need-community-adoption-after-builders-ship/11524#recent-1</guid>
+    <pubDate>Sun, 20 Dec 2026 15:52:59 +0000</pubDate>
+    <description>There has been important discussion lately across DAO and Spark threads about grant accountability: whether treasury funds are creating real value, why payouts move to exchanges, and why funded projects end up quiet or unused. Raising those concerns is healthy. If someone takes funding without delivering or tries to game proposals, the community should call it out and tighten milestones. At the same time, no project gets funded in the dark. Spark proposals go through public review stages before the committee decides, and DAO proposals go through open discussion and a token-holder vote. In practice, very few people leave feedback during discussion or show up to vote, leaving those...</description>
+  </item>
+  <item>
+    <title>A fresh example of repeatedly seeking funding through small projects (4 posts)</title>
+    <link>https://talk.nervos.org/t/a-fresh-example-of-repeatedly-seeking-funding-through-small-projects/11521</link>
+    <guid>https://talk.nervos.org/t/a-fresh-example-of-repeatedly-seeking-funding-through-small-projects/11521#recent-4</guid>
+    <pubDate>Sun, 20 Dec 2026 14:40:43 +0000</pubDate>
+    <description>On December 17, three separately registered Fiber Hackathon projects released v0.1.0 within nine seconds of each other: Proba at 05:47:38, Vowd at 05:47:42, and Ownd at 05:47:47 (UTC). On December 17, all three repositories switched from UTC+0 to UTC+3 in their Git commit timestamps. Their first UTC+3 commits appeared within 9 minutes and 25 seconds of one another. About ten minutes earlier, the last commits with a UTC+0 offset in the three repositories were also just 40 seconds apart. The first commits carrying a UTC+3 offset all dealt with licensing, again in the same order: Proba → Vowd → Ownd. That brought me back to the point raised in post #3: could the same group be repeatedly...</description>
+  </item>
+  <item>
+    <title>[DIS] Rypto — CKB Content &amp; Advocacy Campaign (Phase 2) (1 posts)</title>
+    <link>https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523</link>
+    <guid>https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523#recent-1</guid>
+    <pubDate>Sun, 20 Dec 2026 12:43:53 +0000</pubDate>
+    <description>Summary This proposal requests a grant of $6,000 over 4 months ($1,500/month) to continue and expand the CKB content and advocacy campaign led by Rypto (@RyptoCrypto). Phase 1 of this campaign (July–November 2026) delivered 43 dedicated CKB posts and a CKCon presentation, generating over 113,000 impressions and 32,000 dedicated video views during one of the worst stretches of market sentiment in recent memory. The full campaign report is available in the original proposal thread. Phase 2 will build on the audience and momentum established in Phase 1, with expanded deliverables including a monthly CKB AMA/X Space and continued short-form video production, at a time when CKB’s visibility...</description>
+  </item>
+  <item>
+    <title>安娜的档案关了，nervos 可以做点什么吗？ (1 posts)</title>
+    <link>https://talk.nervos.org/t/nervos/11497</link>
+    <guid>https://talk.nervos.org/t/nervos/11497#recent-1</guid>
+    <pubDate>Sun, 20 Dec 2026 09:58:51 +0000</pubDate>
+    <description>saveanna.org 安娜的档案抢救做种 — ATor 有人在做了，不过看上去跟区块链无关。</description>
+  </item>
+  <item>
+    <title>Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396</link>
+    <guid>https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396#recent-1</guid>
+    <pubDate>Sun, 20 Dec 2026 09:54:46 +0000</pubDate>
+    <description>Hi @xingtianchunyan and the Spark Program Committee, Following my initial Week 1 report, I’m pleased to share an interim progress update. FiberContinuity v1.4.0 has been successfully deployed, all GitHub Actions verification jobs are passing, and cross-device testing on physical devices has also been conducted. Development is progressing ahead of the original schedule, with several Week 2 objectives already implemented and tested. 1. Development progress Further refined the responsive wallet interface for desktop and mobile devices. Implemented secure device pairing through private links and QR codes. Added passphrase-protected, AES-GCM-encrypted companion invitations. Supported multiple...</description>
+  </item>
+  <item>
+    <title>Spark Program Proposal: Corven cloud-native IDE (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807</link>
+    <guid>https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807#recent-1</guid>
+    <pubDate>Sun, 20 Dec 2026 08:36:39 +0000</pubDate>
+    <description>Any update from the spark committee???</description>
+  </item>
+  <item>
+    <title>On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding (2 posts)</title>
+    <link>https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489</link>
+    <guid>https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489#recent-2</guid>
+    <pubDate>Sun, 20 Dec 2026 00:12:43 +0000</pubDate>
+    <description>mitch: You mention ideally allowing the Treasury to accomodate one-off proposals as well as recurring funding. What kind of projects do you imagine could receive one-off funding from the Treasury that could not be covered by some version of existing programs or a future DAO? A one-time need too large for any program’s budget to absorb without disruption. Purely as an illustration: seeding a liquidity pool or a contract that needs deep liquidity never meant to circulate. Funds would go straight to the contract address, never passing through anyone’s hands, and could be burned once no longer needed. If tied to some kind of an event, time sensitivity could make it incompatible with a...</description>
+  </item>
+</channel>
+</rss>
