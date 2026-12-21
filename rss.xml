@@ -5,63 +5,91 @@
   <link>https://chainte.github.io/ckb-talk-radar/</link>
   <description>Daily Nervos Talk community briefing and latest active topics.</description>
   <language>zh-cn</language>
-  <lastBuildDate>Sun, 20 Dec 2026 15:52:59 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 21:57:07 +0000</lastBuildDate>
   <atom:link href="https://chainte.github.io/ckb-talk-radar/rss.xml" rel="self" type="application/rss+xml" />
   <item>
-    <title>CKB Talk Daily Brief - 2026-12-21</title>
+    <title>CKB Talk Daily Brief - 2026-12-22</title>
     <link>https://chainte.github.io/ckb-talk-radar/</link>
-    <guid>tag:ckb-talk-radar,2026-12-20:daily-brief</guid>
-    <pubDate>Sun, 20 Dec 2026 20:26:58 +0000</pubDate>
-    <description>## 今日发生了什么 今天 Nervos Talk 的主要讨论围绕资助项目问责与真实性审查：CDEX 质疑三个独立注册的 Fiber Hackathon 项目可能相互关联并反复寻求资助 [S02,S03]，随后一名参与者确认三个项目由同一组大学朋友共同构建 [S04]。matt_ckb 表示差异已澄清，该主题将在 24 小时后关闭讨论 [S05]。此外，Rrypto 贴出了 Phase 2 内容与倡导资助申请 [S06]，Spark 相关讨论串里出现进度汇报和催问 [S08,S09]，金库机制辩论也在继续 [S10,S11]。 ## 重点话题 **Fiber Hackathon 三项目关联争议**：CDEX 指出 Proba、Vowd、Ownd 在 12 月 17 日相隔数秒发布 v0.1.0，且仓库 Git 提交时区从 UTC+0 切换到 UTC+3 [S02]。neon.bit 认为三者可能关联，并称规则并不禁止提交多个项目，只是更希望只提交一个 [S03]。AnasKaleem 确认三者关联，称团队是大学朋友、按三个想法分头开发并共用同一个 Compute [S04]。matt_ckb 感谢 CDEX 对生态完整性的关注，称差异已澄清，主题将在 24 小时后关闭 [S05]。 **资助问责新帖**：ebubedev 发起“Accountability Goes Both Ways”讨论，聚焦 DAO 与 Spark 讨论串中的资助问责，包括金库资金是否创造真实价值、付款为何流向交易所、受资助项目为何沉寂或未被使用 [S01]。作者认为提出这些担忧是健康的...</description>
+    <guid>tag:ckb-talk-radar,2026-12-21:daily-brief</guid>
+    <pubDate>Mon, 21 Dec 2026 23:27:06 +0000</pubDate>
+    <description>## 今日发生了什么 今天论坛内容不少，主线是“Spark 暂停新申请”背景下的项目动态：一边有团队以讨论稿形式继续发布想法，一边有已在进行中的项目更新测试进展 [S12, S15, S07]。同时，关于 CKB 营销声量和“项目做完之后谁来用”的争论仍在延续，版主出面提醒保持话题聚焦 [S25]。此外还有两个偏隐私与支付方向的新想法亮相 [S02, S08]。 ## 重点话题 **Spark 暂停申请下的 Data.cell 讨论稿**：Data.cell 发布 Phase 1 项目提案，内容是监控并独立验证 CKB 链上大额资产变动 [S12]。作者明确说明，因 Spark 委员会已宣布暂停新申请，此次只征求反馈、暂不申请资金，并称会在申请重开后按更新后的指引办理 [S15, S12]。有用户贴出暂停新申请的公告链接提醒，版主也确认作者账号已具备发帖权限，随后作者补充了图示和参考链接 [S14, S16, S17]。 **两个新的基础设施类想法**：HoldProof 提出一个可在 CKB 上复用的零知识原语，让用户向第三方证明“我至少持有 X”，同时只暴露 nullifier，不暴露地址、具体余额和是哪个 cell [S08]。ChainTagPay 则针对加密支付中“给应用、商户或自动化服务授权有限额度资金”的体验问题，提出可编程支付身份的思路 [S02]。 **WOOV 抗量子一次性钱包**：RetricSu 用 Rust 实现了基于 WOTS+ / WOTS+C 的 CKB Lock Script，并配套做了跑在 Testnet 上的桌面端金库...</description>
   </item>
   <item>
-    <title>Accountability Goes Both Ways: Why CKB Projects Need Community Adoption After Builders Ship (1 posts)</title>
-    <link>https://talk.nervos.org/t/accountability-goes-both-ways-why-ckb-projects-need-community-adoption-after-builders-ship/11524</link>
-    <guid>https://talk.nervos.org/t/accountability-goes-both-ways-why-ckb-projects-need-community-adoption-after-builders-ship/11524#recent-1</guid>
-    <pubDate>Sun, 20 Dec 2026 15:52:59 +0000</pubDate>
-    <description>There has been important discussion lately across DAO and Spark threads about grant accountability: whether treasury funds are creating real value, why payouts move to exchanges, and why funded projects end up quiet or unused. Raising those concerns is healthy. If someone takes funding without delivering or tries to game proposals, the community should call it out and tighten milestones. At the same time, no project gets funded in the dark. Spark proposals go through public review stages before the committee decides, and DAO proposals go through open discussion and a token-holder vote. In practice, very few people leave feedback during discussion or show up to vote, leaving those...</description>
+    <title>Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041</link>
+    <guid>https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041#recent-1</guid>
+    <pubDate>Mon, 21 Dec 2026 21:57:07 +0000</pubDate>
+    <description>Hi xingtian, I wanted to follow up on my earlier message. I understand the committee feels the user-feedback part wasn’t met, and I accept that. Could the technical part be released, with the $80 user-feedback portion held back? The technical deliverables are complete and the committee has confirmed they work: the meter, the public web MVP, the hotspot box, the failure lab, and the meternet report / verify tools with 125 passing tests. Everything is in the repo. If possible, I’d be very grateful for it to go out before Christmas, as I’m relying on it. Thank you for your help. Best, Timilehin</description>
   </item>
   <item>
-    <title>A fresh example of repeatedly seeking funding through small projects (4 posts)</title>
+    <title>ChainTagPay: A Programmable Payment Identity for Crypto (1 posts)</title>
+    <link>https://talk.nervos.org/t/chaintagpay-a-programmable-payment-identity-for-crypto/11536</link>
+    <guid>https://talk.nervos.org/t/chaintagpay-a-programmable-payment-identity-for-crypto/11536#recent-1</guid>
+    <pubDate>Mon, 21 Dec 2026 17:55:34 +0000</pubDate>
+    <description>Summary: Crypto payments have become easier, but giving applications, merchants, or automated services permission to spend a limited amount of funds is still not a straightforward experience. Users often have two choices: approve every transaction manually or give an application more access than it actually needs. What if users could authorize payments with clearly defined limits, approved recipients, and expiry conditions, while keeping control over their funds? That is the idea behind ChainTagPay. ChainTagPay is an early-stage concept for a programmable payment identity that could let users manage payment permissions through one interface. The concept explores: - Human-readable payment...</description>
+  </item>
+  <item>
+    <title>[DIS] CrowdCell: From Testnet Demo to a Crowdfunding Product on CKB | CrowdCell：把 CKB 测试网上的免信任众筹做成产品 (1 posts)</title>
+    <link>https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937</link>
+    <guid>https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937#recent-1</guid>
+    <pubDate>Mon, 21 Dec 2026 16:30:11 +0000</pubDate>
+    <description>Thanks Emad. We’re covered on concurrent pledges for now, the retry is live and TicoWorld ran a two-wallet test on testnet last week that went through fine. For the milestone reports I’d rather stick to people who’d use it anyway, so I’ll pass on paid testers. Good luck with the hackathon.</description>
+  </item>
+  <item>
+    <title>Proposal for decentralized marketing (3 posts)</title>
+    <link>https://talk.nervos.org/t/proposal-for-decentralized-marketing/11528</link>
+    <guid>https://talk.nervos.org/t/proposal-for-decentralized-marketing/11528#recent-3</guid>
+    <pubDate>Mon, 21 Dec 2026 16:08:40 +0000</pubDate>
+    <description>I’ve been following CKB’s social media activity quite closely lately, and something bothers me. On December 21, LunarCrush reported that SHIB had around 70 times more social media engagements than CKB, DOGE 34 times more, PEPE 22 times more and even FARTCOIN almost eight times more. Nine of the ten meme coins I compared were ahead of us. Here’s the comparison: Project| 24h engagements| vs. CKB| Updated (UTC) SHIB| 5,100,000| 69.8x| 05:12 DOGE| 2,500,000| 34.2x| 07:41 PEPE| 1,600,000| 21.9x| 04:46 FARTCOIN| 569,100| 7.8x| 06:18 TRUMP| 555,500| 7.6x| 06:18 WIF| 338,900| 4.6x| 06:18 PENGU| 206,900| 2.8x| 06:18 BONK| 166,300| 2.3x| 06:18 FLOKI| 84,300| 1.15x| 05:12 CKB| 73,100| 1x| 05:45...</description>
+  </item>
+  <item>
+    <title>Fiber Studio Mobile: a non-custodial Fiber wallet on Android (testnet PoC) (1 posts)</title>
+    <link>https://talk.nervos.org/t/fiber-studio-mobile-a-non-custodial-fiber-wallet-on-android-testnet-poc/11496</link>
+    <guid>https://talk.nervos.org/t/fiber-studio-mobile-a-non-custodial-fiber-wallet-on-android-testnet-poc/11496#recent-1</guid>
+    <pubDate>Mon, 21 Dec 2026 11:36:46 +0000</pubDate>
+    <description>Quick update — just pushed mobile-v0.2.0-poc.5 to remove the manual setup steps from poc.1 and make it much easier to test: Download: Fiber Studio Mobile mobile-v0.2.0-poc.5 What’s new since poc.1: Zero manual config: Studio Testnet LSP and JIT defaults are pre-configured automatically — generate a key, tap Start Node, and you’re connected. Permissionless 0-CKB JIT receive (no allowlist): Uses self-funded reserve carve-out with a 2 CKB receiver-paid open fee (minimum 110 CKB for the first channel open so it covers the 100 CKB cell reserve). Upstream-compatible invoices: Standard testnet Fiber nodes can pay these JIT invoices directly. Simplified tester UI (fiber-ffi v0.0.6). If you’re on...</description>
+  </item>
+  <item>
+    <title>Spark Program | HoldProof — Unlinkable Holder Attestation on CKB (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-holdproof-unlinkable-holder-attestation-on-ckb/11530</link>
+    <guid>https://talk.nervos.org/t/spark-program-holdproof-unlinkable-holder-attestation-on-ckb/11530#recent-1</guid>
+    <pubDate>Mon, 21 Dec 2026 10:14:16 +0000</pubDate>
+    <description>1. Project overview and positioning / 项目概述与定位 HoldProof is a reusable zero-knowledge primitive for CKB that lets anyone prove “I control a holding of at least X” to a third party while revealing only a nullifier — not their address, not their exact balance, and not which cell backs the claim. Where zk-Lock conditions spending a cell on a Groth16 proof, HoldProof conditions the creation of an attestation cell on a Groth16 proof. Same on-chain rails (groth16-ckb), opposite direction: zk-Lock gates a spend; HoldProof proves a private fact to a verifier. The cryptographic core — circuit, on-chain verifier type script, and a live testnet deployment — is already shipped and funded by no one...</description>
+  </item>
+  <item>
+    <title>CKBadger: a local-first CKB-native explorer, and a vibe-coding experiment (1 posts)</title>
+    <link>https://talk.nervos.org/t/ckbadger-a-local-first-ckb-native-explorer-and-a-vibe-coding-experiment/10276</link>
+    <guid>https://talk.nervos.org/t/ckbadger-a-local-first-ckb-native-explorer-and-a-vibe-coding-experiment/10276#recent-1</guid>
+    <pubDate>Mon, 21 Dec 2026 08:35:32 +0000</pubDate>
+    <description>Hi @janx, First of all, thank you for building CKBadger. I particularly appreciate its local-first philosophy, CKB-native design and agent-friendly architecture. I am currently working on an independent research and development project called Data.cell — Open and Verifiable Data Services for CKB. The long-term vision of Data.cell is to provide open, independently verifiable blockchain data services for both humans and intelligent agents. The first phase focuses on monitoring and independently verifying large CKB movements on the Nervos mainnet. During our initial research, we encountered HTTP 403 responses when attempting to access two public CKB RPC endpoints from our research...</description>
+  </item>
+  <item>
+    <title>One-off quantum-resistant wallet：做了个 CKB 抗量子一次性钱包 WOOV，聊聊原理、体验与防多开思考 (2 posts)</title>
+    <link>https://talk.nervos.org/t/one-off-quantum-resistant-wallet-ckb-woov/11527</link>
+    <guid>https://talk.nervos.org/t/one-off-quantum-resistant-wallet-ckb-woov/11527#recent-2</guid>
+    <pubDate>Mon, 21 Dec 2026 08:15:02 +0000</pubDate>
+    <description>最近折腾了一个 CKB 抗量子实验项目 WOOV（WOTS One-Off Vault），用 Rust 实现了基于 WOTS+ / WOTS+C 的 CKB Lock Script，并配套做了一个跑在 Testnet 上的桌面端金库 App。 开源仓库：GitHub - RetricSu/ckb-wots-lock · GitHub 桌面端下载（macOS Apple Silicon / Linux x86_64，当前 v0.2.2）：Release v0.2.2 · RetricSu/ckb-wots-lock · GitHub 分享一下基本原理、现在用起来的真实体验，以及做这类“一次性抗量子钱包”时绕不开的备份与多开问题，欢迎大家一起讨论。 一、WOTS 是什么？ 大家可能知道 CKB 生态里已经有主网上线的 SPHINCS+ 和 Testnet 上的 SHRINCS，它们底层最核心的抗量子基石都是 WOTS（Winternitz 一次性签名）。 WOTS 完全不依赖椭圆曲线，只靠最普通的 SHA-256 哈希函数，所以天然抗量子。肯定有人想问，为什么有了 SHRINCS 这些方案，还要去用它底下更基础的 WOTS？原因是 WOTS 更简单，尽管适用范围也更窄，但简单有简单的价值和好处。XMSS/SHRINCS 这些有更强的功能但也有更大的复杂度在，简单、但用途单一的方案，不见得就是更差的，也是值得探索的路径。而且，通过去做配套的产品，我发现围绕这种更简单的一次性钱包去做设计，其实有很多不一样的权衡，也是某种不错的实践。 WOTS...</description>
+  </item>
+  <item>
+    <title>[Project Proposal] Data.cell — Open and Verifiable Data Services for CKB | Phase 1 Monitoring and independently verifying large CKB movements | Data.cell — CKB 开放式可验证数据服务平台 | 第一期 · CKB 链上大额资产变动监控与独立验证系统 (6 posts)</title>
+    <link>https://talk.nervos.org/t/project-proposal-data-cell-open-and-verifiable-data-services-for-ckb-phase-1-monitoring-and-independently-verifying-large-ckb-movements-data-cell-ckb-ckb/11526</link>
+    <guid>https://talk.nervos.org/t/project-proposal-data-cell-open-and-verifiable-data-services-for-ckb-phase-1-monitoring-and-independently-verifying-large-ckb-movements-data-cell-ckb-ckb/11526#recent-6</guid>
+    <pubDate>Mon, 21 Dec 2026 07:47:26 +0000</pubDate>
+    <description>English first · 中文版见下文 Data.cell — Open and Verifiable Data Services for CKB Phase 1 · Monitoring and independently verifying large CKB movements This is a community discussion draft. In light of the Spark Committee’s announcement pausing new applications, I am sharing the idea for feedback only. I will follow the updated guidelines when applications reopen. I am not asking for a place in the queue, a review or funding at this time. When you see a large CKB movement, what do you check first? Which details would help you decide whether to trust an alert? 1. Project overview Data.cell is an open-source CKB data service for people and software agents. Its first release will let anyone check...</description>
+  </item>
+  <item>
+    <title>A fresh example of repeatedly seeking funding through small projects (3 posts)</title>
     <link>https://talk.nervos.org/t/a-fresh-example-of-repeatedly-seeking-funding-through-small-projects/11521</link>
-    <guid>https://talk.nervos.org/t/a-fresh-example-of-repeatedly-seeking-funding-through-small-projects/11521#recent-4</guid>
-    <pubDate>Sun, 20 Dec 2026 14:40:43 +0000</pubDate>
-    <description>On December 17, three separately registered Fiber Hackathon projects released v0.1.0 within nine seconds of each other: Proba at 05:47:38, Vowd at 05:47:42, and Ownd at 05:47:47 (UTC). On December 17, all three repositories switched from UTC+0 to UTC+3 in their Git commit timestamps. Their first UTC+3 commits appeared within 9 minutes and 25 seconds of one another. About ten minutes earlier, the last commits with a UTC+0 offset in the three repositories were also just 40 seconds apart. The first commits carrying a UTC+3 offset all dealt with licensing, again in the same order: Proba → Vowd → Ownd. That brought me back to the point raised in post #3: could the same group be repeatedly...</description>
+    <guid>https://talk.nervos.org/t/a-fresh-example-of-repeatedly-seeking-funding-through-small-projects/11521#recent-3</guid>
+    <pubDate>Mon, 21 Dec 2026 03:21:19 +0000</pubDate>
+    <description>That clears it up. I read too much into the overlap and shouldn’t have framed your projects as an example of repeatedly seeking funding. Sorry about that. That answers my question. Please close this thread.</description>
   </item>
   <item>
-    <title>[DIS] Rypto — CKB Content &amp; Advocacy Campaign (Phase 2) (1 posts)</title>
-    <link>https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523</link>
-    <guid>https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523#recent-1</guid>
-    <pubDate>Sun, 20 Dec 2026 12:43:53 +0000</pubDate>
-    <description>Summary This proposal requests a grant of $6,000 over 4 months ($1,500/month) to continue and expand the CKB content and advocacy campaign led by Rypto (@RyptoCrypto). Phase 1 of this campaign (July–November 2026) delivered 43 dedicated CKB posts and a CKCon presentation, generating over 113,000 impressions and 32,000 dedicated video views during one of the worst stretches of market sentiment in recent memory. The full campaign report is available in the original proposal thread. Phase 2 will build on the audience and momentum established in Phase 1, with expanded deliverables including a monthly CKB AMA/X Space and continued short-form video production, at a time when CKB’s visibility...</description>
-  </item>
-  <item>
-    <title>安娜的档案关了，nervos 可以做点什么吗？ (1 posts)</title>
-    <link>https://talk.nervos.org/t/nervos/11497</link>
-    <guid>https://talk.nervos.org/t/nervos/11497#recent-1</guid>
-    <pubDate>Sun, 20 Dec 2026 09:58:51 +0000</pubDate>
-    <description>saveanna.org 安娜的档案抢救做种 — ATor 有人在做了，不过看上去跟区块链无关。</description>
-  </item>
-  <item>
-    <title>Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396</link>
-    <guid>https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396#recent-1</guid>
-    <pubDate>Sun, 20 Dec 2026 09:54:46 +0000</pubDate>
-    <description>Hi @xingtianchunyan and the Spark Program Committee, Following my initial Week 1 report, I’m pleased to share an interim progress update. FiberContinuity v1.4.0 has been successfully deployed, all GitHub Actions verification jobs are passing, and cross-device testing on physical devices has also been conducted. Development is progressing ahead of the original schedule, with several Week 2 objectives already implemented and tested. 1. Development progress Further refined the responsive wallet interface for desktop and mobile devices. Implemented secure device pairing through private links and QR codes. Added passphrase-protected, AES-GCM-encrypted companion invitations. Supported multiple...</description>
-  </item>
-  <item>
-    <title>Spark Program Proposal: Corven cloud-native IDE (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807</link>
-    <guid>https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807#recent-1</guid>
-    <pubDate>Sun, 20 Dec 2026 08:36:39 +0000</pubDate>
-    <description>Any update from the spark committee???</description>
-  </item>
-  <item>
-    <title>On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding (2 posts)</title>
-    <link>https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489</link>
-    <guid>https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489#recent-2</guid>
-    <pubDate>Sun, 20 Dec 2026 00:12:43 +0000</pubDate>
-    <description>mitch: You mention ideally allowing the Treasury to accomodate one-off proposals as well as recurring funding. What kind of projects do you imagine could receive one-off funding from the Treasury that could not be covered by some version of existing programs or a future DAO? A one-time need too large for any program’s budget to absorb without disruption. Purely as an illustration: seeding a liquidity pool or a contract that needs deep liquidity never meant to circulate. Funds would go straight to the contract address, never passing through anyone’s hands, and could be burned once no longer needed. If tied to some kind of an event, time sensitivity could make it incompatible with a...</description>
+    <title>Accountability Goes Both Ways: Why CKB Projects Need Community Adoption After Builders Ship (5 posts)</title>
+    <link>https://talk.nervos.org/t/accountability-goes-both-ways-why-ckb-projects-need-community-adoption-after-builders-ship/11524</link>
+    <guid>https://talk.nervos.org/t/accountability-goes-both-ways-why-ckb-projects-need-community-adoption-after-builders-ship/11524#recent-5</guid>
+    <pubDate>Mon, 21 Dec 2026 03:09:50 +0000</pubDate>
+    <description>做ckb的持有者好累啊，我买个币，赚不到钱就算了，我还得想着怎么帮着dao项目营销，dao项目的开发者 自己的项目不完整做起来，光靠dao投资啊？营销也是dao出钱？ dao去投资是不是根本目的就搞错了？ You are arguing against things I never said. Nowhere in my post did I ask the DAO to pay for marketing or treat developers like employees. I pointed out that most grants are small ($3k to $10k) and only cover basic development costs, so expecting a small grant project to launch with the reach of a VC-funded startup is unrealistic. Nobody is asking CKB holders to become a free marketing agency either. Trying an app built on the chain you hold, leaving feedback during a milestone review, or sharing something you genuinely find useful is not “working for developers.” Every crypto ecosystem...</description>
   </item>
 </channel>
 </rss>
