@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CKB Talk Radar Daily Brief</title>
+  <link rel="canonical" href="https://chainte.github.io/ckb-talk-radar/">
+  <link rel="alternate" type="application/rss+xml" title="CKB Talk Radar RSS" href="https://chainte.github.io/ckb-talk-radar/rss.xml">
+  <meta name="description" content="Nervos Talk 最近 24 小时社区日报、活跃话题和 RSS 订阅。">
+  <style>
+    :root {
+      --bg: #f2eee6;
+      --paper: rgba(255, 251, 244, 0.78);
+      --ink: #1b160f;
+      --muted: #6a5d4b;
+      --accent: #b84d1a;
+      --accent-soft: rgba(184, 77, 26, 0.14);
+      --line: rgba(27, 22, 15, 0.12);
+      --shadow: 0 28px 60px rgba(71, 47, 22, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(184, 77, 26, 0.18), transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(33, 119, 101, 0.15), transparent 25%),
+        linear-gradient(180deg, #f8f2e8 0%, var(--bg) 100%);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(27, 22, 15, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(27, 22, 15, 0.03) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.38), transparent 78%);
+    }
+    a { color: inherit; }
+    .shell {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+      position: relative;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .hero-panel, .side-panel, .section {
+      background: var(--paper);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: var(--shadow);
+      border-radius: 28px;
+    }
+    .hero-panel {
+      padding: 34px;
+      min-height: 340px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-panel::after {
+      content: "Daily Brief";
+      position: absolute;
+      right: -12px;
+      bottom: 6px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(52px, 10vw, 120px);
+      color: rgba(27, 22, 15, 0.06);
+      letter-spacing: -0.06em;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: currentColor;
+    }
+    h1 {
+      margin: 18px 0 14px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(44px, 5vw, 76px);
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+      max-width: 8ch;
+    }
+    .lede {
+      margin: 0;
+      max-width: 54ch;
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .hero-meta span {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .side-panel {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--line);
+      min-height: 116px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stat-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 11px;
+    }
+    .stat-value {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+    }
+    .feed-box {
+      border-radius: 22px;
+      background: linear-gradient(135deg, #1d3d38, #28554c 62%, #17312c);
+      color: #f6f0e5;
+      padding: 18px 20px;
+    }
+    .feed-box p {
+      margin: 0 0 14px;
+      line-height: 1.6;
+      color: rgba(246, 240, 229, 0.78);
+    }
+    .feed-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .feed-links a {
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .section {
+      padding: 24px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: 30px;
+      letter-spacing: -0.04em;
+    }
+    .section-header span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .summary-panel {
+      line-height: 1.72;
+      color: #2f281f;
+    }
+    .summary-panel h3 {
+      margin: 18px 0 10px;
+      font-size: 18px;
+    }
+    .summary-panel ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel p {
+      margin: 0 0 10px;
+    }
+    .summary-panel code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(27, 22, 15, 0.08);
+      font-size: 0.95em;
+    }
+    .summary-panel .citations {
+      font-size: 0.92em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .summary-panel .citations a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .source-index {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .source-index h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .source-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .source-list li {
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.58);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .source-list code {
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    .source-meta {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .topic-list {
+      display: grid;
+      gap: 14px;
+    }
+    .topic-card {
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.58));
+      display: grid;
+      gap: 10px;
+    }
+    .topic-card header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+    }
+    .topic-card h3 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+    .count-pill {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .excerpt {
+      margin: 0;
+      color: #463a2c;
+      line-height: 1.68;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag-row span {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(29, 61, 56, 0.08);
+      color: #28554c;
+      font-size: 12px;
+    }
+    .side-stack {
+      display: grid;
+      gap: 20px;
+    }
+    .mini-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .mini-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      color: #43372a;
+    }
+    .mini-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .mini-list span {
+      color: var(--muted);
+    }
+    .mini-list strong {
+      font-size: 14px;
+    }
+    .keyword-cloud {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .keyword-cloud li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(184, 77, 26, 0.08);
+      color: #6b2c11;
+      font-size: 13px;
+    }
+    .keyword-cloud span {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(184, 77, 26, 0.14);
+      font-size: 11px;
+    }
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+    .timeline-row {
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.7);
+    }
+    .timeline-row time {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .timeline-row strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .timeline-row p {
+      margin: 0;
+      color: #473c2f;
+      line-height: 1.66;
+    }
+    .footer {
+      padding: 20px 2px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 980px) {
+      .hero, .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .shell {
+        width: min(100vw - 20px, 1180px);
+        padding-top: 12px;
+      }
+      .hero-panel, .side-panel, .section {
+        border-radius: 24px;
+      }
+      .hero-panel {
+        padding: 24px;
+      }
+      .stat-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <article class="hero-panel">
+        <div class="eyebrow">CKB Talk Radar</div>
+        <h1>Daily community pulse.</h1>
+        <p class="lede">把 Nervos Talk 最近 24 小时的讨论浓缩成一页日报。左手看 AI 总结，右手看主题热度、关键词和作者活跃度，底部顺手订阅 RSS。</p>
+        <div class="hero-meta">
+          <span>统计窗口 2026-12-22 05:48:25 CST - 2026-12-23 05:48:25 CST</span>
+          <span>生成时间 2026-12-23 05:48:41 CST</span>
+          <span>总结模式 ai:openai-compatible</span>
+        </div>
+      </article>
+      <aside class="side-panel">
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-label">Active Topics</span><strong class="stat-value">11</strong></article>
+<article class="stat-card"><span class="stat-label">Posts</span><strong class="stat-value">22</strong></article>
+<article class="stat-card"><span class="stat-label">Authors</span><strong class="stat-value">14</strong></article>
+<article class="stat-card"><span class="stat-label">Window</span><strong class="stat-value">24h</strong></article>
+        </div>
+        <section class="feed-box">
+          <p>稳定入口已经写到 <code>outputs/latest/</code>。本地服务启动后，首页会指向这份最新日报，RSS 也会同步刷新。</p>
+          <div class="feed-links">
+            <a href="./rss.xml">订阅 RSS</a>
+            <a href="./history/">历史归档</a>
+            <a href="./report.md">查看 Markdown</a>
+            <a href="./snapshot.json">查看 JSON</a>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="main-grid">
+      <article class="section">
+        <div class="section-header">
+          <h2>今天发生了什么</h2>
+          <span>ai:openai-compatible</span>
+        </div>
+        <div class="summary-panel">
+          <h2>今日发生了什么</h2>
+<p>今天论坛的讨论比较分散，主要集中在去中心化营销、国库资金机制和一个“后量子隐私美元与 CKB 账户”构想，同时有多条项目进度更新。<span class="citations">[<a href="#source-s01">S01</a>, <a href="#source-s05">S05</a>, <a href="#source-s08">S08</a>, <a href="#source-s12">S12</a>]</span> 营销帖里有人转述 LunarCrush 数据，质疑 CKB 的社交媒体互动量明显落后，并进一步讨论如何衡量创作者内容带来的买入和钱包安装转化。<span class="citations">[<a href="#source-s02">S02</a>, <a href="#source-s03">S03</a>]</span> 国库帖继续争论拨款规模和 ROI 规则由谁制定、如何监督，新构想帖则收到“流动性和活跃度是第一道难关”的反馈。<span class="citations">[<a href="#source-s05">S05</a>, <a href="#source-s06">S06</a>, <a href="#source-s09">S09</a>]</span> 项目侧，KeyMe、CrowdCell、CellCat、Data.cell 等都更新了里程碑或测试进展。<span class="citations">[<a href="#source-s04">S04</a>, <a href="#source-s12">S12</a>, <a href="#source-s13">S13</a>, <a href="#source-s21">S21</a>]</span></p>
+<h2>重点话题</h2>
+<ul>
+<li><strong>去中心化营销讨论转向“效果怎么衡量”</strong>：mitch 转述 Gerard 引用的 LunarCrush 数据称，SHIB 的社交媒体互动量约为 CKB 的 70 倍，DOGE 为 34 倍，PEPE 为 22 倍，FARTCOIN 也接近 8 倍，且其比较的 10 个 meme 币中有 9 个领先 CKB。<span class="citations">[<a href="#source-s02">S02</a>]</span> Yeti 随后提出应看转化指标，例如多少人看到某创作者帖子后买入 CKB、多少人安装 CKB 兼容钱包。<span class="citations">[<a href="#source-s03">S03</a>]</span> hao_zhang 则感叹这件事本该在 6 年前做，已经错过不少时机。<span class="citations">[<a href="#source-s01">S01</a>]</span></li>
+</ul>
+<ul>
+<li><strong>国库机制争论仍在围绕规模和监督机制打转</strong>：Mir 认为金额太高，称每月 1500 万并配合销毁机制已经足够，并提到价格处于低位、矿工卖压和高通胀，以及不少获资助项目没有产出或逐渐消失。<span class="citations">[<a href="#source-s05">S05</a>]</span> Thinker 追问 ROI 规则由谁制定、由谁监督执行，并要求澄清“任期结束销毁未使用预留资金”具体指哪些资金。<span class="citations">[<a href="#source-s06">S06</a>]</span> mitch 回应了这些补充意见，讨论仍涉及规则制定和职责范围。<span class="citations">[<a href="#source-s07">S07</a>]</span></li>
+</ul>
+<ul>
+<li><strong>“后量子隐私美元与 CKB 账户”构想收到流动性反馈</strong>：ebubedev 发帖征求社区对产品想法的真实反馈。<span class="citations">[<a href="#source-s08">S08</a>]</span> Thinker 认为想法不错，但落地 CKB 最难的是缺乏活跃度和流动性，并指出生态若缺少持续赚钱效应和稳定预期，很难留住人。<span class="citations">[<a href="#source-s09">S09</a>]</span> ebubedev 承认流动性问题，称目前不知道 CKB 上有活跃的 USDC 或 USDT，其他链也已有隐私稳定币支付。<span class="citations">[<a href="#source-s10">S10</a>]</span> imjiuyi 则支持先做起来，认为流动性需要时间积累，现在连承载的地方都没有。<span class="citations">[<a href="#source-s11">S11</a>]</span></li>
+</ul>
+<ul>
+<li><strong>多条项目进度更新</strong>：KeyMe 表示委员会 12 月 16 日消息中要求的五个步骤均已完成，包括团队与作者身份确认、相关文档更新等。<span class="citations">[<a href="#source-s04">S04</a>]</span> CrowdCell 称 M3 大部分已在测试网上线，正在寻找活动项目，完整 M3 报告将在 1 月 4 日当周发布。<span class="citations">[<a href="#source-s12">S12</a>]</span> CellCat 的 M3 更新称已完成 CCC 多钱包接入，支持 JoyID、MetaMask、OKX、UniSat、UTXO Global 等钱包。<span class="citations">[<a href="#source-s13">S13</a>]</span> Data.cell 的研究更新称 12 条警报都出现了，但缺少一个链接，并回放了 1000 个 CKB 主网区块来检查大额变动。<span class="citations">[<a href="#source-s21">S21</a>]</span></li>
+</ul>
+<ul>
+<li><strong>CKB 可用场景讨论继续征集想法</strong>：hao_zhang 发帖从区块链解决什么问题、CKB 特性适合什么、现实场景缺什么等角度发起头脑风暴和有奖征集，并称 CKB 缺少开发者和玩家，关键是推动良性循环。<span class="citations">[<a href="#source-s15">S15</a>]</span> 他提出把 CKB 知识做成广告视频，让用户答题后获得资金奖励，并投放到 TikTok、抖音、小红书等 Web2 平台。<span class="citations">[<a href="#source-s16">S16</a>]</span> 不过随后又表示熊市环境下“还是苟着吧”。<span class="citations">[<a href="#source-s17">S17</a>]</span></li>
+</ul>
+<h2>值得继续跟进</h2>
+<ul>
+<li><strong>营销讨论能否落到可验证的转化数据</strong>：mitch 要求对方拿出证明，Yeti 也提出用买入 CKB、安装钱包等转化指标衡量效果，后续要看讨论是否形成具体衡量方案。<span class="citations">[<a href="#source-s02">S02</a>, <a href="#source-s03">S03</a>]</span></li>
+</ul>
+<ul>
+<li><strong>国库拨款规模和 ROI 监督规则是否调整</strong>：Mir 认为 1500 万/月已足够，Thinker 追问规则制定者和监督者，mitch 已作回应，后续要看是否出现更明确的金额和问责安排。<span class="citations">[<a href="#source-s05">S05</a>, <a href="#source-s06">S06</a>, <a href="#source-s07">S07</a>]</span></li>
+</ul>
+<ul>
+<li><strong>后量子隐私美元构想能否跨过流动性门槛</strong>：讨论已承认 CKB 上目前没有已知的活跃 USDC/USDT，且其他链已有隐私稳定币支付，后续要看提案是否给出获取流动性和活跃度的具体路径。<span class="citations">[<a href="#source-s09">S09</a>, <a href="#source-s10">S10</a>, <a href="#source-s11">S11</a>]</span></li>
+</ul>
+          <div class="source-index">
+            <h3>来源索引</h3>
+            <ul class="source-list"><li id="source-s01"><div><code>S01</code><a href="https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528/4">Discussion for decentralized marketing</a></div><div class="source-meta">hao_zhang · 2026-12-22 14:09:56 CST</div><div>这本是6年前就应该做的事情，这一路过来，多少好的时机错过！</div></li><li id="source-s02"><div><code>S02</code><a href="https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528/5">Discussion for decentralized marketing</a></div><div class="source-meta">mitch · 2026-12-23 00:33:57 CST</div><div>Gerard: On December 21, LunarCrush reported that SHIB had around 70 times more social media engagements than CKB, DOGE 34 times more, PEPE 22 times more and even FARTCOIN almost eight times more. Nine of the ten meme coins I compared were ahead of us. Do you have proof that...</div></li><li id="source-s03"><div><code>S03</code><a href="https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528/6">Discussion for decentralized marketing</a></div><div class="source-meta">Yeti · 2026-12-23 05:26:52 CST</div><div>mitch: For example if we look from a lens of conversions we might want to know things like: How many people saw x “creators” post then acquired CKB? How much did they acquire? How many people saw y “creators” content then installed a CKB compatible wallet? How many people saw...</div></li><li id="source-s04"><div><code>S04</code><a href="https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258/29">[DIS] KeyMe — CKB&#x27;s PSBT: Open Air-Gapped Signing and the First DIY Hardware</a></div><div class="source-meta">WuodOdhis · 2026-12-23 04:23:50 CST</div><div>@zz_tovarishch - a short follow-up on the committee’s message of 16 December. All five requested steps are now complete: Issue opened: Team and Authorship confirmation · Issue #1 · WuodOdhis/keyme · GitHub docs/09-team.md and docs/08-prior-work.md updated in commit 476a013:...</div></li><li id="source-s05"><div><code>S05</code><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/22">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a></div><div class="source-meta">Mir · 2026-12-22 09:58:04 CST</div><div>I think amount is way way to high. 15 million a month with burn mechanism is sufficient. Prices already at all time lows with so much sell pressure from miners and high inflation. So many projects funded yet produced nothing meaningful or faded away after receiving funding....</div></li><li id="source-s06"><div><code>S06</code><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/23">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a></div><div class="source-meta">Thinker · 2026-12-22 14:07:54 CST</div><div>mitch: 关于您前两个子观点（投资回报率指标以及明确的奖惩规则），您设想由谁来负责制定这些规则，又由谁来负责监督其执行？ 关于在每届任期结束时销毁未使用的预留资金，您能否澄清一下您所指的是哪些资金？您是指在任期结束时，下游 DAO 自身钱包中未使用的 CKB，还是其他资金？如果我们采用循环拨款方式，国库中就不会有闲置资金，所有资金都会被分配或销毁。 分享下我的不太成熟的想法，仅供参考： 1. 谁来制定 ROI 规则，谁来监督执行？...</div></li><li id="source-s07"><div><code>S07</code><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/24">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a></div><div class="source-meta">mitch · 2026-12-23 01:09:09 CST</div><div>Thank you for the follow up! I have a few thoughts on your additions: 1. Who sets the ROI rules, and who oversees their enforcement? I agree with most of what you’re saying especially the timing disclaimer of “for now,”. The system your describing is an expansion of scope for...</div></li><li id="source-s08"><div><code>S08</code><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542/1">Idea for Feedback: A Post-Quantum Private Dollar and CKB Account</a></div><div class="source-meta">ebubedev · 2026-12-22 17:28:28 CST</div><div>I want to put a rough product idea out here and get honest feedback from the community before taking it any further. A lot of what gets built on CKB stays inside our existing bubble, either because it depends on market hype we do not currently have or because it is...</div></li><li id="source-s09"><div><code>S09</code><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542/2">Idea for Feedback: A Post-Quantum Private Dollar and CKB Account</a></div><div class="source-meta">Thinker · 2026-12-22 21:31:07 CST</div><div>想法很好。但放在 CKB 上落地，最难的一关其实是缺乏活跃度和流动性。 人的思维是有惯性的。就像Solana上的 meme一样，大家大多知道很多meme毫无用处，但还是愿意去玩。因为前期连续出现过赚钱效应，人们抱有幻想，就愿意继续留在那里提供活跃度和流动性。反过来，如果一个生态缺乏持续性效应，无论是项目还是币价给不到稳定预期，大家就很难相信它，也很难留下来。 放到你这个产品上，我觉得还是非常需要大的流动性做支撑。怎么让人相信它、愿意为它提供流动性？说实话，这也是 CKB 和上面多数项目一直最不擅长的地方。</div></li><li id="source-s10"><div><code>S10</code><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542/3">Idea for Feedback: A Post-Quantum Private Dollar and CKB Account</a></div><div class="source-meta">ebubedev · 2026-12-22 22:26:16 CST</div><div>I think you are right about liquidity. There is no live USDC or USDT on CKB today that I know of, and other chains already have private stablecoin payments, so this is harder than I made it sound. The part I still find interesting is whether CKB can verify post-quantum private...</div></li><li id="source-s11"><div><code>S11</code><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542/4">Idea for Feedback: A Post-Quantum Private Dollar and CKB Account</a></div><div class="source-meta">imjiuyi · 2026-12-22 23:05:18 CST</div><div>赞同！好过没有嘛！流动性也是需要时间去积累的，现在是一个承载的地方都没有的！</div></li><li id="source-s12"><div><code>S12</code><a href="https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937/28">[DIS] CrowdCell: From Testnet Demo to a Crowdfunding Product on CKB | CrowdCell：把 CKB 测试网上的免信任众筹做成产品</a></div><div class="source-meta">Ayoub_Lesfer · 2026-12-22 19:04:38 CST</div><div>[Status Update] M3: most of it is live, and I’m looking for campaigns M3 was planned for around Dec 30. The full M3 report will come the week of January 4th. This is what’s already live on testnet: Link previews: sharing a campaign link now shows its title, the amount raised...</div></li><li id="source-s13"><div><code>S13</code><a href="https://talk.nervos.org/t/spark-program-cellcat-ckb/11308/20">Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫</a></div><div class="source-meta">cool007zqw · 2026-12-22 16:33:12 CST</div><div>Hi @xingtianchunyan and the Spark Program Committee, 以下是 CellCat 本周进度更新（M3：CCC 多钱包接入与完整版上线）： 1. CCC 多钱包接入（已完成） 前端钱包连接：基于 @ckb-ccc/ccc 的 SignersController 接入 CCC 多钱包连接面板，支持 JoyID、MetaMask、OKX、UniSat、UTXO Global 等生态钱包（CKB Testnet），替代内测版浏览器直接存储私钥的方案，并与现有旧账号体系平滑共存。 服务端挑战签名鉴权：新增...</div></li><li id="source-s14"><div><code>S14</code><a href="https://talk.nervos.org/t/spark-program-cellcat-ckb/11308/21">Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫</a></div><div class="source-meta">hao_zhang · 2026-12-22 16:46:49 CST</div><div>推到主网吧，感觉动画少了一些，可以猫咪的互动，更有趣一些吗？，有人为这个应用坐庄吗？，怎么炒作起来！</div></li><li id="source-s15"><div><code>S15</code><a href="https://talk.nervos.org/t/ckb/11540/1">Ckb的可用场景讨论</a></div><div class="source-meta">hao_zhang · 2026-12-22 14:43:33 CST</div><div>回到起点去讨论: 1.区块链到底是解决啥的，适用于什么场景 2.ckb的特性适用于什么？ 3.目前现有的各种现实场景，到底缺少啥，ckb可以解决啥 4.ckb一直认为是构建门槛太高了，所以现在门槛低了吗？，一直认为是在ckb上面开发不易于理解，所以现在易于开发了吗？ 发起头脑风暴吧，有奖征集！，把ckb的观点输送在里面，并且引起话题讨论 ckb缺少开发者也缺少玩家，根本重要点的是如何推动良性循环的开始！一起想想！</div></li><li id="source-s16"><div><code>S16</code><a href="https://talk.nervos.org/t/ckb/11540/2">Ckb的可用场景讨论</a></div><div class="source-meta">hao_zhang · 2026-12-22 15:00:03 CST</div><div>我有个想法，把ckb的知识做成广告视频吧，，让用户回答然后获取资金奖励，推到web2平台去，比如tiktok ，抖音，红果，小红书等等</div></li><li id="source-s17"><div><code>S17</code><a href="https://talk.nervos.org/t/ckb/11540/3">Ckb的可用场景讨论</a></div><div class="source-meta">hao_zhang · 2026-12-22 15:01:48 CST</div><div>不过还是苟着吧，熊市，唉！</div></li><li id="source-s18"><div><code>S18</code><a href="https://talk.nervos.org/t/ckbadger-a-local-first-ckb-native-explorer-and-a-vibe-coding-experiment/10276/19">CKBadger: a local-first CKB-native explorer, and a vibe-coding experiment</a></div><div class="source-meta">janx · 2026-12-22 11:32:43 CST</div><div>Hey @Data.cell , thanks for your interests and testing! There’re two public CKBadger running, my answers refer to this one. The other is operated independently by ckbccc. Data.cell: Would you be comfortable with us using the public CKBadger API for limited, non-commercial...</div></li><li id="source-s19"><div><code>S19</code><a href="https://talk.nervos.org/t/ckbadger-a-local-first-ckb-native-explorer-and-a-vibe-coding-experiment/10276/20">CKBadger: a local-first CKB-native explorer, and a vibe-coding experiment</a></div><div class="source-meta">Data.cell · 2026-12-22 14:29:58 CST</div><div>Thanks, @janx! We’ll keep our non-commercial tests on ckbadger.web5.info small and read-only, with one request at a time. We’ll use a local instance for sustained monitoring. One useful detail from our archived sample at block 21,314,428 was the isChange flag. Output #15 was...</div></li><li id="source-s20"><div><code>S20</code><a href="https://talk.nervos.org/t/ckb-ecosystem-biweekly-update/9821/37">CKB Ecosystem Biweekly Update</a></div><div class="source-meta">zz_tovarishch · 2026-12-22 08:53:18 CST</div><div>image690×388 95.7 KB CKB Ecosystem Biweekly Update #31 Welcome to the latest CKB Ecosystem Biweekly Update. Here’s a quick summary of key dev and ecosystem progress from the past two weeks. Infrastructure &amp; Tooling @CKBdev shipped Neuron v0.210.0 with multisig prompts. OffCKB...</div></li><li id="source-s21"><div><code>S21</code><a href="https://talk.nervos.org/t/project-proposal-data-cell-open-and-verifiable-data-services-for-ckb-phase-1-monitoring-and-independently-verifying-large-ckb-movements-data-cell-ckb-ckb/11526/7">[Project Proposal] Data.cell — Open and Verifiable Data Services for CKB | Phase 1 Monitoring and independently verifying large CKB movements | Data.cell — CKB 开放式可验证数据服务平台 | 第一期 · CKB 链上大额资产变动监控与独立验证系统</a></div><div class="source-meta">Data.cell · 2026-12-22 08:03:12 CST</div><div>Data.cell research update · All 12 alerts were present. One link was missing. We replayed a snapshot of 1,000 CKB mainnet blocks (21,313,411–21,314,410). We flagged a net gain of at least 1 million CKB per full lock script per transaction, excluding cellbase transactions and...</div></li><li id="source-s22"><div><code>S22</code><a href="https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041/23">Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments</a></div><div class="source-meta">Timilehin_Olowu · 2026-12-22 05:57:07 CST</div><div>Hi xingtian, I wanted to follow up on my earlier message. I understand the committee feels the user-feedback part wasn’t met, and I accept that. Could the technical part be released, with the $80 user-feedback portion held back? The technical deliverables are complete and the...</div></li></ul>
+          </div>
+        </div>
+      </article>
+
+      <aside class="side-stack">
+        <section class="section">
+          <div class="section-header">
+            <h2>Theme Split</h2>
+            <span>topic intent</span>
+          </div>
+          <ul class="mini-list"><li><span>技术开发</span><strong>10</strong></li><li><span>其他</span><strong>5</strong></li><li><span>生态进展</span><strong>4</strong></li><li><span>市场与传播</span><strong>2</strong></li><li><span>社区互动</span><strong>1</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Top Authors</h2>
+            <span>recent participants</span>
+          </div>
+          <ul class="mini-list"><li><span>@hao_zhang</span><strong>5</strong></li><li><span>@mitch</span><strong>2</strong></li><li><span>@ebubedev</span><strong>2</strong></li><li><span>@Thinker</span><strong>2</strong></li><li><span>@Data.cell</span><strong>2</strong></li><li><span>@Yeti</span><strong>1</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Keywords</h2>
+            <span>conversation texture</span>
+          </div>
+          <ul class="keyword-cloud"><li>ckb<span>78</span></li><li>you<span>31</span></li><li>test<span>26</span></li><li>fiber<span>19</span></li><li>ccc<span>18</span></li><li>how<span>16</span></li><li>can<span>16</span></li><li>are<span>15</span></li></ul>
+        </section>
+      </aside>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Active Topics</h2>
+        <span>sorted by recent post volume</span>
+      </div>
+      <div class="topic-list"><article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542">Idea for Feedback: A Post-Quantum Private Dollar and CKB Account</a></h3><span class="count-pill">4 posts</span></header><div class="meta-line"><span>Latest 2026-12-22 23:05:18 CST</span><span>Thinker, ebubedev, imjiuyi</span></div><p class="excerpt">I want to put a rough product idea out here and get honest feedback from the community before taking it any further. A lot of what gets built on CKB stays inside our existing bubble, either because it depends on market hype we do not currently have or...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528">Discussion for decentralized marketing</a></h3><span class="count-pill">3 posts</span></header><div class="meta-line"><span>Latest 2026-12-23 05:26:52 CST</span><span>Yeti, hao_zhang, mitch</span></div><p class="excerpt">这本是6年前就应该做的事情，这一路过来，多少好的时机错过！ Gerard: On December 21, LunarCrush reported that SHIB had around 70 times more social media engagements than CKB, DOGE 34 times more, PEPE 22 times more and even FARTCOIN almost eight times more. Nine of the ten meme coins I...</p><div class="tag-row"><span>CKB</span><span>Nervos-项目动态</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a></h3><span class="count-pill">3 posts</span></header><div class="meta-line"><span>Latest 2026-12-23 01:09:09 CST</span><span>Mir, Thinker, mitch</span></div><p class="excerpt">I think amount is way way to high. 15 million a month with burn mechanism is sufficient. Prices already at all time lows with so much sell pressure from miners and high inflation. So many projects funded yet produced nothing meaningful or faded away after...</p><div class="tag-row"><span>governance</span><span>lang-en</span><span>treasury</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/ckb/11540">Ckb的可用场景讨论</a></h3><span class="count-pill">3 posts</span></header><div class="meta-line"><span>Latest 2026-12-22 15:01:48 CST</span><span>hao_zhang</span></div><p class="excerpt">回到起点去讨论: 1.区块链到底是解决啥的，适用于什么场景 2.ckb的特性适用于什么？ 3.目前现有的各种现实场景，到底缺少啥，ckb可以解决啥 4.ckb一直认为是构建门槛太高了，所以现在门槛低了吗？，一直认为是在ckb上面开发不易于理解，所以现在易于开发了吗？ 发起头脑风暴吧，有奖征集！，把ckb的观点输送在里面，并且引起话题讨论 ckb缺少开发者也缺少玩家，根本重要点的是如何推动良性循环的开始！一起想想！...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-cellcat-ckb/11308">Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-22 16:46:49 CST</span><span>cool007zqw, hao_zhang</span></div><p class="excerpt">Hi @xingtianchunyan and the Spark Program Committee, 以下是 CellCat 本周进度更新（M3：CCC 多钱包接入与完整版上线）： 1. CCC 多钱包接入（已完成） 前端钱包连接：基于 @ckb-ccc/ccc 的 SignersController 接入 CCC 多钱包连接面板，支持 JoyID、MetaMask、OKX、UniSat、UTXO Global 等生态钱包（CKB...</p><div class="tag-row"><span>In-Progress</span><span>Spark-Program</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/ckbadger-a-local-first-ckb-native-explorer-and-a-vibe-coding-experiment/10276">CKBadger: a local-first CKB-native explorer, and a vibe-coding experiment</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-22 14:29:58 CST</span><span>Data.cell, janx</span></div><p class="excerpt">Hey @Data.cell , thanks for your interests and testing! There’re two public CKBadger running, my answers refer to this one. The other is operated independently by ckbccc. Data.cell: Would you be comfortable with us using the public CKBadger API for limited,...</p><div class="tag-row"><span>app</span><span>lang-en</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258">[DIS] KeyMe — CKB&#x27;s PSBT: Open Air-Gapped Signing and the First DIY Hardware</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-23 04:23:50 CST</span><span>WuodOdhis</span></div><p class="excerpt">@zz_tovarishch - a short follow-up on the committee’s message of 16 December. All five requested steps are now complete: Issue opened: Team and Authorship confirmation · Issue #1 · WuodOdhis/keyme · GitHub docs/09-team.md and docs/08-prior-work.md updated...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937">[DIS] CrowdCell: From Testnet Demo to a Crowdfunding Product on CKB | CrowdCell：把 CKB 测试网上的免信任众筹做成产品</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-22 19:04:38 CST</span><span>Ayoub_Lesfer</span></div><p class="excerpt">[Status Update] M3: most of it is live, and I’m looking for campaigns M3 was planned for around Dec 30. The full M3 report will come the week of January 4th. This is what’s already live on testnet: Link previews: sharing a campaign link now shows its title,...</p><div class="tag-row"><span>lang-en</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/ckb-ecosystem-biweekly-update/9821">CKB Ecosystem Biweekly Update</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-22 08:53:18 CST</span><span>zz_tovarishch</span></div><p class="excerpt">image690×388 95.7 KB CKB Ecosystem Biweekly Update #31 Welcome to the latest CKB Ecosystem Biweekly Update. Here’s a quick summary of key dev and ecosystem progress from the past two weeks. Infrastructure &amp; Tooling @CKBdev shipped Neuron v0.210.0 with...</p><div class="tag-row"><span>Ecosystem-Update</span><span>lang-en</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/project-proposal-data-cell-open-and-verifiable-data-services-for-ckb-phase-1-monitoring-and-independently-verifying-large-ckb-movements-data-cell-ckb-ckb/11526">[Project Proposal] Data.cell — Open and Verifiable Data Services for CKB | Phase 1 Monitoring and independently verifying large CKB movements | Data.cell — CKB 开放式可验证数据服务平台 | 第一期 · CKB 链上大额资产变动监控与独立验证系统</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-22 08:03:12 CST</span><span>Data.cell</span></div><p class="excerpt">Data.cell research update · All 12 alerts were present. One link was missing. We replayed a snapshot of 1,000 CKB mainnet blocks (21,313,411–21,314,410). We flagged a net gain of at least 1 million CKB per full lock script per transaction, excluding...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041">Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-22 05:57:07 CST</span><span>Timilehin_Olowu</span></div><p class="excerpt">Hi xingtian, I wanted to follow up on my earlier message. I understand the committee feels the user-feedback part wasn’t met, and I accept that. Could the technical part be released, with the $80 user-feedback portion held back? The technical deliverables...</p><div class="tag-row"><span>In-Progress</span></div></article></div>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Recent Timeline</h2>
+        <span>latest 18 posts</span>
+      </div>
+      <div class="timeline"><article class="timeline-row"><time>2026-12-23 05:26:52 CST</time><strong><a href="https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528/6">Discussion for decentralized marketing</a> · @Yeti</strong><p>mitch: For example if we look from a lens of conversions we might want to know things like: How many people saw x “creators” post then acquired CKB? How much did they acquire? How many people saw y “creators” content...</p></article>
+<article class="timeline-row"><time>2026-12-23 04:23:50 CST</time><strong><a href="https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258/29">[DIS] KeyMe — CKB&#x27;s PSBT: Open Air-Gapped Signing and the First DIY Hardware</a> · @WuodOdhis</strong><p>@zz_tovarishch - a short follow-up on the committee’s message of 16 December. All five requested steps are now complete: Issue opened: Team and Authorship confirmation · Issue #1 · WuodOdhis/keyme · GitHub...</p></article>
+<article class="timeline-row"><time>2026-12-23 01:09:09 CST</time><strong><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/24">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a> · @mitch</strong><p>Thank you for the follow up! I have a few thoughts on your additions: 1. Who sets the ROI rules, and who oversees their enforcement? I agree with most of what you’re saying especially the timing disclaimer of “for...</p></article>
+<article class="timeline-row"><time>2026-12-23 00:33:57 CST</time><strong><a href="https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528/5">Discussion for decentralized marketing</a> · @mitch</strong><p>Gerard: On December 21, LunarCrush reported that SHIB had around 70 times more social media engagements than CKB, DOGE 34 times more, PEPE 22 times more and even FARTCOIN almost eight times more. Nine of the ten meme...</p></article>
+<article class="timeline-row"><time>2026-12-22 23:05:18 CST</time><strong><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542/4">Idea for Feedback: A Post-Quantum Private Dollar and CKB Account</a> · @imjiuyi</strong><p>赞同！好过没有嘛！流动性也是需要时间去积累的，现在是一个承载的地方都没有的！</p></article>
+<article class="timeline-row"><time>2026-12-22 22:26:16 CST</time><strong><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542/3">Idea for Feedback: A Post-Quantum Private Dollar and CKB Account</a> · @ebubedev</strong><p>I think you are right about liquidity. There is no live USDC or USDT on CKB today that I know of, and other chains already have private stablecoin payments, so this is harder than I made it sound. The part I still...</p></article>
+<article class="timeline-row"><time>2026-12-22 21:31:07 CST</time><strong><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542/2">Idea for Feedback: A Post-Quantum Private Dollar and CKB Account</a> · @Thinker</strong><p>想法很好。但放在 CKB 上落地，最难的一关其实是缺乏活跃度和流动性。 人的思维是有惯性的。就像Solana上的 meme一样，大家大多知道很多meme毫无用处，但还是愿意去玩。因为前期连续出现过赚钱效应，人们抱有幻想，就愿意继续留在那里提供活跃度和流动性。反过来，如果一个生态缺乏持续性效应，无论是项目还是币价给不到稳定预期，大家就很难相信它，也很难留下来。...</p></article>
+<article class="timeline-row"><time>2026-12-22 19:04:38 CST</time><strong><a href="https://talk.nervos.org/t/dis-crowdcell-from-testnet-demo-to-a-crowdfunding-product-on-ckb-crowdcell-ckb/10937/28">[DIS] CrowdCell: From Testnet Demo to a Crowdfunding Product on CKB | CrowdCell：把 CKB 测试网上的免信任众筹做成产品</a> · @Ayoub_Lesfer</strong><p>[Status Update] M3: most of it is live, and I’m looking for campaigns M3 was planned for around Dec 30. The full M3 report will come the week of January 4th. This is what’s already live on testnet: Link previews:...</p></article>
+<article class="timeline-row"><time>2026-12-22 17:28:28 CST</time><strong><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542/1">Idea for Feedback: A Post-Quantum Private Dollar and CKB Account</a> · @ebubedev</strong><p>I want to put a rough product idea out here and get honest feedback from the community before taking it any further. A lot of what gets built on CKB stays inside our existing bubble, either because it depends on...</p></article>
+<article class="timeline-row"><time>2026-12-22 16:46:49 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-cellcat-ckb/11308/21">Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫</a> · @hao_zhang</strong><p>推到主网吧，感觉动画少了一些，可以猫咪的互动，更有趣一些吗？，有人为这个应用坐庄吗？，怎么炒作起来！</p></article>
+<article class="timeline-row"><time>2026-12-22 16:33:12 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-cellcat-ckb/11308/20">Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫</a> · @cool007zqw</strong><p>Hi @xingtianchunyan and the Spark Program Committee, 以下是 CellCat 本周进度更新（M3：CCC 多钱包接入与完整版上线）： 1. CCC 多钱包接入（已完成） 前端钱包连接：基于 @ckb-ccc/ccc 的 SignersController 接入 CCC 多钱包连接面板，支持 JoyID、MetaMask、OKX、UniSat、UTXO Global...</p></article>
+<article class="timeline-row"><time>2026-12-22 15:01:48 CST</time><strong><a href="https://talk.nervos.org/t/ckb/11540/3">Ckb的可用场景讨论</a> · @hao_zhang</strong><p>不过还是苟着吧，熊市，唉！</p></article>
+<article class="timeline-row"><time>2026-12-22 15:00:03 CST</time><strong><a href="https://talk.nervos.org/t/ckb/11540/2">Ckb的可用场景讨论</a> · @hao_zhang</strong><p>我有个想法，把ckb的知识做成广告视频吧，，让用户回答然后获取资金奖励，推到web2平台去，比如tiktok ，抖音，红果，小红书等等</p></article>
+<article class="timeline-row"><time>2026-12-22 14:43:33 CST</time><strong><a href="https://talk.nervos.org/t/ckb/11540/1">Ckb的可用场景讨论</a> · @hao_zhang</strong><p>回到起点去讨论: 1.区块链到底是解决啥的，适用于什么场景 2.ckb的特性适用于什么？ 3.目前现有的各种现实场景，到底缺少啥，ckb可以解决啥 4.ckb一直认为是构建门槛太高了，所以现在门槛低了吗？，一直认为是在ckb上面开发不易于理解，所以现在易于开发了吗？ 发起头脑风暴吧，有奖征集！，把ckb的观点输送在里面，并且引起话题讨论 ckb缺少开发者也缺少玩家，根本重要点的是如何推动良性循环的开始！一起想想！</p></article>
+<article class="timeline-row"><time>2026-12-22 14:29:58 CST</time><strong><a href="https://talk.nervos.org/t/ckbadger-a-local-first-ckb-native-explorer-and-a-vibe-coding-experiment/10276/20">CKBadger: a local-first CKB-native explorer, and a vibe-coding experiment</a> · @Data.cell</strong><p>Thanks, @janx! We’ll keep our non-commercial tests on ckbadger.web5.info small and read-only, with one request at a time. We’ll use a local instance for sustained monitoring. One useful detail from our archived sample...</p></article>
+<article class="timeline-row"><time>2026-12-22 14:09:56 CST</time><strong><a href="https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528/4">Discussion for decentralized marketing</a> · @hao_zhang</strong><p>这本是6年前就应该做的事情，这一路过来，多少好的时机错过！</p></article>
+<article class="timeline-row"><time>2026-12-22 14:07:54 CST</time><strong><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/23">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a> · @Thinker</strong><p>mitch: 关于您前两个子观点（投资回报率指标以及明确的奖惩规则），您设想由谁来负责制定这些规则，又由谁来负责监督其执行？ 关于在每届任期结束时销毁未使用的预留资金，您能否澄清一下您所指的是哪些资金？您是指在任期结束时，下游 DAO 自身钱包中未使用的 CKB，还是其他资金？如果我们采用循环拨款方式，国库中就不会有闲置资金，所有资金都会被分配或销毁。 分享下我的不太成熟的想法，仅供参考： 1. 谁来制定 ROI...</p></article>
+<article class="timeline-row"><time>2026-12-22 11:32:43 CST</time><strong><a href="https://talk.nervos.org/t/ckbadger-a-local-first-ckb-native-explorer-and-a-vibe-coding-experiment/10276/19">CKBadger: a local-first CKB-native explorer, and a vibe-coding experiment</a> · @janx</strong><p>Hey @Data.cell , thanks for your interests and testing! There’re two public CKBadger running, my answers refer to this one. The other is operated independently by ckbccc. Data.cell: Would you be comfortable with us...</p></article></div>
+    </section>
+
+    <footer class="footer">
+      Built from Discourse JSON endpoints on https://talk.nervos.org.
+    </footer>
+  </main>
+</body>
+</html>
