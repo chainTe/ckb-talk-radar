@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CKB Talk Radar Daily Brief</title>
+  <link rel="canonical" href="https://chainte.github.io/ckb-talk-radar/">
+  <link rel="alternate" type="application/rss+xml" title="CKB Talk Radar RSS" href="https://chainte.github.io/ckb-talk-radar/rss.xml">
+  <meta name="description" content="Nervos Talk 最近 24 小时社区日报、活跃话题和 RSS 订阅。">
+  <style>
+    :root {
+      --bg: #f2eee6;
+      --paper: rgba(255, 251, 244, 0.78);
+      --ink: #1b160f;
+      --muted: #6a5d4b;
+      --accent: #b84d1a;
+      --accent-soft: rgba(184, 77, 26, 0.14);
+      --line: rgba(27, 22, 15, 0.12);
+      --shadow: 0 28px 60px rgba(71, 47, 22, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(184, 77, 26, 0.18), transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(33, 119, 101, 0.15), transparent 25%),
+        linear-gradient(180deg, #f8f2e8 0%, var(--bg) 100%);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(27, 22, 15, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(27, 22, 15, 0.03) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.38), transparent 78%);
+    }
+    a { color: inherit; }
+    .shell {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+      position: relative;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .hero-panel, .side-panel, .section {
+      background: var(--paper);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: var(--shadow);
+      border-radius: 28px;
+    }
+    .hero-panel {
+      padding: 34px;
+      min-height: 340px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-panel::after {
+      content: "Daily Brief";
+      position: absolute;
+      right: -12px;
+      bottom: 6px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(52px, 10vw, 120px);
+      color: rgba(27, 22, 15, 0.06);
+      letter-spacing: -0.06em;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: currentColor;
+    }
+    h1 {
+      margin: 18px 0 14px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(44px, 5vw, 76px);
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+      max-width: 8ch;
+    }
+    .lede {
+      margin: 0;
+      max-width: 54ch;
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .hero-meta span {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .side-panel {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--line);
+      min-height: 116px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stat-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 11px;
+    }
+    .stat-value {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+    }
+    .feed-box {
+      border-radius: 22px;
+      background: linear-gradient(135deg, #1d3d38, #28554c 62%, #17312c);
+      color: #f6f0e5;
+      padding: 18px 20px;
+    }
+    .feed-box p {
+      margin: 0 0 14px;
+      line-height: 1.6;
+      color: rgba(246, 240, 229, 0.78);
+    }
+    .feed-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .feed-links a {
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .section {
+      padding: 24px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: 30px;
+      letter-spacing: -0.04em;
+    }
+    .section-header span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .summary-panel {
+      line-height: 1.72;
+      color: #2f281f;
+    }
+    .summary-panel h3 {
+      margin: 18px 0 10px;
+      font-size: 18px;
+    }
+    .summary-panel ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel p {
+      margin: 0 0 10px;
+    }
+    .summary-panel code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(27, 22, 15, 0.08);
+      font-size: 0.95em;
+    }
+    .summary-panel .citations {
+      font-size: 0.92em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .summary-panel .citations a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .source-index {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .source-index h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .source-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .source-list li {
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.58);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .source-list code {
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    .source-meta {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .topic-list {
+      display: grid;
+      gap: 14px;
+    }
+    .topic-card {
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.58));
+      display: grid;
+      gap: 10px;
+    }
+    .topic-card header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+    }
+    .topic-card h3 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+    .count-pill {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .excerpt {
+      margin: 0;
+      color: #463a2c;
+      line-height: 1.68;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag-row span {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(29, 61, 56, 0.08);
+      color: #28554c;
+      font-size: 12px;
+    }
+    .side-stack {
+      display: grid;
+      gap: 20px;
+    }
+    .mini-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .mini-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      color: #43372a;
+    }
+    .mini-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .mini-list span {
+      color: var(--muted);
+    }
+    .mini-list strong {
+      font-size: 14px;
+    }
+    .keyword-cloud {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .keyword-cloud li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(184, 77, 26, 0.08);
+      color: #6b2c11;
+      font-size: 13px;
+    }
+    .keyword-cloud span {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(184, 77, 26, 0.14);
+      font-size: 11px;
+    }
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+    .timeline-row {
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.7);
+    }
+    .timeline-row time {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .timeline-row strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .timeline-row p {
+      margin: 0;
+      color: #473c2f;
+      line-height: 1.66;
+    }
+    .footer {
+      padding: 20px 2px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 980px) {
+      .hero, .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .shell {
+        width: min(100vw - 20px, 1180px);
+        padding-top: 12px;
+      }
+      .hero-panel, .side-panel, .section {
+        border-radius: 24px;
+      }
+      .hero-panel {
+        padding: 24px;
+      }
+      .stat-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <article class="hero-panel">
+        <div class="eyebrow">CKB Talk Radar</div>
+        <h1>Daily community pulse.</h1>
+        <p class="lede">把 Nervos Talk 最近 24 小时的讨论浓缩成一页日报。左手看 AI 总结，右手看主题热度、关键词和作者活跃度，底部顺手订阅 RSS。</p>
+        <div class="hero-meta">
+          <span>统计窗口 2026-12-23 05:48:45 CST - 2026-12-24 05:48:45 CST</span>
+          <span>生成时间 2026-12-24 05:48:54 CST</span>
+          <span>总结模式 ai:openai-compatible</span>
+        </div>
+      </article>
+      <aside class="side-panel">
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-label">Active Topics</span><strong class="stat-value">11</strong></article>
+<article class="stat-card"><span class="stat-label">Posts</span><strong class="stat-value">25</strong></article>
+<article class="stat-card"><span class="stat-label">Authors</span><strong class="stat-value">16</strong></article>
+<article class="stat-card"><span class="stat-label">Window</span><strong class="stat-value">24h</strong></article>
+        </div>
+        <section class="feed-box">
+          <p>稳定入口已经写到 <code>outputs/latest/</code>。本地服务启动后，首页会指向这份最新日报，RSS 也会同步刷新。</p>
+          <div class="feed-links">
+            <a href="./rss.xml">订阅 RSS</a>
+            <a href="./history/">历史归档</a>
+            <a href="./report.md">查看 Markdown</a>
+            <a href="./snapshot.json">查看 JSON</a>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="main-grid">
+      <article class="section">
+        <div class="section-header">
+          <h2>今天发生了什么</h2>
+          <span>ai:openai-compatible</span>
+        </div>
+        <div class="summary-panel">
+          <h2>今日发生了什么</h2>
+<p>论坛今天整体并不冷清，出现了两个新项目帖：一个是基于 passkey 的钱包 Owl Pilot 和代付手续费的 Owl Paymaster <span class="citations">[<a href="#source-s01">S01</a>]</span>，另一个是面向移动端的 Fiber SDK fiber_dart <span class="citations">[<a href="#source-s14">S14</a>]</span>。同时，CKAutomata 与 CSR 的自动化支付合作有了实质进展：CSR 服务已在测试网上线，双方准备测试定时支付 <span class="citations">[<a href="#source-s17">S17</a>, <a href="#source-s19">S19</a>]</span>。此外，QuotaCell 提案的投票结果是不通过 <span class="citations">[<a href="#source-s21">S21</a>]</span>，而“去中心化营销”和“抗量子隐私美元”这两个老话题仍在继续讨论 <span class="citations">[<a href="#source-s04">S04</a>, <a href="#source-s10">S10</a>]</span>。</p>
+<h2>重点话题</h2>
+<ul>
+<li><strong>Owl Pilot 与 Owl Paymaster 寻求反馈</strong>：作者在做一个基于 passkey 的钱包和签名会话，用于 CKB 应用，并明确希望社区就用户体验和权限模型提出意见 <span class="citations">[<a href="#source-s01">S01</a>]</span>。讨论中提出共享 cell 的并发问题：在 CrowdCell 上，每个 pledger 都会花费并重建 campaign cell，因此两人同时 pledge 时第二笔会被拒 <span class="citations">[<a href="#source-s02">S02</a>]</span>。讨论还指出，主网测试者必须自备 CKB 付手续费，会给首次体验带来摩擦，因此开发者有赞助手续费的动机 <span class="citations">[<a href="#source-s03">S03</a>]</span>。</li>
+</ul>
+<ul>
+<li><strong>CKAutomata 的定时支付接入 CSR 进入测试阶段</strong>：CSR 作者表示，为 CKAutomata 提供的定时支付和周期支付服务已在测试网上线，并在自己的 runner 上通过；这个服务还能自行推导出 runner 的 lock，因此不需要为它新增调用 <span class="citations">[<a href="#source-s17">S17</a>]</span>。随后，CKAutomata 作者回复表示正在修改报错；之后称已修复，并发送了对方所需的信息，双方现在可以在测试网上测试定时支付了 <span class="citations">[<a href="#source-s18">S18</a>, <a href="#source-s19">S19</a>]</span>。</li>
+</ul>
+<ul>
+<li><strong>去中心化营销讨论转向“别指望营销补产品”</strong>：讨论认为，推广具体应用更容易定位和追踪，但多钱包和机器人仍然可以刷数据；尤其在提供推荐奖励时，数据仍不准确 <span class="citations">[<a href="#source-s05">S05</a>]</span>。多人认同营销无法弥补有用产品的缺失，用户留存和项目连续性比短期热度更重要 <span class="citations">[<a href="#source-s07">S07</a>]</span>。另有观点提到，CKB 过去出现过热度消退后什么都没有留下的情况，强调生态需要延续性 <span class="citations">[<a href="#source-s06">S06</a>]</span>；也有人强调 CKB 潜力巨大，但现状令人遗憾 <span class="citations">[<a href="#source-s09">S09</a>]</span>。</li>
+</ul>
+<ul>
+<li><strong>抗量子隐私美元与 CKB 账户获得具体业务场景</strong>：一位在欧盟经营运输和货代公司的用户表示，隐私跨境支付、分包商结算对他有实际需求 <span class="citations">[<a href="#source-s10">S10</a>]</span>。双方进一步聚焦到业务细节：希望付款能在交货证明和发票验证之后触发，并涉及费率、金额和商业关系等敏感信息 <span class="citations">[<a href="#source-s12">S12</a>]</span>；讨论也提到，企业可以对公众保持支付私密，同时向会计、审计或监管方披露记录，并涉及 VAT 发票和稳定币兑欧元 <span class="citations">[<a href="#source-s11">S11</a>]</span>。</li>
+</ul>
+<ul>
+<li><strong>QuotaCell 提案未通过，其他小进展</strong>：QuotaCell 的投票已结束，提案未获通过，但现有测试网实现和开源仓库会继续保留 <span class="citations">[<a href="#source-s21">S21</a>]</span>。其他动态包括：Omiga v2 测试网预览下有用户询问订单簿能否增加买单簿 <span class="citations">[<a href="#source-s20">S20</a>]</span>；CKB IDL 提案的 M1 里程碑已付款 769,231 CKB <span class="citations">[<a href="#source-s23">S23</a>]</span>；KeyMe 的进度问题已转交 DAO 委员会，正等待反馈 <span class="citations">[<a href="#source-s24">S24</a>]</span>；Spark Program 下出现了新的 PDS-Anchor 提案，计划实现将 AT Protocol 仓库检查点锚定到 CKB 的 TypeScript 工具 <span class="citations">[<a href="#source-s22">S22</a>]</span>。</li>
+</ul>
+<h2>值得继续跟进</h2>
+<ul>
+<li><strong>Owl Pilot / Paymaster 的反馈走向</strong>：共享 cell 的并发冲突，以及主网新手手续费摩擦，是讨论中出现的两个关键关切；作者尚未给出针对性的答复，值得观察后续如何回应权限模型和 cell 设计 <span class="citations">[<a href="#source-s01">S01</a>, <a href="#source-s02">S02</a>, <a href="#source-s03">S03</a>]</span>。</li>
+</ul>
+<ul>
+<li><strong>CKAutomata 与 CSR 的测试网定时支付能否跑通</strong>：双方已确认在修复报错后可以开始测试，但结果尚未公布，这是自动化 DAO 收益领取落地的一步关键验证 <span class="citations">[<a href="#source-s18">S18</a>, <a href="#source-s19">S19</a>]</span>。</li>
+</ul>
+<ul>
+<li><strong>生态连续性与提案资金的风险</strong>：营销讨论中反复出现“热度过后无东西留下”的担忧，同时也有提案未获通过、以及里程碑付款与审批等待的情况，可见社区对项目持续性和资金去向的关注度在上升 <span class="citations">[<a href="#source-s06">S06</a>, <a href="#source-s23">S23</a>, <a href="#source-s24">S24</a>, <a href="#source-s21">S21</a>]</span>。</li>
+</ul>
+          <div class="source-index">
+            <h3>来源索引</h3>
+            <ul class="source-list"><li id="source-s01"><div><code>S01</code><a href="https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554/1">Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees</a></div><div class="source-meta">Birdmannn · 2026-12-23 20:12:21 CST</div><div>Hello everyone. I’m building Pilot, a passkey wallet and signing session for CKB applications. Freight on Nervos (FON) is a substantial integration in this repository, so I would like feedback on both the user experience and the permission model. FON It is a SocialFi...</div></li><li id="source-s02"><div><code>S02</code><a href="https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554/2">Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees</a></div><div class="source-meta">Ayoub_Lesfer · 2026-12-24 00:37:35 CST</div><div>On your first question, the case I’d want to understand is shared cells. On CrowdCell every pledge spends the campaign cell and recreates it with a new total, so if two people pledge at once, the second one gets refused. Resending the same bytes can’t work there, so we wait...</div></li><li id="source-s03"><div><code>S03</code><a href="https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554/3">Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees</a></div><div class="source-meta">matt_ckb · 2026-12-24 03:22:29 CST</div><div>Birdmannn: New CKB applications often need people to try them before they have an established user base. On mainnet, asking every tester to acquire CKB just to pay a small network fee adds friction to the first experience. A developer may also want to sponsor fees as a simple...</div></li><li id="source-s04"><div><code>S04</code><a href="https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528/7">Discussion for decentralized marketing</a></div><div class="source-meta">mitch · 2026-12-23 11:31:54 CST</div><div>Yeti: Yeah, this is why marketing the actual blockchain is so hard, because how the hell do you track any of these things? There’s a couple companies who provide services in this area, taking the hard work away from apps and blockchain orgs. A couple I know still kicking...</div></li><li id="source-s05"><div><code>S05</code><a href="https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528/8">Discussion for decentralized marketing</a></div><div class="source-meta">Thinker · 2026-12-23 12:48:48 CST</div><div>Yeti: 推广特定应用要容易得多，因为你可以精准定位活动，并通过邀请码等方式实际追踪结果，但这些都可以通过多钱包和机器人来刷数据，尤其是当你提供推荐奖励时，所以数据仍然不准确。 赞同。生态活跃度推广可以保持，重心可以集中在能突围的项目上，用项目来做真正的突破。圈内其实早有验证过的先例：不管是以太坊早期靠 ICO 持续造富带飞价格，Solana 靠 meme 的持续赚钱效应不断吸纳流量和流动性，还是币安早期靠上币控盘拉升，以及与BNB价格深度绑定玩法稳住龙头位置，逻辑都是相通的——生态要产品突破，且有一定的持续性。...</div></li><li id="source-s06"><div><code>S06</code><a href="https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528/9">Discussion for decentralized marketing</a></div><div class="source-meta">Yeti · 2026-12-23 14:32:09 CST</div><div>Thinker: Ideally, there should be continuity, so that users who come to the ecosystem have something to look forward to, rather than one project burning out and leaving nothing behind — with hype fading back to silence. This lack of continuity has happened before on CKB, and...</div></li><li id="source-s07"><div><code>S07</code><a href="https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528/10">Discussion for decentralized marketing</a></div><div class="source-meta">Gerard · 2026-12-23 16:13:42 CST</div><div>I’m really enjoying the direction this discussion is taking. Thank you all for sharing your perspectives and ideas. I completely agree that marketing cannot compensate for a lack of useful products, and that user retention and project continuity matter far more than temporary...</div></li><li id="source-s08"><div><code>S08</code><a href="https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528/11">Discussion for decentralized marketing</a></div><div class="source-meta">Gerard · 2026-12-23 16:19:11 CST</div><div>One additional clarification regarding LunarCrush. The platform claims to filter bots and spam, although I agree that no social analytics platform can guarantee completely manipulation-free data. My intention in suggesting LunarCrush was to involve an independent third party,...</div></li><li id="source-s09"><div><code>S09</code><a href="https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528/12">Discussion for decentralized marketing</a></div><div class="source-meta">Ophiuchus · 2026-12-23 17:04:34 CST</div><div>Hi, I’m always happy to see this topic being discussed, as I genuinely believe it’s one of the most important subjects for the future of Nervos. Considering the enormous potential of CKB and everything that has been accomplished over the years, I find it a real shame that so...</div></li><li id="source-s10"><div><code>S10</code><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542/5">Idea for Feedback: A Post-Quantum Private Dollar and CKB Account</a></div><div class="source-meta">Gerard · 2026-12-23 16:26:24 CST</div><div>This is exactly the kind of practical application I’d love to see developed within the CKB ecosystem. As someone who runs a small transport and freight forwarding company in the European Union, I see real potential in private cross-border payments, subcontractor settlements...</div></li><li id="source-s11"><div><code>S11</code><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542/6">Idea for Feedback: A Post-Quantum Private Dollar and CKB Account</a></div><div class="source-meta">ebubedev · 2026-12-23 18:52:39 CST</div><div>Paying subcontractors across borders is a clearer use case than the general one I described. I think a business can keep payments private from the public and still share the records with its accountant, auditor, or a regulator. VAT invoices, converting stablecoins to euros,...</div></li><li id="source-s12"><div><code>S12</code><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542/7">Idea for Feedback: A Post-Quantum Private Dollar and CKB Account</a></div><div class="source-meta">Gerard · 2026-12-24 02:44:18 CST</div><div>A typical use case in our business is paying subcontracted road transport companies for international shipments within the EU. Ideally, payment could be triggered after proof of delivery and invoice validation. Commercial rates, payment amounts and business relationships...</div></li><li id="source-s13"><div><code>S13</code><a href="https://talk.nervos.org/t/ckb/11540/4">Ckb的可用场景讨论</a></div><div class="source-meta">Thinker · 2026-12-23 22:18:12 CST</div><div>今天看到的一组数据，看后什么感想呢 8e3a3e479637a9f80a90054709418d4b390×465 25.3 KB</div></li><li id="source-s14"><div><code>S14</code><a href="https://talk.nervos.org/t/fiber-dart-a-dart-flutter-sdk-for-embedding-a-fiber-node-in-mobile-apps/11556/1">Fiber_dart: a Dart/Flutter SDK for embedding a Fiber node in mobile apps</a></div><div class="source-meta">bolaji1729 · 2026-12-23 22:14:25 CST</div><div>Introducing fiber_dart: embed a Fiber node in your Flutter app I’m building an open-source Dart/Flutter SDK for Fiber, so mobile developers can run and control a node inside their app without writing JNI or C. A proof of concept now runs on Android, and I’d like your input...</div></li><li id="source-s15"><div><code>S15</code><a href="https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454/7">[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting</a></div><div class="source-meta">psawyerberlin · 2026-12-23 08:29:45 CST</div><div>Hi Hallab, I’m the author of CSR (CKB Service Runner), open-source software that runs beside an unchanged CKB full node and executes paid jobs posted as cells. You are looking for independent executors, and I think CSR runners could become one source of them. I read your...</div></li><li id="source-s16"><div><code>S16</code><a href="https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454/8">[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting</a></div><div class="source-meta">Hallab · 2026-12-23 11:41:05 CST</div><div>Hi @psawyerberlin, Thanks for reading through the proposal and contracts. CSR looks like a good fit as a backup for CKAutomata’s scheduled and recurring payments. Once the takeover block is reached, the runner can use its own wallet input to prove its identity, as long as that...</div></li><li id="source-s17"><div><code>S17</code><a href="https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454/9">[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting</a></div><div class="source-meta">psawyerberlin · 2026-12-23 18:09:21 CST</div><div>Hi Hallab, The CSR service for your scheduled and recurring payments is now live on testnet and approved on my runner: Screenshot 2026-12-23 110734992×890 73.3 KB It didn’t need a new call in CSR after all: the service can work out its runner’s lock by itself. It also needs no...</div></li><li id="source-s18"><div><code>S18</code><a href="https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454/10">[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting</a></div><div class="source-meta">Hallab · 2026-12-23 20:24:06 CST</div><div>Hi @psawyerberlin Thanks for getting the CSR service live on testnet. I really appreciate you alot. I’m working on the fix now and will update you as soon as it’s ready. Then we can run the scheduled payment through CSR on testnet.</div></li><li id="source-s19"><div><code>S19</code><a href="https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454/11">[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting</a></div><div class="source-meta">Hallab · 2026-12-23 20:57:22 CST</div><div>I’ve now fixed the error, also sent you the details you required, we can now test the scheduled payment through CSR on testnet. Thank you</div></li><li id="source-s20"><div><code>S20</code><a href="https://talk.nervos.org/t/omiga-v2-testnet-preview-is-live-come-try-it-and-tell-us-what-feels-off/11405/4">Omiga v2 testnet preview is live — come try it and tell us what feels off</a></div><div class="source-meta">matt.eth · 2026-12-23 17:14:16 CST</div><div>请问订单簿可以增加买单簿吗？</div></li><li id="source-s21"><div><code>S21</code><a href="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/14">[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB</a></div><div class="source-meta">Ticoworld · 2026-12-23 15:51:21 CST</div><div>Voting has concluded, and the proposal did not pass. Thank you to everyone who participated in the discussion, provided feedback and voted. The existing testnet implementation and open-source repository will remain available. I appreciate the time and consideration given to...</div></li><li id="source-s22"><div><code>S22</code><a href="https://talk.nervos.org/t/spark-program-pds-anchor-ckb-anchored-state-checkpoints-for-did-ckb-atproto-migration/11552/1">Spark Program | PDS-Anchor: CKB-Anchored State Checkpoints for did:ckb ATProto Migration</a></div><div class="source-meta">nghiadang391 · 2026-12-23 11:02:30 CST</div><div>Summary I want to build PDS-Anchor, a small MIT-licensed TypeScript CLI and library that anchors AT Protocol (did:ckb) repository checkpoints on Nervos CKB and checks repository continuity after moving between Personal Data Servers (PDS). Everything runs directly against CKB...</div></li><li id="source-s23"><div><code>S23</code><a href="https://talk.nervos.org/t/dis-ckb-idl-interface-description-language-and-discoverability-for-ckb-scripts/11031/15">[DIS] CKB IDL: Interface Description Language and Discoverability for CKB Scripts</a></div><div class="source-meta">zz_tovarishch · 2026-12-23 10:38:28 CST</div><div>M1 Payment $1,000/$0.0013 = 769,231 CKB https://explorer.nervos.org/transaction/0xa7f838cf006aa1891657188a98f112ee00e5a14082d15090dabdee312bb2f1cb</div></li><li id="source-s24"><div><code>S24</code><a href="https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258/30">[DIS] KeyMe — CKB&#x27;s PSBT: Open Air-Gapped Signing and the First DIY Hardware</a></div><div class="source-meta">zz_tovarishch · 2026-12-23 10:16:59 CST</div><div>Thanks for following up. I understand that you need some clarity on the timeline to plan the start of your work. I’ve forwarded your update and the supporting materials to the DAO Committee and am currently awaiting their feedback. I’ll follow up with the committee regarding...</div></li></ul>
+          </div>
+        </div>
+      </article>
+
+      <aside class="side-stack">
+        <section class="section">
+          <div class="section-header">
+            <h2>Theme Split</h2>
+            <span>topic intent</span>
+          </div>
+          <ul class="mini-list"><li><span>技术开发</span><strong>16</strong></li><li><span>生态进展</span><strong>4</strong></li><li><span>社区互动</span><strong>3</strong></li><li><span>其他</span><strong>2</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Top Authors</h2>
+            <span>recent participants</span>
+          </div>
+          <ul class="mini-list"><li><span>@Gerard</span><strong>5</strong></li><li><span>@Hallab</span><strong>3</strong></li><li><span>@Thinker</span><strong>2</strong></li><li><span>@psawyerberlin</span><strong>2</strong></li><li><span>@zz_tovarishch</span><strong>2</strong></li><li><span>@matt_ckb</span><strong>1</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Keywords</h2>
+            <span>conversation texture</span>
+          </div>
+          <ul class="keyword-cloud"><li>ckb<span>69</span></li><li>can<span>30</span></li><li>transaction<span>28</span></li><li>pilot<span>27</span></li><li>you<span>26</span></li><li>testnet<span>25</span></li><li>app<span>24</span></li><li>did<span>23</span></li></ul>
+        </section>
+      </aside>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Active Topics</h2>
+        <span>sorted by recent post volume</span>
+      </div>
+      <div class="topic-list"><article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528">Discussion for decentralized marketing</a></h3><span class="count-pill">7 posts</span></header><div class="meta-line"><span>Latest 2026-12-24 02:48:41 CST</span><span>Gerard, Ophiuchus, Thinker, Yeti, mitch</span></div><p class="excerpt">Yeti: Yeah, this is why marketing the actual blockchain is so hard, because how the hell do you track any of these things? There’s a couple companies who provide services in this area, taking the hard work away from apps and blockchain orgs. A couple I know...</p><div class="tag-row"><span>CKB</span><span>Nervos-项目动态</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454">[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting</a></h3><span class="count-pill">5 posts</span></header><div class="meta-line"><span>Latest 2026-12-23 20:57:22 CST</span><span>Hallab, psawyerberlin</span></div><p class="excerpt">Hi Hallab, I’m the author of CSR (CKB Service Runner), open-source software that runs beside an unchanged CKB full node and executes paid jobs posted as cells. You are looking for independent executors, and I think CSR runners could become one source of...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554">Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees</a></h3><span class="count-pill">3 posts</span></header><div class="meta-line"><span>Latest 2026-12-24 03:22:29 CST</span><span>Ayoub_Lesfer, Birdmannn, matt_ckb</span></div><p class="excerpt">Hello everyone. I’m building Pilot, a passkey wallet and signing session for CKB applications. Freight on Nervos (FON) is a substantial integration in this repository, so I would like feedback on both the user experience and the permission model. FON It is...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542">Idea for Feedback: A Post-Quantum Private Dollar and CKB Account</a></h3><span class="count-pill">3 posts</span></header><div class="meta-line"><span>Latest 2026-12-24 02:44:18 CST</span><span>Gerard, ebubedev</span></div><p class="excerpt">This is exactly the kind of practical application I’d love to see developed within the CKB ecosystem. As someone who runs a small transport and freight forwarding company in the European Union, I see real potential in private cross-border payments,...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/ckb/11540">Ckb的可用场景讨论</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-23 22:18:12 CST</span><span>Thinker</span></div><p class="excerpt">今天看到的一组数据，看后什么感想呢 8e3a3e479637a9f80a90054709418d4b390×465 25.3 KB</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/fiber-dart-a-dart-flutter-sdk-for-embedding-a-fiber-node-in-mobile-apps/11556">Fiber_dart: a Dart/Flutter SDK for embedding a Fiber node in mobile apps</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-23 22:14:25 CST</span><span>bolaji1729</span></div><p class="excerpt">Introducing fiber_dart: embed a Fiber node in your Flutter app I’m building an open-source Dart/Flutter SDK for Fiber, so mobile developers can run and control a node inside their app without writing JNI or C. A proof of concept now runs on Android, and I’d...</p><div class="tag-row"><span>CKB</span><span>fiber</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/omiga-v2-testnet-preview-is-live-come-try-it-and-tell-us-what-feels-off/11405">Omiga v2 testnet preview is live — come try it and tell us what feels off</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-23 17:14:16 CST</span><span>matt.eth</span></div><p class="excerpt">请问订单簿可以增加买单簿吗？</p><div class="tag-row"><span>Nervos-项目动态</span><span>dapp</span><span>lang-en</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447">[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-23 15:51:21 CST</span><span>Ticoworld</span></div><p class="excerpt">Voting has concluded, and the proposal did not pass. Thank you to everyone who participated in the discussion, provided feedback and voted. The existing testnet implementation and open-source repository will remain available. I appreciate the time and...</p><div class="tag-row"><span>CKB</span><span>Grant</span><span>dapp</span><span>lang-en</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-pds-anchor-ckb-anchored-state-checkpoints-for-did-ckb-atproto-migration/11552">Spark Program | PDS-Anchor: CKB-Anchored State Checkpoints for did:ckb ATProto Migration</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-23 11:02:30 CST</span><span>nghiadang391</span></div><p class="excerpt">Summary I want to build PDS-Anchor, a small MIT-licensed TypeScript CLI and library that anchors AT Protocol (did:ckb) repository checkpoints on Nervos CKB and checks repository continuity after moving between Personal Data Servers (PDS). Everything runs...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-ckb-idl-interface-description-language-and-discoverability-for-ckb-scripts/11031">[DIS] CKB IDL: Interface Description Language and Discoverability for CKB Scripts</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-23 10:38:28 CST</span><span>zz_tovarishch</span></div><p class="excerpt">M1 Payment $1,000/$0.0013 = 769,231 CKB https://explorer.nervos.org/transaction/0xa7f838cf006aa1891657188a98f112ee00e5a14082d15090dabdee312bb2f1cb</p><div class="tag-row"><span>CKB-IDL</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258">[DIS] KeyMe — CKB&#x27;s PSBT: Open Air-Gapped Signing and the First DIY Hardware</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-23 10:16:59 CST</span><span>zz_tovarishch</span></div><p class="excerpt">Thanks for following up. I understand that you need some clarity on the timeline to plan the start of your work. I’ve forwarded your update and the supporting materials to the DAO Committee and am currently awaiting their feedback. I’ll follow up with the...</p><div class="tag-row"><span>untagged</span></div></article></div>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Recent Timeline</h2>
+        <span>latest 18 posts</span>
+      </div>
+      <div class="timeline"><article class="timeline-row"><time>2026-12-24 03:22:29 CST</time><strong><a href="https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554/3">Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees</a> · @matt_ckb</strong><p>Birdmannn: New CKB applications often need people to try them before they have an established user base. On mainnet, asking every tester to acquire CKB just to pay a small network fee adds friction to the first...</p></article>
+<article class="timeline-row"><time>2026-12-24 02:48:41 CST</time><strong><a href="https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528/13">Discussion for decentralized marketing</a> · @Gerard</strong><p>This is exactly the kind of constructive contribution I was hoping this discussion would generate. Decentralized marketing should not simply create visibility for CKB. It should build bridges between developers,...</p></article>
+<article class="timeline-row"><time>2026-12-24 02:44:18 CST</time><strong><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542/7">Idea for Feedback: A Post-Quantum Private Dollar and CKB Account</a> · @Gerard</strong><p>A typical use case in our business is paying subcontracted road transport companies for international shipments within the EU. Ideally, payment could be triggered after proof of delivery and invoice validation....</p></article>
+<article class="timeline-row"><time>2026-12-24 00:37:35 CST</time><strong><a href="https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554/2">Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees</a> · @Ayoub_Lesfer</strong><p>On your first question, the case I’d want to understand is shared cells. On CrowdCell every pledge spends the campaign cell and recreates it with a new total, so if two people pledge at once, the second one gets...</p></article>
+<article class="timeline-row"><time>2026-12-23 22:18:12 CST</time><strong><a href="https://talk.nervos.org/t/ckb/11540/4">Ckb的可用场景讨论</a> · @Thinker</strong><p>今天看到的一组数据，看后什么感想呢 8e3a3e479637a9f80a90054709418d4b390×465 25.3 KB</p></article>
+<article class="timeline-row"><time>2026-12-23 22:14:25 CST</time><strong><a href="https://talk.nervos.org/t/fiber-dart-a-dart-flutter-sdk-for-embedding-a-fiber-node-in-mobile-apps/11556/1">Fiber_dart: a Dart/Flutter SDK for embedding a Fiber node in mobile apps</a> · @bolaji1729</strong><p>Introducing fiber_dart: embed a Fiber node in your Flutter app I’m building an open-source Dart/Flutter SDK for Fiber, so mobile developers can run and control a node inside their app without writing JNI or C. A proof...</p></article>
+<article class="timeline-row"><time>2026-12-23 20:57:22 CST</time><strong><a href="https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454/11">[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting</a> · @Hallab</strong><p>I’ve now fixed the error, also sent you the details you required, we can now test the scheduled payment through CSR on testnet. Thank you</p></article>
+<article class="timeline-row"><time>2026-12-23 20:24:06 CST</time><strong><a href="https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454/10">[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting</a> · @Hallab</strong><p>Hi @psawyerberlin Thanks for getting the CSR service live on testnet. I really appreciate you alot. I’m working on the fix now and will update you as soon as it’s ready. Then we can run the scheduled payment through...</p></article>
+<article class="timeline-row"><time>2026-12-23 20:12:21 CST</time><strong><a href="https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554/1">Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees</a> · @Birdmannn</strong><p>Hello everyone. I’m building Pilot, a passkey wallet and signing session for CKB applications. Freight on Nervos (FON) is a substantial integration in this repository, so I would like feedback on both the user...</p></article>
+<article class="timeline-row"><time>2026-12-23 18:52:39 CST</time><strong><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542/6">Idea for Feedback: A Post-Quantum Private Dollar and CKB Account</a> · @ebubedev</strong><p>Paying subcontractors across borders is a clearer use case than the general one I described. I think a business can keep payments private from the public and still share the records with its accountant, auditor, or a...</p></article>
+<article class="timeline-row"><time>2026-12-23 18:09:21 CST</time><strong><a href="https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454/9">[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting</a> · @psawyerberlin</strong><p>Hi Hallab, The CSR service for your scheduled and recurring payments is now live on testnet and approved on my runner: Screenshot 2026-12-23 110734992×890 73.3 KB It didn’t need a new call in CSR after all: the...</p></article>
+<article class="timeline-row"><time>2026-12-23 17:14:16 CST</time><strong><a href="https://talk.nervos.org/t/omiga-v2-testnet-preview-is-live-come-try-it-and-tell-us-what-feels-off/11405/4">Omiga v2 testnet preview is live — come try it and tell us what feels off</a> · @matt.eth</strong><p>请问订单簿可以增加买单簿吗？</p></article>
+<article class="timeline-row"><time>2026-12-23 17:04:34 CST</time><strong><a href="https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528/12">Discussion for decentralized marketing</a> · @Ophiuchus</strong><p>Hi, I’m always happy to see this topic being discussed, as I genuinely believe it’s one of the most important subjects for the future of Nervos. Considering the enormous potential of CKB and everything that has been...</p></article>
+<article class="timeline-row"><time>2026-12-23 16:26:24 CST</time><strong><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542/5">Idea for Feedback: A Post-Quantum Private Dollar and CKB Account</a> · @Gerard</strong><p>This is exactly the kind of practical application I’d love to see developed within the CKB ecosystem. As someone who runs a small transport and freight forwarding company in the European Union, I see real potential in...</p></article>
+<article class="timeline-row"><time>2026-12-23 16:19:11 CST</time><strong><a href="https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528/11">Discussion for decentralized marketing</a> · @Gerard</strong><p>One additional clarification regarding LunarCrush. The platform claims to filter bots and spam, although I agree that no social analytics platform can guarantee completely manipulation-free data. My intention in...</p></article>
+<article class="timeline-row"><time>2026-12-23 16:13:42 CST</time><strong><a href="https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528/10">Discussion for decentralized marketing</a> · @Gerard</strong><p>I’m really enjoying the direction this discussion is taking. Thank you all for sharing your perspectives and ideas. I completely agree that marketing cannot compensate for a lack of useful products, and that user...</p></article>
+<article class="timeline-row"><time>2026-12-23 15:51:21 CST</time><strong><a href="https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/14">[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB</a> · @Ticoworld</strong><p>Voting has concluded, and the proposal did not pass. Thank you to everyone who participated in the discussion, provided feedback and voted. The existing testnet implementation and open-source repository will remain...</p></article>
+<article class="timeline-row"><time>2026-12-23 14:32:09 CST</time><strong><a href="https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528/9">Discussion for decentralized marketing</a> · @Yeti</strong><p>Thinker: Ideally, there should be continuity, so that users who come to the ecosystem have something to look forward to, rather than one project burning out and leaving nothing behind — with hype fading back to...</p></article></div>
+    </section>
+
+    <footer class="footer">
+      Built from Discourse JSON endpoints on https://talk.nervos.org.
+    </footer>
+  </main>
+</body>
+</html>

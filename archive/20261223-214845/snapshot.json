@@ -1,0 +1,619 @@
+{
+  "base_url": "https://talk.nervos.org",
+  "generated_at": "2026-12-23T21:48:54.189678+00:00",
+  "since": "2026-12-22T21:48:45.544274+00:00",
+  "until": "2026-12-23T21:48:45.544274+00:00",
+  "window_hours": 24,
+  "topics": [
+    {
+      "topic_id": 11554,
+      "title": "Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees",
+      "slug": "owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees",
+      "url": "https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554",
+      "created_at": "2026-12-23T12:12:20.954000+00:00",
+      "last_posted_at": "2026-12-23T19:22:29.923000+00:00",
+      "category_id": 70,
+      "tags": [],
+      "posters": [
+        "Original Poster",
+        "Recent Poster",
+        "Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28608,
+          "post_number": 1,
+          "topic_id": 11554,
+          "topic_title": "Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees",
+          "topic_slug": "owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees",
+          "author": "Birdmannn",
+          "created_at": "2026-12-23T12:12:21.028000+00:00",
+          "updated_at": "2026-12-23T12:13:54.163000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554/1",
+          "content_text": "Hello everyone. I’m building Pilot, a passkey wallet and signing session for CKB applications. Freight on Nervos (FON) is a substantial integration in this repository, so I would like feedback on both the user experience and the permission model.\nFON It is a SocialFi application built around posts called freights. A freight can be a task, gift, raffle, or ordinary post. Its on-chain flow includes publishing a freight, updating its status, buying raffle tickets, approving a campaign, depositing support, tipping a creator, claiming a gift, and distributing rewards.\nWithout Pilot, each of these actions requires a separate wallet interaction. With Pilot, a user connects the hosted Pilot wallet, selects the actions they want to automate, reviews the spending budget, and approves one general signing account. Freight then prepares the exact transaction for each action. Pilot checks it against the selected transaction templates, adds the wallet-managed authority and account change, and has the paymaster contribute the eligible network fee.\nThe user still controls the important boundaries:\nPilot requires explicit selection of the app’s permissions.\nThe approved account has a cumulative CKB spending allowance and a sequence.\nA template cannot be silently changed after approval.\nThe owner can review receipts, stop the session, replace the grant, or recover the account.\nThe freight contract still validates every transaction.\nThe app uses PilotWalletProvider.connect({ accountMode: \"general\" }) with a policy builder. The builder receives the selected public account, verifies the owner/session relationship, resolves supported recipient scripts, and returns templates for the Freight operations. The catalog currently covers campaign publication, status changes, raffle ticket purchases, approvals, gift claims, support deposits, creator tips, reward delivery, withdrawals, and recurring-raffle actions.\nThe integration also uses Pilot for off-chain actions. Its backend issues a purpose-specific challenge; the Pilot wallet signs the selected scope; and the backend verifies the owner, Pilot account, app origin, policy state, nonce, and expiry before atomically consuming the challenge. This is used for profile and Google-link flows as well as application messages. These proofs do not authorize CKB transactions.\nFreight keeps the spending identity and the profile identity separate. The Pilot account signs the CKB transaction, while the passkey owner remains the stable profile identity. When it creates a freight, the backend checks the committed transaction, confirms that the Pilot owner matches the profile, and verifies that the campaign output belongs to the Pilot account.\nThe integration is designed around durable submission. Before asking Pilot to sign or broadcast, the app stores the prepared transaction bytes, effect hash, and request ID. If the response is lost, it retries the same bytes and request ID instead of constructing a second payment. FreightPilotSigner also reconciles Pilot’s wallet receipts before starting another automatic action.\nWhy the paymaster?\nNew CKB applications often need people to try them before they have an established user base. On mainnet, asking every tester to acquire CKB just to pay a small network fee adds friction to the first experience. A developer may also want to sponsor fees as a simple promotion: “try this feature, and the app covers the transaction cost”, or “for this period of promotion period, transaction fees are covered”, per app, so the developer’s funds doesn’t go into sponsoring an app’s users he or she never intended to.\nPilot’s paymaster is designed for that use case. It lets an app or sponsor subsidize eligible CKB transaction fees from a controlled pool, so testers can focus on the application flow. The sponsor pays the network fee; the user still provides the app’s storage capacity, transferred assets, and any application payment. This turns a promotion budget into bounded, auditable fee assistance instead of asking the app to custody the user’s funds.\nToday, the paymaster can:\nquote a specific transaction and add one pool input/change pair;\nverify that the user’s original effects and witnesses are unchanged;\ncap the fee per transaction and enforce global and per-owner daily subsidy limits;\nrestrict requests by configured app origins and approved code hashes;\nlease pool cells, co-sign only after a successful dry-run, persist exact bytes, and retry an uncertain submission;\nreject expired or conflicting quotes without silently charging the user.\nThe sponsored contract variants are built, tested, and deployed on CKB public testnet. The service and demo still require operator configuration, and mainnet activation has not happened. Current sponsorship does not cover arbitrary transaction shapes, transferred assets, occupied capacity, automatic refunds, or pool management/consolidation. There is no silent user-paid fallback when the sponsor is unavailable.\nThe next stage is app-specific sponsorship. Planned Pilot work would let a verified developer define a project and manifest, let a sponsor fund a campaign for that project, set action and fee limits, and see reserved, confirmed, and remaining subsidy. Quotes would bind the verified app, wallet/session authority, selected action, network, campaign, and exact transaction effects. Campaign funds would have to remain isolated from the shared pool, with atomic reservations, safe retries, pause/revocation, and recovery of unreserved funds. These are planned features, not current paymaster guarantees.\nPilot and Freight are still testnet software. The general account lock enforces authority continuity, sequence, cumulative net CKB allowance, owner recovery, and pool-only network fees. The transaction templates are wallet-enforced; they do not make arbitrary contract methods safe, and they do not measure token or NFT value. Browser session keys are kept on the Pilot wallet origin, but this is not being presented as a production key vault.\nI would like feedback from CKB developers and app builders:\nIs a general signing account with explicit whole-transaction templates a useful integration boundary for CKB apps?\nWhat should users see when an app asks to add or replace a template after the first approval?\nWhich recovery and sponsorship guarantees would make this practical for a real CKB application?\nRepository: Owl Pilot and Paymaster\nFreightOnNervos: FreightOnNervos Repository\nHosted Pilot wallet: Pilot (Actually nothing spectacular to see here, as pilot is design to work inline with integrating apps)\nFreightOnNervos demo: Freight43 (FreightOnNervos Hosted Demo)\nThe technical follow-up which would be done in the next post will describe the template matching and server-side verification in more detail.",
+          "content_html": "<p>Hello everyone. I’m building <strong>Pilot</strong>, a passkey wallet and signing session for CKB applications. Freight on Nervos (FON) is a substantial integration in this repository, so I would like feedback on both the user experience and the permission model.</p>\n<p>FON It is a SocialFi application built around posts called freights. A freight can be a task, gift, raffle, or ordinary post. Its on-chain flow includes publishing a freight, updating its status, buying raffle tickets, approving a campaign, depositing support, tipping a creator, claiming a gift, and distributing rewards.</p>\n<p>Without Pilot, each of these actions requires a separate wallet interaction. With Pilot, a user connects the hosted Pilot wallet, selects the actions they want to automate, reviews the spending budget, and approves one general signing account. Freight then prepares the exact transaction for each action. Pilot checks it against the selected transaction templates, adds the wallet-managed authority and account change, and has the paymaster contribute the eligible network fee.</p>\n<p>The user still controls the important boundaries:</p>\n<ul>\n<li>Pilot requires explicit selection of the app’s permissions.</li>\n<li>The approved account has a cumulative CKB spending allowance and a sequence.</li>\n<li>A template cannot be silently changed after approval.</li>\n<li>The owner can review receipts, stop the session, replace the grant, or recover the account.</li>\n<li>The freight contract still validates every transaction.</li>\n</ul>\n<p>The app uses <code>PilotWalletProvider.connect({ accountMode: \"general\" })</code> with a policy builder. The builder receives the selected public account, verifies the owner/session relationship, resolves supported recipient scripts, and returns templates for the Freight operations. The catalog currently covers campaign publication, status changes, raffle ticket purchases, approvals, gift claims, support deposits, creator tips, reward delivery, withdrawals, and recurring-raffle actions.</p>\n<p>The integration also uses Pilot for off-chain actions. Its backend issues a purpose-specific challenge; the Pilot wallet signs the selected scope; and the backend verifies the owner, Pilot account, app origin, policy state, nonce, and expiry before atomically consuming the challenge. This is used for profile and Google-link flows as well as application messages. These proofs do not authorize CKB transactions.</p>\n<p>Freight keeps the spending identity and the profile identity separate. The Pilot account signs the CKB transaction, while the passkey owner remains the stable profile identity. When it creates a freight, the backend checks the committed transaction, confirms that the Pilot owner matches the profile, and verifies that the campaign output belongs to the Pilot account.</p>\n<p>The integration is designed around durable submission. Before asking Pilot to sign or broadcast, the app stores the prepared transaction bytes, effect hash, and request ID. If the response is lost, it retries the same bytes and request ID instead of constructing a second payment. <code>FreightPilotSigner</code> also reconciles Pilot’s wallet receipts before starting another automatic action.</p>\n<h3><a name=\"p-28608-why-the-paymaster-1\" class=\"anchor\" href=\"#p-28608-why-the-paymaster-1\" aria-label=\"Heading link\"></a>Why the paymaster?</h3>\n<p>New CKB applications often need people to try them before they have an established user base. On mainnet, asking every tester to acquire CKB just to pay a small network fee adds friction to the first experience. A developer may also want to sponsor fees as a simple promotion: “try this feature, and the app covers the transaction cost”, or “for this period of promotion period, transaction fees are covered”, per app, so the developer’s funds doesn’t go into sponsoring an app’s users he or she never intended to.</p>\n<p>Pilot’s paymaster is designed for that use case. It lets an app or sponsor subsidize eligible CKB transaction fees from a controlled pool, so testers can focus on the application flow. The sponsor pays the network fee; the user still provides the app’s storage capacity, transferred assets, and any application payment. This turns a promotion budget into bounded, auditable fee assistance instead of asking the app to custody the user’s funds.</p>\n<p>Today, the paymaster can:</p>\n<ul>\n<li>\n<p>quote a specific transaction and add one pool input/change pair;</p>\n</li>\n<li>\n<p>verify that the user’s original effects and witnesses are unchanged;</p>\n</li>\n<li>\n<p>cap the fee per transaction and enforce global and per-owner daily subsidy limits;</p>\n</li>\n<li>\n<p>restrict requests by configured app origins and approved code hashes;</p>\n</li>\n<li>\n<p>lease pool cells, co-sign only after a successful dry-run, persist exact bytes, and retry an uncertain submission;</p>\n</li>\n<li>\n<p>reject expired or conflicting quotes without silently charging the user.</p>\n</li>\n</ul>\n<p>The sponsored contract variants are built, tested, and deployed on CKB public testnet. The service and demo still require operator configuration, and mainnet activation has not happened. Current sponsorship does not cover arbitrary transaction shapes, transferred assets, occupied capacity, automatic refunds, or pool management/consolidation. There is no silent user-paid fallback when the sponsor is unavailable.</p>\n<p>The next stage is app-specific sponsorship. Planned Pilot work would let a verified developer define a project and manifest, let a sponsor fund a campaign for that project, set action and fee limits, and see reserved, confirmed, and remaining subsidy. Quotes would bind the verified app, wallet/session authority, selected action, network, campaign, and exact transaction effects. Campaign funds would have to remain isolated from the shared pool, with atomic reservations, safe retries, pause/revocation, and recovery of unreserved funds. These are planned features, not current paymaster guarantees.</p>\n<p>Pilot and Freight are still testnet software. The general account lock enforces authority continuity, sequence, cumulative net CKB allowance, owner recovery, and pool-only network fees. The transaction templates are wallet-enforced; they do not make arbitrary contract methods safe, and they do not measure token or NFT value. Browser session keys are kept on the Pilot wallet origin, but this is not being presented as a production key vault.</p>\n<p>I would like feedback from CKB developers and app builders:</p>\n<ol>\n<li>\n<p>Is a general signing account with explicit whole-transaction templates a useful integration boundary for CKB apps?</p>\n</li>\n<li>\n<p>What should users see when an app asks to add or replace a template after the first approval?</p>\n</li>\n<li>\n<p>Which recovery and sponsorship guarantees would make this practical for a real CKB application?</p>\n</li>\n</ol>\n<p>Repository: <a href=\"https://github.com/Birdmannn/owl\" rel=\"noopener nofollow ugc\">Owl Pilot and Paymaster</a></p>\n<p>FreightOnNervos: <a href=\"https://github.com/Birdmannn/freightonnervos\" rel=\"noopener nofollow ugc\">FreightOnNervos Repository</a></p>\n<p>Hosted Pilot wallet: <a href=\"https://owl-pilot.vercel.app\" rel=\"noopener nofollow ugc\">Pilot</a> (Actually nothing spectacular to see here, as pilot is design to work inline with integrating apps)</p>\n<p>FreightOnNervos demo: <a href=\"https://freight43.vercel.app\" rel=\"noopener nofollow ugc\">Freight43 (FreightOnNervos Hosted Demo)</a></p>\n<p>The technical follow-up which would be done in the next post will describe the template matching and server-side verification in more detail.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28623,
+          "post_number": 2,
+          "topic_id": 11554,
+          "topic_title": "Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees",
+          "topic_slug": "owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees",
+          "author": "Ayoub_Lesfer",
+          "created_at": "2026-12-23T16:37:35.233000+00:00",
+          "updated_at": "2026-12-23T16:37:35.233000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554/2",
+          "content_text": "On your first question, the case I’d want to understand is shared cells. On CrowdCell every pledge spends the campaign cell and recreates it with a new total, so if two people pledge at once, the second one gets refused. Resending the same bytes can’t work there, so we wait for the new campaign cell, rebuild the tx and ask for a new signature. How would Pilot handle that? The template would have to allow a different input and a different total each time, and I’d want to be sure the failed attempt doesn’t count against the user’s allowance. If a session could do that rebuild without another popup, that’d be a real improvement for us.",
+          "content_html": "<p>On your first question, the case I’d want to understand is shared cells. On CrowdCell every pledge spends the campaign cell and recreates it with a new total, so if two people pledge at once, the second one gets refused. Resending the same bytes can’t work there, so we wait for the new campaign cell, rebuild the tx and ask for a new signature. How would Pilot handle that? The template would have to allow a different input and a different total each time, and I’d want to be sure the failed attempt doesn’t count against the user’s allowance. If a session could do that rebuild without another popup, that’d be a real improvement for us.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28633,
+          "post_number": 3,
+          "topic_id": 11554,
+          "topic_title": "Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees",
+          "topic_slug": "owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees",
+          "author": "matt_ckb",
+          "created_at": "2026-12-23T19:22:29.923000+00:00",
+          "updated_at": "2026-12-23T19:25:08.691000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554/3",
+          "content_text": "Birdmannn:\nNew CKB applications often need people to try them before they have an established user base. On mainnet, asking every tester to acquire CKB just to pay a small network fee adds friction to the first experience. A developer may also want to sponsor fees as a simple promotion: “try this feature, and the app covers the transaction cost”, or “for this period of promotion period, transaction fees are covered”, per app, so the developer’s funds doesn’t go into sponsoring an app’s users he or she never intended to.\nis there user state that is stored on-chain?\nSponsoring a small CKB transaction fee to update a cell seems ok to offload to a 3rd party, but even the cell minimum of 61 CKB seems non-trivial for sponsorship.\nEDIT: based on “user still provides the app’s storage capacity,”\nI see this, it seems like if the user has a cell with enough capacity they likely would have no problem paying the transaction fee. Something seems like it is being missed here in the flow.",
+          "content_html": "<aside class=\"quote no-group\" data-username=\"Birdmannn\" data-post=\"1\" data-topic=\"11554\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://talk.nervos.org/user_avatar/talk.nervos.org/birdmannn/48/11438_2.png\" class=\"avatar\"> Birdmannn:</div>\n<blockquote>\n<p>New CKB applications often need people to try them before they have an established user base. On mainnet, asking every tester to acquire CKB just to pay a small network fee adds friction to the first experience. A developer may also want to sponsor fees as a simple promotion: “try this feature, and the app covers the transaction cost”, or “for this period of promotion period, transaction fees are covered”, per app, so the developer’s funds doesn’t go into sponsoring an app’s users he or she never intended to.</p>\n</blockquote>\n</aside>\n<p>is there user state that is stored on-chain?</p>\n<p>Sponsoring a small CKB transaction fee to update a cell seems ok to offload to a 3rd party, but even the cell minimum of 61 CKB seems non-trivial for sponsorship.</p>\n<p>EDIT: based on <em>“user still provides the app’s storage capacity,”</em></p>\n<p>I see this, it seems like if the user has a cell with enough capacity they likely would have no problem paying the transaction fee. Something seems like it is being missed here in the flow.</p>",
+          "like_count": 0,
+          "quote_count": 1
+        }
+      ]
+    },
+    {
+      "topic_id": 11528,
+      "title": "Discussion for decentralized marketing",
+      "slug": "discussion-for-decentralized-marketing",
+      "url": "https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528",
+      "created_at": "2026-12-21T08:38:31.112000+00:00",
+      "last_posted_at": "2026-12-23T18:48:41.464000+00:00",
+      "category_id": 74,
+      "tags": [
+        "CKB",
+        "Nervos-项目动态"
+      ],
+      "posters": [
+        "Original Poster, Most Recent Poster",
+        "Frequent Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28593,
+          "post_number": 7,
+          "topic_id": 11528,
+          "topic_title": "Discussion for decentralized marketing",
+          "topic_slug": "discussion-for-decentralized-marketing",
+          "author": "mitch",
+          "created_at": "2026-12-23T03:31:54.158000+00:00",
+          "updated_at": "2026-12-23T03:35:09.825000+00:00",
+          "reply_to_post_number": 6,
+          "url": "https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528/7",
+          "content_text": "Yeti:\nYeah, this is why marketing the actual blockchain is so hard, because how the hell do you track any of these things?\nThere’s a couple companies who provide services in this area, taking the hard work away from apps and blockchain orgs. A couple I know still kicking around are Zealy and Galxe. Thrive Protocol used to do some work around this area but I think they’ve pivoted away\nI’m not suggesting at all that these companies become involved but if you want to look at how other blockchains have tried to solve this problem I would start there.",
+          "content_html": "<aside class=\"quote no-group\" data-username=\"Yeti\" data-post=\"6\" data-topic=\"11528\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://talk.nervos.org/user_avatar/talk.nervos.org/yeti/48/9533_2.png\" class=\"avatar\"> Yeti:</div>\n<blockquote>\n<p>Yeah, this is why marketing the actual blockchain is so hard, because how the hell do you track any of these things?</p>\n</blockquote>\n</aside>\n<p>There’s a couple companies who provide services in this area, taking the hard work away from apps and blockchain orgs. A couple I know still kicking around are <a href=\"https://zealy.io/\" rel=\"noopener nofollow ugc\">Zealy</a> and <a href=\"https://www.galxe.com/\" rel=\"noopener nofollow ugc\">Galxe</a>. <a href=\"https://x.com/thriveprotocol\" rel=\"noopener nofollow ugc\">Thrive Protocol</a> used to do some work around this area but I think they’ve pivoted away</p>\n<p>I’m not suggesting at all that these companies become involved but if you want to look at how other blockchains have tried to solve this problem I would start there.</p>",
+          "like_count": 0,
+          "quote_count": 1
+        },
+        {
+          "post_id": 28595,
+          "post_number": 8,
+          "topic_id": 11528,
+          "topic_title": "Discussion for decentralized marketing",
+          "topic_slug": "discussion-for-decentralized-marketing",
+          "author": "Thinker",
+          "created_at": "2026-12-23T04:48:48.191000+00:00",
+          "updated_at": "2026-12-23T04:48:48.191000+00:00",
+          "reply_to_post_number": 6,
+          "url": "https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528/8",
+          "content_text": "Yeti:\n推广特定应用要容易得多，因为你可以精准定位活动，并通过邀请码等方式实际追踪结果，但这些都可以通过多钱包和机器人来刷数据，尤其是当你提供推荐奖励时，所以数据仍然不准确。\n赞同。生态活跃度推广可以保持，重心可以集中在能突围的项目上，用项目来做真正的突破。圈内其实早有验证过的先例：不管是以太坊早期靠 ICO 持续造富带飞价格，Solana 靠 meme 的持续赚钱效应不断吸纳流量和流动性，还是币安早期靠上币控盘拉升，以及与BNB价格深度绑定玩法稳住龙头位置，逻辑都是相通的——生态要产品突破，且有一定的持续性。\n最好是有持续性，让用户来到生态后有一个预期，而不是一个项目玩完就没有了、热度又归于平淡。这种缺乏持续性的情况之前在 CKB 上也发生过，结果并不理想。花大钱买营销换来的多半是短期数据和刷子，只有用持续的项目和一定的赚钱效应把用户真正留下来，他们自己自然就会替你免费做营销。",
+          "content_html": "<aside class=\"quote no-group quote-modified\" data-username=\"Yeti\" data-post=\"6\" data-topic=\"11528\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://talk.nervos.org/user_avatar/talk.nervos.org/yeti/48/9533_2.png\" class=\"avatar\"> Yeti:</div>\n<blockquote>\n<p>推广特定应用要容易得多，因为你可以精准定位活动，并通过邀请码等方式实际追踪结果，但这些都可以通过多钱包和机器人来刷数据，尤其是当你提供推荐奖励时，所以数据仍然不准确。</p>\n</blockquote>\n</aside>\n<p>赞同。生态活跃度推广可以保持，重心可以集中在能突围的项目上，用项目来做真正的突破。圈内其实早有验证过的先例：不管是以太坊早期靠 ICO 持续造富带飞价格，Solana 靠 meme 的持续赚钱效应不断吸纳流量和流动性，还是币安早期靠上币控盘拉升，以及与BNB价格深度绑定玩法稳住龙头位置，逻辑都是相通的——<strong>生态要产品突破，且有一定的持续性。</strong></p>\n<p>最好是有持续性，让用户来到生态后有一个预期，而不是一个项目玩完就没有了、热度又归于平淡。这种缺乏持续性的情况之前在 CKB 上也发生过，结果并不理想。花大钱买营销换来的多半是短期数据和刷子，只有用持续的项目和一定的赚钱效应把用户真正留下来，他们自己自然就会替你免费做营销。</p>",
+          "like_count": 0,
+          "quote_count": 1
+        },
+        {
+          "post_id": 28596,
+          "post_number": 9,
+          "topic_id": 11528,
+          "topic_title": "Discussion for decentralized marketing",
+          "topic_slug": "discussion-for-decentralized-marketing",
+          "author": "Yeti",
+          "created_at": "2026-12-23T06:32:09.181000+00:00",
+          "updated_at": "2026-12-23T06:32:09.181000+00:00",
+          "reply_to_post_number": 8,
+          "url": "https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528/9",
+          "content_text": "Thinker:\nIdeally, there should be continuity, so that users who come to the ecosystem have something to look forward to, rather than one project burning out and leaving nothing behind — with hype fading back to silence. This lack of continuity has happened before on CKB, and the results were far from ideal. Spending big on marketing mostly buys short-term metrics and bot activity. Only by retaining users through continuous projects and a meaningful money-making effect will they naturally become your free marketing force on their own.\nThis pretty much sums up my thoughts exactly.",
+          "content_html": "<aside class=\"quote no-group quote-modified\" data-username=\"Thinker\" data-post=\"8\" data-topic=\"11528\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://talk.nervos.org/user_avatar/talk.nervos.org/thinker/48/3914_2.png\" class=\"avatar\"> Thinker:</div>\n<blockquote>\n<p>Ideally, there should be continuity, so that users who come to the ecosystem have something to look forward to, rather than one project burning out and leaving nothing behind — with hype fading back to silence. This lack of continuity has happened before on CKB, and the results were far from ideal. Spending big on marketing mostly buys short-term metrics and bot activity. Only by retaining users through continuous projects and a meaningful money-making effect will they naturally become your free marketing force on their own.</p>\n</blockquote>\n</aside>\n<p>This pretty much sums up my thoughts exactly.</p>",
+          "like_count": 0,
+          "quote_count": 1
+        },
+        {
+          "post_id": 28598,
+          "post_number": 10,
+          "topic_id": 11528,
+          "topic_title": "Discussion for decentralized marketing",
+          "topic_slug": "discussion-for-decentralized-marketing",
+          "author": "Gerard",
+          "created_at": "2026-12-23T08:13:42.135000+00:00",
+          "updated_at": "2026-12-23T08:13:42.135000+00:00",
+          "reply_to_post_number": 5,
+          "url": "https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528/10",
+          "content_text": "I’m really enjoying the direction this discussion is taking. Thank you all for sharing your perspectives and ideas.\nI completely agree that marketing cannot compensate for a lack of useful products, and that user retention and project continuity matter far more than temporary attention.\nHowever, isn’t attracting new developers part of solving that very problem? How do we reach young programmers, IT students and entrepreneurs outside our existing community who could potentially build the applications we’re currently missing?\nLet me share a real example from my personal experience. Apart from myself and my business partner, with whom I run a small company, nobody in my circle of acquaintances has heard of Nervos Network or CKB.\nMost of these people have solid knowledge of the crypto market, and some even make their living exclusively from trading. Yet none of them knew about CKB.\nOf course, this is a personal observation, not a representative survey. But if even experienced crypto participants haven’t heard of CKB, how can we expect young developers outside the industry to discover its technological potential?\nIn my view, marketing shouldn’t be the engine of the project, but the fuel that keeps it running.\nThe real engine is the developers behind CKB and the people building useful applications that can bring its technology into our everyday lives.\nMarketing should give them visibility, attract new talent, connect ideas with opportunities and support genuine adoption.\nA powerful engine needs fuel to reach its destination, but fuel without a functioning engine won’t take us anywhere.\nThat’s precisely why I believe trading, speculation and price prediction content should remain excluded from this particular reward program.\nI don’t want us to fund hype or generate temporary price increases. I want us to support the organic and sustainable growth of the ecosystem.\nThe proposed budget isn’t set in stone either. We could start with a smaller pilot, collectively define clear objectives, measure the results and adjust our approach along the way.\nI don’t pretend to have all the answers. I’m genuinely open to different approaches, new proposals and lessons learned from previous initiatives.\nLet’s build something together that brings real, lasting value to CKB.",
+          "content_html": "<p>I’m really enjoying the direction this discussion is taking. Thank you all for sharing your perspectives and ideas.</p>\n<p>I completely agree that marketing cannot compensate for a lack of useful products, and that user retention and project continuity matter far more than temporary attention.</p>\n<p>However, isn’t attracting new developers part of solving that very problem? How do we reach young programmers, IT students and entrepreneurs outside our existing community who could potentially build the applications we’re currently missing?</p>\n<p>Let me share a real example from my personal experience. Apart from myself and my business partner, with whom I run a small company, nobody in my circle of acquaintances has heard of Nervos Network or CKB.</p>\n<p>Most of these people have solid knowledge of the crypto market, and some even make their living exclusively from trading. Yet none of them knew about CKB.</p>\n<p>Of course, this is a personal observation, not a representative survey. But if even experienced crypto participants haven’t heard of CKB, how can we expect young developers outside the industry to discover its technological potential?</p>\n<p>In my view, marketing shouldn’t be the engine of the project, but the fuel that keeps it running.</p>\n<p>The real engine is the developers behind CKB and the people building useful applications that can bring its technology into our everyday lives.</p>\n<p>Marketing should give them visibility, attract new talent, connect ideas with opportunities and support genuine adoption.</p>\n<p>A powerful engine needs fuel to reach its destination, but fuel without a functioning engine won’t take us anywhere.</p>\n<p>That’s precisely why I believe trading, speculation and price prediction content should remain excluded from this particular reward program.</p>\n<p>I don’t want us to fund hype or generate temporary price increases. I want us to support the organic and sustainable growth of the ecosystem.</p>\n<p>The proposed budget isn’t set in stone either. We could start with a smaller pilot, collectively define clear objectives, measure the results and adjust our approach along the way.</p>\n<p>I don’t pretend to have all the answers. I’m genuinely open to different approaches, new proposals and lessons learned from previous initiatives.</p>\n<p>Let’s build something together that brings real, lasting value to CKB.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28599,
+          "post_number": 11,
+          "topic_id": 11528,
+          "topic_title": "Discussion for decentralized marketing",
+          "topic_slug": "discussion-for-decentralized-marketing",
+          "author": "Gerard",
+          "created_at": "2026-12-23T08:19:11.042000+00:00",
+          "updated_at": "2026-12-23T08:19:11.042000+00:00",
+          "reply_to_post_number": 10,
+          "url": "https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528/11",
+          "content_text": "One additional clarification regarding LunarCrush.\nThe platform claims to filter bots and spam, although I agree that no social analytics platform can guarantee completely manipulation-free data.\nMy intention in suggesting LunarCrush was to involve an independent third party, reducing subjectivity and improving transparency in the evaluation and distribution of rewards.\nIt was simply a suggestion, not a requirement. I’m completely open to alternative platforms, more reliable evaluation methods and even a dedicated solution developed within the CKB ecosystem.\nWhat matters is finding a fair and transparent mechanism that rewards genuine contributions and measurable results, rather than artificially inflated engagement.",
+          "content_html": "<p>One additional clarification regarding LunarCrush.</p>\n<p>The platform claims to filter bots and spam, although I agree that no social analytics platform can guarantee completely manipulation-free data.</p>\n<p>My intention in suggesting LunarCrush was to involve an independent third party, reducing subjectivity and improving transparency in the evaluation and distribution of rewards.</p>\n<p>It was simply a suggestion, not a requirement. I’m completely open to alternative platforms, more reliable evaluation methods and even a dedicated solution developed within the CKB ecosystem.</p>\n<p>What matters is finding a fair and transparent mechanism that rewards genuine contributions and measurable results, rather than artificially inflated engagement.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28601,
+          "post_number": 12,
+          "topic_id": 11528,
+          "topic_title": "Discussion for decentralized marketing",
+          "topic_slug": "discussion-for-decentralized-marketing",
+          "author": "Ophiuchus",
+          "created_at": "2026-12-23T09:04:34.300000+00:00",
+          "updated_at": "2026-12-23T09:04:34.300000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528/12",
+          "content_text": "Hi,\nI’m always happy to see this topic being discussed, as I genuinely believe it’s one of the most important subjects for the future of Nervos.\nConsidering the enormous potential of CKB and everything that has been accomplished over the years, I find it a real shame that so many people are still unaware of its existence.\nI’ve been reading everyone’s comments with great interest, and Gerard’s proposal, combined with the points raised by Mitch, Yeti and Thinker, got me thinking.\nThe recent Show Me the Use Case hackathon attracted 317 participants and generated 239 project submissions. That’s a remarkable achievement and a great demonstration of the creativity within our ecosystem.\nHowever, there’s one question I keep asking myself.\nHow many of these 239 projects will still be actively used by real users six months or a year from now ?\nWhat if we extended Gerard’s decentralized marketing idea by creating a community-driven program dedicated to helping existing CKB applications reach their target audiences ?\nFor example, looking at some of the recent hackathon submissions :\nVowd, which addresses the problem of no-shows at free events, could be introduced to event organizers, associations and universities.\nCrowdcue, which allows viewers to trigger paid effects during livestreams, could be introduced to Twitch and YouTube streamers.\nProba, which connects application developers with paid testers, could be promoted within mobile development communities.\nEach application has its own potential audience, and many of those people may have never heard of CKB or even had any interest in cryptocurrencies.\nThis is where the diversity of our community could become a tremendous asset.\nSome of us work in hospitality, education, healthcare, gaming, retail, finance or technology. Others have connections with entrepreneurs, businesses, content creators or local communities around the world.\nYou don’t need to be a developer or have thousands of followers to contribute to the growth of Nervos.\nDevelopers could publish a short description of their application, the problem it solves and the type of users or businesses they would like to reach.\nCommunity members could then help introduce these applications to relevant audiences, create targeted content in their own languages, organize demonstrations, establish partnerships and collect valuable feedback.\nRewards could be distributed based on measurable results, with a portion reserved for successful long-term adoption after 30, 60 or 90 days.\nEven unsuccessful attempts could provide valuable information to developers about what needs to be improved before their products can achieve wider adoption.\nWe could start with a small pilot involving a handful of promising projects, including some that didn’t necessarily win the hackathon, and evaluate the results before expanding the initiative.\nI personally believe that one business adopting a CKB-powered application and continuing to use it every day could be worth more to the ecosystem than thousands of temporary social media interactions.\nAnd perhaps one of the most effective ways to introduce CKB to the world is through applications that people genuinely need, even before they understand the technology behind them.\nI’d also love to hear directly from the developers who participated in the recent hackathon.\nWho would you like the community to introduce your application to, and how could we help you reach those people ?\nMaybe that’s something we could start doing together right here on this forum.\nJust sharing an idea.",
+          "content_html": "<p>Hi,</p>\n<p>I’m always happy to see this topic being discussed, as I genuinely believe it’s one of the most important subjects for the future of Nervos.</p>\n<p>Considering the enormous potential of CKB and everything that has been accomplished over the years, I find it a real shame that so many people are still unaware of its existence.</p>\n<p>I’ve been reading everyone’s comments with great interest, and Gerard’s proposal, combined with the points raised by Mitch, Yeti and Thinker, got me thinking.</p>\n<p>The recent Show Me the Use Case hackathon attracted 317 participants and generated 239 project submissions. That’s a remarkable achievement and a great demonstration of the creativity within our ecosystem.</p>\n<p>However, there’s one question I keep asking myself.</p>\n<p>How many of these 239 projects will still be actively used by real users six months or a year from now ?</p>\n<p>What if we extended Gerard’s decentralized marketing idea by creating a community-driven program dedicated to helping existing CKB applications reach their target audiences ?</p>\n<p>For example, looking at some of the recent hackathon submissions :</p>\n<ul>\n<li>Vowd, which addresses the problem of no-shows at free events, could be introduced to event organizers, associations and universities.</li>\n<li>Crowdcue, which allows viewers to trigger paid effects during livestreams, could be introduced to Twitch and YouTube streamers.</li>\n<li>Proba, which connects application developers with paid testers, could be promoted within mobile development communities.</li>\n</ul>\n<p>Each application has its own potential audience, and many of those people may have never heard of CKB or even had any interest in cryptocurrencies.</p>\n<p>This is where the diversity of our community could become a tremendous asset.</p>\n<p>Some of us work in hospitality, education, healthcare, gaming, retail, finance or technology. Others have connections with entrepreneurs, businesses, content creators or local communities around the world.</p>\n<p>You don’t need to be a developer or have thousands of followers to contribute to the growth of Nervos.</p>\n<p>Developers could publish a short description of their application, the problem it solves and the type of users or businesses they would like to reach.</p>\n<p>Community members could then help introduce these applications to relevant audiences, create targeted content in their own languages, organize demonstrations, establish partnerships and collect valuable feedback.</p>\n<p>Rewards could be distributed based on measurable results, with a portion reserved for successful long-term adoption after 30, 60 or 90 days.</p>\n<p>Even unsuccessful attempts could provide valuable information to developers about what needs to be improved before their products can achieve wider adoption.</p>\n<p>We could start with a small pilot involving a handful of promising projects, including some that didn’t necessarily win the hackathon, and evaluate the results before expanding the initiative.</p>\n<p>I personally believe that one business adopting a CKB-powered application and continuing to use it every day could be worth more to the ecosystem than thousands of temporary social media interactions.</p>\n<p>And perhaps one of the most effective ways to introduce CKB to the world is through applications that people genuinely need, even before they understand the technology behind them.</p>\n<p>I’d also love to hear directly from the developers who participated in the recent hackathon.</p>\n<p>Who would you like the community to introduce your application to, and how could we help you reach those people ?</p>\n<p>Maybe that’s something we could start doing together right here on this forum.</p>\n<p>Just sharing an idea.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28626,
+          "post_number": 13,
+          "topic_id": 11528,
+          "topic_title": "Discussion for decentralized marketing",
+          "topic_slug": "discussion-for-decentralized-marketing",
+          "author": "Gerard",
+          "created_at": "2026-12-23T18:48:41.464000+00:00",
+          "updated_at": "2026-12-23T18:48:41.464000+00:00",
+          "reply_to_post_number": 12,
+          "url": "https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528/13",
+          "content_text": "This is exactly the kind of constructive contribution I was hoping this discussion would generate.\nDecentralized marketing should not simply create visibility for CKB. It should build bridges between developers, businesses and real users.\nInterestingly, I am already discussing a potential Fiber use case for cross-border subcontractor payments in my own transport and logistics business.\nMarketing should be the fuel that keeps the engine running, while developers and genuinely useful applications remain the engine itself.\nI fully support the idea of a small pilot program, with transparent funding, measurable results and long-term adoption indicators.\nLet’s turn this discussion into action together.",
+          "content_html": "<p>This is exactly the kind of constructive contribution I was hoping this discussion would generate.</p>\n<p>Decentralized marketing should not simply create visibility for CKB. It should build bridges between developers, businesses and real users.</p>\n<p>Interestingly, I am already discussing a potential Fiber use case for cross-border subcontractor payments in my own transport and logistics business.</p>\n<p>Marketing should be the fuel that keeps the engine running, while developers and genuinely useful applications remain the engine itself.</p>\n<p>I fully support the idea of a small pilot program, with transparent funding, measurable results and long-term adoption indicators.</p>\n<p>Let’s turn this discussion into action together.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11542,
+      "title": "Idea for Feedback: A Post-Quantum Private Dollar and CKB Account",
+      "slug": "idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account",
+      "url": "https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542",
+      "created_at": "2026-12-22T09:28:28.218000+00:00",
+      "last_posted_at": "2026-12-23T18:44:18.695000+00:00",
+      "category_id": 70,
+      "tags": [],
+      "posters": [
+        "Original Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28600,
+          "post_number": 5,
+          "topic_id": 11542,
+          "topic_title": "Idea for Feedback: A Post-Quantum Private Dollar and CKB Account",
+          "topic_slug": "idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account",
+          "author": "Gerard",
+          "created_at": "2026-12-23T08:26:24.415000+00:00",
+          "updated_at": "2026-12-23T08:26:24.415000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542/5",
+          "content_text": "This is exactly the kind of practical application I’d love to see developed within the CKB ecosystem.\nAs someone who runs a small transport and freight forwarding company in the European Union, I see real potential in private cross-border payments, subcontractor settlements and the protection of commercially sensitive financial information.\nHowever, integrating blockchain payments into everyday business operations also presents several challenges related to the European financial and taxation systems:\n- Compatibility with traditional banking and accounting systems.\n- Conversion between stablecoins and fiat currencies.\n- VAT, invoicing and tax reporting.\n- Anti-money laundering requirements and verification of the origin of funds.\n- Transaction costs, exchange rates and payment reconciliation.\nCould businesses benefit from financial privacy while retaining the ability to selectively disclose information required for accounting, auditing and regulatory compliance?\nA question for the developers in our community: would anyone be interested in collaborating on a small proof of concept focused on real-world commercial payments within the European Union?\nI’d be happy to contribute from a business perspective, share practical requirements and help identify real-world use cases for testing.\nLet’s bring developers and potential users together from the very beginning, rather than building a product first and looking for users afterwards.\nThis is exactly the kind of initiative that decentralized marketing should help bring to the attention of people outside our existing community.",
+          "content_html": "<p>This is exactly the kind of practical application I’d love to see developed within the CKB ecosystem.</p>\n<p>As someone who runs a small transport and freight forwarding company in the European Union, I see real potential in private cross-border payments, subcontractor settlements and the protection of commercially sensitive financial information.</p>\n<p>However, integrating blockchain payments into everyday business operations also presents several challenges related to the European financial and taxation systems:</p>\n<p>- Compatibility with traditional banking and accounting systems.</p>\n<p>- Conversion between stablecoins and fiat currencies.</p>\n<p>- VAT, invoicing and tax reporting.</p>\n<p>- Anti-money laundering requirements and verification of the origin of funds.</p>\n<p>- Transaction costs, exchange rates and payment reconciliation.</p>\n<p>Could businesses benefit from financial privacy while retaining the ability to selectively disclose information required for accounting, auditing and regulatory compliance?</p>\n<p>A question for the developers in our community: would anyone be interested in collaborating on a small proof of concept focused on real-world commercial payments within the European Union?</p>\n<p>I’d be happy to contribute from a business perspective, share practical requirements and help identify real-world use cases for testing.</p>\n<p>Let’s bring developers and potential users together from the very beginning, rather than building a product first and looking for users afterwards.</p>\n<p>This is exactly the kind of initiative that decentralized marketing should help bring to the attention of people outside our existing community.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28606,
+          "post_number": 6,
+          "topic_id": 11542,
+          "topic_title": "Idea for Feedback: A Post-Quantum Private Dollar and CKB Account",
+          "topic_slug": "idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account",
+          "author": "ebubedev",
+          "created_at": "2026-12-23T10:52:39.161000+00:00",
+          "updated_at": "2026-12-23T10:52:39.161000+00:00",
+          "reply_to_post_number": 5,
+          "url": "https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542/6",
+          "content_text": "Paying subcontractors across borders is a clearer use case than the general one I described.\nI think a business can keep payments private from the public and still share the records with its accountant, auditor, or a regulator. VAT invoices, converting stablecoins to euros, and matching payments to bank records would still need their own handling.\nThe private dollar account I described is not something I can build on CKB today. There is no live USDC or USDT on CKB that I know of, and I have not found a working post-quantum way to hide balances there (looking into that).\nI’d still like to hear about one payment your company makes often, without the amounts or names. If you describe that payment and which parts of it you want kept private, I can see whether a small test on Fiber would help your business.",
+          "content_html": "<p>Paying subcontractors across borders is a clearer use case than the general one I described.</p>\n<p>I think a business can keep payments private from the public and still share the records with its accountant, auditor, or a regulator. VAT invoices, converting stablecoins to euros, and matching payments to bank records would still need their own handling.</p>\n<p>The private dollar account I described is not something I can build on CKB today. There is no live USDC or USDT on CKB that I know of, and I have not found a working post-quantum way to hide balances there (looking into that).</p>\n<p>I’d still like to hear about one payment your company makes often, without the amounts or names. If you describe that payment and which parts of it you want kept private, I can see whether a small test on Fiber would help your business.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28625,
+          "post_number": 7,
+          "topic_id": 11542,
+          "topic_title": "Idea for Feedback: A Post-Quantum Private Dollar and CKB Account",
+          "topic_slug": "idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account",
+          "author": "Gerard",
+          "created_at": "2026-12-23T18:44:18.695000+00:00",
+          "updated_at": "2026-12-23T18:44:18.695000+00:00",
+          "reply_to_post_number": 6,
+          "url": "https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542/7",
+          "content_text": "A typical use case in our business is paying subcontracted road transport companies for international shipments within the EU.\nIdeally, payment could be triggered after proof of delivery and invoice validation.\nCommercial rates, payment amounts and business relationships should remain private, while transaction records must remain accessible to authorised accountants, auditors and tax authorities.\nThe main challenges are EUR settlement, VAT compliance, accounting reconciliation and integration with existing transport management systems.\nI would be interested in exploring a small-scale Fiber pilot using simulated transactions to evaluate its practical potential before involving real commercial payments.",
+          "content_html": "<p>A typical use case in our business is paying subcontracted road transport companies for international shipments within the EU.</p>\n<p>Ideally, payment could be triggered after proof of delivery and invoice validation.</p>\n<p>Commercial rates, payment amounts and business relationships should remain private, while transaction records must remain accessible to authorised accountants, auditors and tax authorities.</p>\n<p>The main challenges are EUR settlement, VAT compliance, accounting reconciliation and integration with existing transport management systems.</p>\n<p>I would be interested in exploring a small-scale Fiber pilot using simulated transactions to evaluate its practical potential before involving real commercial payments.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11540,
+      "title": "Ckb的可用场景讨论",
+      "slug": "ckb",
+      "url": "https://talk.nervos.org/t/ckb/11540",
+      "created_at": "2026-12-22T06:43:33.615000+00:00",
+      "last_posted_at": "2026-12-23T14:18:12.765000+00:00",
+      "category_id": 70,
+      "tags": [],
+      "posters": [
+        "Original Poster",
+        "Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28618,
+          "post_number": 4,
+          "topic_id": 11540,
+          "topic_title": "Ckb的可用场景讨论",
+          "topic_slug": "ckb",
+          "author": "Thinker",
+          "created_at": "2026-12-23T14:18:12.765000+00:00",
+          "updated_at": "2026-12-23T14:18:12.765000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/ckb/11540/4",
+          "content_text": "今天看到的一组数据，看后什么感想呢\n8e3a3e479637a9f80a90054709418d4b390×465 25.3 KB",
+          "content_html": "<p>今天看到的一组数据，看后什么感想呢</p>\n<p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://talk.nervos.org/uploads/default/original/2X/8/8c6a97c0380c76f04b91cee3d6368288c92a4f7c.png\" data-download-href=\"https://talk.nervos.org/uploads/default/8c6a97c0380c76f04b91cee3d6368288c92a4f7c\" title=\"8e3a3e479637a9f80a90054709418d4b\"><img src=\"https://talk.nervos.org/uploads/default/original/2X/8/8c6a97c0380c76f04b91cee3d6368288c92a4f7c.png\" alt=\"8e3a3e479637a9f80a90054709418d4b\" data-base62-sha1=\"k2bdD2z3EIf4KTJueiXEOJ7cGss\" width=\"390\" height=\"465\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">8e3a3e479637a9f80a90054709418d4b</span><span class=\"informations\">390×465 25.3 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div></p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11556,
+      "title": "Fiber_dart: a Dart/Flutter SDK for embedding a Fiber node in mobile apps",
+      "slug": "fiber-dart-a-dart-flutter-sdk-for-embedding-a-fiber-node-in-mobile-apps",
+      "url": "https://talk.nervos.org/t/fiber-dart-a-dart-flutter-sdk-for-embedding-a-fiber-node-in-mobile-apps/11556",
+      "created_at": "2026-12-23T14:14:25.152000+00:00",
+      "last_posted_at": "2026-12-23T14:14:25.248000+00:00",
+      "category_id": 69,
+      "tags": [
+        "CKB",
+        "fiber"
+      ],
+      "posters": [
+        "Original Poster, Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28617,
+          "post_number": 1,
+          "topic_id": 11556,
+          "topic_title": "Fiber_dart: a Dart/Flutter SDK for embedding a Fiber node in mobile apps",
+          "topic_slug": "fiber-dart-a-dart-flutter-sdk-for-embedding-a-fiber-node-in-mobile-apps",
+          "author": "bolaji1729",
+          "created_at": "2026-12-23T14:14:25.248000+00:00",
+          "updated_at": "2026-12-23T14:14:25.248000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/fiber-dart-a-dart-flutter-sdk-for-embedding-a-fiber-node-in-mobile-apps/11556/1",
+          "content_text": "Introducing fiber_dart: embed a Fiber node in your Flutter app\nI’m building an open-source Dart/Flutter SDK for Fiber, so mobile developers can run and control a node inside their app without writing JNI or C. A proof of concept now runs on Android, and I’d like your input before going further.\nRepo: GitHub - Abdulrasheed1729/fiber_dart: Dart SDK for the Nervos CKB Fiber Network · GitHub\nCKBuilder review issue:fiber_dart: a Dart/Flutter SDK for embedding a Fiber node in mobile apps · Issue #60 · Nervos-Community-Catalyst/CKBuilder-projects · GitHub\nDemo: Included in the review link\nThe problem\nFiber has Rust and web tooling, but nothing for a Flutter team. The embeddable route today is the community fiber-ffi C ABI, and using it safely means handling string ownership, thread-local errors, callbacks on library-owned threads, 128-bit amounts, versioned option structs and the one-node-per-process rule. Every team would be solving that alone.\nWhat works now (Android)\nNative library bundled by a Dart build hook: one dependency, no Gradle or jniLibs work\nFrom Dart: start a node, read node info, list peers, stop, start again\nNative failures become typed Dart exceptions with the library’s own message\nA Flutter example app that exercises all of it\nTested on: x86_64 emulator.\nOne thing I found along the way\nStarting, stopping and starting a node again in the same process failed with Context already initialized. Fiber core keeps the contracts context in a process-wide OnceCell and fiber-ffi re-initialised it on every start. I have a small fix (skip the init when the context already exists on a same-chain restart) and reported it here: Restarting a node in the same process fails: \"failed to init contracts context: Context already initialised\" · Issue #1 · joii2020/fiber-ffi · GitHub. If anyone else is embedding fiber-ffi, you’ve probably seen this.\nWhere it’s limited\nAndroid only for now. iOS and desktop are planned, but I don’t have a Mac yet.\nBuilt on an exploratory community FFI layer pinned to fnn v0.9.0-rc2.\nNo event stream yet, and channels, invoices and payments aren’t wrapped.\nBlocking calls still run on the calling isolate. A worker isolate is next.\nNext\nWorker isolate and a typed async API\nSafe event bridge and event stream\nChannels, invoices and payments on testnet\nDocs, CI-built artifacts, pub.dev release\niOS, desktop, CLI and server\nWhat I’d like to know\nAre you building (or planning) a Flutter app on Fiber? What would you need from an SDK first?\nAfter Android, which platform matters most: iOS, desktop, or server/CLI?\nFor events, would you rather have a callback-based stream or a poll-style API from the library?\nIs there existing Fiber work in Dart I should align with instead of duplicating?\nI’ll post progress in this thread at each milestone. Issues and PRs are welcome.",
+          "content_html": "<h1><a name=\"p-28617-introducing-fiber_dart-embed-a-fiber-node-in-your-flutter-app-1\" class=\"anchor\" href=\"#p-28617-introducing-fiber_dart-embed-a-fiber-node-in-your-flutter-app-1\" aria-label=\"Heading link\"></a>Introducing fiber_dart: embed a Fiber node in your Flutter app</h1>\n<p>I’m building an open-source Dart/Flutter SDK for Fiber, so mobile developers can run and control a node inside their app without writing JNI or C. A proof of concept now runs on Android, and I’d like your input before going further.</p>\n<p><strong>Repo:</strong>  <a href=\"https://github.com/Abdulrasheed1729/fiber_dart\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">GitHub - Abdulrasheed1729/fiber_dart: Dart SDK for the Nervos CKB Fiber Network · GitHub</a></p>\n<p><strong>CKBuilder review issue</strong>:<a href=\"https://github.com/Nervos-Community-Catalyst/CKBuilder-projects/issues/60\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">fiber_dart: a Dart/Flutter SDK for embedding a Fiber node in mobile apps · Issue #60 · Nervos-Community-Catalyst/CKBuilder-projects · GitHub</a></p>\n<p><strong>Demo: Included in the review link</strong></p>\n<h2><a name=\"p-28617-the-problem-2\" class=\"anchor\" href=\"#p-28617-the-problem-2\" aria-label=\"Heading link\"></a>The problem</h2>\n<p>Fiber has Rust and web tooling, but nothing for a Flutter team. The embeddable route today is the community <code>fiber-ffi</code> C ABI, and using it safely means handling string ownership, thread-local errors, callbacks on library-owned threads, 128-bit amounts, versioned option structs and the one-node-per-process rule. Every team would be solving that alone.</p>\n<h2><a name=\"p-28617-what-works-now-android-3\" class=\"anchor\" href=\"#p-28617-what-works-now-android-3\" aria-label=\"Heading link\"></a>What works now (Android)</h2>\n<ul>\n<li>Native library bundled by a Dart build hook: one dependency, no Gradle or <code>jniLibs</code> work</li>\n<li>From Dart: start a node, read node info, list peers, stop, start again</li>\n<li>Native failures become typed Dart exceptions with the library’s own message</li>\n<li>A Flutter example app that exercises all of it</li>\n</ul>\n<p>Tested on: x86_64 emulator.</p>\n<h2><a name=\"p-28617-one-thing-i-found-along-the-way-4\" class=\"anchor\" href=\"#p-28617-one-thing-i-found-along-the-way-4\" aria-label=\"Heading link\"></a>One thing I found along the way</h2>\n<p>Starting, stopping and starting a node again in the same process failed with <code>Context already initialized</code>. Fiber core keeps the contracts context in a process-wide <code>OnceCell</code> and <code>fiber-ffi</code> re-initialised it on every start. I have a small fix (skip the init when the context already exists on a same-chain restart) and reported it here: <a href=\"https://github.com/joii2020/fiber-ffi/issues/1\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">Restarting a node in the same process fails: \"failed to init contracts context: Context already initialised\" · Issue #1 · joii2020/fiber-ffi · GitHub</a>. If anyone else is embedding <code>fiber-ffi</code>, you’ve probably seen this.</p>\n<h2><a name=\"p-28617-where-its-limited-5\" class=\"anchor\" href=\"#p-28617-where-its-limited-5\" aria-label=\"Heading link\"></a>Where it’s limited</h2>\n<ul>\n<li>Android only for now. iOS and desktop are planned, but I don’t have a Mac yet.</li>\n<li>Built on an exploratory community FFI layer pinned to <code>fnn</code> v0.9.0-rc2.</li>\n<li>No event stream yet, and channels, invoices and payments aren’t wrapped.</li>\n<li>Blocking calls still run on the calling isolate. A worker isolate is next.</li>\n</ul>\n<h2><a name=\"p-28617-next-6\" class=\"anchor\" href=\"#p-28617-next-6\" aria-label=\"Heading link\"></a>Next</h2>\n<ol>\n<li>Worker isolate and a typed async API</li>\n<li>Safe event bridge and event stream</li>\n<li>Channels, invoices and payments on testnet</li>\n<li>Docs, CI-built artifacts, pub.dev release</li>\n<li>iOS, desktop, CLI and server</li>\n</ol>\n<h2><a name=\"p-28617-what-id-like-to-know-7\" class=\"anchor\" href=\"#p-28617-what-id-like-to-know-7\" aria-label=\"Heading link\"></a>What I’d like to know</h2>\n<ol>\n<li>Are you building (or planning) a Flutter app on Fiber? What would you need from an SDK first?</li>\n<li>After Android, which platform matters most: iOS, desktop, or server/CLI?</li>\n<li>For events, would you rather have a callback-based stream or a poll-style API from the library?</li>\n<li>Is there existing Fiber work in Dart I should align with instead of duplicating?</li>\n</ol>\n<p>I’ll post progress in this thread at each milestone. Issues and PRs are welcome.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11454,
+      "title": "[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting",
+      "slug": "dis-ckautomata-automated-nervos-dao-compensation-harvesting",
+      "url": "https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454",
+      "created_at": "2026-12-10T10:09:14.691000+00:00",
+      "last_posted_at": "2026-12-23T12:57:22.380000+00:00",
+      "category_id": 65,
+      "tags": [],
+      "posters": [
+        "Original Poster, Most Recent Poster",
+        "Frequent Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28588,
+          "post_number": 7,
+          "topic_id": 11454,
+          "topic_title": "[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting",
+          "topic_slug": "dis-ckautomata-automated-nervos-dao-compensation-harvesting",
+          "author": "psawyerberlin",
+          "created_at": "2026-12-23T00:29:45.932000+00:00",
+          "updated_at": "2026-12-23T00:35:07.908000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454/7",
+          "content_text": "Hi Hallab,\nI’m the author of CSR (CKB Service Runner), open-source software that runs beside an unchanged CKB full node and executes paid jobs posted as cells. You are looking for independent executors, and I think CSR runners could become one source of them.\nI read your contracts, and scheduled and recurring payments look like a good match:\nA CSR job with a block trigger, enforced by since, becomes due at your takeover block.\nA small CKB-VM service reads the live Job Cell and returns a transaction skeleton. Your scripts still decide whether the transaction is valid.\nThe runner’s own wallet cell is an input of that transaction, so it can serve as the executor identity your Job Lock asks for.\nRunners would be a backup: your preferred executor goes first, and they step in after the takeover point.\nTwo things are missing on our side:\nFor payments: a CSR service can’t read its runner’s lock yet, and it needs that to name the executor and receive the reward. This looks like a small addition.\nFor DAO Harvest claims: these don’t fit yet. Your accumulator cell must grow by exactly the claim fee, and a CSR settlement can’t do that today. Harvest preparation would stay with your committed executors in any case.\nCSR is trust-minimised, not trustless. The node dashboard and the Network Monitor are live on mainnet, but the service runtime and its contracts are on testnet only. Paid services on mainnet stay off until our service gate is met, and an external audit is planned first.\nTwo questions:\nYour reward is a separate output of at least 61 CKB, and a CSR job also pays its own tip. Would you want users to fund both, or should we look for a way to combine them?\nOnce the missing piece for payments is in place, would you try one payment on testnet, with your two executors paused so that a CSR runner takes over?\nBackground on CSR: A Revenue Layer for CKB Nodes",
+          "content_html": "<p>Hi Hallab,</p>\n<p>I’m the author of <a href=\"https://github.com/ckb-service-runner/ckb-service-runner\" rel=\"noopener nofollow ugc\">CSR (CKB Service Runner)</a>, open-source software that runs beside an unchanged CKB full node and executes paid jobs posted as cells. You are looking for independent executors, and I think CSR runners could become one source of them.</p>\n<p>I read your contracts, and <strong>scheduled and recurring payments</strong> look like a good match:</p>\n<ul>\n<li>A CSR job with a block trigger, enforced by <code>since</code>, becomes due at your takeover block.</li>\n<li>A small CKB-VM service reads the live Job Cell and returns a transaction skeleton. Your scripts still decide whether the transaction is valid.</li>\n<li>The runner’s own wallet cell is an input of that transaction, so it can serve as the executor identity your Job Lock asks for.</li>\n</ul>\n<p>Runners would be a backup: your preferred executor goes first, and they step in after the takeover point.</p>\n<p>Two things are missing on our side:</p>\n<ul>\n<li><strong>For payments:</strong> a CSR service can’t read its runner’s lock yet, and it needs that to name the executor and receive the reward. This looks like a small addition.</li>\n<li><strong>For DAO Harvest claims:</strong> these don’t fit yet. Your accumulator cell must grow by exactly the claim fee, and a CSR settlement can’t do that today. Harvest preparation would stay with your committed executors in any case.</li>\n</ul>\n<p>CSR is trust-minimised, not trustless. The node dashboard and the <a href=\"https://github.com/ckb-service-runner/csr-network-monitor\" rel=\"noopener nofollow ugc\">Network Monitor</a> are live on mainnet, but the service runtime and its contracts are on testnet only. Paid services on mainnet stay off until our service gate is met, and an external audit is planned first.</p>\n<p>Two questions:</p>\n<ol>\n<li>Your reward is a separate output of at least 61 CKB, and a CSR job also pays its own tip. Would you want users to fund both, or should we look for a way to combine them?</li>\n<li>Once the missing piece for payments is in place, would you try one payment on testnet, with your two executors paused so that a CSR runner takes over?</li>\n</ol>\n<p>Background on CSR: <a href=\"https://talk.nervos.org/t/a-revenue-layer-for-ckb-nodes/10734\">A Revenue Layer for CKB Nodes</a></p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28594,
+          "post_number": 8,
+          "topic_id": 11454,
+          "topic_title": "[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting",
+          "topic_slug": "dis-ckautomata-automated-nervos-dao-compensation-harvesting",
+          "author": "Hallab",
+          "created_at": "2026-12-23T03:41:05.501000+00:00",
+          "updated_at": "2026-12-23T03:41:05.501000+00:00",
+          "reply_to_post_number": 7,
+          "url": "https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454/8",
+          "content_text": "Hi @psawyerberlin, Thanks for reading through the proposal and contracts. CSR looks like a good fit as a backup for CKAutomata’s scheduled and recurring payments. Once the takeover block is reached, the runner can use its own wallet input to prove its identity, as long as that input uses the same lock that receives the CKAutomata reward.\nFor the first test, I’d fund the CKAutomata reward and the CSR tip separately. Job Lock checks that the reward output matches the exact amount committed in the Job Cell, so adding the CSR tip to that output would fail validation. For a user-facing integration, I’d prefer one fee if we can design a settlement that satisfies both protocols.\nAnd also yes, I’d try one scheduled payment on testnet once the CSR service can read the runner’s lock. I can pause both of my executors for the test, then we can publish the transaction showing that the CSR runner submitted it at or after the takeover block, the recipient got the approved amount, and the runner received the committed reward. If that works, we can test a recurring payment with runs remaining and check that it creates the correct successor Job Cell. We can revisit DAO Harvest claims once CSR can support the accumulator update.\nThank you once again, how can i reach you so we could communicate better about the execution",
+          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/psawyerberlin\">@psawyerberlin</a>, Thanks for reading through the proposal and contracts. CSR looks like a good fit as a backup for CKAutomata’s scheduled and recurring payments. Once the takeover block is reached, the runner can use its own wallet input to prove its identity, as long as that input uses the same lock that receives the CKAutomata reward.</p>\n<p>For the first test, I’d fund the CKAutomata reward and the CSR tip separately. Job Lock checks that the reward output matches the exact amount committed in the Job Cell, so adding the CSR tip to that output would fail validation. For a user-facing integration, I’d prefer one fee if we can design a settlement that satisfies both protocols.</p>\n<p>And also yes, I’d try one scheduled payment on testnet once the CSR service can read the runner’s lock. I can pause both of my executors for the test, then we can publish the transaction showing that the CSR runner submitted it at or after the takeover block, the recipient got the approved amount, and the runner received the committed reward. If that works, we can test a recurring payment with runs remaining and check that it creates the correct successor Job Cell. We can revisit DAO Harvest claims once CSR can support the accumulator update.</p>\n<p>Thank you once again, how can i reach you so we could communicate better about the execution</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28604,
+          "post_number": 9,
+          "topic_id": 11454,
+          "topic_title": "[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting",
+          "topic_slug": "dis-ckautomata-automated-nervos-dao-compensation-harvesting",
+          "author": "psawyerberlin",
+          "created_at": "2026-12-23T10:09:21.597000+00:00",
+          "updated_at": "2026-12-23T10:09:21.597000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454/9",
+          "content_text": "Hi Hallab,\nThe CSR service for your scheduled and recurring payments is now live on testnet and approved on my runner:\nScreenshot 2026-12-23 110734992×890 73.3 KB\nIt didn’t need a new call in CSR after all: the service can work out its runner’s lock by itself. It also needs no CSR release, because the program lives on chain and runners load it from their own node.\nCode cell\nService manifest\nSource code, which builds exactly the binary that is on chain\nOn a local devnet, with contracts built from your source, a CSR runner has already executed a scheduled payment after the takeover block and a recurring one with three runs. No payment has run on testnet yet, so that’s the next step.\nWhen I tried to create a payment in your app today, the review step stopped with an error. I’ll send you the details and what I found in the code in a private message, along with my contact. Once that’s fixed, we can run the first scheduled payment on testnet and publish the transaction here.",
+          "content_html": "<p>Hi Hallab,</p>\n<p>The CSR service for your scheduled and recurring payments is now live on testnet and approved on my runner:</p>\n<p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://talk.nervos.org/uploads/default/original/2X/e/eee7036ffd3ba72de4a6a4d7562b745d19d8ae7c.png\" data-download-href=\"https://talk.nervos.org/uploads/default/eee7036ffd3ba72de4a6a4d7562b745d19d8ae7c\" title=\"Screenshot 2026-12-23 110734\"><img src=\"https://talk.nervos.org/uploads/default/optimized/2X/e/eee7036ffd3ba72de4a6a4d7562b745d19d8ae7c_2_557x500.png\" alt=\"Screenshot 2026-12-23 110734\" data-base62-sha1=\"y5qA51DSYzWhTJdAqvAhfMH44zy\" width=\"557\" height=\"500\" srcset=\"https://talk.nervos.org/uploads/default/optimized/2X/e/eee7036ffd3ba72de4a6a4d7562b745d19d8ae7c_2_557x500.png, https://talk.nervos.org/uploads/default/optimized/2X/e/eee7036ffd3ba72de4a6a4d7562b745d19d8ae7c_2_835x750.png 1.5x, https://talk.nervos.org/uploads/default/original/2X/e/eee7036ffd3ba72de4a6a4d7562b745d19d8ae7c.png 2x\" data-dominant-color=\"1D2421\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">Screenshot 2026-12-23 110734</span><span class=\"informations\">992×890 73.3 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div></p>\n<p>It didn’t need a new call in CSR after all: the service can work out its runner’s lock by itself. It also needs no CSR release, because the program lives on chain and runners load it from their own node.</p>\n<ul>\n<li><a href=\"https://testnet.explorer.nervos.org/transaction/0x32d5410cead8b3bb50995c643e2330c89ff5fd2bd54aeea13b428cc176cf1c70\" rel=\"noopener nofollow ugc\">Code cell</a></li>\n<li><a href=\"https://testnet.explorer.nervos.org/transaction/0x1f2ff0fabb202c735bacad2d78c5b2452fb3ee835dc28147836e41073ab53fa3\" rel=\"noopener nofollow ugc\">Service manifest</a></li>\n<li><a href=\"https://github.com/ckb-service-runner/csr-services/tree/main/ckautomata-payment\" rel=\"noopener nofollow ugc\">Source code</a>, which builds exactly the binary that is on chain</li>\n</ul>\n<p>On a local devnet, with contracts built from your source, a CSR runner has already executed a scheduled payment after the takeover block and a recurring one with three runs. No payment has run on testnet yet, so that’s the next step.</p>\n<p>When I tried to create a payment in your app today, the review step stopped with an error. I’ll send you the details and what I found in the code in a private message, along with my contact. Once that’s fixed, we can run the first scheduled payment on testnet and publish the transaction here.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28609,
+          "post_number": 10,
+          "topic_id": 11454,
+          "topic_title": "[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting",
+          "topic_slug": "dis-ckautomata-automated-nervos-dao-compensation-harvesting",
+          "author": "Hallab",
+          "created_at": "2026-12-23T12:24:06.284000+00:00",
+          "updated_at": "2026-12-23T12:24:06.284000+00:00",
+          "reply_to_post_number": 9,
+          "url": "https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454/10",
+          "content_text": "Hi @psawyerberlin\nThanks for getting the CSR service live on testnet. I really appreciate you alot.\nI’m working on the fix now and will update you as soon as it’s ready. Then we can run the scheduled payment through CSR on testnet.",
+          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/psawyerberlin\">@psawyerberlin</a></p>\n<p>Thanks for getting the CSR service live on testnet. I really appreciate you alot.</p>\n<p>I’m working on the fix now and will update you as soon as it’s ready. Then we can run the scheduled payment through CSR on testnet.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28613,
+          "post_number": 11,
+          "topic_id": 11454,
+          "topic_title": "[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting",
+          "topic_slug": "dis-ckautomata-automated-nervos-dao-compensation-harvesting",
+          "author": "Hallab",
+          "created_at": "2026-12-23T12:57:22.380000+00:00",
+          "updated_at": "2026-12-23T12:57:22.380000+00:00",
+          "reply_to_post_number": 9,
+          "url": "https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454/11",
+          "content_text": "I’ve now fixed the error, also sent you the details you required, we can now test the scheduled payment through CSR on testnet. Thank you",
+          "content_html": "<p>I’ve now fixed the error, also sent you the details you required, we can now test the scheduled payment through CSR on testnet. Thank you</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11405,
+      "title": "Omiga v2 testnet preview is live — come try it and tell us what feels off",
+      "slug": "omiga-v2-testnet-preview-is-live-come-try-it-and-tell-us-what-feels-off",
+      "url": "https://talk.nervos.org/t/omiga-v2-testnet-preview-is-live-come-try-it-and-tell-us-what-feels-off/11405",
+      "created_at": "2026-12-02T02:38:31.127000+00:00",
+      "last_posted_at": "2026-12-23T09:14:16.333000+00:00",
+      "category_id": 70,
+      "tags": [
+        "Nervos-项目动态",
+        "dapp",
+        "lang-en"
+      ],
+      "posters": [
+        "Original Poster",
+        "Recent Poster",
+        "Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28602,
+          "post_number": 4,
+          "topic_id": 11405,
+          "topic_title": "Omiga v2 testnet preview is live — come try it and tell us what feels off",
+          "topic_slug": "omiga-v2-testnet-preview-is-live-come-try-it-and-tell-us-what-feels-off",
+          "author": "matt.eth",
+          "created_at": "2026-12-23T09:14:16.333000+00:00",
+          "updated_at": "2026-12-23T09:14:16.333000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/omiga-v2-testnet-preview-is-live-come-try-it-and-tell-us-what-feels-off/11405/4",
+          "content_text": "请问订单簿可以增加买单簿吗？",
+          "content_html": "<p>请问订单簿可以增加买单簿吗？</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11447,
+      "title": "[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB",
+      "slug": "dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb",
+      "url": "https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447",
+      "created_at": "2026-12-07T12:22:37.518000+00:00",
+      "last_posted_at": "2026-12-23T07:51:21.322000+00:00",
+      "category_id": 65,
+      "tags": [
+        "CKB",
+        "Grant",
+        "dapp",
+        "lang-en"
+      ],
+      "posters": [
+        "Original Poster, Most Recent Poster",
+        "Frequent Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28597,
+          "post_number": 14,
+          "topic_id": 11447,
+          "topic_title": "[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB",
+          "topic_slug": "dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb",
+          "author": "Ticoworld",
+          "created_at": "2026-12-23T07:51:21.322000+00:00",
+          "updated_at": "2026-12-23T07:51:21.322000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447/14",
+          "content_text": "Voting has concluded, and the proposal did not pass.\nThank you to everyone who participated in the discussion, provided feedback and voted. The existing testnet implementation and open-source repository will remain available.\nI appreciate the time and consideration given to QuotaCell.",
+          "content_html": "<p>Voting has concluded, and the proposal did not pass.</p>\n<p>Thank you to everyone who participated in the discussion, provided feedback and voted. The existing testnet implementation and open-source repository will remain available.</p>\n<p>I appreciate the time and consideration given to QuotaCell.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11552,
+      "title": "Spark Program | PDS-Anchor: CKB-Anchored State Checkpoints for did:ckb ATProto Migration",
+      "slug": "spark-program-pds-anchor-ckb-anchored-state-checkpoints-for-did-ckb-atproto-migration",
+      "url": "https://talk.nervos.org/t/spark-program-pds-anchor-ckb-anchored-state-checkpoints-for-did-ckb-atproto-migration/11552",
+      "created_at": "2026-12-23T03:02:30.389000+00:00",
+      "last_posted_at": "2026-12-23T03:02:30.504000+00:00",
+      "category_id": 77,
+      "tags": [],
+      "posters": [
+        "Original Poster, Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28592,
+          "post_number": 1,
+          "topic_id": 11552,
+          "topic_title": "Spark Program | PDS-Anchor: CKB-Anchored State Checkpoints for did:ckb ATProto Migration",
+          "topic_slug": "spark-program-pds-anchor-ckb-anchored-state-checkpoints-for-did-ckb-atproto-migration",
+          "author": "nghiadang391",
+          "created_at": "2026-12-23T03:02:30.504000+00:00",
+          "updated_at": "2026-12-23T03:02:30.504000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/spark-program-pds-anchor-ckb-anchored-state-checkpoints-for-did-ckb-atproto-migration/11552/1",
+          "content_text": "Summary\nI want to build PDS-Anchor, a small MIT-licensed TypeScript CLI and library that anchors AT Protocol (did:ckb) repository checkpoints on Nervos CKB and checks repository continuity after moving between Personal Data Servers (PDS). Everything runs directly against CKB RPC, so verification keeps working even when a centralized DID indexer is down.\nAbout me\nI’m Nghia Dang (GitHub: nghiadang391), working solo on this project. I build open-source verification tooling in Go and TypeScript for the CKB ecosystem, and I’m interested in making the did:ckb + AT Protocol stack easier to inspect and recover without relying on hosted services.\nDiscord: nghia.dang.391\nEmail: nghia.dang.391@gmail.com\nGitHub: https://github.com/nghiadang391\nSpike repo: https://github.com/nghiadang391/pds-anchor-spike (MIT)\nNervos Talk: this account\nI’ll post a short progress update in this thread every Saturday (UTC) with commits, testnet tx hashes, and reproduction commands.\nWhy I am building this\nNervos’s Web5 stack (web5fans / bbs.fans / CKB Community Fund DAO v1.1) puts user identity in did:ckb cells on CKB and stores posts in off-chain AT Protocol PDS servers (web5fans/rsky). Right now web5fans/modules gives users manual browser exportRepoCar and importRepoCar helpers, which left a few practical gaps when I tested the live stack:\nWhen a user moves a CAR export from PDS #1 to PDS #2, did:ckb only holds the signing key and PDS URL. There is no CKB checkpoint recording the repository’s head_cid, mst_root_cid, rev, or car_sha256 before the move.\nWhen I tested against did-indexer.bbsfans.dev, it returned HTTP 503 Service Temporarily Unavailable. Any app or script relying on that HTTP indexer stops resolving DIDs even though CKB RPC is fine.\nLive web5fans did:ckb cells on testnet and mainnet often use 32-byte type.args (20-byte TYPE_ID plus a 12-byte suffix). @ckb-ccc/did-ckb’s resolveDidCkb() searches for an exact 20-byte match and returns undefined for those cells; querying with scriptSearchMode: \"prefix\" fixes it.\nWhat I will build (and what I will not)\nIn 6 weeks I plan to deliver a small CLI (pds-anchor) and a reproducible testnet migration demo:\npds-anchor inspect <repo.car> parses the CAR blocks, resolves the did:ckb cell directly from CKB RPC using prefix search, verifies the commit signature against verificationMethods.atproto, recomputes the MST root, and checks record inclusion.\npds-anchor checkpoint <repo.car> --did did:ckb:... writes a compact JSON checkpoint (head_cid, mst_root_cid, rev, car_sha256, did, did_type_id) to a CKB cell owned by the did:ckb controller’s lock script.\npds-anchor verify <repo.car> --tx <checkpointTxHash> re-verifies the CAR and checkpoint directly against CKB RPC (getTransaction, getHeaderByHash, and prefix findCells) with no did-indexer dependency.\nA scripted two-PDS migration demo on CKB Testnet using two web5fans/rsky containers built from source: publish records on PDS #1, export the CAR, anchor a checkpoint on testnet, stop and wipe PDS #1, import the CAR into PDS #2, update atproto_pds via transferDidCkb, and run pds-anchor verify.\nOut of scope for this 6-week grant: no new CKB-VM or Type Script contract, no new DID method, no public indexer or hosted service, no social UI, and no PDS hosting, CAR pinning/storage, ckb-light-client-wasm browser sync, CRDT editors, or Fiber integration. Future work could look at local-first sync or paid storage, but neither is part of this proposal.\nHow it works and limits\nTo look up both 20-byte and 32-byte did:ckb cells without did-indexer, the tool calls @ckb-ccc/ccc against CKB RPC using scriptSearchMode: \"prefix\" on the 20-byte didToArgs(did).\nInstead of writing and auditing a custom checkpoint Type Script, each checkpoint cell reuses the did:ckb controller’s lock script. The verifier checks that the checkpoint cell’s output lock matches the DID controller lock and that the checkpoint transaction spent at least one input under that same lock. That proves the DID controller authorized the anchoring transaction, not a protocol-enforced Type Script bond between the two cells.\nConcretely, passing verification means a specific AT repository state (signed commit head_cid, rev, matching MST root, CAR SHA-256 digest, and MST inclusion for a chosen record) was anchored under the did:ckb controller lock on CKB no later than block #N (blockHash), and stays consistent after updating atproto_pds with TYPE_ID preserved. It does not prove exact wall-clock creation time beyond CKB block inclusion, and it does not guarantee the off-chain CAR file stays available.\nI used AI coding tools while drafting the spike scripts; I reviewed the dependencies, fixed strict TypeScript issues, trimmed unused packages, and ran every command and testnet transaction myself.\nWhat already works (spike)\nBefore posting this, I built and ran a live spike in https://github.com/nghiadang391/pds-anchor-spike. Reviewers can run npm install && npm run typecheck && npm run spike:car && npm run spike:verify directly with no wallet required.\nscripts/01_verify_live_car.ts downloaded a real 26,929-byte CAR (78 MST records) from https://web5.bbsfans.dev for did:ckb:52vmubyl4y3al5k246owb7nhkmwhwgx7 (at://jler.web5.bbsfans.dev), resolved the live 32-byte-args cell on CKB Pudge Testnet (0xa786a63cf9745d6c6c05046c5a6b497dc8ae861432709636b350244152030186:0) via prefix search, and verified both the commit signature and recomputed MST root.\nscripts/03_testnet_lifecycle.ts ran three confirmed transactions on CKB Pudge Testnet for did:ckb:n6ukhndopeft4mzysjte5mlybzejvkfy (TYPE_ID: 0x6fa8a3b46e790b3e333892664eb1780e489aa8b8):\ncreateDidCkb: 0x2e3c66e81aa7696d4d2efbec6f3422e0360e068aa58e3ba4b85fd179967ab92e (block #23442729)\nCheckpoint cell (449 CKB, 387 B JSON): 0x855a4e9b2cd4c48142b4fbab11039809a8a660a4d189ed112f21e180a2d8efa7 (block #23442732)\ntransferDidCkb (atproto_pds → https://pds2.example.local, TYPE_ID preserved): 0x0e1f2e63c2ba1f7e3f02c7bc6062bd40d35ea36c109d9cc323692a1e12725598 (block #23442735)\nscripts/04_verify_migration.ts cold-imported the CAR into a clean @atproto/repo blockstore (artifacts/restored_pds2.car) and passed all 7 checks directly against CKB Testnet RPC, including MST inclusion for app.bbs.post/3n52ji4sunk2u.\n6-week plan\nWeek\nWork\nEvidence\n0 (done)\nFeasibility spike\nLive web5.bbsfans.dev check, 3 confirmed testnet txs, passing verifier\n1\nCheck web5fans/did-ckb 32-byte type.args updates and build web5fans/rsky locally\nCompatibility note and testnet transferDidCkb on a 32-byte args cell\n2\nCore TypeScript verification library (CAR, commit chain, MST inclusion, prefix resolver)\nUnit tests and redacted web5fans CAR fixtures\n3\nCheckpoint encoder/decoder and pds-anchor checkpoint tx builder\nConfirmed testnet checkpoint txs, JSON schema, and tests\n4\nAutomated PDS #1 to PDS #2 migration script (pds-anchor migrate)\nScripted 2-container web5fans/rsky demo and testnet transferDidCkb tx\n5\npds-anchor verify CLI with JSON/text output and negative tests\nLive testnet verification plus tampered CAR / wrong lock test cases\n6\nDocs, threat-model notes, and reproducible walkthrough\nMIT repo, recorded CLI demo, and completion report\nIf updating a live web5fans 32-byte-args did:ckb cell runs into an unexpected script rule in Week 1, I’ll narrow the scope to anchoring and verifying checkpoints against an existing did:ckb cell without modifying atproto_pds.\nBudget ($550 USD)\nItem\nAmount (USD)\nNotes\nCore CLI and verification library (inspect, checkpoint, verify)\n$150\nWeeks 2-3 and 5 implementation and unit tests\nTwo-PDS migration harness (web5fans/rsky) and testnet integration\n$200\nWeeks 1 and 4 container builds, migration script, and fixtures\nDocs, proof boundaries, and negative test suite\n$125\nWeeks 5-6 edge cases and setup guide\nTest container / CI compute for running two rsky-pds instances\n$75\nRunning dual rsky-pds containers during Weeks 1 and 4-6\nTotal\n$550\nRequested in CKB (or CKB/USDI per Spark guidelines)\nI’ll follow Spark’s standard disbursement: 20% at kickoff and 80% released against open weekly updates and verifiable testnet evidence (50% after Weeks 1-3, 30% after Weeks 4-6).",
+          "content_html": "<h2><a name=\"p-28592-summary-1\" class=\"anchor\" href=\"#p-28592-summary-1\" aria-label=\"Heading link\"></a>Summary</h2>\n<p>I want to build PDS-Anchor, a small MIT-licensed TypeScript CLI and library that anchors AT Protocol (<code>did:ckb</code>) repository checkpoints on Nervos CKB and checks repository continuity after moving between Personal Data Servers (PDS). Everything runs directly against CKB RPC, so verification keeps working even when a centralized DID indexer is down.</p>\n<h2><a name=\"p-28592-about-me-2\" class=\"anchor\" href=\"#p-28592-about-me-2\" aria-label=\"Heading link\"></a>About me</h2>\n<p>I’m Nghia Dang (GitHub: <a href=\"https://github.com/nghiadang391\" rel=\"noopener nofollow ugc\">nghiadang391</a>), working solo on this project. I build open-source verification tooling in Go and TypeScript for the CKB ecosystem, and I’m interested in making the <code>did:ckb</code> + AT Protocol stack easier to inspect and recover without relying on hosted services.</p>\n<ul>\n<li>Discord: <code>nghia.dang.391</code></li>\n<li>Email: <code>nghia.dang.391@gmail.com</code></li>\n<li>GitHub: <a href=\"https://github.com/nghiadang391\" rel=\"noopener nofollow ugc\">https://github.com/nghiadang391</a></li>\n<li>Spike repo: <a href=\"https://github.com/nghiadang391/pds-anchor-spike\" rel=\"noopener nofollow ugc\">https://github.com/nghiadang391/pds-anchor-spike</a> (MIT)</li>\n<li>Nervos Talk: this account</li>\n</ul>\n<p>I’ll post a short progress update in this thread every Saturday (UTC) with commits, testnet tx hashes, and reproduction commands.</p>\n<h2><a name=\"p-28592-why-i-am-building-this-3\" class=\"anchor\" href=\"#p-28592-why-i-am-building-this-3\" aria-label=\"Heading link\"></a>Why I am building this</h2>\n<p>Nervos’s Web5 stack (<code>web5fans</code> / <code>bbs.fans</code> / CKB Community Fund DAO v1.1) puts user identity in <code>did:ckb</code> cells on CKB and stores posts in off-chain AT Protocol PDS servers (<code>web5fans/rsky</code>). Right now <code>web5fans/modules</code> gives users manual browser <code>exportRepoCar</code> and <code>importRepoCar</code> helpers, which left a few practical gaps when I tested the live stack:</p>\n<p>When a user moves a CAR export from PDS <span class=\"hashtag-raw\">#1</span> to PDS <span class=\"hashtag-raw\">#2</span>, <code>did:ckb</code> only holds the signing key and PDS URL. There is no CKB checkpoint recording the repository’s <code>head_cid</code>, <code>mst_root_cid</code>, <code>rev</code>, or <code>car_sha256</code> before the move.</p>\n<p>When I tested against <code>did-indexer.bbsfans.dev</code>, it returned HTTP <code>503 Service Temporarily Unavailable</code>. Any app or script relying on that HTTP indexer stops resolving DIDs even though CKB RPC is fine.</p>\n<p>Live <code>web5fans</code> <code>did:ckb</code> cells on testnet and mainnet often use 32-byte <code>type.args</code> (20-byte <code>TYPE_ID</code> plus a 12-byte suffix). <code>@ckb-ccc/did-ckb</code>’s <code>resolveDidCkb()</code> searches for an exact 20-byte match and returns <code>undefined</code> for those cells; querying with <code>scriptSearchMode: \"prefix\"</code> fixes it.</p>\n<h2><a name=\"p-28592-what-i-will-build-and-what-i-will-not-4\" class=\"anchor\" href=\"#p-28592-what-i-will-build-and-what-i-will-not-4\" aria-label=\"Heading link\"></a>What I will build (and what I will not)</h2>\n<p>In 6 weeks I plan to deliver a small CLI (<code>pds-anchor</code>) and a reproducible testnet migration demo:</p>\n<ul>\n<li><code>pds-anchor inspect &lt;repo.car&gt;</code> parses the CAR blocks, resolves the <code>did:ckb</code> cell directly from CKB RPC using prefix search, verifies the commit signature against <code>verificationMethods.atproto</code>, recomputes the MST root, and checks record inclusion.</li>\n<li><code>pds-anchor checkpoint &lt;repo.car&gt; --did did:ckb:...</code> writes a compact JSON checkpoint (<code>head_cid</code>, <code>mst_root_cid</code>, <code>rev</code>, <code>car_sha256</code>, <code>did</code>, <code>did_type_id</code>) to a CKB cell owned by the <code>did:ckb</code> controller’s lock script.</li>\n<li><code>pds-anchor verify &lt;repo.car&gt; --tx &lt;checkpointTxHash&gt;</code> re-verifies the CAR and checkpoint directly against CKB RPC (<code>getTransaction</code>, <code>getHeaderByHash</code>, and prefix <code>findCells</code>) with no <code>did-indexer</code> dependency.</li>\n<li>A scripted two-PDS migration demo on CKB Testnet using two <code>web5fans/rsky</code> containers built from source: publish records on PDS <span class=\"hashtag-raw\">#1</span>, export the CAR, anchor a checkpoint on testnet, stop and wipe PDS <span class=\"hashtag-raw\">#1</span>, import the CAR into PDS <span class=\"hashtag-raw\">#2</span>, update <code>atproto_pds</code> via <code>transferDidCkb</code>, and run <code>pds-anchor verify</code>.</li>\n</ul>\n<p>Out of scope for this 6-week grant: no new CKB-VM or Type Script contract, no new DID method, no public indexer or hosted service, no social UI, and no PDS hosting, CAR pinning/storage, <code>ckb-light-client-wasm</code> browser sync, CRDT editors, or Fiber integration. Future work could look at local-first sync or paid storage, but neither is part of this proposal.</p>\n<h2><a name=\"p-28592-how-it-works-and-limits-5\" class=\"anchor\" href=\"#p-28592-how-it-works-and-limits-5\" aria-label=\"Heading link\"></a>How it works and limits</h2>\n<p>To look up both 20-byte and 32-byte <code>did:ckb</code> cells without <code>did-indexer</code>, the tool calls <code>@ckb-ccc/ccc</code> against CKB RPC using <code>scriptSearchMode: \"prefix\"</code> on the 20-byte <code>didToArgs(did)</code>.</p>\n<p>Instead of writing and auditing a custom checkpoint Type Script, each checkpoint cell reuses the <code>did:ckb</code> controller’s lock script. The verifier checks that the checkpoint cell’s output lock matches the DID controller lock and that the checkpoint transaction spent at least one input under that same lock. That proves the DID controller authorized the anchoring transaction, not a protocol-enforced Type Script bond between the two cells.</p>\n<p>Concretely, passing verification means a specific AT repository state (signed commit <code>head_cid</code>, <code>rev</code>, matching MST root, CAR SHA-256 digest, and MST inclusion for a chosen record) was anchored under the <code>did:ckb</code> controller lock on CKB no later than block <code>#N</code> (<code>blockHash</code>), and stays consistent after updating <code>atproto_pds</code> with <code>TYPE_ID</code> preserved. It does not prove exact wall-clock creation time beyond CKB block inclusion, and it does not guarantee the off-chain CAR file stays available.</p>\n<p>I used AI coding tools while drafting the spike scripts; I reviewed the dependencies, fixed strict TypeScript issues, trimmed unused packages, and ran every command and testnet transaction myself.</p>\n<h2><a name=\"p-28592-what-already-works-spike-6\" class=\"anchor\" href=\"#p-28592-what-already-works-spike-6\" aria-label=\"Heading link\"></a>What already works (spike)</h2>\n<p>Before posting this, I built and ran a live spike in <a href=\"https://github.com/nghiadang391/pds-anchor-spike\" rel=\"noopener nofollow ugc\">https://github.com/nghiadang391/pds-anchor-spike</a>. Reviewers can run <code>npm install &amp;&amp; npm run typecheck &amp;&amp; npm run spike:car &amp;&amp; npm run spike:verify</code> directly with no wallet required.</p>\n<ol>\n<li><code>scripts/01_verify_live_car.ts</code> downloaded a real 26,929-byte CAR (78 MST records) from <code>https://web5.bbsfans.dev</code> for <code>did:ckb:52vmubyl4y3al5k246owb7nhkmwhwgx7</code> (<code>at://jler.web5.bbsfans.dev</code>), resolved the live 32-byte-args cell on CKB Pudge Testnet (<code>0xa786a63cf9745d6c6c05046c5a6b497dc8ae861432709636b350244152030186:0</code>) via prefix search, and verified both the commit signature and recomputed MST root.</li>\n<li><code>scripts/03_testnet_lifecycle.ts</code> ran three confirmed transactions on CKB Pudge Testnet for <code>did:ckb:n6ukhndopeft4mzysjte5mlybzejvkfy</code> (<code>TYPE_ID</code>: <code>0x6fa8a3b46e790b3e333892664eb1780e489aa8b8</code>):\n<ul>\n<li><code>createDidCkb</code>: <code>0x2e3c66e81aa7696d4d2efbec6f3422e0360e068aa58e3ba4b85fd179967ab92e</code> (block <code>#23442729</code>)</li>\n<li>Checkpoint cell (<code>449 CKB</code>, <code>387 B</code> JSON): <code>0x855a4e9b2cd4c48142b4fbab11039809a8a660a4d189ed112f21e180a2d8efa7</code> (block <code>#23442732</code>)</li>\n<li><code>transferDidCkb</code> (<code>atproto_pds</code> → <code>https://pds2.example.local</code>, <code>TYPE_ID</code> preserved): <code>0x0e1f2e63c2ba1f7e3f02c7bc6062bd40d35ea36c109d9cc323692a1e12725598</code> (block <code>#23442735</code>)</li>\n</ul>\n</li>\n<li><code>scripts/04_verify_migration.ts</code> cold-imported the CAR into a clean <code>@atproto/repo</code> blockstore (<code>artifacts/restored_pds2.car</code>) and passed all 7 checks directly against CKB Testnet RPC, including MST inclusion for <code>app.bbs.post/3n52ji4sunk2u</code>.</li>\n</ol>\n<h2><a name=\"p-28592-h-6-week-plan-7\" class=\"anchor\" href=\"#p-28592-h-6-week-plan-7\" aria-label=\"Heading link\"></a>6-week plan</h2>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th>Week</th>\n<th>Work</th>\n<th>Evidence</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>0 (done)</td>\n<td>Feasibility spike</td>\n<td>Live <code>web5.bbsfans.dev</code> check, 3 confirmed testnet txs, passing verifier</td>\n</tr>\n<tr>\n<td>1</td>\n<td>Check <code>web5fans/did-ckb</code> 32-byte <code>type.args</code> updates and build <code>web5fans/rsky</code> locally</td>\n<td>Compatibility note and testnet <code>transferDidCkb</code> on a 32-byte <code>args</code> cell</td>\n</tr>\n<tr>\n<td>2</td>\n<td>Core TypeScript verification library (CAR, commit chain, MST inclusion, prefix resolver)</td>\n<td>Unit tests and redacted <code>web5fans</code> CAR fixtures</td>\n</tr>\n<tr>\n<td>3</td>\n<td>Checkpoint encoder/decoder and <code>pds-anchor checkpoint</code> tx builder</td>\n<td>Confirmed testnet checkpoint txs, JSON schema, and tests</td>\n</tr>\n<tr>\n<td>4</td>\n<td>Automated PDS <span class=\"hashtag-raw\">#1</span> to PDS <span class=\"hashtag-raw\">#2</span> migration script (<code>pds-anchor migrate</code>)</td>\n<td>Scripted 2-container <code>web5fans/rsky</code> demo and testnet <code>transferDidCkb</code> tx</td>\n</tr>\n<tr>\n<td>5</td>\n<td><code>pds-anchor verify</code> CLI with JSON/text output and negative tests</td>\n<td>Live testnet verification plus tampered CAR / wrong lock test cases</td>\n</tr>\n<tr>\n<td>6</td>\n<td>Docs, threat-model notes, and reproducible walkthrough</td>\n<td>MIT repo, recorded CLI demo, and completion report</td>\n</tr>\n</tbody>\n</table>\n</div><p>If updating a live <code>web5fans</code> 32-byte-args <code>did:ckb</code> cell runs into an unexpected script rule in Week 1, I’ll narrow the scope to anchoring and verifying checkpoints against an existing <code>did:ckb</code> cell without modifying <code>atproto_pds</code>.</p>\n<h2><a name=\"p-28592-budget-550-usd-8\" class=\"anchor\" href=\"#p-28592-budget-550-usd-8\" aria-label=\"Heading link\"></a>Budget ($550 USD)</h2>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th>Item</th>\n<th style=\"text-align:right\">Amount (USD)</th>\n<th>Notes</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Core CLI and verification library (<code>inspect</code>, <code>checkpoint</code>, <code>verify</code>)</td>\n<td style=\"text-align:right\">$150</td>\n<td>Weeks 2-3 and 5 implementation and unit tests</td>\n</tr>\n<tr>\n<td>Two-PDS migration harness (<code>web5fans/rsky</code>) and testnet integration</td>\n<td style=\"text-align:right\">$200</td>\n<td>Weeks 1 and 4 container builds, migration script, and fixtures</td>\n</tr>\n<tr>\n<td>Docs, proof boundaries, and negative test suite</td>\n<td style=\"text-align:right\">$125</td>\n<td>Weeks 5-6 edge cases and setup guide</td>\n</tr>\n<tr>\n<td>Test container / CI compute for running two <code>rsky-pds</code> instances</td>\n<td style=\"text-align:right\">$75</td>\n<td>Running dual <code>rsky-pds</code> containers during Weeks 1 and 4-6</td>\n</tr>\n<tr>\n<td>Total</td>\n<td style=\"text-align:right\">$550</td>\n<td>Requested in CKB (or CKB/USDI per Spark guidelines)</td>\n</tr>\n</tbody>\n</table>\n</div><p>I’ll follow Spark’s standard disbursement: 20% at kickoff and 80% released against open weekly updates and verifiable testnet evidence (50% after Weeks 1-3, 30% after Weeks 4-6).</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11031,
+      "title": "[DIS] CKB IDL: Interface Description Language and Discoverability for CKB Scripts",
+      "slug": "dis-ckb-idl-interface-description-language-and-discoverability-for-ckb-scripts",
+      "url": "https://talk.nervos.org/t/dis-ckb-idl-interface-description-language-and-discoverability-for-ckb-scripts/11031",
+      "created_at": "2026-10-23T07:41:30.545000+00:00",
+      "last_posted_at": "2026-12-23T02:38:28.849000+00:00",
+      "category_id": 65,
+      "tags": [
+        "CKB-IDL"
+      ],
+      "posters": [
+        "Original Poster",
+        "Frequent Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28591,
+          "post_number": 15,
+          "topic_id": 11031,
+          "topic_title": "[DIS] CKB IDL: Interface Description Language and Discoverability for CKB Scripts",
+          "topic_slug": "dis-ckb-idl-interface-description-language-and-discoverability-for-ckb-scripts",
+          "author": "zz_tovarishch",
+          "created_at": "2026-12-23T02:38:28.849000+00:00",
+          "updated_at": "2026-12-23T02:38:28.849000+00:00",
+          "reply_to_post_number": 14,
+          "url": "https://talk.nervos.org/t/dis-ckb-idl-interface-description-language-and-discoverability-for-ckb-scripts/11031/15",
+          "content_text": "M1 Payment\n$1,000/$0.0013 = 769,231 CKB\nhttps://explorer.nervos.org/transaction/0xa7f838cf006aa1891657188a98f112ee00e5a14082d15090dabdee312bb2f1cb",
+          "content_html": "<p>M1 Payment<br>\n$1,000/$0.0013 = 769,231 CKB<br>\n<a href=\"https://explorer.nervos.org/transaction/0xa7f838cf006aa1891657188a98f112ee00e5a14082d15090dabdee312bb2f1cb\" class=\"onebox\" target=\"_blank\" rel=\"noopener\">https://explorer.nervos.org/transaction/0xa7f838cf006aa1891657188a98f112ee00e5a14082d15090dabdee312bb2f1cb</a></p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11258,
+      "title": "[DIS] KeyMe — CKB's PSBT: Open Air-Gapped Signing and the First DIY Hardware",
+      "slug": "dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware",
+      "url": "https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258",
+      "created_at": "2026-11-18T19:03:55.522000+00:00",
+      "last_posted_at": "2026-12-23T02:16:59.800000+00:00",
+      "category_id": 65,
+      "tags": [],
+      "posters": [
+        "Original Poster",
+        "Frequent Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28589,
+          "post_number": 30,
+          "topic_id": 11258,
+          "topic_title": "[DIS] KeyMe — CKB's PSBT: Open Air-Gapped Signing and the First DIY Hardware",
+          "topic_slug": "dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware",
+          "author": "zz_tovarishch",
+          "created_at": "2026-12-23T02:16:59.800000+00:00",
+          "updated_at": "2026-12-23T02:16:59.800000+00:00",
+          "reply_to_post_number": 29,
+          "url": "https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258/30",
+          "content_text": "Thanks for following up. I understand that you need some clarity on the timeline to plan the start of your work.\nI’ve forwarded your update and the supporting materials to the DAO Committee and am currently awaiting their feedback.\nI’ll follow up with the committee regarding any further requirements and the expected timing of the first payment, and share an update here as soon as I hear back.\nThank you for your patience.",
+          "content_html": "<p>Thanks for following up. I understand that you need some clarity on the timeline to plan the start of your work.</p>\n<p>I’ve forwarded your update and the supporting materials to the DAO Committee and am currently awaiting their feedback.</p>\n<p>I’ll follow up with the committee regarding any further requirements and the expected timing of the first payment, and share an update here as soon as I hear back.</p>\n<p>Thank you for your patience.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    }
+  ]
+}

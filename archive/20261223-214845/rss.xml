@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>CKB Talk Radar Daily Brief</title>
+  <link>https://chainte.github.io/ckb-talk-radar/</link>
+  <description>Daily Nervos Talk community briefing and latest active topics.</description>
+  <language>zh-cn</language>
+  <lastBuildDate>Wed, 23 Dec 2026 19:22:29 +0000</lastBuildDate>
+  <atom:link href="https://chainte.github.io/ckb-talk-radar/rss.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>CKB Talk Daily Brief - 2026-12-24</title>
+    <link>https://chainte.github.io/ckb-talk-radar/</link>
+    <guid>tag:ckb-talk-radar,2026-12-23:daily-brief</guid>
+    <pubDate>Wed, 23 Dec 2026 21:48:54 +0000</pubDate>
+    <description>## 今日发生了什么 论坛今天整体并不冷清，出现了两个新项目帖：一个是基于 passkey 的钱包 Owl Pilot 和代付手续费的 Owl Paymaster [S01]，另一个是面向移动端的 Fiber SDK fiber_dart [S14]。同时，CKAutomata 与 CSR 的自动化支付合作有了实质进展：CSR 服务已在测试网上线，双方准备测试定时支付 [S17, S19]。此外，QuotaCell 提案的投票结果是不通过 [S21]，而“去中心化营销”和“抗量子隐私美元”这两个老话题仍在继续讨论 [S04, S10]。 ## 重点话题 **Owl Pilot 与 Owl Paymaster 寻求反馈**：作者在做一个基于 passkey 的钱包和签名会话，用于 CKB 应用，并明确希望社区就用户体验和权限模型提出意见 [S01]。讨论中提出共享 cell 的并发问题：在 CrowdCell 上，每个 pledger 都会花费并重建 campaign cell，因此两人同时 pledge 时第二笔会被拒 [S02]。讨论还指出，主网测试者必须自备 CKB 付手续费，会给首次体验带来摩擦，因此开发者有赞助手续费的动机 [S03]。 **CKAutomata 的定时支付接入 CSR 进入测试阶段**：CSR 作者表示，为 CKAutomata 提供的定时支付和周期支付服务已在测试网上线，并在自己的 runner 上通过；这个服务还能自行推导出 runner 的 lock，因此不需要为它新增调用 [S17]。随后，CKAutomata...</description>
+  </item>
+  <item>
+    <title>Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees (3 posts)</title>
+    <link>https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554</link>
+    <guid>https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554#recent-3</guid>
+    <pubDate>Wed, 23 Dec 2026 19:22:29 +0000</pubDate>
+    <description>Hello everyone. I’m building Pilot, a passkey wallet and signing session for CKB applications. Freight on Nervos (FON) is a substantial integration in this repository, so I would like feedback on both the user experience and the permission model. FON It is a SocialFi application built around posts called freights. A freight can be a task, gift, raffle, or ordinary post. Its on-chain flow includes publishing a freight, updating its status, buying raffle tickets, approving a campaign, depositing support, tipping a creator, claiming a gift, and distributing rewards. Without Pilot, each of these actions requires a separate wallet interaction. With Pilot, a user connects the hosted Pilot...</description>
+  </item>
+  <item>
+    <title>Discussion for decentralized marketing (7 posts)</title>
+    <link>https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528</link>
+    <guid>https://talk.nervos.org/t/discussion-for-decentralized-marketing/11528#recent-7</guid>
+    <pubDate>Wed, 23 Dec 2026 18:48:41 +0000</pubDate>
+    <description>Yeti: Yeah, this is why marketing the actual blockchain is so hard, because how the hell do you track any of these things? There’s a couple companies who provide services in this area, taking the hard work away from apps and blockchain orgs. A couple I know still kicking around are Zealy and Galxe. Thrive Protocol used to do some work around this area but I think they’ve pivoted away I’m not suggesting at all that these companies become involved but if you want to look at how other blockchains have tried to solve this problem I would start there. Yeti: 推广特定应用要容易得多，因为你可以精准定位活动，并通过邀请码等方式实际追踪结果，但这些都可以通过多钱包和机器人来刷数据，尤其是当你提供推荐奖励时，所以数据仍然不准确。...</description>
+  </item>
+  <item>
+    <title>Idea for Feedback: A Post-Quantum Private Dollar and CKB Account (3 posts)</title>
+    <link>https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542</link>
+    <guid>https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542#recent-3</guid>
+    <pubDate>Wed, 23 Dec 2026 18:44:18 +0000</pubDate>
+    <description>This is exactly the kind of practical application I’d love to see developed within the CKB ecosystem. As someone who runs a small transport and freight forwarding company in the European Union, I see real potential in private cross-border payments, subcontractor settlements and the protection of commercially sensitive financial information. However, integrating blockchain payments into everyday business operations also presents several challenges related to the European financial and taxation systems: - Compatibility with traditional banking and accounting systems. - Conversion between stablecoins and fiat currencies. - VAT, invoicing and tax reporting. - Anti-money laundering...</description>
+  </item>
+  <item>
+    <title>Ckb的可用场景讨论 (1 posts)</title>
+    <link>https://talk.nervos.org/t/ckb/11540</link>
+    <guid>https://talk.nervos.org/t/ckb/11540#recent-1</guid>
+    <pubDate>Wed, 23 Dec 2026 14:18:12 +0000</pubDate>
+    <description>今天看到的一组数据，看后什么感想呢 8e3a3e479637a9f80a90054709418d4b390×465 25.3 KB</description>
+  </item>
+  <item>
+    <title>Fiber_dart: a Dart/Flutter SDK for embedding a Fiber node in mobile apps (1 posts)</title>
+    <link>https://talk.nervos.org/t/fiber-dart-a-dart-flutter-sdk-for-embedding-a-fiber-node-in-mobile-apps/11556</link>
+    <guid>https://talk.nervos.org/t/fiber-dart-a-dart-flutter-sdk-for-embedding-a-fiber-node-in-mobile-apps/11556#recent-1</guid>
+    <pubDate>Wed, 23 Dec 2026 14:14:25 +0000</pubDate>
+    <description>Introducing fiber_dart: embed a Fiber node in your Flutter app I’m building an open-source Dart/Flutter SDK for Fiber, so mobile developers can run and control a node inside their app without writing JNI or C. A proof of concept now runs on Android, and I’d like your input before going further. Repo: GitHub - Abdulrasheed1729/fiber_dart: Dart SDK for the Nervos CKB Fiber Network · GitHub CKBuilder review issue:fiber_dart: a Dart/Flutter SDK for embedding a Fiber node in mobile apps · Issue #60 · Nervos-Community-Catalyst/CKBuilder-projects · GitHub Demo: Included in the review link The problem Fiber has Rust and web tooling, but nothing for a Flutter team. The embeddable route today is...</description>
+  </item>
+  <item>
+    <title>[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting (5 posts)</title>
+    <link>https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454</link>
+    <guid>https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454#recent-5</guid>
+    <pubDate>Wed, 23 Dec 2026 12:57:22 +0000</pubDate>
+    <description>Hi Hallab, I’m the author of CSR (CKB Service Runner), open-source software that runs beside an unchanged CKB full node and executes paid jobs posted as cells. You are looking for independent executors, and I think CSR runners could become one source of them. I read your contracts, and scheduled and recurring payments look like a good match: A CSR job with a block trigger, enforced by since, becomes due at your takeover block. A small CKB-VM service reads the live Job Cell and returns a transaction skeleton. Your scripts still decide whether the transaction is valid. The runner’s own wallet cell is an input of that transaction, so it can serve as the executor identity your Job Lock asks...</description>
+  </item>
+  <item>
+    <title>Omiga v2 testnet preview is live — come try it and tell us what feels off (1 posts)</title>
+    <link>https://talk.nervos.org/t/omiga-v2-testnet-preview-is-live-come-try-it-and-tell-us-what-feels-off/11405</link>
+    <guid>https://talk.nervos.org/t/omiga-v2-testnet-preview-is-live-come-try-it-and-tell-us-what-feels-off/11405#recent-1</guid>
+    <pubDate>Wed, 23 Dec 2026 09:14:16 +0000</pubDate>
+    <description>请问订单簿可以增加买单簿吗？</description>
+  </item>
+  <item>
+    <title>[DIS] QuotaCell: Shared Spending Accounts for Teams and Applications on CKB (1 posts)</title>
+    <link>https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447</link>
+    <guid>https://talk.nervos.org/t/dis-quotacell-shared-spending-accounts-for-teams-and-applications-on-ckb/11447#recent-1</guid>
+    <pubDate>Wed, 23 Dec 2026 07:51:21 +0000</pubDate>
+    <description>Voting has concluded, and the proposal did not pass. Thank you to everyone who participated in the discussion, provided feedback and voted. The existing testnet implementation and open-source repository will remain available. I appreciate the time and consideration given to QuotaCell.</description>
+  </item>
+  <item>
+    <title>Spark Program | PDS-Anchor: CKB-Anchored State Checkpoints for did:ckb ATProto Migration (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-pds-anchor-ckb-anchored-state-checkpoints-for-did-ckb-atproto-migration/11552</link>
+    <guid>https://talk.nervos.org/t/spark-program-pds-anchor-ckb-anchored-state-checkpoints-for-did-ckb-atproto-migration/11552#recent-1</guid>
+    <pubDate>Wed, 23 Dec 2026 03:02:30 +0000</pubDate>
+    <description>Summary I want to build PDS-Anchor, a small MIT-licensed TypeScript CLI and library that anchors AT Protocol (did:ckb) repository checkpoints on Nervos CKB and checks repository continuity after moving between Personal Data Servers (PDS). Everything runs directly against CKB RPC, so verification keeps working even when a centralized DID indexer is down. About me I’m Nghia Dang (GitHub: nghiadang391), working solo on this project. I build open-source verification tooling in Go and TypeScript for the CKB ecosystem, and I’m interested in making the did:ckb + AT Protocol stack easier to inspect and recover without relying on hosted services. Discord: nghia.dang.391 Email:...</description>
+  </item>
+  <item>
+    <title>[DIS] CKB IDL: Interface Description Language and Discoverability for CKB Scripts (1 posts)</title>
+    <link>https://talk.nervos.org/t/dis-ckb-idl-interface-description-language-and-discoverability-for-ckb-scripts/11031</link>
+    <guid>https://talk.nervos.org/t/dis-ckb-idl-interface-description-language-and-discoverability-for-ckb-scripts/11031#recent-1</guid>
+    <pubDate>Wed, 23 Dec 2026 02:38:28 +0000</pubDate>
+    <description>M1 Payment $1,000/$0.0013 = 769,231 CKB https://explorer.nervos.org/transaction/0xa7f838cf006aa1891657188a98f112ee00e5a14082d15090dabdee312bb2f1cb</description>
+  </item>
+  <item>
+    <title>[DIS] KeyMe — CKB's PSBT: Open Air-Gapped Signing and the First DIY Hardware (1 posts)</title>
+    <link>https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258</link>
+    <guid>https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258#recent-1</guid>
+    <pubDate>Wed, 23 Dec 2026 02:16:59 +0000</pubDate>
+    <description>Thanks for following up. I understand that you need some clarity on the timeline to plan the start of your work. I’ve forwarded your update and the supporting materials to the DAO Committee and am currently awaiting their feedback. I’ll follow up with the committee regarding any further requirements and the expected timing of the first payment, and share an update here as soon as I hear back. Thank you for your patience.</description>
+  </item>
+</channel>
+</rss>
