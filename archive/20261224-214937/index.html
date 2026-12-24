@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CKB Talk Radar Daily Brief</title>
+  <link rel="canonical" href="https://chainte.github.io/ckb-talk-radar/">
+  <link rel="alternate" type="application/rss+xml" title="CKB Talk Radar RSS" href="https://chainte.github.io/ckb-talk-radar/rss.xml">
+  <meta name="description" content="Nervos Talk 最近 24 小时社区日报、活跃话题和 RSS 订阅。">
+  <style>
+    :root {
+      --bg: #f2eee6;
+      --paper: rgba(255, 251, 244, 0.78);
+      --ink: #1b160f;
+      --muted: #6a5d4b;
+      --accent: #b84d1a;
+      --accent-soft: rgba(184, 77, 26, 0.14);
+      --line: rgba(27, 22, 15, 0.12);
+      --shadow: 0 28px 60px rgba(71, 47, 22, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(184, 77, 26, 0.18), transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(33, 119, 101, 0.15), transparent 25%),
+        linear-gradient(180deg, #f8f2e8 0%, var(--bg) 100%);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(27, 22, 15, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(27, 22, 15, 0.03) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.38), transparent 78%);
+    }
+    a { color: inherit; }
+    .shell {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+      position: relative;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .hero-panel, .side-panel, .section {
+      background: var(--paper);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: var(--shadow);
+      border-radius: 28px;
+    }
+    .hero-panel {
+      padding: 34px;
+      min-height: 340px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-panel::after {
+      content: "Daily Brief";
+      position: absolute;
+      right: -12px;
+      bottom: 6px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(52px, 10vw, 120px);
+      color: rgba(27, 22, 15, 0.06);
+      letter-spacing: -0.06em;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: currentColor;
+    }
+    h1 {
+      margin: 18px 0 14px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(44px, 5vw, 76px);
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+      max-width: 8ch;
+    }
+    .lede {
+      margin: 0;
+      max-width: 54ch;
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .hero-meta span {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .side-panel {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--line);
+      min-height: 116px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stat-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 11px;
+    }
+    .stat-value {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+    }
+    .feed-box {
+      border-radius: 22px;
+      background: linear-gradient(135deg, #1d3d38, #28554c 62%, #17312c);
+      color: #f6f0e5;
+      padding: 18px 20px;
+    }
+    .feed-box p {
+      margin: 0 0 14px;
+      line-height: 1.6;
+      color: rgba(246, 240, 229, 0.78);
+    }
+    .feed-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .feed-links a {
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .section {
+      padding: 24px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: 30px;
+      letter-spacing: -0.04em;
+    }
+    .section-header span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .summary-panel {
+      line-height: 1.72;
+      color: #2f281f;
+    }
+    .summary-panel h3 {
+      margin: 18px 0 10px;
+      font-size: 18px;
+    }
+    .summary-panel ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel p {
+      margin: 0 0 10px;
+    }
+    .summary-panel code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(27, 22, 15, 0.08);
+      font-size: 0.95em;
+    }
+    .summary-panel .citations {
+      font-size: 0.92em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .summary-panel .citations a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .source-index {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .source-index h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .source-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .source-list li {
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.58);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .source-list code {
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    .source-meta {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .topic-list {
+      display: grid;
+      gap: 14px;
+    }
+    .topic-card {
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.58));
+      display: grid;
+      gap: 10px;
+    }
+    .topic-card header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+    }
+    .topic-card h3 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+    .count-pill {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .excerpt {
+      margin: 0;
+      color: #463a2c;
+      line-height: 1.68;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag-row span {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(29, 61, 56, 0.08);
+      color: #28554c;
+      font-size: 12px;
+    }
+    .side-stack {
+      display: grid;
+      gap: 20px;
+    }
+    .mini-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .mini-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      color: #43372a;
+    }
+    .mini-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .mini-list span {
+      color: var(--muted);
+    }
+    .mini-list strong {
+      font-size: 14px;
+    }
+    .keyword-cloud {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .keyword-cloud li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(184, 77, 26, 0.08);
+      color: #6b2c11;
+      font-size: 13px;
+    }
+    .keyword-cloud span {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(184, 77, 26, 0.14);
+      font-size: 11px;
+    }
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+    .timeline-row {
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.7);
+    }
+    .timeline-row time {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .timeline-row strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .timeline-row p {
+      margin: 0;
+      color: #473c2f;
+      line-height: 1.66;
+    }
+    .footer {
+      padding: 20px 2px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 980px) {
+      .hero, .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .shell {
+        width: min(100vw - 20px, 1180px);
+        padding-top: 12px;
+      }
+      .hero-panel, .side-panel, .section {
+        border-radius: 24px;
+      }
+      .hero-panel {
+        padding: 24px;
+      }
+      .stat-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <article class="hero-panel">
+        <div class="eyebrow">CKB Talk Radar</div>
+        <h1>Daily community pulse.</h1>
+        <p class="lede">把 Nervos Talk 最近 24 小时的讨论浓缩成一页日报。左手看 AI 总结，右手看主题热度、关键词和作者活跃度，底部顺手订阅 RSS。</p>
+        <div class="hero-meta">
+          <span>统计窗口 2026-12-24 05:49:37 CST - 2026-12-25 05:49:37 CST</span>
+          <span>生成时间 2026-12-25 05:49:55 CST</span>
+          <span>总结模式 ai:openai-compatible</span>
+        </div>
+      </article>
+      <aside class="side-panel">
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-label">Active Topics</span><strong class="stat-value">22</strong></article>
+<article class="stat-card"><span class="stat-label">Posts</span><strong class="stat-value">41</strong></article>
+<article class="stat-card"><span class="stat-label">Authors</span><strong class="stat-value">21</strong></article>
+<article class="stat-card"><span class="stat-label">Window</span><strong class="stat-value">24h</strong></article>
+        </div>
+        <section class="feed-box">
+          <p>稳定入口已经写到 <code>outputs/latest/</code>。本地服务启动后，首页会指向这份最新日报，RSS 也会同步刷新。</p>
+          <div class="feed-links">
+            <a href="./rss.xml">订阅 RSS</a>
+            <a href="./history/">历史归档</a>
+            <a href="./report.md">查看 Markdown</a>
+            <a href="./snapshot.json">查看 JSON</a>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="main-grid">
+      <article class="section">
+        <div class="section-header">
+          <h2>今天发生了什么</h2>
+          <span>ai:openai-compatible</span>
+        </div>
+        <div class="summary-panel">
+          <h2>今日发生了什么</h2>
+<p>今天论坛的动静主要集中在 Spark Program 的项目评审与结项上：CKB Quantum Exposure Index 获得 400 美元的有条件批准并且申请人已确认接受 <span class="citations">[<a href="#source-s04">S04</a>, <a href="#source-s05">S05</a>]</span>，Corven IDE 提交了最终报告 <span class="citations">[<a href="#source-s16">S16</a>]</span>，MeterNet 的部分完成申请获批 <span class="citations">[<a href="#source-s21">S21</a>]</span>，而 FiberTap 的提案被明确拒绝 <span class="citations">[<a href="#source-s23">S23</a>]</span>。与此同时，Fiber 黑客松的用例项目 Payung 正式亮相 <span class="citations">[<a href="#source-s03">S03</a>]</span>，Vellum 宣布三个里程碑全部通过、grant 已完成 <span class="citations">[<a href="#source-s13">S13</a>]</span>。</p>
+<h2>重点话题</h2>
+<ul>
+<li><strong>Spark 评审结果集中公布</strong>：委员会以 400 美元（100% 以 CKB 支付，约 310,078 CKB）有条件批准 CKB Quantum Exposure Index <span class="citations">[<a href="#source-s04">S04</a>]</span>，申请人 ebubedev 已回复接受修订后的金额并提供钱包地址，表示项目全部完成后再领取剩余部分 <span class="citations">[<a href="#source-s05">S05</a>]</span>。MeterNet 因参与者招募遇到困难，最终获得部分完成的批准，申请人已按委员会要求修订最终报告中的 H3 与资金使用说明 <span class="citations">[<a href="#source-s21">S21</a>, <a href="#source-s22">S22</a>]</span>。FiberTap 的提案则在委员会讨论后被拒绝 <span class="citations">[<a href="#source-s23">S23</a>]</span>。</li>
+</ul>
+<ul>
+<li><strong>Corven IDE 结项存疑</strong>：委员会认可项目进展和可验证的活动数据，但指出计划中的会议前后材料缺失 <span class="citations">[<a href="#source-s14">S14</a>]</span>；申请人 lestonEth 承认这些缺口，并承诺 12 月 25 日前提交完整报告，同时说明内罗毕场次在最后一刻取消、未举行 <span class="citations">[<a href="#source-s15">S15</a>]</span>。随后他已在论坛贴出最终报告，列出 CKB 浏览器 IDE、Fiber 工具与模板等交付物 <span class="citations">[<a href="#source-s16">S16</a>]</span>。</li>
+</ul>
+<ul>
+<li><strong>Seedsong 修复 JoyID 连接问题</strong>：委员会复测确认 JoyID 钱包在 CKB 测试网上能连接但出现错误 <span class="citations">[<a href="#source-s18">S18</a>]</span>，Officeyutong 回复称已修复并给出测试链接 <span class="citations">[<a href="#source-s19">S19</a>]</span>。</li>
+</ul>
+<ul>
+<li><strong>Payung 亮相 Fiber 黑客松</strong>：该项目面向雅加达外卖骑手的雨天收入保障，用 Fiber hold invoice 在骑手获得付款前先锁定资金 <span class="citations">[<a href="#source-s03">S03</a>]</span>。论坛另一边，devmo 还因无法发布带链接内容而请求升级账号等级，管理员回复其已是一级、建议登出后重新登录 <span class="citations">[<a href="#source-s01">S01</a>, <a href="#source-s02">S02</a>]</span>。</li>
+</ul>
+<ul>
+<li><strong>Owl Paymaster 引发付费模式讨论</strong>：Birdmannn 说明当前 paymaster 只覆盖交易手续费，用户仍需自行承担账户与应用容量 <span class="citations">[<a href="#source-s11">S11</a>]</span>；matt_ckb 质疑既然用户有 capacity、为何不能自己付交易费，因为手续费相对容量只是很小一笔 <span class="citations">[<a href="#source-s12">S12</a>]</span>。Birdmannn 也承认目前缺少自动冲突恢复机制 <span class="citations">[<a href="#source-s10">S10</a>]</span>。</li>
+</ul>
+<h2>值得继续跟进</h2>
+<ul>
+<li><strong>Corven IDE 的完整报告能否补齐委员会指出的缺口</strong>：报告已经贴出 <span class="citations">[<a href="#source-s16">S16</a>]</span>，但委员会是否接受仍有待观察 <span class="citations">[<a href="#source-s14">S14</a>, <a href="#source-s15">S15</a>]</span>。</li>
+</ul>
+<ul>
+<li><strong>新的 Tranfr 主网部署提案</strong>：申请 6,500 美元、周期 12 周，定位为 CKB 基础设施/安全/开发者工具，且此前曾有 Spark 提案 <span class="citations">[<a href="#source-s17">S17</a>]</span>，社区尚未见回应。</li>
+</ul>
+<ul>
+<li><strong>欧洲物流支付原型</strong>：ebubedev 与从业者 Gerard 已达成合作意向，计划先在测试网上做一个小的 Fiber 模拟测试，覆盖运单登记、发票、交付确认与触发付款 <span class="citations">[<a href="#source-s08">S08</a>, <a href="#source-s09">S09</a>]</span>；Vellum 的 grant 完成后也预告了 CKBoost 挑战活动 <span class="citations">[<a href="#source-s13">S13</a>]</span>。</li>
+</ul>
+          <div class="source-index">
+            <h3>来源索引</h3>
+            <ul class="source-list"><li id="source-s01"><div><code>S01</code><a href="https://talk.nervos.org/t/cant-include-link-in-post/11468/6">Can&#x27;t include link in post</a></div><div class="source-meta">devmo · 2026-12-25 01:27:40 CST</div><div>Hi @zz_tovarishch, I’d like to share my Fiber hackathon project here, with links and screenshots. Could you please upgrade my account to trust level 1? Thank you!</div></li><li id="source-s02"><div><code>S02</code><a href="https://talk.nervos.org/t/cant-include-link-in-post/11468/7">Can&#x27;t include link in post</a></div><div class="source-meta">zz_tovarishch · 2026-12-25 03:53:33 CST</div><div>您好 您的用户等级已经是一级 如果依然不能发布带链接或图片的内容 请登出后再登录试试</div></li><li id="source-s03"><div><code>S03</code><a href="https://talk.nervos.org/t/payung-rain-cover-for-jakarta-delivery-riders-locked-in-a-fiber-hold-invoice-before-they-pay/11586/1">Payung: rain cover for Jakarta delivery riders, locked in a Fiber hold invoice before they pay</a></div><div class="source-meta">devmo · 2026-12-25 03:50:57 CST</div><div>Payung: the payout goes in first1600×900 301 KB My entry in the Fiber Network hackathon, Show Me the Use Case. A motorcycle delivery rider in Surabaya told Project Arek about making Rp 200,000 to 250,000 on a dry-season day. When the rains come, it’s Rp 100,000 to 150,000....</div></li><li id="source-s04"><div><code>S04</code><a href="https://talk.nervos.org/t/spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain/11453/4">Spark Program | CKB Quantum Exposure Index: how much CKB sits behind public keys that are already on-chain</a></div><div class="source-meta">xingtianchunyan · 2026-12-24 20:34:59 CST</div><div>Hi @ebubedev, We are pleased to inform you that the Spark Program Committee has conditionally approved the CKB Quantum Exposure Index proposal for 400 USD (100% paid in CKB at 0.00129 USD/CKB, approximately 310,078 CKB). Please confirm in this thread whether you accept the...</div></li><li id="source-s05"><div><code>S05</code><a href="https://talk.nervos.org/t/spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain/11453/5">Spark Program | CKB Quantum Exposure Index: how much CKB sits behind public keys that are already on-chain</a></div><div class="source-meta">ebubedev · 2026-12-25 03:50:35 CST</div><div>I accept the revised grant amount of 400 USD My CKB wallet address: ckb1qyqv0ph4ah86kmju8vvmcvx5tjk5v4upcx2szul58q i will collect the remaining ones when i finish the project entirely</div></li><li id="source-s06"><div><code>S06</code><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542/8">Idea for Feedback: A Post-Quantum Private Dollar and CKB Account</a></div><div class="source-meta">ebubedev · 2026-12-24 08:54:08 CST</div><div>Thanks, Gerard, that helps a lot. Before I put a simulated Fiber test together, I want to make sure we are testing a real pain point. For shipments inside the EU, normal bank transfers already settle in euros and keep your rates and business relationships private from the...</div></li><li id="source-s07"><div><code>S07</code><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542/9">Idea for Feedback: A Post-Quantum Private Dollar and CKB Account</a></div><div class="source-meta">Gerard · 2026-12-24 14:20:41 CST</div><div>Thanks for taking the time to explore a real-world use case for Fiber Network. In the European transport and logistics industry, the main challenges are: - Payment terms of 60–90 days, creating significant cash flow pressure for subcontractors. - Manual verification and...</div></li><li id="source-s08"><div><code>S08</code><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542/10">Idea for Feedback: A Post-Quantum Private Dollar and CKB Account</a></div><div class="source-meta">Gerard · 2026-12-24 21:43:28 CST</div><div>Hi Neon, Thank you for reaching out. Absolutely, this is directly relevant to my professional interests. I currently work as a Transport &amp; Logistics Director and also operate a small transport and freight forwarding business in Europe. I am developing a concept called...</div></li><li id="source-s09"><div><code>S09</code><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542/11">Idea for Feedback: A Post-Quantum Private Dollar and CKB Account</a></div><div class="source-meta">ebubedev · 2026-12-25 03:46:43 CST</div><div>Thanks for breaking this down I am up for working on a prototype with you. For the first version, I will keep it to a small simulated Fiber test on testnet: registering a shipment and invoice, confirming delivery or approval, triggering the payment, and producing a simple...</div></li><li id="source-s10"><div><code>S10</code><a href="https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554/4">Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees</a></div><div class="source-meta">Birdmannn · 2026-12-25 00:17:01 CST</div><div>Too Long, Won’t Read: No additional owner popup would be needed, provided the rebuilt pledge stays within the approved template and remaining allowance. What’s missing today is automatic conflict recovery: safely retiring the stale transaction, rebuilding against the latest...</div></li><li id="source-s11"><div><code>S11</code><a href="https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554/5">Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees</a></div><div class="source-meta">Birdmannn · 2026-12-25 00:33:11 CST</div><div>This is very fair, Mr. Matt. You’re identifying a limitation of the current paymaster. It covers transaction fees, while the user still funds account and application capacity. A future extension could let a sponsor fund both the initial Pilot account capacity and subsequent...</div></li><li id="source-s12"><div><code>S12</code><a href="https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554/6">Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees</a></div><div class="source-meta">matt_ckb · 2026-12-25 01:02:38 CST</div><div>If the user has the capacity, why wouldn’t they be able to pay the transaction fee? The fees are a trivial amount of CKB compared to capacity</div></li><li id="source-s13"><div><code>S13</code><a href="https://talk.nervos.org/t/dis-vellum-reputation-extension-on-did-ckb/10613/30">[DIS] Vellum: Reputation Extension on did:ckb</a></div><div class="source-meta">truthixify · 2026-12-24 23:58:56 CST</div><div>Vellum grant completion and the upcoming CKBoost challenge All three Vellum milestones have been approved, and the grant is complete! Thank you to the CKB community, the DAO, the reviewers, and everyone who tested Vellum or worked with me on an integration. What you can show...</div></li><li id="source-s14"><div><code>S14</code><a href="https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807/46">Spark Program Proposal: Corven cloud-native IDE</a></div><div class="source-meta">xingtianchunyan · 2026-12-24 20:31:29 CST</div><div>Hi @lestonEth, Thank you for your detailed clarification and for acknowledging the gaps in the Thika session. The committee recognizes the progress made and appreciates the verifiable activity data you have provided. However, the absence of the planned pre- and post-session...</div></li><li id="source-s15"><div><code>S15</code><a href="https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807/47">Spark Program Proposal: Corven cloud-native IDE</a></div><div class="source-meta">lestonEth · 2026-12-24 21:29:13 CST</div><div>Hi @xingtianchunyan, Thank you for the review. I accept the gaps you listed and will post the full report here by 25 December, covering deliverables, sessions and actual spending against the budget. On Nairobi: the session did not take place. We cancelled at the last minute...</div></li><li id="source-s16"><div><code>S16</code><a href="https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807/48">Spark Program Proposal: Corven cloud-native IDE</a></div><div class="source-meta">lestonEth · 2026-12-24 23:56:33 CST</div><div>Corven IDE: Spark Program Final Report Prepared by Jimleston (lestonEth), Corven IDE, 24 December 2026, for the CKB Spark Program Committee. Corven delivered: a live browser IDE for CKB; Fiber tooling, both in the IDE and through an MCP server; two Fiber starter templates; a...</div></li><li id="source-s17"><div><code>S17</code><a href="https://talk.nervos.org/t/dis-tranfr-programmable-asset-recovery-inheritance-for-ckb-mainnet-deployment/11585/1">[DIS] Tranfr: Programmable Asset Recovery &amp; Inheritance for CKB – Mainnet Deployment</a></div><div class="source-meta">SalmanDev · 2026-12-24 22:55:06 CST</div><div>Tranfr: Programmable Asset Recovery &amp; Inheritance for CKB – Mainnet Deployment Applicant: SalmanDev | Category: CKB Infrastructure / Security / Developer Tooling | Funding requested: $6,500 USD | Timeline: 12 weeks Previous funding (Spark proposal): Tranfr — Programmable...</div></li><li id="source-s18"><div><code>S18</code><a href="https://talk.nervos.org/t/spark-program-seedsspark-program-seedsong-on-chain-generative-music-with-spore-dob-and-light-client-wasmong-spore-dob-light-client-wasm/10997/20">[Spark Program] SeedsSpark Program | Seedsong: On-Chain Generative Music with Spore DOB and light-client-wasmong 种子唱片：基于 Spore DOB 与 light-client-wasm 的链上生成音乐</a></div><div class="source-meta">xingtianchunyan · 2026-12-24 20:30:55 CST</div><div>Hi @Officeyutong, Thank you for prioritizing public RPC node services over the light client wasm and for reorganizing the UI layout. Regarding the JoyID wallet test, our re-testing on the CKB testnet confirmed that the connection succeeds, but we encountered an error during...</div></li><li id="source-s19"><div><code>S19</code><a href="https://talk.nervos.org/t/spark-program-seedsspark-program-seedsong-on-chain-generative-music-with-spore-dob-and-light-client-wasmong-spore-dob-light-client-wasm/10997/21">[Spark Program] SeedsSpark Program | Seedsong: On-Chain Generative Music with Spore DOB and light-client-wasmong 种子唱片：基于 Spore DOB 与 light-client-wasm 的链上生成音乐</a></div><div class="source-meta">Officeyutong · 2026-12-24 22:47:11 CST</div><div>已修复，请检查https://seedsong-ui.officeyutong.workers.dev/</div></li><li id="source-s20"><div><code>S20</code><a href="https://talk.nervos.org/t/spark-program-paymod-top-down-action-adventure-extraction-game-on-ckb/11421/7">Spark Program | PayMOD: Top-Down Action-Adventure Extraction Game on CKB</a></div><div class="source-meta">hardik · 2026-12-24 22:04:39 CST</div><div>Hi @xingtianchunyan and the Spark Program committee, here is the Week 1 (M1) progress update for PayMOD (GitHub · Live Demo). 1. Completed This Week (M1) Frontend paymod-street-lock transaction builders (Done) - Added web/src/game/streetLock.ts targeting the deployed Pudge...</div></li><li id="source-s21"><div><code>S21</code><a href="https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041/24">Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments</a></div><div class="source-meta">xingtianchunyan · 2026-12-24 20:28:08 CST</div><div>Hi @Timilehin_Olowu : Thank you for providing a detailed explanation, and for being candid about the challenges you encountered in recruiting participants. After further discussion, the Spark Grants Committee has decided to approve MeterNet’s request for partial completion....</div></li><li id="source-s22"><div><code>S22</code><a href="https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041/25">Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments</a></div><div class="source-meta">Timilehin_Olowu · 2026-12-24 21:21:29 CST</div><div>Hi xingtian, Thank you so much, and thank you to the committee for the decision. I’ve made both updates to the final report: H3 is revised to reflect the accelerated test conditions and the limits of what it shows. Use of funds now lists how the grant was spent, with amounts....</div></li><li id="source-s23"><div><code>S23</code><a href="https://talk.nervos.org/t/spark-program-fibertap-consumption-side-pay-per-call-micro-utility-studio-autonomous-agent-endpoint-metered-by-fiber-l402/11474/2">Spark Program | FiberTap: Consumption-Side Pay-Per-Call Micro-Utility Studio &amp; Autonomous Agent Endpoint Metered by Fiber L402</a></div><div class="source-meta">xingtianchunyan · 2026-12-24 20:37:22 CST</div><div>Hi @Sealkeeper, Thank you for your continued interest in the Spark Program and for submitting the FiberTap proposal. The committee has completed its review and, after careful discussion, regrets to reject the FiberTap proposal at this time. We have reviewed the concept and...</div></li></ul>
+          </div>
+        </div>
+      </article>
+
+      <aside class="side-stack">
+        <section class="section">
+          <div class="section-header">
+            <h2>Theme Split</h2>
+            <span>topic intent</span>
+          </div>
+          <ul class="mini-list"><li><span>技术开发</span><strong>24</strong></li><li><span>其他</span><strong>9</strong></li><li><span>生态进展</span><strong>5</strong></li><li><span>市场与传播</span><strong>2</strong></li><li><span>社区互动</span><strong>1</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Top Authors</h2>
+            <span>recent participants</span>
+          </div>
+          <ul class="mini-list"><li><span>@xingtianchunyan</span><strong>7</strong></li><li><span>@matt_ckb</span><strong>4</strong></li><li><span>@ebubedev</span><strong>3</strong></li><li><span>@AIIA</span><strong>3</strong></li><li><span>@zz_tovarishch</span><strong>2</strong></li><li><span>@devmo</span><strong>2</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Keywords</h2>
+            <span>conversation texture</span>
+          </div>
+          <ul class="keyword-cloud"><li>ckb<span>112</span></li><li>fiber<span>111</span></li><li>can<span>83</span></li><li>you<span>68</span></li><li>payment<span>63</span></li><li>are<span>58</span></li><li>owner<span>47</span></li><li>recovery<span>40</span></li></ul>
+        </section>
+      </aside>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Active Topics</h2>
+        <span>sorted by recent post volume</span>
+      </div>
+      <div class="topic-list"><article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/ckb/11540">Ckb的可用场景讨论</a></h3><span class="count-pill">5 posts</span></header><div class="meta-line"><span>Latest 2026-12-24 07:37:43 CST</span><span>hao_zhang, matt_ckb</span></div><p class="excerpt">人家至少能有价格，ckb啥都没有呀，老铁 Warning, blatant negativity won’t be tolerated on the forum</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542">Idea for Feedback: A Post-Quantum Private Dollar and CKB Account</a></h3><span class="count-pill">4 posts</span></header><div class="meta-line"><span>Latest 2026-12-25 03:46:43 CST</span><span>Gerard, ebubedev</span></div><p class="excerpt">Thanks, Gerard, that helps a lot. Before I put a simulated Fiber test together, I want to make sure we are testing a real pain point. For shipments inside the EU, normal bank transfers already settle in euros and keep your rates and business relationships...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554">Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees</a></h3><span class="count-pill">3 posts</span></header><div class="meta-line"><span>Latest 2026-12-25 01:02:38 CST</span><span>Birdmannn, matt_ckb</span></div><p class="excerpt">Too Long, Won’t Read: No additional owner popup would be needed, provided the rebuilt pledge stays within the approved template and remaining allowance. What’s missing today is automatic conflict recovery: safely retiring the stale transaction, rebuilding...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807">Spark Program Proposal: Corven cloud-native IDE</a></h3><span class="count-pill">3 posts</span></header><div class="meta-line"><span>Latest 2026-12-24 23:56:33 CST</span><span>lestonEth, xingtianchunyan</span></div><p class="excerpt">Hi @lestonEth, Thank you for your detailed clarification and for acknowledging the gaps in the Thika session. The committee recognizes the progress made and appreciates the verifiable activity data you have provided. However, the absence of the planned pre-...</p><div class="tag-row"><span>CKB</span><span>Grant</span><span>In-Progress</span><span>Spark-Program</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523">[DIS] Rypto. CKB Content &amp; Advocacy Campaign (Phase 2)</a></h3><span class="count-pill">3 posts</span></header><div class="meta-line"><span>Latest 2026-12-24 19:53:37 CST</span><span>AIIA, Charlie_Kong_B, Rypto</span></div><p class="excerpt">报价太过昂贵，点赞数及评论转发数都很少。 10000196211080×1309 473 KB So, we have a guy who makes high-quality videos, studies CKB, and keeps himself constantly up to date—and on the other hand, we have a bunch of whiners who just want “marketing, marketing”… and the result is...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/cant-include-link-in-post/11468">Can&#x27;t include link in post</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-25 03:53:33 CST</span><span>devmo, zz_tovarishch</span></div><p class="excerpt">Hi @zz_tovarishch, I’d like to share my Fiber hackathon project here, with links and screenshots. Could you please upgrade my account to trust level 1? Thank you! 您好 您的用户等级已经是一级 如果依然不能发布带链接或图片的内容 请登出后再登录试试</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain/11453">Spark Program | CKB Quantum Exposure Index: how much CKB sits behind public keys that are already on-chain</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-25 03:50:35 CST</span><span>ebubedev, xingtianchunyan</span></div><p class="excerpt">Hi @ebubedev, We are pleased to inform you that the Spark Program Committee has conditionally approved the CKB Quantum Exposure Index proposal for 400 USD (100% paid in CKB at 0.00129 USD/CKB, approximately 310,078 CKB). Please confirm in this thread...</p><div class="tag-row"><span>Pending</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-seedsspark-program-seedsong-on-chain-generative-music-with-spore-dob-and-light-client-wasmong-spore-dob-light-client-wasm/10997">[Spark Program] SeedsSpark Program | Seedsong: On-Chain Generative Music with Spore DOB and light-client-wasmong 种子唱片：基于 Spore DOB 与 light-client-wasm 的链上生成音乐</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-24 22:47:11 CST</span><span>Officeyutong, xingtianchunyan</span></div><p class="excerpt">Hi @Officeyutong, Thank you for prioritizing public RPC node services over the light client wasm and for reorganizing the UI layout. Regarding the JoyID wallet test, our re-testing on the CKB testnet confirmed that the connection succeeds, but we...</p><div class="tag-row"><span>In-Progress</span><span>Spark-Program</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041">Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-24 21:21:29 CST</span><span>Timilehin_Olowu, xingtianchunyan</span></div><p class="excerpt">Hi @Timilehin_Olowu : Thank you for providing a detailed explanation, and for being candid about the challenges you encountered in recruiting participants. After further discussion, the Spark Grants Committee has decided to approve MeterNet’s request for...</p><div class="tag-row"><span>In-Progress</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dao/11580">DAO的赞同与不赞同</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-24 12:04:30 CST</span><span>AIIA, zz_tovarishch</span></div><p class="excerpt">1.为什么只能给DAO提案点喜欢，不能点不喜欢？ 2.为什么对于DAO不赞成就需要说明原因，喜欢却不需要说出为什么 对ckb的价值？ 3.DAO喜欢的门槛太低了，怎么确保不是那么一个小团体一起点赞，通过的？ 您好 AIIA，按照目前DAO的规则，第一阶段是社区意向收集，7天达到30赞作为通过门槛，虽然没有设置不喜欢的按钮及相关机制，但如果社区成员不喜欢某个提案/或者对提案有一定顾虑，不点击喜欢按钮，其实和不喜欢是类似的机制...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-ckb-integration-for-rosen-bridge/9756">[DIS] CKB Integration for Rosen Bridge</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-24 11:49:56 CST</span><span>AIIA, Yeti</span></div><p class="excerpt">有任何更新吗？ https://x.com/jordan_mack/status/2135181009054470612</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/payung-rain-cover-for-jakarta-delivery-riders-locked-in-a-fiber-hold-invoice-before-they-pay/11586">Payung: rain cover for Jakarta delivery riders, locked in a Fiber hold invoice before they pay</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-25 03:50:57 CST</span><span>devmo</span></div><p class="excerpt">Payung: the payout goes in first1600×900 301 KB My entry in the Fiber Network hackathon, Show Me the Use Case. A motorcycle delivery rider in Surabaya told Project Arek about making Rp 200,000 to 250,000 on a dry-season day. When the rains come, it’s Rp...</p><div class="tag-row"><span>CKB</span><span>Hackathon</span><span>dapp</span><span>fiber</span><span>lang-en</span><span>testnet</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-vellum-reputation-extension-on-did-ckb/10613">[DIS] Vellum: Reputation Extension on did:ckb</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-24 23:58:56 CST</span><span>truthixify</span></div><p class="excerpt">Vellum grant completion and the upcoming CKBoost challenge All three Vellum milestones have been approved, and the grant is complete! Thank you to the CKB community, the DAO, the reviewers, and everyone who tested Vellum or worked with me on an integration....</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-tranfr-programmable-asset-recovery-inheritance-for-ckb-mainnet-deployment/11585">[DIS] Tranfr: Programmable Asset Recovery &amp; Inheritance for CKB – Mainnet Deployment</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-24 22:55:06 CST</span><span>SalmanDev</span></div><p class="excerpt">Tranfr: Programmable Asset Recovery &amp; Inheritance for CKB – Mainnet Deployment Applicant: SalmanDev | Category: CKB Infrastructure / Security / Developer Tooling | Funding requested: $6,500 USD | Timeline: 12 weeks Previous funding (Spark proposal): Tranfr...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-paymod-top-down-action-adventure-extraction-game-on-ckb/11421">Spark Program | PayMOD: Top-Down Action-Adventure Extraction Game on CKB</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-24 22:04:39 CST</span><span>hardik</span></div><p class="excerpt">Hi @xingtianchunyan and the Spark Program committee, here is the Week 1 (M1) progress update for PayMOD (GitHub · Live Demo). 1. Completed This Week (M1) Frontend paymod-street-lock transaction builders (Done) - Added web/src/game/streetLock.ts targeting...</p><div class="tag-row"><span>In-Progress</span><span>Spark-Program</span><span>testnet</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-fibertap-consumption-side-pay-per-call-micro-utility-studio-autonomous-agent-endpoint-metered-by-fiber-l402/11474">Spark Program | FiberTap: Consumption-Side Pay-Per-Call Micro-Utility Studio &amp; Autonomous Agent Endpoint Metered by Fiber L402</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-24 20:37:22 CST</span><span>xingtianchunyan</span></div><p class="excerpt">Hi @Sealkeeper, Thank you for your continued interest in the Spark Program and for submitting the FiberTap proposal. The committee has completed its review and, after careful discussion, regrets to reject the FiberTap proposal at this time. We have reviewed...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-dao-cycle-alerts-telegram-reminders-before-your-nervos-dao-cycle-ends/10789">Spark Program | DAO Cycle Alerts: Telegram reminders before your Nervos DAO cycle ends</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-24 20:32:24 CST</span><span>xingtianchunyan</span></div><p class="excerpt">Hi @yukikawata, The committee has not received a response to its request for more information for over two months. We have therefore decided to close this application. Best, xingtian On behalf of the Spark Program Committee</p><div class="tag-row"><span>Closure</span><span>Spark-Program</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-cellcat-ckb/11308">Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-24 20:27:04 CST</span><span>xingtianchunyan</span></div><p class="excerpt">Hello @cool007zqw, We’ve noticed that your updates have been very consistent. The committee recognizes and encourages you to maintain this steady posting schedule~ Best regards xingtian On behalf of the Spark Program Committee</p><div class="tag-row"><span>In-Progress</span><span>Spark-Program</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/introducing-reune-community-first-event-ticketing-powered-by-ckb-and-fiber-network/11584">Introducing Reune: Community-First Event Ticketing Powered by CKB and Fiber Network</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-24 17:28:51 CST</span><span>Beebozy</span></div><p class="excerpt">Untitled 21920×1165 284 KB Hi Nervos community! I’m excited to introduce Reune, a project we’re building for the Fiber Product Hackathon. Reune is a community-first event discovery and ticketing platform built on Nervos CKB and Fiber Network. Our goal is to...</p><div class="tag-row"><span>CKB</span><span>dapp</span><span>fiber</span><span>spore</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/proba-get-paid-to-test-apps-or-get-real-testers-for-yours-live-on-ckb-mainnet-ckb/11510">Proba | Get Paid to Test Apps, or Get Real Testers for Yours | Live on CKB Mainnet / 按步骤付费的真人测试平台，现已上线 CKB 主网</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-24 17:24:32 CST</span><span>Emad_Qureshi</span></div><p class="excerpt">Proba update, 24 December: your own test steps, app confirmations, and a wallet that repairs itself Hi everyone, a quick update on what we’ve added since the first post. All of it is live on both mainnet and testnet. For builders Write your own steps. You...</p><div class="tag-row"><span>CKB</span><span>fiber</span><span>lang-en</span><span>lang-zh</span><span>payments</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/introducing-reune-community-first-event-ticketing-powered-by-ckb-and-fiber-network/11583">Introducing Reune: Community-First Event Ticketing Powered by CKB and Fiber Network</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-24 17:22:39 CST</span><span>Beebozy</span></div><p class="excerpt">Introducing Reune: Community-First Event Ticketing Powered by CKB and Fiber Network Hi Nervos community! I’m excited to introduce Reune, a project we’re building for the Fiber Product Hackathon. Reune is a community-first event discovery and ticketing...</p><div class="tag-row"><span>CKB</span><span>dapp</span><span>fiber</span><span>spore</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-nncbn-nervos-network-community-boot-nodes/10653">Spark Program | NNCBN - Nervos Network Community Boot Nodes</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-24 07:28:32 CST</span><span>NNCBN</span></div><p class="excerpt">December 22, 2026, Thirteenth Weekly Report major revision v3-39-21.sh to v3-39-23.sh CKB Strela</p><div class="tag-row"><span>In-Progress</span><span>Node</span><span>Spark-Program</span><span>bootnode</span></div></article></div>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Recent Timeline</h2>
+        <span>latest 18 posts</span>
+      </div>
+      <div class="timeline"><article class="timeline-row"><time>2026-12-25 03:53:33 CST</time><strong><a href="https://talk.nervos.org/t/cant-include-link-in-post/11468/7">Can&#x27;t include link in post</a> · @zz_tovarishch</strong><p>您好 您的用户等级已经是一级 如果依然不能发布带链接或图片的内容 请登出后再登录试试</p></article>
+<article class="timeline-row"><time>2026-12-25 03:50:57 CST</time><strong><a href="https://talk.nervos.org/t/payung-rain-cover-for-jakarta-delivery-riders-locked-in-a-fiber-hold-invoice-before-they-pay/11586/1">Payung: rain cover for Jakarta delivery riders, locked in a Fiber hold invoice before they pay</a> · @devmo</strong><p>Payung: the payout goes in first1600×900 301 KB My entry in the Fiber Network hackathon, Show Me the Use Case. A motorcycle delivery rider in Surabaya told Project Arek about making Rp 200,000 to 250,000 on a dry-...</p></article>
+<article class="timeline-row"><time>2026-12-25 03:50:35 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain/11453/5">Spark Program | CKB Quantum Exposure Index: how much CKB sits behind public keys that are already on-chain</a> · @ebubedev</strong><p>I accept the revised grant amount of 400 USD My CKB wallet address: ckb1qyqv0ph4ah86kmju8vvmcvx5tjk5v4upcx2szul58q i will collect the remaining ones when i finish the project entirely</p></article>
+<article class="timeline-row"><time>2026-12-25 03:46:43 CST</time><strong><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542/11">Idea for Feedback: A Post-Quantum Private Dollar and CKB Account</a> · @ebubedev</strong><p>Thanks for breaking this down I am up for working on a prototype with you. For the first version, I will keep it to a small simulated Fiber test on testnet: registering a shipment and invoice, confirming delivery or...</p></article>
+<article class="timeline-row"><time>2026-12-25 01:27:40 CST</time><strong><a href="https://talk.nervos.org/t/cant-include-link-in-post/11468/6">Can&#x27;t include link in post</a> · @devmo</strong><p>Hi @zz_tovarishch, I’d like to share my Fiber hackathon project here, with links and screenshots. Could you please upgrade my account to trust level 1? Thank you!</p></article>
+<article class="timeline-row"><time>2026-12-25 01:02:38 CST</time><strong><a href="https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554/6">Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees</a> · @matt_ckb</strong><p>If the user has the capacity, why wouldn’t they be able to pay the transaction fee? The fees are a trivial amount of CKB compared to capacity</p></article>
+<article class="timeline-row"><time>2026-12-25 00:33:11 CST</time><strong><a href="https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554/5">Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees</a> · @Birdmannn</strong><p>This is very fair, Mr. Matt. You’re identifying a limitation of the current paymaster. It covers transaction fees, while the user still funds account and application capacity. A future extension could let a sponsor...</p></article>
+<article class="timeline-row"><time>2026-12-25 00:17:01 CST</time><strong><a href="https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554/4">Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees</a> · @Birdmannn</strong><p>Too Long, Won’t Read: No additional owner popup would be needed, provided the rebuilt pledge stays within the approved template and remaining allowance. What’s missing today is automatic conflict recovery: safely...</p></article>
+<article class="timeline-row"><time>2026-12-24 23:58:56 CST</time><strong><a href="https://talk.nervos.org/t/dis-vellum-reputation-extension-on-did-ckb/10613/30">[DIS] Vellum: Reputation Extension on did:ckb</a> · @truthixify</strong><p>Vellum grant completion and the upcoming CKBoost challenge All three Vellum milestones have been approved, and the grant is complete! Thank you to the CKB community, the DAO, the reviewers, and everyone who tested...</p></article>
+<article class="timeline-row"><time>2026-12-24 23:56:33 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807/48">Spark Program Proposal: Corven cloud-native IDE</a> · @lestonEth</strong><p>Corven IDE: Spark Program Final Report Prepared by Jimleston (lestonEth), Corven IDE, 24 December 2026, for the CKB Spark Program Committee. Corven delivered: a live browser IDE for CKB; Fiber tooling, both in the IDE...</p></article>
+<article class="timeline-row"><time>2026-12-24 22:55:06 CST</time><strong><a href="https://talk.nervos.org/t/dis-tranfr-programmable-asset-recovery-inheritance-for-ckb-mainnet-deployment/11585/1">[DIS] Tranfr: Programmable Asset Recovery &amp; Inheritance for CKB – Mainnet Deployment</a> · @SalmanDev</strong><p>Tranfr: Programmable Asset Recovery &amp; Inheritance for CKB – Mainnet Deployment Applicant: SalmanDev | Category: CKB Infrastructure / Security / Developer Tooling | Funding requested: $6,500 USD | Timeline: 12 weeks...</p></article>
+<article class="timeline-row"><time>2026-12-24 22:47:11 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-seedsspark-program-seedsong-on-chain-generative-music-with-spore-dob-and-light-client-wasmong-spore-dob-light-client-wasm/10997/21">[Spark Program] SeedsSpark Program | Seedsong: On-Chain Generative Music with Spore DOB and light-client-wasmong 种子唱片：基于 Spore DOB 与 light-client-wasm 的链上生成音乐</a> · @Officeyutong</strong><p>已修复，请检查https://seedsong-ui.officeyutong.workers.dev/</p></article>
+<article class="timeline-row"><time>2026-12-24 22:04:39 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-paymod-top-down-action-adventure-extraction-game-on-ckb/11421/7">Spark Program | PayMOD: Top-Down Action-Adventure Extraction Game on CKB</a> · @hardik</strong><p>Hi @xingtianchunyan and the Spark Program committee, here is the Week 1 (M1) progress update for PayMOD (GitHub · Live Demo). 1. Completed This Week (M1) Frontend paymod-street-lock transaction builders (Done) - Added...</p></article>
+<article class="timeline-row"><time>2026-12-24 21:43:28 CST</time><strong><a href="https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542/10">Idea for Feedback: A Post-Quantum Private Dollar and CKB Account</a> · @Gerard</strong><p>Hi Neon, Thank you for reaching out. Absolutely, this is directly relevant to my professional interests. I currently work as a Transport &amp; Logistics Director and also operate a small transport and freight forwarding...</p></article>
+<article class="timeline-row"><time>2026-12-24 21:29:13 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807/47">Spark Program Proposal: Corven cloud-native IDE</a> · @lestonEth</strong><p>Hi @xingtianchunyan, Thank you for the review. I accept the gaps you listed and will post the full report here by 25 December, covering deliverables, sessions and actual spending against the budget. On Nairobi: the...</p></article>
+<article class="timeline-row"><time>2026-12-24 21:21:29 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041/25">Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments</a> · @Timilehin_Olowu</strong><p>Hi xingtian, Thank you so much, and thank you to the committee for the decision. I’ve made both updates to the final report: H3 is revised to reflect the accelerated test conditions and the limits of what it shows....</p></article>
+<article class="timeline-row"><time>2026-12-24 20:37:22 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-fibertap-consumption-side-pay-per-call-micro-utility-studio-autonomous-agent-endpoint-metered-by-fiber-l402/11474/2">Spark Program | FiberTap: Consumption-Side Pay-Per-Call Micro-Utility Studio &amp; Autonomous Agent Endpoint Metered by Fiber L402</a> · @xingtianchunyan</strong><p>Hi @Sealkeeper, Thank you for your continued interest in the Spark Program and for submitting the FiberTap proposal. The committee has completed its review and, after careful discussion, regrets to reject the FiberTap...</p></article>
+<article class="timeline-row"><time>2026-12-24 20:34:59 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain/11453/4">Spark Program | CKB Quantum Exposure Index: how much CKB sits behind public keys that are already on-chain</a> · @xingtianchunyan</strong><p>Hi @ebubedev, We are pleased to inform you that the Spark Program Committee has conditionally approved the CKB Quantum Exposure Index proposal for 400 USD (100% paid in CKB at 0.00129 USD/CKB, approximately 310,078...</p></article></div>
+    </section>
+
+    <footer class="footer">
+      Built from Discourse JSON endpoints on https://talk.nervos.org.
+    </footer>
+  </main>
+</body>
+</html>
