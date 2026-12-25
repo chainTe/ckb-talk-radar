@@ -5,168 +5,98 @@
   <link>https://chainte.github.io/ckb-talk-radar/</link>
   <description>Daily Nervos Talk community briefing and latest active topics.</description>
   <language>zh-cn</language>
-  <lastBuildDate>Thu, 24 Dec 2026 19:53:33 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 25 Dec 2026 16:15:37 +0000</lastBuildDate>
   <atom:link href="https://chainte.github.io/ckb-talk-radar/rss.xml" rel="self" type="application/rss+xml" />
   <item>
-    <title>CKB Talk Daily Brief - 2026-12-25</title>
+    <title>CKB Talk Daily Brief - 2026-12-26</title>
     <link>https://chainte.github.io/ckb-talk-radar/</link>
-    <guid>tag:ckb-talk-radar,2026-12-24:daily-brief</guid>
-    <pubDate>Thu, 24 Dec 2026 21:49:55 +0000</pubDate>
-    <description>## 今日发生了什么 今天论坛的动静主要集中在 Spark Program 的项目评审与结项上：CKB Quantum Exposure Index 获得 400 美元的有条件批准并且申请人已确认接受 [S04, S05]，Corven IDE 提交了最终报告 [S16]，MeterNet 的部分完成申请获批 [S21]，而 FiberTap 的提案被明确拒绝 [S23]。与此同时，Fiber 黑客松的用例项目 Payung 正式亮相 [S03]，Vellum 宣布三个里程碑全部通过、grant 已完成 [S13]。 ## 重点话题 **Spark 评审结果集中公布**：委员会以 400 美元（100% 以 CKB 支付，约 310,078 CKB）有条件批准 CKB Quantum Exposure Index [S04]，申请人 ebubedev 已回复接受修订后的金额并提供钱包地址，表示项目全部完成后再领取剩余部分 [S05]。MeterNet 因参与者招募遇到困难，最终获得部分完成的批准，申请人已按委员会要求修订最终报告中的 H3 与资金使用说明 [S21, S22]。FiberTap 的提案则在委员会讨论后被拒绝 [S23]。 **Corven IDE 结项存疑**：委员会认可项目进展和可验证的活动数据，但指出计划中的会议前后材料缺失 [S14]；申请人 lestonEth 承认这些缺口，并承诺 12 月 25 日前提交完整报告，同时说明内罗毕场次在最后一刻取消、未举行 [S15]。随后他已在论坛贴出最终报告，列出 CKB 浏览器 IDE、Fiber...</description>
-  </item>
-  <item>
-    <title>Can't include link in post (2 posts)</title>
-    <link>https://talk.nervos.org/t/cant-include-link-in-post/11468</link>
-    <guid>https://talk.nervos.org/t/cant-include-link-in-post/11468#recent-2</guid>
-    <pubDate>Thu, 24 Dec 2026 19:53:33 +0000</pubDate>
-    <description>Hi @zz_tovarishch, I’d like to share my Fiber hackathon project here, with links and screenshots. Could you please upgrade my account to trust level 1? Thank you! 您好 您的用户等级已经是一级 如果依然不能发布带链接或图片的内容 请登出后再登录试试</description>
-  </item>
-  <item>
-    <title>Payung: rain cover for Jakarta delivery riders, locked in a Fiber hold invoice before they pay (1 posts)</title>
-    <link>https://talk.nervos.org/t/payung-rain-cover-for-jakarta-delivery-riders-locked-in-a-fiber-hold-invoice-before-they-pay/11586</link>
-    <guid>https://talk.nervos.org/t/payung-rain-cover-for-jakarta-delivery-riders-locked-in-a-fiber-hold-invoice-before-they-pay/11586#recent-1</guid>
-    <pubDate>Thu, 24 Dec 2026 19:50:57 +0000</pubDate>
-    <description>Payung: the payout goes in first1600×900 301 KB My entry in the Fiber Network hackathon, Show Me the Use Case. A motorcycle delivery rider in Surabaya told Project Arek about making Rp 200,000 to 250,000 on a dry-season day. When the rains come, it’s Rp 100,000 to 150,000. Rain cover could fill that gap. But ordinary cover asks the rider to pay first and trust that the money will be there later. Payung turns that around: the payout is locked before the rider pays. I’m Mohamed, and I built Payung (“umbrella” in Indonesian). A rider buys 30 minutes of cover. 65 CKB is locked in a Fiber hold invoice, and only then is the premium charged. If 2 mm of rain falls, the payout settles by itself....</description>
-  </item>
-  <item>
-    <title>Spark Program | CKB Quantum Exposure Index: how much CKB sits behind public keys that are already on-chain (2 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain/11453</link>
-    <guid>https://talk.nervos.org/t/spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain/11453#recent-2</guid>
-    <pubDate>Thu, 24 Dec 2026 19:50:35 +0000</pubDate>
-    <description>Hi @ebubedev, We are pleased to inform you that the Spark Program Committee has conditionally approved the CKB Quantum Exposure Index proposal for 400 USD (100% paid in CKB at 0.00129 USD/CKB, approximately 310,078 CKB). Please confirm in this thread whether you accept the revised grant amount. Funding &amp; Wallet Address The total grant is 400 USD, payable entirely in CKB. Once agreed, the total of 310,078 CKB will remain fixed regardless of exchange rate fluctuations. Please provide your CKB wallet address. The first 20% is payable at launch. You may request the remaining 80% as work progresses or at completion. Weekly Sync Please post a written progress update in this thread each week....</description>
-  </item>
-  <item>
-    <title>Idea for Feedback: A Post-Quantum Private Dollar and CKB Account (4 posts)</title>
-    <link>https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542</link>
-    <guid>https://talk.nervos.org/t/idea-for-feedback-a-post-quantum-private-dollar-and-ckb-account/11542#recent-4</guid>
-    <pubDate>Thu, 24 Dec 2026 19:46:43 +0000</pubDate>
-    <description>Thanks, Gerard, that helps a lot. Before I put a simulated Fiber test together, I want to make sure we are testing a real pain point. For shipments inside the EU, normal bank transfers already settle in euros and keep your rates and business relationships private from the public. What is the main problem with how you pay subcontractors today? Is it the delay between proof of delivery and payout, fees when paying carriers outside the eurozone, or the manual work of matching invoices and delivery proofs? Also, what transport management or accounting software does your company use? Knowing that will help me see what a small test would actually need to produce to be useful for you or others...</description>
-  </item>
-  <item>
-    <title>Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees (3 posts)</title>
-    <link>https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554</link>
-    <guid>https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554#recent-3</guid>
-    <pubDate>Thu, 24 Dec 2026 17:02:38 +0000</pubDate>
-    <description>Too Long, Won’t Read: No additional owner popup would be needed, provided the rebuilt pledge stays within the approved template and remaining allowance. What’s missing today is automatic conflict recovery: safely retiring the stale transaction, rebuilding against the latest campaign cell, and linking both attempts to the same pledge intent. Currently, the saved attempt can block progress instead of being replaced automatically. That replacement handling needs implementing so the pledge keeps one reservation and only the committed transaction consumes allowance. Reply in Full: You’re right: resending the same bytes only handles an uncertain submission. Once another pledge consumes the...</description>
-  </item>
-  <item>
-    <title>[DIS] Vellum: Reputation Extension on did:ckb (1 posts)</title>
-    <link>https://talk.nervos.org/t/dis-vellum-reputation-extension-on-did-ckb/10613</link>
-    <guid>https://talk.nervos.org/t/dis-vellum-reputation-extension-on-did-ckb/10613#recent-1</guid>
-    <pubDate>Thu, 24 Dec 2026 15:58:56 +0000</pubDate>
-    <description>Vellum grant completion and the upcoming CKBoost challenge All three Vellum milestones have been approved, and the grant is complete! Thank you to the CKB community, the DAO, the reviewers, and everyone who tested Vellum or worked with me on an integration. What you can show on your Vellum profile Four CKB projects have issued verifiable claims that you can bring together on one profile. CKBoost records completed quests, including eligible work from Build on CKB, Claw &amp; Order, and both Fiber hackathons. CrowdCell verifies that your campaign reached its funding goal and was successfully finalized. Kweela records the learning levels you’ve achieved. Rivet verifies backups of your public...</description>
-  </item>
-  <item>
-    <title>Spark Program Proposal: Corven cloud-native IDE (3 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807</link>
-    <guid>https://talk.nervos.org/t/spark-program-proposal-corven-cloud-native-ide/10807#recent-3</guid>
-    <pubDate>Thu, 24 Dec 2026 15:56:33 +0000</pubDate>
-    <description>Hi @lestonEth, Thank you for your detailed clarification and for acknowledging the gaps in the Thika session. The committee recognizes the progress made and appreciates the verifiable activity data you have provided. However, the absence of the planned pre- and post-session surveys, the lack of recorded successful deployments, and the demonstration-only nature of the Fiber session leave us unable to fully assess whether the original learning objectives were achieved. As the project has now exceeded its original timeline, the committee would like to proceed with the final project evaluation. Please submit a comprehensive report covering the following: The status of all technical...</description>
-  </item>
-  <item>
-    <title>[DIS] Tranfr: Programmable Asset Recovery &amp; Inheritance for CKB – Mainnet Deployment (1 posts)</title>
-    <link>https://talk.nervos.org/t/dis-tranfr-programmable-asset-recovery-inheritance-for-ckb-mainnet-deployment/11585</link>
-    <guid>https://talk.nervos.org/t/dis-tranfr-programmable-asset-recovery-inheritance-for-ckb-mainnet-deployment/11585#recent-1</guid>
-    <pubDate>Thu, 24 Dec 2026 14:55:06 +0000</pubDate>
-    <description>Tranfr: Programmable Asset Recovery &amp; Inheritance for CKB – Mainnet Deployment Applicant: SalmanDev | Category: CKB Infrastructure / Security / Developer Tooling | Funding requested: $6,500 USD | Timeline: 12 weeks Previous funding (Spark proposal): Tranfr — Programmable Recovery for CKB Repository: GitHub - salmansarwarr/Tranfr: Tranfr - Programmable Asset Continuity for web3. Inactivity recovery for self-custody. · GitHub 1. Summary On CKB today, self-custody answers to exactly one key. Lose it and your assets are gone forever, share it and you’ve handed someone else total control. There is no native, on-chain way to recover lost wallet access or pass assets to an heir without falling...</description>
-  </item>
-  <item>
-    <title>[Spark Program] SeedsSpark Program | Seedsong: On-Chain Generative Music with Spore DOB and light-client-wasmong 种子唱片：基于 Spore DOB 与 light-client-wasm 的链上生成音乐 (2 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-seedsspark-program-seedsong-on-chain-generative-music-with-spore-dob-and-light-client-wasmong-spore-dob-light-client-wasm/10997</link>
-    <guid>https://talk.nervos.org/t/spark-program-seedsspark-program-seedsong-on-chain-generative-music-with-spore-dob-and-light-client-wasmong-spore-dob-light-client-wasm/10997#recent-2</guid>
-    <pubDate>Thu, 24 Dec 2026 14:47:11 +0000</pubDate>
-    <description>Hi @Officeyutong, Thank you for prioritizing public RPC node services over the light client wasm and for reorganizing the UI layout. Regarding the JoyID wallet test, our re-testing on the CKB testnet confirmed that the connection succeeds, but we encountered an error during the minting step. After clicking “Prepare 1 record,” the page shows: “The selected decoder differs from this Cluster’s release. Load the deployed ZIP in Decoder source before minting.” image1280×1088 115 KB Please check and fix this issue. If loading a specified Decoder ZIP is required before minting, we suggest the application automatically match and load it, so ordinary users do not need to deal with the underlying...</description>
-  </item>
-  <item>
-    <title>Spark Program | PayMOD: Top-Down Action-Adventure Extraction Game on CKB (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-paymod-top-down-action-adventure-extraction-game-on-ckb/11421</link>
-    <guid>https://talk.nervos.org/t/spark-program-paymod-top-down-action-adventure-extraction-game-on-ckb/11421#recent-1</guid>
-    <pubDate>Thu, 24 Dec 2026 14:04:39 +0000</pubDate>
-    <description>Hi @xingtianchunyan and the Spark Program committee, here is the Week 1 (M1) progress update for PayMOD (GitHub · Live Demo). 1. Completed This Week (M1) Frontend paymod-street-lock transaction builders (Done) - Added web/src/game/streetLock.ts targeting the deployed Pudge Testnet contract (0xbc1e44831a415d7baced7f25a741ff433f881d6049c1500c131ac54fa00c44d9, data2): 88-byte lock-args encoding and decoding Indexer prefix scan (findGuardedSporesByOwner) so guarded Spores persist across page refreshes Transaction builders using transferSpore and meltSpore from @ckb-ccc/spore for run-lock (timeoutSince = tip + 50), PAY_MOD, atomic MELT-TO-PAY, POCKET_SHAVE, TIMEOUT_RESCUE and dual-party...</description>
-  </item>
-  <item>
-    <title>Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments (2 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041</link>
-    <guid>https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041#recent-2</guid>
-    <pubDate>Thu, 24 Dec 2026 13:21:29 +0000</pubDate>
-    <description>Hi @Timilehin_Olowu : Thank you for providing a detailed explanation, and for being candid about the challenges you encountered in recruiting participants. After further discussion, the Spark Grants Committee has decided to approve MeterNet’s request for partial completion. The committee recognizes the technical work you have completed. Payment settlement and automated disconnection testing provide solid, reproducible evidence of MeterNet’s technical feasibility. However, the originally planned 14-day field trial at two hotspots was later replaced with accelerated stress testing on a single device. Only two participants actually used MeterNet, so user validation in real-world conditions...</description>
-  </item>
-  <item>
-    <title>Spark Program | FiberTap: Consumption-Side Pay-Per-Call Micro-Utility Studio &amp; Autonomous Agent Endpoint Metered by Fiber L402 (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-fibertap-consumption-side-pay-per-call-micro-utility-studio-autonomous-agent-endpoint-metered-by-fiber-l402/11474</link>
-    <guid>https://talk.nervos.org/t/spark-program-fibertap-consumption-side-pay-per-call-micro-utility-studio-autonomous-agent-endpoint-metered-by-fiber-l402/11474#recent-1</guid>
-    <pubDate>Thu, 24 Dec 2026 12:37:22 +0000</pubDate>
-    <description>Hi @Sealkeeper, Thank you for your continued interest in the Spark Program and for submitting the FiberTap proposal. The committee has completed its review and, after careful discussion, regrets to reject the FiberTap proposal at this time. We have reviewed the concept and appreciate the effort you have put into thinking through the application of L402 for metering AI agent endpoints. While we recognize the potential in exploring pay-per-call mechanisms for agent-based services, our core concern is the current market readiness and demonstrated demand for this specific type of micro-utility studio. The proposal does not yet provide sufficient evidence of a clear user base or a pressing...</description>
-  </item>
-  <item>
-    <title>Spark Program | DAO Cycle Alerts: Telegram reminders before your Nervos DAO cycle ends (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-dao-cycle-alerts-telegram-reminders-before-your-nervos-dao-cycle-ends/10789</link>
-    <guid>https://talk.nervos.org/t/spark-program-dao-cycle-alerts-telegram-reminders-before-your-nervos-dao-cycle-ends/10789#recent-1</guid>
-    <pubDate>Thu, 24 Dec 2026 12:32:24 +0000</pubDate>
-    <description>Hi @yukikawata, The committee has not received a response to its request for more information for over two months. We have therefore decided to close this application. Best, xingtian On behalf of the Spark Program Committee</description>
-  </item>
-  <item>
-    <title>Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫 (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-cellcat-ckb/11308</link>
-    <guid>https://talk.nervos.org/t/spark-program-cellcat-ckb/11308#recent-1</guid>
-    <pubDate>Thu, 24 Dec 2026 12:27:04 +0000</pubDate>
-    <description>Hello @cool007zqw, We’ve noticed that your updates have been very consistent. The committee recognizes and encourages you to maintain this steady posting schedule~ Best regards xingtian On behalf of the Spark Program Committee</description>
+    <guid>tag:ckb-talk-radar,2026-12-25:daily-brief</guid>
+    <pubDate>Fri, 25 Dec 2026 21:49:08 +0000</pubDate>
+    <description>## 今日发生了什么 论坛今天最集中的一个声音是对 DAO 资助机制的质疑：有社区成员连续在多条帖子中追问哪些账户投了赞成票、为什么反复资助没有用户的项目、以及是否该提高投票门槛 [S18, S19, S28]，社区成员 zz_tovarishch 逐条回应并做了机制澄清 [S21, S29]。与此同时，Sorus、Payung、Rrypto 活动帖等项目讨论都在今天收到新的社区反馈 [S04, S05, S24, S25, S01, S02]。另有一条 AI 生成的"CKB 未来"悲观长帖被指出包含与现行治理机制不符的内容 [S08, S10]。 ## 重点话题 **DAO 资助与审批机制的争论继续**：AIIA 质疑 CKAutomata 等提案"还是被通过了"，要求公开是谁投了赞成票，并认为 CKB 低价时投票通过门槛应该提高 [S18, S19, S22, S23]。zz_tovarishch 说明投票账户和权重在 Metaforo 页面上一直公开，该提案最终以 51.36% 赞成权重通过、48.64% 反对，显示社区分歧很大 [S21]；关于暂停资助的建议，他表示社区尚未通过任何暂停 DAO 资助的元规则提案，现行规则仍有效，协调员和资金管理委员会也无权凭个人判断推翻符合规则的投票结果 [S29]。 **Spark 与 DAO 被反复混为一谈，官方做出区分**：AIIA 发帖抱怨 Spark 项目那点钱都要人审核、DAO 大额资金反而没人审核，并追问测试网阶段就停掉的项目由谁负责 [S13, S14]。zz_tovarishch 回应称 Spark...</description>
   </item>
   <item>
     <title>[DIS] Rypto. CKB Content &amp; Advocacy Campaign (Phase 2) (3 posts)</title>
     <link>https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523</link>
     <guid>https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523#recent-3</guid>
-    <pubDate>Thu, 24 Dec 2026 11:53:37 +0000</pubDate>
-    <description>报价太过昂贵，点赞数及评论转发数都很少。 10000196211080×1309 473 KB So, we have a guy who makes high-quality videos, studies CKB, and keeps himself constantly up to date—and on the other hand, we have a bunch of whiners who just want “marketing, marketing”… and the result is only 20 likes? What kind of jealousy is that!!! Hi AIIA, thanks for the feedback. Happy to address both points. Before I start, I do not wish to start any argument or come across as arrogant, simply wish to state some facts. One of my main goals is to build the CKB community and try to spark a feeling of brotherhood among us all, even though this is something I do not mention in the proposal as it is impossible to measure. Lets jump in,...</description>
+    <pubDate>Fri, 25 Dec 2026 16:15:37 +0000</pubDate>
+    <description>Do you charge other crypto alts for creating there videos like PI network or stellar. Is you rates the same or does it defer from project to project Appreciate the question. I do not charge other projects for videos, nor am I committed to any of them in any way. This is actually a strategy that directly benefits CKB. I cover news and updates on several projects (25+) in order to tap into their communities, gain visibility, and ultimately, followers. I have been doing this since I started making videos on X, and it is one of the main ways I grow my audience. Normally, I do less than one video every few weeks on different altcoins. As an example, here are my last five dedicated Stellar...</description>
+  </item>
+  <item>
+    <title>Sorus: an open protocol for badges and tickets on CKB, with no CKB locked to hold them (2 posts)</title>
+    <link>https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587</link>
+    <guid>https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587#recent-2</guid>
+    <pubDate>Fri, 25 Dec 2026 15:47:04 +0000</pubDate>
+    <description>Eight badges, each with its owner, joined in a tree to one shared cell1600×900 176 KB Give a badge to a thousand people on CKB, and nobody has to lock any CKB to hold it. Each person really owns theirs: they can keep it, give it away, sell it, swap it or burn it. That is Sorus, an open protocol. It works on testnet today, and from today the code is open, under the MIT licence. Try it: https://sorus.lusocryptolabs.com Code: GitHub - LusoCryptoLabs/sorus: Badges, tickets and collectibles on Nervos CKB that nobody locks CKB to hold · GitHub Guide: sorus/docs/GUIDE.md at main · LusoCryptoLabs/sorus · GitHub Specification: sorus/SPEC.md at main · LusoCryptoLabs/sorus · GitHub Try it in a few...</description>
+  </item>
+  <item>
+    <title>Vowd: refundable RSVP holds for free events, live on Fiber testnet and mainnet (1 posts)</title>
+    <link>https://talk.nervos.org/t/vowd-refundable-rsvp-holds-for-free-events-live-on-fiber-testnet-and-mainnet/11512</link>
+    <guid>https://talk.nervos.org/t/vowd-refundable-rsvp-holds-for-free-events-live-on-fiber-testnet-and-mainnet/11512#recent-1</guid>
+    <pubDate>Fri, 25 Dec 2026 14:30:55 +0000</pubDate>
+    <description>Hi Anas, hi Arham. Checking in as a cancelled payment is a nice idea, and so is giving committees something better than photos. One thing in your security notes caught my eye: badges are off on mainnet by default because each costs real CKB, and the demo stops at about five per event. The badge you minted on mainnet holds 282 CKB, so a room like Machakos, with 180 people, would lock about 50,000. We made Sorus, an open protocol where badges have no cell of their own. They all sit under one shared cell of 172 CKB, already paid, and each person still owns theirs. Your BadgeChain interface made it easy to try, so I did. I wrote a second version of it (110 lines) and ran your own worker with...</description>
   </item>
   <item>
     <title>Introducing Reune: Community-First Event Ticketing Powered by CKB and Fiber Network (1 posts)</title>
     <link>https://talk.nervos.org/t/introducing-reune-community-first-event-ticketing-powered-by-ckb-and-fiber-network/11584</link>
     <guid>https://talk.nervos.org/t/introducing-reune-community-first-event-ticketing-powered-by-ckb-and-fiber-network/11584#recent-1</guid>
-    <pubDate>Thu, 24 Dec 2026 09:28:51 +0000</pubDate>
-    <description>Untitled 21920×1165 284 KB Hi Nervos community! I’m excited to introduce Reune, a project we’re building for the Fiber Product Hackathon. Reune is a community-first event discovery and ticketing platform built on Nervos CKB and Fiber Network. Our goal is to make discovering events, purchasing tickets, and verifying ticket ownership easier, while exploring how Fiber can power practical payment infrastructure for real-world applications. The problem we’re solving Community events, workshops, conferences, and meetups often rely on traditional ticketing systems, manual guest lists, spreadsheets, and conventional payment processes. This can create challenges around ticket authenticity,...</description>
+    <pubDate>Fri, 25 Dec 2026 12:15:39 +0000</pubDate>
+    <description>Hi, nice work, and thanks for writing the design down so clearly. I read the ticket script and the ADRs. This is about two of your questions, tickets and POAPs. We make Sorus, so take it with that in mind. Tickets. Your README says each ticket cell holds 313 CKB, paid by the issuer, and doesn’t come back. ADR-0010 adds that you can’t cancel one on chain, because only the attendee’s lock can spend it. Sorus keeps many tickets in one shared cell of 172 CKB, and a collection can say from the start that its organizer may cancel a ticket. So both limits go away. I tried it with your 121-byte ticket record on a local node: 100 tickets to addresses with no CKB, non-transferable. The organizer...</description>
   </item>
   <item>
-    <title>Proba | Get Paid to Test Apps, or Get Real Testers for Yours | Live on CKB Mainnet / 按步骤付费的真人测试平台，现已上线 CKB 主网 (1 posts)</title>
-    <link>https://talk.nervos.org/t/proba-get-paid-to-test-apps-or-get-real-testers-for-yours-live-on-ckb-mainnet-ckb/11510</link>
-    <guid>https://talk.nervos.org/t/proba-get-paid-to-test-apps-or-get-real-testers-for-yours-live-on-ckb-mainnet-ckb/11510#recent-1</guid>
-    <pubDate>Thu, 24 Dec 2026 09:24:32 +0000</pubDate>
-    <description>Proba update, 24 December: your own test steps, app confirmations, and a wallet that repairs itself Hi everyone, a quick update on what we’ve added since the first post. All of it is live on both mainnet and testnet. For builders Write your own steps. You describe what the tester does, what counts as done, and what they hand in: a recording, screenshots, a written answer, a code, a link or a payment. You can ask for up to three proofs in one step. Your app can confirm a step itself. When a tester finishes, your server sends Proba one signed message. If that’s the step’s only proof, it can be approved on the spot, with nothing to upload and nothing for you to review. There’s a small sample...</description>
+    <title>Ckb的未来 BY AI (4 posts)</title>
+    <link>https://talk.nervos.org/t/ckb-by-ai/11592</link>
+    <guid>https://talk.nervos.org/t/ckb-by-ai/11592#recent-4</guid>
+    <pubDate>Fri, 25 Dec 2026 10:28:52 +0000</pubDate>
+    <description>在2026年底这个时间节点，如果用最客观、甚至残酷的视角来评估：CKB 想要重新“做起来”（即重回主流视野、实现百倍市值增长），概率已经极低。 它目前正处于一个极其尴尬的“技术孤岛”与“流动性陷阱”的叠加态。我们可以从以下几个维度，结合最新的行业数据来拆解它未来的真实处境： 一、 市场层面的“死亡螺旋”与流动性枯竭 从市场表现来看，CKB 已经陷入了深度的价值陷阱。 极端的跌幅与低迷的市值： 截至 2026 年底，CKB 的价格在 $0.001 甚至更低的位置徘徊，市值已缩水至 5000 万美元级别，较历史高点（ATH）跌幅超过 97%18。 缺乏买盘支撑： 在如此低的市值下，极小的资金量就能引发单日 30% 甚至 50% 的暴涨暴跌1。这种极差的流动性和极高的滑点，彻底摧毁了主流机构和聪明资金的入场意愿。对于大资金而言，这已经是一个无法容纳其体量的“仙币”。 二、 生态层面的“伪需求”与开发者流失 我们之前讨论过，区块链的底层技术必须服务于真实的商业需求。CKB 目前最大的困境在于没有杀手级应用。 RGB++ 与 Fiber Network 的落地困境： 尽管 CKB 团队在 2026 年全力推进 Fiber Network（支付通道）和 RGB++ 协议（比特币资产跨链）39，但这些技术更多是“自嗨”。比特币生态目前缺乏真正具有创新性的应用，大部分项目只是对以太坊应用的拙劣模仿。如果没有真实的用户和资金在 CKB 上进行高频交互，这些底层协议就只是无人问津的“空转机器”。 开发者生态的断层： 由于 CKB 独特的 Cell 模型和 Rust 开发环境，其学习成本远高于...</description>
   </item>
   <item>
-    <title>Introducing Reune: Community-First Event Ticketing Powered by CKB and Fiber Network (1 posts)</title>
-    <link>https://talk.nervos.org/t/introducing-reune-community-first-event-ticketing-powered-by-ckb-and-fiber-network/11583</link>
-    <guid>https://talk.nervos.org/t/introducing-reune-community-first-event-ticketing-powered-by-ckb-and-fiber-network/11583#recent-1</guid>
-    <pubDate>Thu, 24 Dec 2026 09:22:39 +0000</pubDate>
-    <description>Introducing Reune: Community-First Event Ticketing Powered by CKB and Fiber Network Hi Nervos community! I’m excited to introduce Reune, a project we’re building for the Fiber Product Hackathon. Reune is a community-first event discovery and ticketing platform built on Nervos CKB and Fiber Network. Our goal is to make discovering events, purchasing tickets, and verifying ticket ownership easier, while exploring how Fiber can power practical payment infrastructure for real-world applications. The problem we’re solving Community events, workshops, conferences, and meetups often rely on traditional ticketing systems, manual guest lists, spreadsheets, and conventional payment processes. This...</description>
+    <title>Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees (1 posts)</title>
+    <link>https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554</link>
+    <guid>https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554#recent-1</guid>
+    <pubDate>Fri, 25 Dec 2026 09:25:14 +0000</pubDate>
+    <description>Yes, I understand sir. I’ve made it a priority to let sponsorship cover the capacity too, for better UX (It’ll be implemented super-soon). All I do is devote myself to is to explore UX gaps, and try to implement a fix. Here, the user wouldn’t have to worry about owning any ckb to try out sponsored dapps, especially dapps on mainnet; And I don’t know about others, but for myself, every fee counts. And all these should be done so as not to discourage users from being properly onboarded. Thank you very much sir. @matt_ckb</description>
   </item>
   <item>
-    <title>DAO的赞同与不赞同 (2 posts)</title>
-    <link>https://talk.nervos.org/t/dao/11580</link>
-    <guid>https://talk.nervos.org/t/dao/11580#recent-2</guid>
-    <pubDate>Thu, 24 Dec 2026 04:04:30 +0000</pubDate>
-    <description>1.为什么只能给DAO提案点喜欢，不能点不喜欢？ 2.为什么对于DAO不赞成就需要说明原因，喜欢却不需要说出为什么 对ckb的价值？ 3.DAO喜欢的门槛太低了，怎么确保不是那么一个小团体一起点赞，通过的？ 您好 AIIA，按照目前DAO的规则，第一阶段是社区意向收集，7天达到30赞作为通过门槛，虽然没有设置不喜欢的按钮及相关机制，但如果社区成员不喜欢某个提案/或者对提案有一定顾虑，不点击喜欢按钮，其实和不喜欢是类似的机制 目前没有任何规则要求赞成或者不赞成一个提案时，必须要说明自己的立场和理由。当然作为协调员，我鼓励大家在两个阶段中除了点赞、投票外，都能阐述自己观点，但这完全是自愿非强制的。至于在实践中我们有时会看到，社区希望投了反对票的成员能阐述自己的理由，我认为这也无可厚非，因为反对的意见其实对于申请者完善提案时莫大的裨益。但归根结底，这都是非强制的。 最后，第一阶并非一锤定音，不具有法理性质。正如规则中所诉，其目的是收集社区的意向，而最终的决定性投票是第二阶段链上质押的CKB作为权重的投票环节。作为一个多元化的社区，我们应该接受社区中不同成员有不同的喜好和表达，这是social层面对多元化的保障。如果不赞同某项提案，到了决策环节完全可以通过第二阶段投出反对票表达自己的意见。 当然，如果您觉得当前第一阶段的门槛设置不合理，欢迎通过提出元规则修改提案的方式进行修缮。 Best,</description>
+    <title>DAO和spark (5 posts)</title>
+    <link>https://talk.nervos.org/t/dao-spark/11590</link>
+    <guid>https://talk.nervos.org/t/dao-spark/11590#recent-5</guid>
+    <pubDate>Fri, 25 Dec 2026 09:15:33 +0000</pubDate>
+    <description>是我理解错误吗？，spark项目，这点钱需要人审核，DAO项目申请，大额资金却没有审核？真的秀！这叫去中心化？没有人审核就去中心化了？，连追责都不知道追责谁！ 这么多项目做到测试网暂停，发了钱，没下文，没有用户，谁对此负责？ 您好 @AIIA， Spark Program 和 Community Fund DAO 是两个相互独立的资助机制，有着不同的资金来源、治理方式和决策机制。 Spark Program 由委员会负责评审和决策，而 Community Fund DAO 则将评审和决策的权利交给社区成员。去中心化并不意味着没有审核，社区成员对提案内容、预算、技术方案及申请人能力的审视和最终投票，本身就是这一机制下的评审过程。 至于项目获得资助后的责任，申请人有义务按照提案中的承诺完成交付，并向社区汇报进展。如果您发现具体项目存在未履行承诺的情况，欢迎列举出来，要求相关申请人作出解释。 现有治理机制是否足够有效，是否需要引入更严格的评审和问责机制，当然都是值得讨论的问题。 另外，作为论坛管理员，我需要在此向您发出一次正式警告。 过去两天，您在多个帖子中表达了对 DAO 治理机制的不满，我和其他社区成员也一直在认真回应您的问题。然而，从此前未经举证便指控他人盗取社区资金，到质疑其他社区成员的投票动机、暗示其与提案人存在私人关系，再到本帖中使用的过激言辞，我认为有必要提醒您注意论坛的基本行为规范。 根据《Nervos Talk 管理规则 v0.1》第二章第4条，过激言辞属于轻微违规，重复违规将导致处理升级，人身攻击或侮辱等行为可导致 1 至 4 周的禁言。 Nervos...</description>
   </item>
   <item>
-    <title>[DIS] CKB Integration for Rosen Bridge (2 posts)</title>
-    <link>https://talk.nervos.org/t/dis-ckb-integration-for-rosen-bridge/9756</link>
-    <guid>https://talk.nervos.org/t/dis-ckb-integration-for-rosen-bridge/9756#recent-2</guid>
-    <pubDate>Thu, 24 Dec 2026 03:49:56 +0000</pubDate>
-    <description>有任何更新吗？ https://x.com/jordan_mack/status/2135181009054470612</description>
+    <title>[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting (21 posts)</title>
+    <link>https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454</link>
+    <guid>https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454#recent-21</guid>
+    <pubDate>Fri, 25 Dec 2026 09:03:52 +0000</pubDate>
+    <description>提案还是被通过了哦，所以到底是谁在赞成这些提案？ 我觉得我们有权利知道，到底哪些人赞成了提案？，因为这些被资助的资金都会影响到我们这些投资者的持仓，不然就是在告诉投资者，这就是在比谁钱多，还是dao项目方也不在乎谁赞成提案？ 我搞不懂，重构也需要DAO出钱？，那一开始谁让你构建的？ 您好 @AIIA，您可以在 Metaforo 投票页面查看具体哪些账户投了赞成票和反对票，以及各自的投票权重。这些信息一直都是公开的。 https://dao.ckb.community/thread/82478 至于您提到的是否在比谁钱多，现行 DAO 治理机制确实采用了以 Nervos DAO 存款数量作为投票权重的设计。这种治理机制本身的优劣也一直是社区可以讨论和改进的议题。 这次提案最终以 51.36% 的赞成票权重通过，48.64% 的反对票也说明社区对于该项目是否值得资助存在相当大的分歧。 关于项目重构的必要性以及为什么需要社区基金的支持，也欢迎 @Hallab 进一步回应您的疑问。 在ckb这么低价的时候，投票门槛不应该提高吗？ 投票通过的门槛 并且投票规则根本就不合理，很明显可以看到很多人根本没有参与投票，少量的资金就可以让提案通过 I’m one of those who voted yes I understand your concerns, and I also think we should be careful about how DAO funds are spent, especially at the current CKB price....</description>
   </item>
   <item>
-    <title>Ckb的可用场景讨论 (5 posts)</title>
-    <link>https://talk.nervos.org/t/ckb/11540</link>
-    <guid>https://talk.nervos.org/t/ckb/11540#recent-5</guid>
-    <pubDate>Wed, 23 Dec 2026 23:37:43 +0000</pubDate>
-    <description>人家至少能有价格，ckb啥都没有呀，老铁 Warning, blatant negativity won’t be tolerated on the forum 我都不想回复你，是不是当个论坛管理员，你觉得自己很有权利，你倒是说说看，我怎么明显负面言论了，我说的不是事实？</description>
+    <title>Payung: rain cover for Jakarta delivery riders, locked in a Fiber hold invoice before they pay (3 posts)</title>
+    <link>https://talk.nervos.org/t/payung-rain-cover-for-jakarta-delivery-riders-locked-in-a-fiber-hold-invoice-before-they-pay/11586</link>
+    <guid>https://talk.nervos.org/t/payung-rain-cover-for-jakarta-delivery-riders-locked-in-a-fiber-hold-invoice-before-they-pay/11586#recent-3</guid>
+    <pubDate>Fri, 25 Dec 2026 06:57:21 +0000</pubDate>
+    <description>This is really good, well done. I think the big issue is what does the rider do with the CKB? Like you said in the video “a rider needs dinner money tonight” I’m wondering if the DAO could help with these types of projects by acting as a paymaster type system. It would need to sell some CKB first to get a supply of Rp, or whatever currencies it needs depending on the app and then users of these apps could cash in their CKB for their currency and be paid through a payment app like Dana. Thanks Yeti great point, and it’s actually already item #3 on our post-hackathon roadmap (paying riders in IDR via QRIS/GoPay/OVO so they never touch crypto). On testnet we settle in CKB strictly to prove...</description>
   </item>
   <item>
-    <title>Spark Program | NNCBN - Nervos Network Community Boot Nodes (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-nncbn-nervos-network-community-boot-nodes/10653</link>
-    <guid>https://talk.nervos.org/t/spark-program-nncbn-nervos-network-community-boot-nodes/10653#recent-1</guid>
-    <pubDate>Wed, 23 Dec 2026 23:28:32 +0000</pubDate>
-    <description>December 22, 2026, Thirteenth Weekly Report major revision v3-39-21.sh to v3-39-23.sh CKB Strela</description>
+    <title>[DIS]DAO提案暂停投票 (1 posts)</title>
+    <link>https://talk.nervos.org/t/dis-dao/11589</link>
+    <guid>https://talk.nervos.org/t/dis-dao/11589#recent-1</guid>
+    <pubDate>Fri, 25 Dec 2026 06:08:51 +0000</pubDate>
+    <description>(topic deleted by author)</description>
+  </item>
+  <item>
+    <title>DAO提案申请暂停 (3 posts)</title>
+    <link>https://talk.nervos.org/t/dao/11588</link>
+    <guid>https://talk.nervos.org/t/dao/11588#recent-3</guid>
+    <pubDate>Fri, 25 Dec 2026 04:45:20 +0000</pubDate>
+    <description>前面有讨论的dao提案赞助暂停，有下文吗？，没有，该通过提案的继续通过，该没有人用的继续没有人用，审批者只管发钱，不管是不是来套dao的，因为他要负责的只是流程是通的，不是提案是不是来套取dao资金的，所有ckb的投资者，你们的真金白银在被各种dao提案盗取而引起贬值！ 您好 @AIIA， 关于暂停 DAO 资助及复盘过往项目的建议，此前社区已经有了一些讨论，我个人也非常支持对过往资助项目的实际成效进行系统性的复盘。不过，目前社区尚未通过任何暂停 DAO 资助的元规则提案，因此现行治理规则仍然有效。 这里也想澄清一下，CKB Community Fund DAO 并不存在一个负责审批提案价值的中心化机构。一个项目是否值得资助，最终由参与投票的社区成员根据其在 Nervos DAO 中的存款权重共同决定。协调员和资金管理委员会也无权根据个人对项目价值的判断，推翻符合现行规则的投票结果。 以今天通过的 CKAutomata 为例，最终赞成票权重占 51.36%，反对票占 48.64%。投票结果和参与投票的账户均公开可查。 https://dao.ckb.community/thread/82478 当然，提案通过并不意味着社区对其价值已经没有分歧。任何社区成员都有权质疑项目的必要性、监督资金使用及后续交付情况。如果认为现行的治理机制存在问题，也欢迎通过元规则修改提案推动改进。 同时，希望大家在讨论中能够区分对项目价值的质疑和对他人不当行为的指控。对于套取、盗取社区资金等严重指控，请提供具体、可核实的证据，以便社区进一步核查和讨论。...</description>
+  </item>
+  <item>
+    <title>[Project Proposal] Data.cell — Open and Verifiable Data Services for CKB | Phase 1 Monitoring and independently verifying large CKB movements | Data.cell — CKB 开放式可验证数据服务平台 | 第一期 · CKB 链上大额资产变动监控与独立验证系统 (1 posts)</title>
+    <link>https://talk.nervos.org/t/project-proposal-data-cell-open-and-verifiable-data-services-for-ckb-phase-1-monitoring-and-independently-verifying-large-ckb-movements-data-cell-ckb-ckb/11526</link>
+    <guid>https://talk.nervos.org/t/project-proposal-data-cell-open-and-verifiable-data-services-for-ckb-phase-1-monitoring-and-independently-verifying-large-ckb-movements-data-cell-ckb-ckb/11526#recent-1</guid>
+    <pubDate>Fri, 25 Dec 2026 00:47:47 +0000</pubDate>
+    <description>Does anyone operate an independently synchronized CKB mainnet node with historical transaction access that we could use for cross-verification? Are mainnet.ckb.dev and mainnet.ckbapp.dev backed by independently operated nodes?</description>
   </item>
 </channel>
 </rss>

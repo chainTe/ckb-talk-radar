@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CKB Talk Radar Daily Brief</title>
+  <link rel="canonical" href="https://chainte.github.io/ckb-talk-radar/">
+  <link rel="alternate" type="application/rss+xml" title="CKB Talk Radar RSS" href="https://chainte.github.io/ckb-talk-radar/rss.xml">
+  <meta name="description" content="Nervos Talk 最近 24 小时社区日报、活跃话题和 RSS 订阅。">
+  <style>
+    :root {
+      --bg: #f2eee6;
+      --paper: rgba(255, 251, 244, 0.78);
+      --ink: #1b160f;
+      --muted: #6a5d4b;
+      --accent: #b84d1a;
+      --accent-soft: rgba(184, 77, 26, 0.14);
+      --line: rgba(27, 22, 15, 0.12);
+      --shadow: 0 28px 60px rgba(71, 47, 22, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(184, 77, 26, 0.18), transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(33, 119, 101, 0.15), transparent 25%),
+        linear-gradient(180deg, #f8f2e8 0%, var(--bg) 100%);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(27, 22, 15, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(27, 22, 15, 0.03) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.38), transparent 78%);
+    }
+    a { color: inherit; }
+    .shell {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+      position: relative;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .hero-panel, .side-panel, .section {
+      background: var(--paper);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: var(--shadow);
+      border-radius: 28px;
+    }
+    .hero-panel {
+      padding: 34px;
+      min-height: 340px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-panel::after {
+      content: "Daily Brief";
+      position: absolute;
+      right: -12px;
+      bottom: 6px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(52px, 10vw, 120px);
+      color: rgba(27, 22, 15, 0.06);
+      letter-spacing: -0.06em;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: currentColor;
+    }
+    h1 {
+      margin: 18px 0 14px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(44px, 5vw, 76px);
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+      max-width: 8ch;
+    }
+    .lede {
+      margin: 0;
+      max-width: 54ch;
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .hero-meta span {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .side-panel {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--line);
+      min-height: 116px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stat-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 11px;
+    }
+    .stat-value {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+    }
+    .feed-box {
+      border-radius: 22px;
+      background: linear-gradient(135deg, #1d3d38, #28554c 62%, #17312c);
+      color: #f6f0e5;
+      padding: 18px 20px;
+    }
+    .feed-box p {
+      margin: 0 0 14px;
+      line-height: 1.6;
+      color: rgba(246, 240, 229, 0.78);
+    }
+    .feed-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .feed-links a {
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .section {
+      padding: 24px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: 30px;
+      letter-spacing: -0.04em;
+    }
+    .section-header span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .summary-panel {
+      line-height: 1.72;
+      color: #2f281f;
+    }
+    .summary-panel h3 {
+      margin: 18px 0 10px;
+      font-size: 18px;
+    }
+    .summary-panel ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel p {
+      margin: 0 0 10px;
+    }
+    .summary-panel code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(27, 22, 15, 0.08);
+      font-size: 0.95em;
+    }
+    .summary-panel .citations {
+      font-size: 0.92em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .summary-panel .citations a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .source-index {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .source-index h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .source-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .source-list li {
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.58);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .source-list code {
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    .source-meta {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .topic-list {
+      display: grid;
+      gap: 14px;
+    }
+    .topic-card {
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.58));
+      display: grid;
+      gap: 10px;
+    }
+    .topic-card header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+    }
+    .topic-card h3 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+    .count-pill {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .excerpt {
+      margin: 0;
+      color: #463a2c;
+      line-height: 1.68;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag-row span {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(29, 61, 56, 0.08);
+      color: #28554c;
+      font-size: 12px;
+    }
+    .side-stack {
+      display: grid;
+      gap: 20px;
+    }
+    .mini-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .mini-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      color: #43372a;
+    }
+    .mini-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .mini-list span {
+      color: var(--muted);
+    }
+    .mini-list strong {
+      font-size: 14px;
+    }
+    .keyword-cloud {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .keyword-cloud li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(184, 77, 26, 0.08);
+      color: #6b2c11;
+      font-size: 13px;
+    }
+    .keyword-cloud span {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(184, 77, 26, 0.14);
+      font-size: 11px;
+    }
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+    .timeline-row {
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.7);
+    }
+    .timeline-row time {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .timeline-row strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .timeline-row p {
+      margin: 0;
+      color: #473c2f;
+      line-height: 1.66;
+    }
+    .footer {
+      padding: 20px 2px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 980px) {
+      .hero, .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .shell {
+        width: min(100vw - 20px, 1180px);
+        padding-top: 12px;
+      }
+      .hero-panel, .side-panel, .section {
+        border-radius: 24px;
+      }
+      .hero-panel {
+        padding: 24px;
+      }
+      .stat-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <article class="hero-panel">
+        <div class="eyebrow">CKB Talk Radar</div>
+        <h1>Daily community pulse.</h1>
+        <p class="lede">把 Nervos Talk 最近 24 小时的讨论浓缩成一页日报。左手看 AI 总结，右手看主题热度、关键词和作者活跃度，底部顺手订阅 RSS。</p>
+        <div class="hero-meta">
+          <span>统计窗口 2026-12-25 05:48:58 CST - 2026-12-26 05:48:58 CST</span>
+          <span>生成时间 2026-12-26 05:49:08 CST</span>
+          <span>总结模式 ai:openai-compatible</span>
+        </div>
+      </article>
+      <aside class="side-panel">
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-label">Active Topics</span><strong class="stat-value">12</strong></article>
+<article class="stat-card"><span class="stat-label">Posts</span><strong class="stat-value">46</strong></article>
+<article class="stat-card"><span class="stat-label">Authors</span><strong class="stat-value">12</strong></article>
+<article class="stat-card"><span class="stat-label">Window</span><strong class="stat-value">24h</strong></article>
+        </div>
+        <section class="feed-box">
+          <p>稳定入口已经写到 <code>outputs/latest/</code>。本地服务启动后，首页会指向这份最新日报，RSS 也会同步刷新。</p>
+          <div class="feed-links">
+            <a href="./rss.xml">订阅 RSS</a>
+            <a href="./history/">历史归档</a>
+            <a href="./report.md">查看 Markdown</a>
+            <a href="./snapshot.json">查看 JSON</a>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="main-grid">
+      <article class="section">
+        <div class="section-header">
+          <h2>今天发生了什么</h2>
+          <span>ai:openai-compatible</span>
+        </div>
+        <div class="summary-panel">
+          <h2>今日发生了什么</h2>
+<p>论坛今天最集中的一个声音是对 DAO 资助机制的质疑：有社区成员连续在多条帖子中追问哪些账户投了赞成票、为什么反复资助没有用户的项目、以及是否该提高投票门槛 <span class="citations">[<a href="#source-s18">S18</a>, <a href="#source-s19">S19</a>, <a href="#source-s28">S28</a>]</span>，社区成员 zz_tovarishch 逐条回应并做了机制澄清 <span class="citations">[<a href="#source-s21">S21</a>, <a href="#source-s29">S29</a>]</span>。与此同时，Sorus、Payung、Rrypto 活动帖等项目讨论都在今天收到新的社区反馈 <span class="citations">[<a href="#source-s04">S04</a>, <a href="#source-s05">S05</a>, <a href="#source-s24">S24</a>, <a href="#source-s25">S25</a>, <a href="#source-s01">S01</a>, <a href="#source-s02">S02</a>]</span>。另有一条 AI 生成的&quot;CKB 未来&quot;悲观长帖被指出包含与现行治理机制不符的内容 <span class="citations">[<a href="#source-s08">S08</a>, <a href="#source-s10">S10</a>]</span>。</p>
+<h2>重点话题</h2>
+<ul>
+<li><strong>DAO 资助与审批机制的争论继续</strong>：AIIA 质疑 CKAutomata 等提案&quot;还是被通过了&quot;，要求公开是谁投了赞成票，并认为 CKB 低价时投票通过门槛应该提高 <span class="citations">[<a href="#source-s18">S18</a>, <a href="#source-s19">S19</a>, <a href="#source-s22">S22</a>, <a href="#source-s23">S23</a>]</span>。zz_tovarishch 说明投票账户和权重在 Metaforo 页面上一直公开，该提案最终以 51.36% 赞成权重通过、48.64% 反对，显示社区分歧很大 <span class="citations">[<a href="#source-s21">S21</a>]</span>；关于暂停资助的建议，他表示社区尚未通过任何暂停 DAO 资助的元规则提案，现行规则仍有效，协调员和资金管理委员会也无权凭个人判断推翻符合规则的投票结果 <span class="citations">[<a href="#source-s29">S29</a>]</span>。</li>
+</ul>
+<ul>
+<li><strong>Spark 与 DAO 被反复混为一谈，官方做出区分</strong>：AIIA 发帖抱怨 Spark 项目那点钱都要人审核、DAO 大额资金反而没人审核，并追问测试网阶段就停掉的项目由谁负责 <span class="citations">[<a href="#source-s13">S13</a>, <a href="#source-s14">S14</a>]</span>。zz_tovarishch 回应称 Spark Program 与 Community Fund DAO 是两个独立资助机制，资金来源、治理方式和决策机制都不同，Spark 由委员会评审，DAO 则把评审与决策交给社区成员，去中心化不等于没有审核 <span class="citations">[<a href="#source-s15">S15</a>]</span>；随后他以&quot;保持讨论集中&quot;为由关闭该帖，指向已有的 DAO 资助复盘讨论 <span class="citations">[<a href="#source-s16">S16</a>]</span>。</li>
+</ul>
+<ul>
+<li><strong>AI 生成内容的事实准确性被当面质疑</strong>：AIIA 贴出由 AI 写的分析，称 CKB 重回主流概率&quot;已经极低&quot;、处于&quot;技术孤岛&quot;与&quot;流动性陷阱&quot;叠加态，并主张用 Fiber 切入 Web2 跨境小额支付与 RWA 凭证 <span class="citations">[<a href="#source-s08">S08</a>, <a href="#source-s09">S09</a>]</span>。zz_tovarishch 指出该帖中&quot;Community Fund DAO 存在由核心开发者和技术专家组成的审核委员会&quot;的说法与目前 DAO 实际治理机制不符，文中不少数据和引用标记也缺少可核实来源 <span class="citations">[<a href="#source-s10">S10</a>]</span>；AIIA 回应&quot;也许的确有错误，但大体意思是这个意思&quot; <span class="citations">[<a href="#source-s11">S11</a>]</span>。</li>
+</ul>
+<ul>
+<li><strong>Sorus 协议发布，主打&quot;持有徽章不用锁 CKB&quot;</strong>：LusoCryptoLabs 介绍 Sorus 是 CKB 上徽章与门票的开放协议，给一千个人发徽章也不需要任何人锁定 CKB，每人真正拥有自己的徽章，可以留存、转赠、出售、交换或销毁 <span class="citations">[<a href="#source-s04">S04</a>]</span>。apltang.bit 认为该协议的应用空间非常大，并直言 Spore 协议太贵、不实用 <span class="citations">[<a href="#source-s05">S05</a>]</span>。同一作者今天还在 Vowd 帖下提到主网徽章默认关闭是因为每个徽章都要花真 CKB、演示到五个左右就停了 <span class="citations">[<a href="#source-s06">S06</a>]</span>，并在 Reune 帖下就门票与 POAP 的设计问题作出回应 <span class="citations">[<a href="#source-s07">S07</a>]</span>。</li>
+</ul>
+<ul>
+<li><strong>Payung 的落地细节讨论</strong>：Yeti 称赞项目做得好，但提出关键问题是骑手拿到 CKB 之后怎么办，并设想 DAO 可以充当 paymaster 支持这类项目 <span class="citations">[<a href="#source-s24">S24</a>]</span>。devmo 回应说通过 QRIS/GoPay/OVO 用印尼盾付给骑手、让他们完全不接触加密货币，已经是 hackathon 后路线图的第三项，测试网阶段只用 CKB 结算以完整验证预锁定的 Fiber hold invoice 链路 <span class="citations">[<a href="#source-s25">S25</a>]</span>。Yeti 也认同稳定币会让这件事更简单安全，并提到从波动的 CKB 池子支付固定印尼盾存在汇率风险 <span class="citations">[<a href="#source-s26">S26</a>]</span>。</li>
+</ul>
+<ul>
+<li><strong>其他小进展</strong>：在 Rypto 的内容与推广活动帖中，有人问他对其他项目是否收费、费率是否一致 <span class="citations">[<a href="#source-s01">S01</a>]</span>，Rrypto 回答不向其他项目收费、也没有承诺给任何项目，覆盖 25 个以上项目是为了触达它们的社区 <span class="citations">[<a href="#source-s02">S02</a>]</span>，apltang.bit 认为他的费率不贵，活动像现实中的广告一样需要持续投入才有结果 <span class="citations">[<a href="#source-s03">S03</a>]</span>。Owl Pilot/Paymaster 作者表示会让赞助也覆盖 capacity 以改善体验、很快实现 <span class="citations">[<a href="#source-s12">S12</a>]</span>。Data.cell 提案帖下有人询问是否有独立同步、可查历史交易的 CKB 主网节点可用于交叉验证，以及 mainnet.ckb.dev 等是否由独立运营的节点支持 <span class="citations">[<a href="#source-s31">S31</a>]</span>。另有一条&quot;DAO提案暂停投票&quot;帖已被作者自行删除 <span class="citations">[<a href="#source-s27">S27</a>]</span>。</li>
+</ul>
+<h2>值得继续跟进</h2>
+<ul>
+<li><strong>是否会出现真正的元规则提案</strong>：目前&quot;暂停 DAO 资助、复盘过往项目&quot;仍停留在讨论层面，没有通过任何相关元规则 <span class="citations">[<a href="#source-s29">S29</a>]</span>；AIIA 提出的&quot;提高投票门槛&quot;也还没有形成正式提案 <span class="citations">[<a href="#source-s22">S22</a>, <a href="#source-s23">S23</a>]</span>，后续是否有人把这两件事推到投票值得观察。</li>
+</ul>
+<ul>
+<li><strong>Sorus / Vowd / Reune 三个项目的定位与协调</strong>：同一作者在 Reune 帖下评论时明确&quot;我们做 Sorus&quot;，并在 Vowd 帖下讨论主网徽章默认关闭、成本受限的问题 <span class="citations">[<a href="#source-s06">S06</a>, <a href="#source-s07">S07</a>]</span>，这几个围绕门票、徽章、RSVP 的项目之间如何分工或整合还不清晰 <span class="citations">[<a href="#source-s04">S04</a>, <a href="#source-s07">S07</a>]</span>。</li>
+</ul>
+<ul>
+<li><strong>Payung 的结算与汇率风险</strong>：devmo 已把&quot;直接付印尼盾&quot;列为路线图第三项 <span class="citations">[<a href="#source-s25">S25</a>]</span>，Yeti 指出生产环境需要做对冲或等 Fiber 主网上出现可用的稳定价值资产 <span class="citations">[<a href="#source-s26">S26</a>]</span>，这两条能否落地会决定项目能否真正跑起来。</li>
+</ul>
+          <div class="source-index">
+            <h3>来源索引</h3>
+            <ul class="source-list"><li id="source-s01"><div><code>S01</code><a href="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523/5">[DIS] Rypto. CKB Content &amp; Advocacy Campaign (Phase 2)</a></div><div class="source-meta">Mir · 2026-12-25 09:26:45 CST</div><div>Do you charge other crypto alts for creating there videos like PI network or stellar. Is you rates the same or does it defer from project to project</div></li><li id="source-s02"><div><code>S02</code><a href="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523/6">[DIS] Rypto. CKB Content &amp; Advocacy Campaign (Phase 2)</a></div><div class="source-meta">Rypto · 2026-12-25 19:16:13 CST</div><div>Appreciate the question. I do not charge other projects for videos, nor am I committed to any of them in any way. This is actually a strategy that directly benefits CKB. I cover news and updates on several projects (25+) in order to tap into their communities, gain visibility,...</div></li><li id="source-s03"><div><code>S03</code><a href="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523/7">[DIS] Rypto. CKB Content &amp; Advocacy Campaign (Phase 2)</a></div><div class="source-meta">apltang.bit · 2026-12-26 00:15:37 CST</div><div>Nervos Network needs to be promoted. Rypto’s rate is not expensive. Just like any other advertising in the real world, the campaign needs to be continuous over time to achieve results. This is exactly what is needed. Anyone who never try to run a business would never...</div></li><li id="source-s04"><div><code>S04</code><a href="https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587/1">Sorus: an open protocol for badges and tickets on CKB, with no CKB locked to hold them</a></div><div class="source-meta">LusoCryptoLabs · 2026-12-25 11:18:17 CST</div><div>Eight badges, each with its owner, joined in a tree to one shared cell1600×900 176 KB Give a badge to a thousand people on CKB, and nobody has to lock any CKB to hold it. Each person really owns theirs: they can keep it, give it away, sell it, swap it or burn it. That is...</div></li><li id="source-s05"><div><code>S05</code><a href="https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587/2">Sorus: an open protocol for badges and tickets on CKB, with no CKB locked to hold them</a></div><div class="source-meta">apltang.bit · 2026-12-25 23:47:04 CST</div><div>The applications and usages from this Sorus protocol is endless. Spore protocol is way too expensive to be practical.</div></li><li id="source-s06"><div><code>S06</code><a href="https://talk.nervos.org/t/vowd-refundable-rsvp-holds-for-free-events-live-on-fiber-testnet-and-mainnet/11512/2">Vowd: refundable RSVP holds for free events, live on Fiber testnet and mainnet</a></div><div class="source-meta">LusoCryptoLabs · 2026-12-25 22:30:55 CST</div><div>Hi Anas, hi Arham. Checking in as a cancelled payment is a nice idea, and so is giving committees something better than photos. One thing in your security notes caught my eye: badges are off on mainnet by default because each costs real CKB, and the demo stops at about five...</div></li><li id="source-s07"><div><code>S07</code><a href="https://talk.nervos.org/t/introducing-reune-community-first-event-ticketing-powered-by-ckb-and-fiber-network/11584/2">Introducing Reune: Community-First Event Ticketing Powered by CKB and Fiber Network</a></div><div class="source-meta">LusoCryptoLabs · 2026-12-25 20:15:39 CST</div><div>Hi, nice work, and thanks for writing the design down so clearly. I read the ticket script and the ADRs. This is about two of your questions, tickets and POAPs. We make Sorus, so take it with that in mind. Tickets. Your README says each ticket cell holds 313 CKB, paid by the...</div></li><li id="source-s08"><div><code>S08</code><a href="https://talk.nervos.org/t/ckb-by-ai/11592/1">Ckb的未来 BY AI</a></div><div class="source-meta">AIIA · 2026-12-25 16:58:05 CST</div><div>在2026年底这个时间节点，如果用最客观、甚至残酷的视角来评估：CKB 想要重新“做起来”（即重回主流视野、实现百倍市值增长），概率已经极低。 它目前正处于一个极其尴尬的“技术孤岛”与“流动性陷阱”的叠加态。我们可以从以下几个维度，结合最新的行业数据来拆解它未来的真实处境： 一、 市场层面的“死亡螺旋”与流动性枯竭 从市场表现来看，CKB 已经陷入了深度的价值陷阱。 极端的跌幅与低迷的市值： 截至 2026 年底，CKB 的价格在 $0.001 甚至更低的位置徘徊，市值已缩水至 5000 万美元级别，较历史高点（ATH）跌幅超过 97%18。...</div></li><li id="source-s09"><div><code>S09</code><a href="https://talk.nervos.org/t/ckb-by-ai/11592/2">Ckb的未来 BY AI</a></div><div class="source-meta">AIIA · 2026-12-25 17:07:08 CST</div><div>BY AI: 商业场景“寄生”：用 Fiber Network 切入 Web2 支付 CKB 经济模型的核心是“状态租赁”，即链上数据越多，CKB 需求越大。但加密圈内部的 DeFi 互砸无法产生足够的真实数据量。必须向 Web2 的真实商业场景寄生。 主攻跨境小额支付与微支付： 利用 Fiber Network（兼容闪电网络的支付通道），主打极低手续费和秒级确认。不卖给币圈，而是卖给有跨境结算需求的跨境电商、游戏出海公司，甚至线下零售。 RWA（真实世界资产）的轻量级凭证： 结合我们之前讨论的“预言机问题”，CKB 的 Cell...</div></li><li id="source-s10"><div><code>S10</code><a href="https://talk.nervos.org/t/ckb-by-ai/11592/3">Ckb的未来 BY AI</a></div><div class="source-meta">zz_tovarishch · 2026-12-25 17:27:02 CST</div><div>Hi @AIIA， 我注意到您在这个话题中发布了两楼由 AI 生成的内容。虽然 AI 可以帮助我们获取信息、整理思路和辅助表达，但 AI 生成的内容并不天然具有事实准确性。例如，您在二楼发布的内容中提到，Community Fund DAO 存在一个由核心开发者和技术专家组成的审核委员会，负责项目里程碑的技术验收。这与目前 DAO 的实际治理机制并不相符。文中还有不少具体数据和引用标记，也缺少可供核实的信息来源。 Nervos Talk...</div></li><li id="source-s11"><div><code>S11</code><a href="https://talk.nervos.org/t/ckb-by-ai/11592/4">Ckb的未来 BY AI</a></div><div class="source-meta">AIIA · 2026-12-25 18:28:52 CST</div><div>也许的确有错误，但大体意思是这个意思</div></li><li id="source-s12"><div><code>S12</code><a href="https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554/7">Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees</a></div><div class="source-meta">Birdmannn · 2026-12-25 17:25:14 CST</div><div>Yes, I understand sir. I’ve made it a priority to let sponsorship cover the capacity too, for better UX (It’ll be implemented super-soon). All I do is devote myself to is to explore UX gaps, and try to implement a fix. Here, the user wouldn’t have to worry about owning any ckb...</div></li><li id="source-s13"><div><code>S13</code><a href="https://talk.nervos.org/t/dao-spark/11590/1">DAO和spark</a></div><div class="source-meta">AIIA · 2026-12-25 15:56:18 CST</div><div>是我理解错误吗？，spark项目，这点钱需要人审核，DAO项目申请，大额资金却没有审核？真的秀！这叫去中心化？没有人审核就去中心化了？，连追责都不知道追责谁！</div></li><li id="source-s14"><div><code>S14</code><a href="https://talk.nervos.org/t/dao-spark/11590/2">DAO和spark</a></div><div class="source-meta">AIIA · 2026-12-25 15:56:52 CST</div><div>这么多项目做到测试网暂停，发了钱，没下文，没有用户，谁对此负责？</div></li><li id="source-s15"><div><code>S15</code><a href="https://talk.nervos.org/t/dao-spark/11590/3">DAO和spark</a></div><div class="source-meta">zz_tovarishch · 2026-12-25 17:07:47 CST</div><div>您好 @AIIA， Spark Program 和 Community Fund DAO 是两个相互独立的资助机制，有着不同的资金来源、治理方式和决策机制。 Spark Program 由委员会负责评审和决策，而 Community Fund DAO 则将评审和决策的权利交给社区成员。去中心化并不意味着没有审核，社区成员对提案内容、预算、技术方案及申请人能力的审视和最终投票，本身就是这一机制下的评审过程。...</div></li><li id="source-s16"><div><code>S16</code><a href="https://talk.nervos.org/t/dao-spark/11590/4">DAO和spark</a></div><div class="source-meta">zz_tovarishch · 2026-12-25 17:15:33 CST</div><div>另外次话题和以下讨论高度相关，为了保持讨论的集中性，现关闭此话题 DAO资助是否需暂停复盘下？ CKB Community Fund DAO 这也是我不建议 DAO 资助继续无限制支持下去的原因之一。我们真的需要好好反思和复盘一下，过去这么多资助到底换来了什么实际成果？如果不及时纠偏，这只会让社区走向一个彻底错误的导向：一切向钱看。...</div></li><li id="source-s17"><div><code>S17</code><a href="https://talk.nervos.org/t/dao-spark/11590/5">DAO和spark</a></div><div class="source-meta">zz_tovarishch · 2026-12-25 17:15:41 CST</div><div></div></li><li id="source-s18"><div><code>S18</code><a href="https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454/12">[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting</a></div><div class="source-meta">AIIA · 2026-12-25 11:06:38 CST</div><div>提案还是被通过了哦，所以到底是谁在赞成这些提案？</div></li><li id="source-s19"><div><code>S19</code><a href="https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454/13">[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting</a></div><div class="source-meta">AIIA · 2026-12-25 11:08:04 CST</div><div>我觉得我们有权利知道，到底哪些人赞成了提案？，因为这些被资助的资金都会影响到我们这些投资者的持仓，不然就是在告诉投资者，这就是在比谁钱多，还是dao项目方也不在乎谁赞成提案？</div></li><li id="source-s20"><div><code>S20</code><a href="https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454/14">[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting</a></div><div class="source-meta">AIIA · 2026-12-25 11:09:59 CST</div><div>我搞不懂，重构也需要DAO出钱？，那一开始谁让你构建的？</div></li><li id="source-s21"><div><code>S21</code><a href="https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454/15">[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting</a></div><div class="source-meta">zz_tovarishch · 2026-12-25 12:46:47 CST</div><div>您好 @AIIA，您可以在 Metaforo 投票页面查看具体哪些账户投了赞成票和反对票，以及各自的投票权重。这些信息一直都是公开的。 https://dao.ckb.community/thread/82478 至于您提到的是否在比谁钱多，现行 DAO 治理机制确实采用了以 Nervos DAO 存款数量作为投票权重的设计。这种治理机制本身的优劣也一直是社区可以讨论和改进的议题。 这次提案最终以 51.36% 的赞成票权重通过，48.64% 的反对票也说明社区对于该项目是否值得资助存在相当大的分歧。...</div></li><li id="source-s22"><div><code>S22</code><a href="https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454/16">[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting</a></div><div class="source-meta">AIIA · 2026-12-25 13:14:15 CST</div><div>在ckb这么低价的时候，投票门槛不应该提高吗？</div></li><li id="source-s23"><div><code>S23</code><a href="https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454/17">[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting</a></div><div class="source-meta">AIIA · 2026-12-25 13:14:46 CST</div><div>投票通过的门槛</div></li><li id="source-s24"><div><code>S24</code><a href="https://talk.nervos.org/t/payung-rain-cover-for-jakarta-delivery-riders-locked-in-a-fiber-hold-invoice-before-they-pay/11586/2">Payung: rain cover for Jakarta delivery riders, locked in a Fiber hold invoice before they pay</a></div><div class="source-meta">Yeti · 2026-12-25 08:00:23 CST</div><div>This is really good, well done. I think the big issue is what does the rider do with the CKB? Like you said in the video “a rider needs dinner money tonight” I’m wondering if the DAO could help with these types of projects by acting as a paymaster type system. It would need to...</div></li><li id="source-s25"><div><code>S25</code><a href="https://talk.nervos.org/t/payung-rain-cover-for-jakarta-delivery-riders-locked-in-a-fiber-hold-invoice-before-they-pay/11586/3">Payung: rain cover for Jakarta delivery riders, locked in a Fiber hold invoice before they pay</a></div><div class="source-meta">devmo · 2026-12-25 10:43:13 CST</div><div>Thanks Yeti great point, and it’s actually already item #3 on our post-hackathon roadmap (paying riders in IDR via QRIS/GoPay/OVO so they never touch crypto). On testnet we settle in CKB strictly to prove the pre-locked Fiber hold-invoice rail end-to-end. Even if a rider...</div></li><li id="source-s26"><div><code>S26</code><a href="https://talk.nervos.org/t/payung-rain-cover-for-jakarta-delivery-riders-locked-in-a-fiber-hold-invoice-before-they-pay/11586/4">Payung: rain cover for Jakarta delivery riders, locked in a Fiber hold invoice before they pay</a></div><div class="source-meta">Yeti · 2026-12-25 14:57:21 CST</div><div>devmo: FX risk: paying fixed Rp from a volatile CKB pool creates drawdown risk, so production needs hedging or a liquid stable-value asset on Fiber once one is live on mainnet. Yeah, a stable coin would make this so much easier and safer, but this was actually the reason I...</div></li><li id="source-s27"><div><code>S27</code><a href="https://talk.nervos.org/t/dis-dao/11589/1">[DIS]DAO提案暂停投票</a></div><div class="source-meta">AIIA · 2026-12-25 14:08:51 CST</div><div>(topic deleted by author)</div></li><li id="source-s28"><div><code>S28</code><a href="https://talk.nervos.org/t/dao/11588/1">DAO提案申请暂停</a></div><div class="source-meta">AIIA · 2026-12-25 11:20:58 CST</div><div>前面有讨论的dao提案赞助暂停，有下文吗？，没有，该通过提案的继续通过，该没有人用的继续没有人用，审批者只管发钱，不管是不是来套dao的，因为他要负责的只是流程是通的，不是提案是不是来套取dao资金的，所有ckb的投资者，你们的真金白银在被各种dao提案盗取而引起贬值！</div></li><li id="source-s29"><div><code>S29</code><a href="https://talk.nervos.org/t/dao/11588/2">DAO提案申请暂停</a></div><div class="source-meta">zz_tovarishch · 2026-12-25 12:45:20 CST</div><div>您好 @AIIA， 关于暂停 DAO 资助及复盘过往项目的建议，此前社区已经有了一些讨论，我个人也非常支持对过往资助项目的实际成效进行系统性的复盘。不过，目前社区尚未通过任何暂停 DAO 资助的元规则提案，因此现行治理规则仍然有效。 这里也想澄清一下，CKB Community Fund DAO 并不存在一个负责审批提案价值的中心化机构。一个项目是否值得资助，最终由参与投票的社区成员根据其在 Nervos DAO 中的存款权重共同决定。协调员和资金管理委员会也无权根据个人对项目价值的判断，推翻符合现行规则的投票结果。 以今天通过的...</div></li><li id="source-s30"><div><code>S30</code><a href="https://talk.nervos.org/t/dao/11588/3">DAO提案申请暂停</a></div><div class="source-meta">zz_tovarishch · 2026-12-25 12:45:27 CST</div><div></div></li><li id="source-s31"><div><code>S31</code><a href="https://talk.nervos.org/t/project-proposal-data-cell-open-and-verifiable-data-services-for-ckb-phase-1-monitoring-and-independently-verifying-large-ckb-movements-data-cell-ckb-ckb/11526/8">[Project Proposal] Data.cell — Open and Verifiable Data Services for CKB | Phase 1 Monitoring and independently verifying large CKB movements | Data.cell — CKB 开放式可验证数据服务平台 | 第一期 · CKB 链上大额资产变动监控与独立验证系统</a></div><div class="source-meta">Data.cell · 2026-12-25 08:47:47 CST</div><div>Does anyone operate an independently synchronized CKB mainnet node with historical transaction access that we could use for cross-verification? Are mainnet.ckb.dev and mainnet.ckbapp.dev backed by independently operated nodes?</div></li></ul>
+          </div>
+        </div>
+      </article>
+
+      <aside class="side-stack">
+        <section class="section">
+          <div class="section-header">
+            <h2>Theme Split</h2>
+            <span>topic intent</span>
+          </div>
+          <ul class="mini-list"><li><span>技术开发</span><strong>19</strong></li><li><span>其他</span><strong>16</strong></li><li><span>生态进展</span><strong>6</strong></li><li><span>社区互动</span><strong>4</strong></li><li><span>市场与传播</span><strong>1</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Top Authors</h2>
+            <span>recent participants</span>
+          </div>
+          <ul class="mini-list"><li><span>@AIIA</span><strong>19</strong></li><li><span>@zz_tovarishch</span><strong>7</strong></li><li><span>@Ophiuchus</span><strong>6</strong></li><li><span>@LusoCryptoLabs</span><strong>3</strong></li><li><span>@apltang.bit</span><strong>2</strong></li><li><span>@Yeti</span><strong>2</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Keywords</h2>
+            <span>conversation texture</span>
+          </div>
+          <ul class="keyword-cloud"><li>ckb<span>74</span></li><li>dao<span>54</span></li><li>one<span>29</span></li><li>you<span>28</span></li><li>can<span>25</span></li><li>sorus<span>18</span></li><li>cell<span>17</span></li><li>each<span>14</span></li></ul>
+        </section>
+      </aside>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Active Topics</h2>
+        <span>sorted by recent post volume</span>
+      </div>
+      <div class="topic-list"><article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454">[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting</a></h3><span class="count-pill">21 posts</span></header><div class="meta-line"><span>Latest 2026-12-25 17:03:52 CST</span><span>AIIA, Hallab, Ophiuchus, zz_tovarishch</span></div><p class="excerpt">提案还是被通过了哦，所以到底是谁在赞成这些提案？ 我觉得我们有权利知道，到底哪些人赞成了提案？，因为这些被资助的资金都会影响到我们这些投资者的持仓，不然就是在告诉投资者，这就是在比谁钱多，还是dao项目方也不在乎谁赞成提案？</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dao-spark/11590">DAO和spark</a></h3><span class="count-pill">5 posts</span></header><div class="meta-line"><span>Latest 2026-12-25 17:15:33 CST</span><span>AIIA, zz_tovarishch</span></div><p class="excerpt">是我理解错误吗？，spark项目，这点钱需要人审核，DAO项目申请，大额资金却没有审核？真的秀！这叫去中心化？没有人审核就去中心化了？，连追责都不知道追责谁！ 这么多项目做到测试网暂停，发了钱，没下文，没有用户，谁对此负责？</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/ckb-by-ai/11592">Ckb的未来 BY AI</a></h3><span class="count-pill">4 posts</span></header><div class="meta-line"><span>Latest 2026-12-25 18:28:52 CST</span><span>AIIA, zz_tovarishch</span></div><p class="excerpt">在2026年底这个时间节点，如果用最客观、甚至残酷的视角来评估：CKB 想要重新“做起来”（即重回主流视野、实现百倍市值增长），概率已经极低。 它目前正处于一个极其尴尬的“技术孤岛”与“流动性陷阱”的叠加态。我们可以从以下几个维度，结合最新的行业数据来拆解它未来的真实处境： 一、 市场层面的“死亡螺旋”与流动性枯竭 从市场表现来看，CKB 已经陷入了深度的价值陷阱。 极端的跌幅与低迷的市值： 截至 2026 年底，CKB 的价格在 $0.001 甚至更低的位置徘徊，市值已缩水至 5000...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523">[DIS] Rypto. CKB Content &amp; Advocacy Campaign (Phase 2)</a></h3><span class="count-pill">3 posts</span></header><div class="meta-line"><span>Latest 2026-12-26 00:15:37 CST</span><span>Mir, Rypto, apltang.bit</span></div><p class="excerpt">Do you charge other crypto alts for creating there videos like PI network or stellar. Is you rates the same or does it defer from project to project Appreciate the question. I do not charge other projects for videos, nor am I committed to any of them in any...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/payung-rain-cover-for-jakarta-delivery-riders-locked-in-a-fiber-hold-invoice-before-they-pay/11586">Payung: rain cover for Jakarta delivery riders, locked in a Fiber hold invoice before they pay</a></h3><span class="count-pill">3 posts</span></header><div class="meta-line"><span>Latest 2026-12-25 14:57:21 CST</span><span>Yeti, devmo</span></div><p class="excerpt">This is really good, well done. I think the big issue is what does the rider do with the CKB? Like you said in the video “a rider needs dinner money tonight” I’m wondering if the DAO could help with these types of projects by acting as a paymaster type...</p><div class="tag-row"><span>CKB</span><span>Hackathon</span><span>dapp</span><span>fiber</span><span>lang-en</span><span>testnet</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dao/11588">DAO提案申请暂停</a></h3><span class="count-pill">3 posts</span></header><div class="meta-line"><span>Latest 2026-12-25 12:45:20 CST</span><span>AIIA, zz_tovarishch</span></div><p class="excerpt">前面有讨论的dao提案赞助暂停，有下文吗？，没有，该通过提案的继续通过，该没有人用的继续没有人用，审批者只管发钱，不管是不是来套dao的，因为他要负责的只是流程是通的，不是提案是不是来套取dao资金的，所有ckb的投资者，你们的真金白银在被各种dao提案盗取而引起贬值！ 您好 @AIIA， 关于暂停 DAO 资助及复盘过往项目的建议，此前社区已经有了一些讨论，我个人也非常支持对过往资助项目的实际成效进行系统性的复盘。不过，目前社区尚未通过任何暂停 DAO 资助的元规则提案，因此现行治理规则仍然有效。...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587">Sorus: an open protocol for badges and tickets on CKB, with no CKB locked to hold them</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-25 23:47:04 CST</span><span>LusoCryptoLabs, apltang.bit</span></div><p class="excerpt">Eight badges, each with its owner, joined in a tree to one shared cell1600×900 176 KB Give a badge to a thousand people on CKB, and nobody has to lock any CKB to hold it. Each person really owns theirs: they can keep it, give it away, sell it, swap it or...</p><div class="tag-row"><span>dapp</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/vowd-refundable-rsvp-holds-for-free-events-live-on-fiber-testnet-and-mainnet/11512">Vowd: refundable RSVP holds for free events, live on Fiber testnet and mainnet</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-25 22:30:55 CST</span><span>LusoCryptoLabs</span></div><p class="excerpt">Hi Anas, hi Arham. Checking in as a cancelled payment is a nice idea, and so is giving committees something better than photos. One thing in your security notes caught my eye: badges are off on mainnet by default because each costs real CKB, and the demo...</p><div class="tag-row"><span>CKB</span><span>fiber</span><span>lang-en</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/introducing-reune-community-first-event-ticketing-powered-by-ckb-and-fiber-network/11584">Introducing Reune: Community-First Event Ticketing Powered by CKB and Fiber Network</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-25 20:15:39 CST</span><span>LusoCryptoLabs</span></div><p class="excerpt">Hi, nice work, and thanks for writing the design down so clearly. I read the ticket script and the ADRs. This is about two of your questions, tickets and POAPs. We make Sorus, so take it with that in mind. Tickets. Your README says each ticket cell holds...</p><div class="tag-row"><span>CKB</span><span>dapp</span><span>fiber</span><span>spore</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554">Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-25 17:25:14 CST</span><span>Birdmannn</span></div><p class="excerpt">Yes, I understand sir. I’ve made it a priority to let sponsorship cover the capacity too, for better UX (It’ll be implemented super-soon). All I do is devote myself to is to explore UX gaps, and try to implement a fix. Here, the user wouldn’t have to worry...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-dao/11589">[DIS]DAO提案暂停投票</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-25 14:08:51 CST</span><span>AIIA</span></div><p class="excerpt">(topic deleted by author)</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/project-proposal-data-cell-open-and-verifiable-data-services-for-ckb-phase-1-monitoring-and-independently-verifying-large-ckb-movements-data-cell-ckb-ckb/11526">[Project Proposal] Data.cell — Open and Verifiable Data Services for CKB | Phase 1 Monitoring and independently verifying large CKB movements | Data.cell — CKB 开放式可验证数据服务平台 | 第一期 · CKB 链上大额资产变动监控与独立验证系统</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-25 08:47:47 CST</span><span>Data.cell</span></div><p class="excerpt">Does anyone operate an independently synchronized CKB mainnet node with historical transaction access that we could use for cross-verification? Are mainnet.ckb.dev and mainnet.ckbapp.dev backed by independently operated nodes?</p><div class="tag-row"><span>untagged</span></div></article></div>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Recent Timeline</h2>
+        <span>latest 18 posts</span>
+      </div>
+      <div class="timeline"><article class="timeline-row"><time>2026-12-26 00:15:37 CST</time><strong><a href="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523/7">[DIS] Rypto. CKB Content &amp; Advocacy Campaign (Phase 2)</a> · @apltang.bit</strong><p>Nervos Network needs to be promoted. Rypto’s rate is not expensive. Just like any other advertising in the real world, the campaign needs to be continuous over time to achieve results. This is exactly what is needed....</p></article>
+<article class="timeline-row"><time>2026-12-25 23:47:04 CST</time><strong><a href="https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587/2">Sorus: an open protocol for badges and tickets on CKB, with no CKB locked to hold them</a> · @apltang.bit</strong><p>The applications and usages from this Sorus protocol is endless. Spore protocol is way too expensive to be practical.</p></article>
+<article class="timeline-row"><time>2026-12-25 22:30:55 CST</time><strong><a href="https://talk.nervos.org/t/vowd-refundable-rsvp-holds-for-free-events-live-on-fiber-testnet-and-mainnet/11512/2">Vowd: refundable RSVP holds for free events, live on Fiber testnet and mainnet</a> · @LusoCryptoLabs</strong><p>Hi Anas, hi Arham. Checking in as a cancelled payment is a nice idea, and so is giving committees something better than photos. One thing in your security notes caught my eye: badges are off on mainnet by default...</p></article>
+<article class="timeline-row"><time>2026-12-25 20:15:39 CST</time><strong><a href="https://talk.nervos.org/t/introducing-reune-community-first-event-ticketing-powered-by-ckb-and-fiber-network/11584/2">Introducing Reune: Community-First Event Ticketing Powered by CKB and Fiber Network</a> · @LusoCryptoLabs</strong><p>Hi, nice work, and thanks for writing the design down so clearly. I read the ticket script and the ADRs. This is about two of your questions, tickets and POAPs. We make Sorus, so take it with that in mind. Tickets....</p></article>
+<article class="timeline-row"><time>2026-12-25 19:16:13 CST</time><strong><a href="https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign-phase-2/11523/6">[DIS] Rypto. CKB Content &amp; Advocacy Campaign (Phase 2)</a> · @Rypto</strong><p>Appreciate the question. I do not charge other projects for videos, nor am I committed to any of them in any way. This is actually a strategy that directly benefits CKB. I cover news and updates on several projects...</p></article>
+<article class="timeline-row"><time>2026-12-25 18:28:52 CST</time><strong><a href="https://talk.nervos.org/t/ckb-by-ai/11592/4">Ckb的未来 BY AI</a> · @AIIA</strong><p>也许的确有错误，但大体意思是这个意思</p></article>
+<article class="timeline-row"><time>2026-12-25 17:27:02 CST</time><strong><a href="https://talk.nervos.org/t/ckb-by-ai/11592/3">Ckb的未来 BY AI</a> · @zz_tovarishch</strong><p>Hi @AIIA， 我注意到您在这个话题中发布了两楼由 AI 生成的内容。虽然 AI 可以帮助我们获取信息、整理思路和辅助表达，但 AI 生成的内容并不天然具有事实准确性。例如，您在二楼发布的内容中提到，Community Fund DAO 存在一个由核心开发者和技术专家组成的审核委员会，负责项目里程碑的技术验收。这与目前 DAO 的实际治理机制并不相符。文中还有不少具体数据和引用标记，也缺少可供核实的信息来源。 Nervos...</p></article>
+<article class="timeline-row"><time>2026-12-25 17:25:14 CST</time><strong><a href="https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554/7">Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees</a> · @Birdmannn</strong><p>Yes, I understand sir. I’ve made it a priority to let sponsorship cover the capacity too, for better UX (It’ll be implemented super-soon). All I do is devote myself to is to explore UX gaps, and try to implement a...</p></article>
+<article class="timeline-row"><time>2026-12-25 17:15:41 CST</time><strong><a href="https://talk.nervos.org/t/dao-spark/11590/5">DAO和spark</a> · @zz_tovarishch</strong><p></p></article>
+<article class="timeline-row"><time>2026-12-25 17:15:33 CST</time><strong><a href="https://talk.nervos.org/t/dao-spark/11590/4">DAO和spark</a> · @zz_tovarishch</strong><p>另外次话题和以下讨论高度相关，为了保持讨论的集中性，现关闭此话题 DAO资助是否需暂停复盘下？ CKB Community Fund DAO 这也是我不建议 DAO 资助继续无限制支持下去的原因之一。我们真的需要好好反思和复盘一下，过去这么多资助到底换来了什么实际成果？如果不及时纠偏，这只会让社区走向一个彻底错误的导向：一切向钱看。...</p></article>
+<article class="timeline-row"><time>2026-12-25 17:07:47 CST</time><strong><a href="https://talk.nervos.org/t/dao-spark/11590/3">DAO和spark</a> · @zz_tovarishch</strong><p>您好 @AIIA， Spark Program 和 Community Fund DAO 是两个相互独立的资助机制，有着不同的资金来源、治理方式和决策机制。 Spark Program 由委员会负责评审和决策，而 Community Fund DAO 则将评审和决策的权利交给社区成员。去中心化并不意味着没有审核，社区成员对提案内容、预算、技术方案及申请人能力的审视和最终投票，本身就是这一机制下的评审过程。...</p></article>
+<article class="timeline-row"><time>2026-12-25 17:07:08 CST</time><strong><a href="https://talk.nervos.org/t/ckb-by-ai/11592/2">Ckb的未来 BY AI</a> · @AIIA</strong><p>BY AI: 商业场景“寄生”：用 Fiber Network 切入 Web2 支付 CKB 经济模型的核心是“状态租赁”，即链上数据越多，CKB 需求越大。但加密圈内部的 DeFi 互砸无法产生足够的真实数据量。必须向 Web2 的真实商业场景寄生。 主攻跨境小额支付与微支付： 利用 Fiber...</p></article>
+<article class="timeline-row"><time>2026-12-25 17:03:52 CST</time><strong><a href="https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454/32">[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting</a> · @Ophiuchus</strong><p>I genuinely think CKB needs people like you who think critically and question things. I respect that. But a constructive debate also requires considering other people’s arguments, even when you disagree with them....</p></article>
+<article class="timeline-row"><time>2026-12-25 16:58:05 CST</time><strong><a href="https://talk.nervos.org/t/ckb-by-ai/11592/1">Ckb的未来 BY AI</a> · @AIIA</strong><p>在2026年底这个时间节点，如果用最客观、甚至残酷的视角来评估：CKB 想要重新“做起来”（即重回主流视野、实现百倍市值增长），概率已经极低。 它目前正处于一个极其尴尬的“技术孤岛”与“流动性陷阱”的叠加态。我们可以从以下几个维度，结合最新的行业数据来拆解它未来的真实处境： 一、 市场层面的“死亡螺旋”与流动性枯竭 从市场表现来看，CKB 已经陷入了深度的价值陷阱。 极端的跌幅与低迷的市值： 截至 2026 年底，CKB 的价格在...</p></article>
+<article class="timeline-row"><time>2026-12-25 16:57:31 CST</time><strong><a href="https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454/31">[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting</a> · @AIIA</strong><p>你今天投票的时候都没考虑，我觉得你好像在开玩笑，圣诞节快乐！</p></article>
+<article class="timeline-row"><time>2026-12-25 16:56:26 CST</time><strong><a href="https://talk.nervos.org/t/dis-ckautomata-automated-nervos-dao-compensation-harvesting/11454/30">[DIS] CKAutomata: Automated Nervos DAO Compensation Harvesting</a> · @Ophiuchus</strong><p>Yes, I’ve supported many projects and I stand by my votes. I’m fully in favor of reviewing the projects I’ve supported myself. If their results are disappointing, I’ll take that into account in my future votes. That’s...</p></article>
+<article class="timeline-row"><time>2026-12-25 15:56:52 CST</time><strong><a href="https://talk.nervos.org/t/dao-spark/11590/2">DAO和spark</a> · @AIIA</strong><p>这么多项目做到测试网暂停，发了钱，没下文，没有用户，谁对此负责？</p></article>
+<article class="timeline-row"><time>2026-12-25 15:56:18 CST</time><strong><a href="https://talk.nervos.org/t/dao-spark/11590/1">DAO和spark</a> · @AIIA</strong><p>是我理解错误吗？，spark项目，这点钱需要人审核，DAO项目申请，大额资金却没有审核？真的秀！这叫去中心化？没有人审核就去中心化了？，连追责都不知道追责谁！</p></article></div>
+    </section>
+
+    <footer class="footer">
+      Built from Discourse JSON endpoints on https://talk.nervos.org.
+    </footer>
+  </main>
+</body>
+</html>
