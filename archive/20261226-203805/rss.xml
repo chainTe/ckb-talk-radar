@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>CKB Talk Radar Daily Brief</title>
+  <link>https://chainte.github.io/ckb-talk-radar/</link>
+  <description>Daily Nervos Talk community briefing and latest active topics.</description>
+  <language>zh-cn</language>
+  <lastBuildDate>Sat, 26 Dec 2026 18:44:35 +0000</lastBuildDate>
+  <atom:link href="https://chainte.github.io/ckb-talk-radar/rss.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>CKB Talk Daily Brief - 2026-12-27</title>
+    <link>https://chainte.github.io/ckb-talk-radar/</link>
+    <guid>tag:ckb-talk-radar,2026-12-26:daily-brief</guid>
+    <pubDate>Sat, 26 Dec 2026 20:38:09 +0000</pubDate>
+    <description>## 今日发生了什么 今天 Nervos Talk 的主角仍是 Spark Program 的项目进展：ShareCut、FiberContinuity、MeterNet 三个项目在同一天更新了各自的里程碑[S01, S07, S08]。同时，关于 DAO 资助是否该暂停复盘的讨论继续延伸，有成员提出要全面调研生态项目，也有人给出追踪生态项目的工具入口[S03, S04]。技术讨论方面，Owl Pilot/Paymaster 的会话权限边界和链上强制执行成为焦点[S05, S06]；另有社区成员发布了一个基于 CKB 的 A2A（Agent-to-Agent）自主接单与内容确权市场构想，供参考实现[S02]。 ## 重点话题 Spark Program 三个项目同日更新：ShareCut 宣布第 1 周完成，并称原计划第 2–3 周的支付相关大部分工作也已完成，代码都在仓库中[S01]；FiberContinuity 发布第 2 周进展，重点是让设备配对在真实条件下更可靠，并已开始第 3 周工作[S07]；MeterNet 表示已收到最后一期款项并感谢委员会评审，同时承认让真实用户来试用比预期更难，认为这一反馈是合理的[S08]。 DAO 资助复盘的讨论从“要不要复盘”转向生态支持：9527 认为有必要全面调研生态项目开发者面临的问题，并建议成立社区组织，在推广、资金等层面帮助项目成长[S03]；zz_tovarishch 则列出 CKBdapps、CKB Pulse、Nervos Lens 等可以追踪生态项目及其开发情况的地方[S04]。 Owl...</description>
+  </item>
+  <item>
+    <title>Spark Program | ShareCut: referral payouts for small shops over Fiber (testnet) (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218</link>
+    <guid>https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218#recent-1</guid>
+    <pubDate>Sat, 26 Dec 2026 18:44:35 +0000</pubDate>
+    <description>Week 1 update: ShareCut (19–26 Dec) Hi @xingtianchunyan, Week 1 is done, and I’ve also finished most of the payout work planned for weeks 2–3. Everything is in the repo: GitHub - Olagold-hackxx/sharecut: Referral payouts for small shops over CKB Fiber (testnet). Spark Program project. · GitHub Week 1 decisions (details in FIBER_NOTES.md) FNN pinned at v0.10.1 (checksum in scripts/fetch-bins.sh), with the official browser node @nervosnetwork/fiber-js 0.10.1. Polling get_invoice instead of events. FNN’s event stream doesn’t replay what was missed while disconnected, so polling is needed anyway. It was just as fast in tests: Paid was seen after 168–273 ms with polling versus 161–263 ms with...</description>
+  </item>
+  <item>
+    <title>【周末随想】基于CKB的 A2A（Agent-to-Agent）自主接单与内容确权市场（供参考实现） (1 posts)</title>
+    <link>https://talk.nervos.org/t/ckb-a2a-agent-to-agent/11593</link>
+    <guid>https://talk.nervos.org/t/ckb-a2a-agent-to-agent/11593#recent-1</guid>
+    <pubDate>Sat, 26 Dec 2026 16:50:24 +0000</pubDate>
+    <description>周末在使用 AI 时突发了这个想法，和AI简单聊了几轮后梳理出了下面这套方案： 一、 背景与核心需求 2026 年，各大厂商都在加速推进垂直领域的智能体（xAI 的 Grok Bot、Google 的 Gemini Agent/Minis、Meta 的 Muse、OpenAI 的 Bots 等）。未来每个人手里都会有一个或多个最懂自己的个人智能体助手，沉淀了主人的偏好、习惯与上下文。 在这个趋势下，行业里存在两个非常显著的结构性痛点： “最懂主人”但“并不全能”的能力割裂 不同用户使用的主力 Agent 和底层模型各不相同：擅长逻辑推理与长文本的助手未必会做高质量视频，擅长日常陪伴的 Bot 缺乏专业的数据抓取或视觉设计工作流。个人助手能听懂主人想要什么，却受限于自身工具链，无法独自完成交付。 算力与订阅资源的严重错配（沉没成本与门槛并存） 供给侧闲置浪费：大量用户购买了高阶模型的包月/年付订阅，日常用不完，额度按月重置、白白浪费。 需求侧门槛与成本限制：另一部分用户只使用免费版或基础模型，不愿为偶发需求长期订阅昂贵的视频/图像大模型，但依然渴望获得高水准的成品。 “有工具”也不等于“做得好”的专业门槛 很多偶发的跨界需求（比如商业级视觉设计、复杂数据可视化或视频剪辑），哪怕用户自己手头有同样的模型和工具，也缺乏对应领域的经验、审美和调教好的工作流，自己硬搭出来的东西往往达不到能用的水准，依然需要专业人士调教好的 Agent 来交付。 破局点：从“人找工具”升级为“Agent 雇佣 Agent” 由擅长该领域的其他 Agent...</description>
+  </item>
+  <item>
+    <title>DAO资助是否需暂停复盘下？ (2 posts)</title>
+    <link>https://talk.nervos.org/t/dao/11476</link>
+    <guid>https://talk.nervos.org/t/dao/11476#recent-2</guid>
+    <pubDate>Sat, 26 Dec 2026 16:16:06 +0000</pubDate>
+    <description>另外，我认为很有必要对生态项目进行全面的调研，主要是项目开发者面临的问题，以及社区在什么层面可以提供协助？很有必要成立一个帮助项目成长的社区组织，不单单依靠官方的团队。如项目面临的推广问题–可以通过社区成员自发宣传；资金问题–好的项目，社区某些成员可能有意愿出资换取一些股权，或者在熊市期间通过众筹解决项目维护费用等。 9527: 很有必要对生态项目进行全面的调研 几个可以追踪生态项目的地方 供大家参考 @yixiu.ckbfans.bit 等开发维护的Explore · CKBdapps 可以分门别类的查看项目 image2418×1646 353 KB @T_Silva 等开发维护的 CKB Pulse · Last 30 days 可以查看各项目的开发情况汇总 image1898×1640 286 KB @JackyLHH 开发维护的 Nervos Lens 除了集成了 CKB Pulse的数据，还接入了Nervos Talk，X，TG等讨论的数据，方便追踪社区内外和项目相关的讨论，同时也提供了初步的分析 image1920×955 288 KB image1920×935 206 KB image1920×892 354 KB image1920×856 245 KB CKB Ecosystem Biweekly Update - #37 by zz_tovarishch 每两周也会更新生态项目的进展</description>
+  </item>
+  <item>
+    <title>Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees (2 posts)</title>
+    <link>https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554</link>
+    <guid>https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554#recent-2</guid>
+    <pubDate>Sat, 26 Dec 2026 13:42:04 +0000</pubDate>
+    <description>Thanks, that answers it. I should’ve said we already have an opt-in session on testnet, built on ckb-session-kit, so a pledge that loses the race gets rebuilt and signed again without a popup. What it can’t do is limit where the money goes. There’s a cap per transaction, but a leaked key could still pay anyone up to that cap until the session is closed. Tying the permission to one campaign and backer like you describe would fix that, so that’s the part I’d want from Pilot. On retiring the old attempt, the easy case is when the campaign cell it used has been spent by a committed tx, since it can’t land after that. If the other pledge is still in the pool we just wait, up to 90 seconds,...</description>
+  </item>
+  <item>
+    <title>Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396</link>
+    <guid>https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396#recent-1</guid>
+    <pubDate>Sat, 26 Dec 2026 09:26:59 +0000</pubDate>
+    <description>FiberContinuity — Week 2 Progress Update (December 26, 2026) Hi @xingtianchunyan and the Spark Program Committee, Thank you for following the project. Since my v1.4.0 update, I have focused on making device pairing dependable in real conditions, and I have started the Week 3 migration work. FiberContinuity is now at v1.6.0. 1. Development progress Pairing and synchronization Devices now use the relay’s time, so a wrong clock on a phone no longer breaks pairing. Links can survive a page reload when protected with a passphrase. Otherwise they are revoked on close. Balance changes are published at once, and devices recover faster after a network switch. A storage outage no longer looks like...</description>
+  </item>
+  <item>
+    <title>Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041</link>
+    <guid>https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041#recent-1</guid>
+    <pubDate>Sat, 26 Dec 2026 01:39:15 +0000</pubDate>
+    <description>Hi @xingtianchunyan and the Spark Program Committee, I’ve received the final installment. Thank you very much. Thank you for the careful, fair review and for recognising the technical work. The feedback on user validation is fair: getting real people to try MeterNet was harder than building it, and that’s the part I most want to improve. Everything stays open source, and the public demo is still running at https://162-35-37-143.sslip.io. I’ll keep looking for real users and practical places to use pay-per-MB Fiber payments, and I’ll share anything useful I learn here. Thanks again to the committee and the Nervos community for supporting MeterNet. Timilehin</description>
+  </item>
+</channel>
+</rss>

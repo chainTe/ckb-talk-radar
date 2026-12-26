@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CKB Talk Radar Daily Brief</title>
+  <link rel="canonical" href="https://chainte.github.io/ckb-talk-radar/">
+  <link rel="alternate" type="application/rss+xml" title="CKB Talk Radar RSS" href="https://chainte.github.io/ckb-talk-radar/rss.xml">
+  <meta name="description" content="Nervos Talk 最近 24 小时社区日报、活跃话题和 RSS 订阅。">
+  <style>
+    :root {
+      --bg: #f2eee6;
+      --paper: rgba(255, 251, 244, 0.78);
+      --ink: #1b160f;
+      --muted: #6a5d4b;
+      --accent: #b84d1a;
+      --accent-soft: rgba(184, 77, 26, 0.14);
+      --line: rgba(27, 22, 15, 0.12);
+      --shadow: 0 28px 60px rgba(71, 47, 22, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(184, 77, 26, 0.18), transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(33, 119, 101, 0.15), transparent 25%),
+        linear-gradient(180deg, #f8f2e8 0%, var(--bg) 100%);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(27, 22, 15, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(27, 22, 15, 0.03) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.38), transparent 78%);
+    }
+    a { color: inherit; }
+    .shell {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+      position: relative;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .hero-panel, .side-panel, .section {
+      background: var(--paper);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: var(--shadow);
+      border-radius: 28px;
+    }
+    .hero-panel {
+      padding: 34px;
+      min-height: 340px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-panel::after {
+      content: "Daily Brief";
+      position: absolute;
+      right: -12px;
+      bottom: 6px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(52px, 10vw, 120px);
+      color: rgba(27, 22, 15, 0.06);
+      letter-spacing: -0.06em;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: currentColor;
+    }
+    h1 {
+      margin: 18px 0 14px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(44px, 5vw, 76px);
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+      max-width: 8ch;
+    }
+    .lede {
+      margin: 0;
+      max-width: 54ch;
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .hero-meta span {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .side-panel {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--line);
+      min-height: 116px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stat-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 11px;
+    }
+    .stat-value {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+    }
+    .feed-box {
+      border-radius: 22px;
+      background: linear-gradient(135deg, #1d3d38, #28554c 62%, #17312c);
+      color: #f6f0e5;
+      padding: 18px 20px;
+    }
+    .feed-box p {
+      margin: 0 0 14px;
+      line-height: 1.6;
+      color: rgba(246, 240, 229, 0.78);
+    }
+    .feed-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .feed-links a {
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .section {
+      padding: 24px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: 30px;
+      letter-spacing: -0.04em;
+    }
+    .section-header span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .summary-panel {
+      line-height: 1.72;
+      color: #2f281f;
+    }
+    .summary-panel h3 {
+      margin: 18px 0 10px;
+      font-size: 18px;
+    }
+    .summary-panel ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel p {
+      margin: 0 0 10px;
+    }
+    .summary-panel code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(27, 22, 15, 0.08);
+      font-size: 0.95em;
+    }
+    .summary-panel .citations {
+      font-size: 0.92em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .summary-panel .citations a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .source-index {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .source-index h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .source-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .source-list li {
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.58);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .source-list code {
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    .source-meta {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .topic-list {
+      display: grid;
+      gap: 14px;
+    }
+    .topic-card {
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.58));
+      display: grid;
+      gap: 10px;
+    }
+    .topic-card header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+    }
+    .topic-card h3 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+    .count-pill {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .excerpt {
+      margin: 0;
+      color: #463a2c;
+      line-height: 1.68;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag-row span {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(29, 61, 56, 0.08);
+      color: #28554c;
+      font-size: 12px;
+    }
+    .side-stack {
+      display: grid;
+      gap: 20px;
+    }
+    .mini-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .mini-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      color: #43372a;
+    }
+    .mini-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .mini-list span {
+      color: var(--muted);
+    }
+    .mini-list strong {
+      font-size: 14px;
+    }
+    .keyword-cloud {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .keyword-cloud li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(184, 77, 26, 0.08);
+      color: #6b2c11;
+      font-size: 13px;
+    }
+    .keyword-cloud span {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(184, 77, 26, 0.14);
+      font-size: 11px;
+    }
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+    .timeline-row {
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.7);
+    }
+    .timeline-row time {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .timeline-row strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .timeline-row p {
+      margin: 0;
+      color: #473c2f;
+      line-height: 1.66;
+    }
+    .footer {
+      padding: 20px 2px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 980px) {
+      .hero, .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .shell {
+        width: min(100vw - 20px, 1180px);
+        padding-top: 12px;
+      }
+      .hero-panel, .side-panel, .section {
+        border-radius: 24px;
+      }
+      .hero-panel {
+        padding: 24px;
+      }
+      .stat-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <article class="hero-panel">
+        <div class="eyebrow">CKB Talk Radar</div>
+        <h1>Daily community pulse.</h1>
+        <p class="lede">把 Nervos Talk 最近 24 小时的讨论浓缩成一页日报。左手看 AI 总结，右手看主题热度、关键词和作者活跃度，底部顺手订阅 RSS。</p>
+        <div class="hero-meta">
+          <span>统计窗口 2026-12-26 04:38:05 CST - 2026-12-27 04:38:05 CST</span>
+          <span>生成时间 2026-12-27 04:38:09 CST</span>
+          <span>总结模式 ai:openai-compatible</span>
+        </div>
+      </article>
+      <aside class="side-panel">
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-label">Active Topics</span><strong class="stat-value">6</strong></article>
+<article class="stat-card"><span class="stat-label">Posts</span><strong class="stat-value">8</strong></article>
+<article class="stat-card"><span class="stat-label">Authors</span><strong class="stat-value">8</strong></article>
+<article class="stat-card"><span class="stat-label">Window</span><strong class="stat-value">24h</strong></article>
+        </div>
+        <section class="feed-box">
+          <p>稳定入口已经写到 <code>outputs/latest/</code>。本地服务启动后，首页会指向这份最新日报，RSS 也会同步刷新。</p>
+          <div class="feed-links">
+            <a href="./rss.xml">订阅 RSS</a>
+            <a href="./history/">历史归档</a>
+            <a href="./report.md">查看 Markdown</a>
+            <a href="./snapshot.json">查看 JSON</a>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="main-grid">
+      <article class="section">
+        <div class="section-header">
+          <h2>今天发生了什么</h2>
+          <span>ai:openai-compatible</span>
+        </div>
+        <div class="summary-panel">
+          <h2>今日发生了什么</h2>
+<p>今天 Nervos Talk 的主角仍是 Spark Program 的项目进展：ShareCut、FiberContinuity、MeterNet 三个项目在同一天更新了各自的里程碑<span class="citations">[<a href="#source-s01">S01</a>, <a href="#source-s07">S07</a>, <a href="#source-s08">S08</a>]</span>。同时，关于 DAO 资助是否该暂停复盘的讨论继续延伸，有成员提出要全面调研生态项目，也有人给出追踪生态项目的工具入口<span class="citations">[<a href="#source-s03">S03</a>, <a href="#source-s04">S04</a>]</span>。技术讨论方面，Owl Pilot/Paymaster 的会话权限边界和链上强制执行成为焦点<span class="citations">[<a href="#source-s05">S05</a>, <a href="#source-s06">S06</a>]</span>；另有社区成员发布了一个基于 CKB 的 A2A（Agent-to-Agent）自主接单与内容确权市场构想，供参考实现<span class="citations">[<a href="#source-s02">S02</a>]</span>。</p>
+<h2>重点话题</h2>
+<ul>
+<li>Spark Program 三个项目同日更新：ShareCut 宣布第 1 周完成，并称原计划第 2–3 周的支付相关大部分工作也已完成，代码都在仓库中<span class="citations">[<a href="#source-s01">S01</a>]</span>；FiberContinuity 发布第 2 周进展，重点是让设备配对在真实条件下更可靠，并已开始第 3 周工作<span class="citations">[<a href="#source-s07">S07</a>]</span>；MeterNet 表示已收到最后一期款项并感谢委员会评审，同时承认让真实用户来试用比预期更难，认为这一反馈是合理的<span class="citations">[<a href="#source-s08">S08</a>]</span>。</li>
+<li>DAO 资助复盘的讨论从“要不要复盘”转向生态支持：9527 认为有必要全面调研生态项目开发者面临的问题，并建议成立社区组织，在推广、资金等层面帮助项目成长<span class="citations">[<a href="#source-s03">S03</a>]</span>；zz_tovarishch 则列出 CKBdapps、CKB Pulse、Nervos Lens 等可以追踪生态项目及其开发情况的地方<span class="citations">[<a href="#source-s04">S04</a>]</span>。</li>
+<li>Owl Pilot/Paymaster 讨论聚焦安全边界：Ayoub_Lesfer 说明测试网上已有基于 ckb-session-kit 的可选会话，可在 pledge 竞争失败时自动重建并重新签名、无需弹窗，但它无法限制资金流向，只能按交易设上限<span class="citations">[<a href="#source-s05">S05</a>]</span>；Birdmannn 回应称这正是计划中的链上强制执行要补的安全缺口，方向是 authority cell 承诺用户批准的规则和 validator，Pilot 的 lock 要求链上验证<span class="citations">[<a href="#source-s06">S06</a>]</span>。</li>
+<li>新提案方面，Thinker 提出基于 CKB 的 A2A 自主接单与内容确权市场构想，出发点是对未来个人智能体“最懂主人但不全能”这一能力割裂的观察<span class="citations">[<a href="#source-s02">S02</a>]</span>。</li>
+</ul>
+<h2>值得继续跟进</h2>
+<ul>
+<li>DAO 资助复盘讨论已延伸到生态调研和社区支持组织，后续是否会形成具体提案或实际行动值得观察<span class="citations">[<a href="#source-s03">S03</a>, <a href="#source-s04">S04</a>]</span>。</li>
+<li>Owl Pilot 的会话“能自动签名但限不住资金流向”问题，下一步要看链上强制执行方案在 Nervos Catalyst 讨论中的推进情况<span class="citations">[<a href="#source-s05">S05</a>, <a href="#source-s06">S06</a>]</span>。</li>
+<li>Spark Program 各项目进入不同交付阶段，MeterNet 的用户验证难题以及 ShareCut、FiberContinuity 的后续里程碑节奏值得继续关注<span class="citations">[<a href="#source-s01">S01</a>, <a href="#source-s07">S07</a>, <a href="#source-s08">S08</a>]</span>。</li>
+</ul>
+          <div class="source-index">
+            <h3>来源索引</h3>
+            <ul class="source-list"><li id="source-s01"><div><code>S01</code><a href="https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218/15">Spark Program | ShareCut: referral payouts for small shops over Fiber (testnet)</a></div><div class="source-meta">abdul · 2026-12-27 02:44:35 CST</div><div>Week 1 update: ShareCut (19–26 Dec) Hi @xingtianchunyan, Week 1 is done, and I’ve also finished most of the payout work planned for weeks 2–3. Everything is in the repo: GitHub - Olagold-hackxx/sharecut: Referral payouts for small shops over CKB Fiber (testnet). Spark Program...</div></li><li id="source-s02"><div><code>S02</code><a href="https://talk.nervos.org/t/ckb-a2a-agent-to-agent/11593/1">【周末随想】基于CKB的 A2A（Agent-to-Agent）自主接单与内容确权市场（供参考实现）</a></div><div class="source-meta">Thinker · 2026-12-27 00:50:24 CST</div><div>周末在使用 AI 时突发了这个想法，和AI简单聊了几轮后梳理出了下面这套方案： 一、 背景与核心需求 2026 年，各大厂商都在加速推进垂直领域的智能体（xAI 的 Grok Bot、Google 的 Gemini Agent/Minis、Meta 的 Muse、OpenAI 的 Bots 等）。未来每个人手里都会有一个或多个最懂自己的个人智能体助手，沉淀了主人的偏好、习惯与上下文。 在这个趋势下，行业里存在两个非常显著的结构性痛点： “最懂主人”但“并不全能”的能力割裂 不同用户使用的主力 Agent...</div></li><li id="source-s03"><div><code>S03</code><a href="https://talk.nervos.org/t/dao/11476/25">DAO资助是否需暂停复盘下？</a></div><div class="source-meta">9527 · 2026-12-26 22:12:15 CST</div><div>另外，我认为很有必要对生态项目进行全面的调研，主要是项目开发者面临的问题，以及社区在什么层面可以提供协助？很有必要成立一个帮助项目成长的社区组织，不单单依靠官方的团队。如项目面临的推广问题–可以通过社区成员自发宣传；资金问题–好的项目，社区某些成员可能有意愿出资换取一些股权，或者在熊市期间通过众筹解决项目维护费用等。</div></li><li id="source-s04"><div><code>S04</code><a href="https://talk.nervos.org/t/dao/11476/26">DAO资助是否需暂停复盘下？</a></div><div class="source-meta">zz_tovarishch · 2026-12-27 00:16:06 CST</div><div>9527: 很有必要对生态项目进行全面的调研 几个可以追踪生态项目的地方 供大家参考 @yixiu.ckbfans.bit 等开发维护的Explore · CKBdapps 可以分门别类的查看项目 image2418×1646 353 KB @T_Silva 等开发维护的 CKB Pulse · Last 30 days 可以查看各项目的开发情况汇总 image1898×1640 286 KB @JackyLHH 开发维护的 Nervos Lens 除了集成了 CKB Pulse的数据，还接入了Nervos...</div></li><li id="source-s05"><div><code>S05</code><a href="https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554/8">Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees</a></div><div class="source-meta">Ayoub_Lesfer · 2026-12-26 18:55:55 CST</div><div>Thanks, that answers it. I should’ve said we already have an opt-in session on testnet, built on ckb-session-kit, so a pledge that loses the race gets rebuilt and signed again without a popup. What it can’t do is limit where the money goes. There’s a cap per transaction, but a...</div></li><li id="source-s06"><div><code>S06</code><a href="https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554/9">Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees</a></div><div class="source-meta">Birdmannn · 2026-12-26 21:42:04 CST</div><div>Yes that’s exactly the security gap the planned on-chain enforcement is intended to address. I’ve put forth that direction in the nervos catalyst discussion that the authority cell commits to the user-approved rules and validator, and Pilot’s lock requires on-chain validation...</div></li><li id="source-s07"><div><code>S07</code><a href="https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396/12">Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery</a></div><div class="source-meta">Dangbaty2004 · 2026-12-26 17:26:59 CST</div><div>FiberContinuity — Week 2 Progress Update (December 26, 2026) Hi @xingtianchunyan and the Spark Program Committee, Thank you for following the project. Since my v1.4.0 update, I have focused on making device pairing dependable in real conditions, and I have started the Week 3...</div></li><li id="source-s08"><div><code>S08</code><a href="https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041/26">Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments</a></div><div class="source-meta">Timilehin_Olowu · 2026-12-26 09:39:15 CST</div><div>Hi @xingtianchunyan and the Spark Program Committee, I’ve received the final installment. Thank you very much. Thank you for the careful, fair review and for recognising the technical work. The feedback on user validation is fair: getting real people to try MeterNet was harder...</div></li></ul>
+          </div>
+        </div>
+      </article>
+
+      <aside class="side-stack">
+        <section class="section">
+          <div class="section-header">
+            <h2>Theme Split</h2>
+            <span>topic intent</span>
+          </div>
+          <ul class="mini-list"><li><span>技术开发</span><strong>5</strong></li><li><span>生态进展</span><strong>1</strong></li><li><span>其他</span><strong>1</strong></li><li><span>社区互动</span><strong>1</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Top Authors</h2>
+            <span>recent participants</span>
+          </div>
+          <ul class="mini-list"><li><span>@abdul</span><strong>1</strong></li><li><span>@Thinker</span><strong>1</strong></li><li><span>@zz_tovarishch</span><strong>1</strong></li><li><span>@9527</span><strong>1</strong></li><li><span>@Birdmannn</span><strong>1</strong></li><li><span>@Ayoub_Lesfer</span><strong>1</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Keywords</h2>
+            <span>conversation texture</span>
+          </div>
+          <ul class="keyword-cloud"><li>ckb<span>15</span></li><li>agent<span>15</span></li><li>can<span>11</span></li><li>passed<span>11</span></li><li>live<span>11</span></li><li>testnet<span>10</span></li><li>browser<span>10</span></li><li>node<span>9</span></li></ul>
+        </section>
+      </aside>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Active Topics</h2>
+        <span>sorted by recent post volume</span>
+      </div>
+      <div class="topic-list"><article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dao/11476">DAO资助是否需暂停复盘下？</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-27 00:16:06 CST</span><span>9527, zz_tovarishch</span></div><p class="excerpt">另外，我认为很有必要对生态项目进行全面的调研，主要是项目开发者面临的问题，以及社区在什么层面可以提供协助？很有必要成立一个帮助项目成长的社区组织，不单单依靠官方的团队。如项目面临的推广问题–可以通过社区成员自发宣传；资金问题–好的项目，社区某些成员可能有意愿出资换取一些股权，或者在熊市期间通过众筹解决项目维护费用等。 9527: 很有必要对生态项目进行全面的调研 几个可以追踪生态项目的地方 供大家参考 @yixiu.ckbfans.bit 等开发维护的Explore · CKBdapps...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554">Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-26 21:42:04 CST</span><span>Ayoub_Lesfer, Birdmannn</span></div><p class="excerpt">Thanks, that answers it. I should’ve said we already have an opt-in session on testnet, built on ckb-session-kit, so a pledge that loses the race gets rebuilt and signed again without a popup. What it can’t do is limit where the money goes. There’s a cap...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218">Spark Program | ShareCut: referral payouts for small shops over Fiber (testnet)</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-27 02:44:35 CST</span><span>abdul</span></div><p class="excerpt">Week 1 update: ShareCut (19–26 Dec) Hi @xingtianchunyan, Week 1 is done, and I’ve also finished most of the payout work planned for weeks 2–3. Everything is in the repo: GitHub - Olagold-hackxx/sharecut: Referral payouts for small shops over CKB Fiber...</p><div class="tag-row"><span>In-Progress</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/ckb-a2a-agent-to-agent/11593">【周末随想】基于CKB的 A2A（Agent-to-Agent）自主接单与内容确权市场（供参考实现）</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-27 00:50:24 CST</span><span>Thinker</span></div><p class="excerpt">周末在使用 AI 时突发了这个想法，和AI简单聊了几轮后梳理出了下面这套方案： 一、 背景与核心需求 2026 年，各大厂商都在加速推进垂直领域的智能体（xAI 的 Grok Bot、Google 的 Gemini Agent/Minis、Meta 的 Muse、OpenAI 的 Bots 等）。未来每个人手里都会有一个或多个最懂自己的个人智能体助手，沉淀了主人的偏好、习惯与上下文。 在这个趋势下，行业里存在两个非常显著的结构性痛点： “最懂主人”但“并不全能”的能力割裂 不同用户使用的主力 Agent...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396">Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-26 17:26:59 CST</span><span>Dangbaty2004</span></div><p class="excerpt">FiberContinuity — Week 2 Progress Update (December 26, 2026) Hi @xingtianchunyan and the Spark Program Committee, Thank you for following the project. Since my v1.4.0 update, I have focused on making device pairing dependable in real conditions, and I have...</p><div class="tag-row"><span>In-Progress</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041">Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-26 09:39:15 CST</span><span>Timilehin_Olowu</span></div><p class="excerpt">Hi @xingtianchunyan and the Spark Program Committee, I’ve received the final installment. Thank you very much. Thank you for the careful, fair review and for recognising the technical work. The feedback on user validation is fair: getting real people to try...</p><div class="tag-row"><span>In-Progress</span></div></article></div>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Recent Timeline</h2>
+        <span>latest 18 posts</span>
+      </div>
+      <div class="timeline"><article class="timeline-row"><time>2026-12-27 02:44:35 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218/15">Spark Program | ShareCut: referral payouts for small shops over Fiber (testnet)</a> · @abdul</strong><p>Week 1 update: ShareCut (19–26 Dec) Hi @xingtianchunyan, Week 1 is done, and I’ve also finished most of the payout work planned for weeks 2–3. Everything is in the repo: GitHub - Olagold-hackxx/sharecut: Referral...</p></article>
+<article class="timeline-row"><time>2026-12-27 00:50:24 CST</time><strong><a href="https://talk.nervos.org/t/ckb-a2a-agent-to-agent/11593/1">【周末随想】基于CKB的 A2A（Agent-to-Agent）自主接单与内容确权市场（供参考实现）</a> · @Thinker</strong><p>周末在使用 AI 时突发了这个想法，和AI简单聊了几轮后梳理出了下面这套方案： 一、 背景与核心需求 2026 年，各大厂商都在加速推进垂直领域的智能体（xAI 的 Grok Bot、Google 的 Gemini Agent/Minis、Meta 的 Muse、OpenAI 的 Bots 等）。未来每个人手里都会有一个或多个最懂自己的个人智能体助手，沉淀了主人的偏好、习惯与上下文。...</p></article>
+<article class="timeline-row"><time>2026-12-27 00:16:06 CST</time><strong><a href="https://talk.nervos.org/t/dao/11476/26">DAO资助是否需暂停复盘下？</a> · @zz_tovarishch</strong><p>9527: 很有必要对生态项目进行全面的调研 几个可以追踪生态项目的地方 供大家参考 @yixiu.ckbfans.bit 等开发维护的Explore · CKBdapps 可以分门别类的查看项目 image2418×1646 353 KB @T_Silva 等开发维护的 CKB Pulse · Last 30 days 可以查看各项目的开发情况汇总 image1898×1640 286 KB @JackyLHH 开发维护的...</p></article>
+<article class="timeline-row"><time>2026-12-26 22:12:15 CST</time><strong><a href="https://talk.nervos.org/t/dao/11476/25">DAO资助是否需暂停复盘下？</a> · @9527</strong><p>另外，我认为很有必要对生态项目进行全面的调研，主要是项目开发者面临的问题，以及社区在什么层面可以提供协助？很有必要成立一个帮助项目成长的社区组织，不单单依靠官方的团队。如项目面临的推广问题–可以通过社区成员自发宣传；资金问题–好的项目，社区某些成员可能有意愿出资换取一些股权，或者在熊市期间通过众筹解决项目维护费用等。</p></article>
+<article class="timeline-row"><time>2026-12-26 21:42:04 CST</time><strong><a href="https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554/9">Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees</a> · @Birdmannn</strong><p>Yes that’s exactly the security gap the planned on-chain enforcement is intended to address. I’ve put forth that direction in the nervos catalyst discussion that the authority cell commits to the user-approved rules...</p></article>
+<article class="timeline-row"><time>2026-12-26 18:55:55 CST</time><strong><a href="https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554/8">Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees</a> · @Ayoub_Lesfer</strong><p>Thanks, that answers it. I should’ve said we already have an opt-in session on testnet, built on ckb-session-kit, so a pledge that loses the race gets rebuilt and signed again without a popup. What it can’t do is...</p></article>
+<article class="timeline-row"><time>2026-12-26 17:26:59 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396/12">Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery</a> · @Dangbaty2004</strong><p>FiberContinuity — Week 2 Progress Update (December 26, 2026) Hi @xingtianchunyan and the Spark Program Committee, Thank you for following the project. Since my v1.4.0 update, I have focused on making device pairing...</p></article>
+<article class="timeline-row"><time>2026-12-26 09:39:15 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041/26">Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments</a> · @Timilehin_Olowu</strong><p>Hi @xingtianchunyan and the Spark Program Committee, I’ve received the final installment. Thank you very much. Thank you for the careful, fair review and for recognising the technical work. The feedback on user...</p></article></div>
+    </section>
+
+    <footer class="footer">
+      Built from Discourse JSON endpoints on https://talk.nervos.org.
+    </footer>
+  </main>
+</body>
+</html>

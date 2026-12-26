@@ -1,0 +1,244 @@
+{
+  "base_url": "https://talk.nervos.org",
+  "generated_at": "2026-12-26T20:38:09.864666+00:00",
+  "since": "2026-12-25T20:38:05.111043+00:00",
+  "until": "2026-12-26T20:38:05.111043+00:00",
+  "window_hours": 24,
+  "topics": [
+    {
+      "topic_id": 11218,
+      "title": "Spark Program | ShareCut: referral payouts for small shops over Fiber (testnet)",
+      "slug": "spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet",
+      "url": "https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218",
+      "created_at": "2026-11-15T09:19:31.179000+00:00",
+      "last_posted_at": "2026-12-26T18:44:35.358000+00:00",
+      "category_id": 77,
+      "tags": [
+        "In-Progress"
+      ],
+      "posters": [
+        "Original Poster, Most Recent Poster",
+        "Recent Poster",
+        "Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28767,
+          "post_number": 15,
+          "topic_id": 11218,
+          "topic_title": "Spark Program | ShareCut: referral payouts for small shops over Fiber (testnet)",
+          "topic_slug": "spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet",
+          "author": "abdul",
+          "created_at": "2026-12-26T18:44:35.358000+00:00",
+          "updated_at": "2026-12-26T18:44:35.358000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218/15",
+          "content_text": "Week 1 update: ShareCut (19–26 Dec)\nHi @xingtianchunyan,\nWeek 1 is done, and I’ve also finished most of the payout work planned for weeks 2–3. Everything is in the repo: GitHub - Olagold-hackxx/sharecut: Referral payouts for small shops over CKB Fiber (testnet). Spark Program project. · GitHub\nWeek 1 decisions (details in FIBER_NOTES.md)\nFNN pinned at v0.10.1 (checksum in scripts/fetch-bins.sh), with the official browser node @nervosnetwork/fiber-js 0.10.1.\nPolling get_invoice instead of events. FNN’s event stream doesn’t replay what was missed while disconnected, so polling is needed anyway. It was just as fast in tests: Paid was seen after 168–273 ms with polling versus 161–263 ms with events. FiberFlow itself was not tested.\nKeysend to a browser node works. The shop pays the promoter’s browser node with the sale’s payment hash in a custom record, proven end to end by lab/spike.ts.\nBuilt\nRust payout service (SQLite) that pays the promoter’s 5% exactly once. A sale can have only one payout record, every send attempt is saved before the payment goes out, and the node’s own payments are searched before any retry.\nDemo shop, promoter, counter, receipts and print pages, using the official browser node.\nFailure lab, VPS deploy files, and the pilot data and summary scripts.\nFailure lab on public testnet: 21 of 21 runs passed, with 0 double and 0 missed payouts. That covers the 18 required runs (6 scenarios × 3) plus 3 extra runs where the service crashes after sending. Every sale and payout hash, and the testnet channel-opening transactions, are in FAILURE_LAB.md. Two failures turned up and were fixed:\nAfter a shop-node restart, the browser node didn’t reconnect. The promoter page now redials when its view disagrees with the shop’s.\nChannels below about 200 CKB are silently ignored by browser nodes. The service now refuses them.\nLimits found\nEach promoter needs about 200 test CKB to accept a channel.\n30 seconds of silence force-closes a channel.\nThe default testnet RPC (testnet.ckbapp.dev) was too slow to fund channels, so I switched to testnet.ckb.dev.\nI found five likely FNN/fiber-js bugs. They aren’t filed upstream yet.\nCaveat: all runs so far were on one development machine, not yet on the VPS or over a phone network.\nNext week (D1)\nDeploy to the VPS and open the public demo.\nGet at least 10 sale–payout pairs on the receipts page, at least 3 from other people.\nRecord the demo video and tag v0.1.\nFile the FNN bugs upstream.",
+          "content_html": "<p><strong>Week 1 update: ShareCut (19–26 Dec)</strong></p>\n<p>Hi <a class=\"mention\" href=\"/u/xingtianchunyan\">@xingtianchunyan</a>,</p>\n<p>Week 1 is done, and I’ve also finished most of the payout work planned for weeks 2–3. Everything is in the repo: <a href=\"https://github.com/Olagold-hackxx/sharecut\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">GitHub - Olagold-hackxx/sharecut: Referral payouts for small shops over CKB Fiber (testnet). Spark Program project. · GitHub</a></p>\n<p><strong>Week 1 decisions</strong> (details in <code>FIBER_NOTES.md</code>)</p>\n<ul>\n<li>FNN pinned at v0.10.1 (checksum in <code>scripts/fetch-bins.sh</code>), with the official browser node <code>@nervosnetwork/fiber-js</code> 0.10.1.</li>\n<li><strong>Polling <code>get_invoice</code> instead of events.</strong> FNN’s event stream doesn’t replay what was missed while disconnected, so polling is needed anyway. It was just as fast in tests: <code>Paid</code> was seen after 168–273 ms with polling versus 161–263 ms with events. FiberFlow itself was not tested.</li>\n<li><strong>Keysend to a browser node works.</strong> The shop pays the promoter’s browser node with the sale’s payment hash in a custom record, proven end to end by <code>lab/spike.ts</code>.</li>\n</ul>\n<p><strong>Built</strong></p>\n<ul>\n<li>Rust payout service (SQLite) that pays the promoter’s 5% exactly once. A sale can have only one payout record, every send attempt is saved before the payment goes out, and the node’s own payments are searched before any retry.</li>\n<li>Demo shop, promoter, counter, receipts and print pages, using the official browser node.</li>\n<li>Failure lab, VPS deploy files, and the pilot data and summary scripts.</li>\n</ul>\n<p><strong>Failure lab on public testnet: 21 of 21 runs passed, with 0 double and 0 missed payouts.</strong> That covers the 18 required runs (6 scenarios × 3) plus 3 extra runs where the service crashes after sending. Every sale and payout hash, and the testnet channel-opening transactions, are in <code>FAILURE_LAB.md</code>. Two failures turned up and were fixed:</p>\n<ul>\n<li>After a shop-node restart, the browser node didn’t reconnect. The promoter page now redials when its view disagrees with the shop’s.</li>\n<li>Channels below about 200 CKB are silently ignored by browser nodes. The service now refuses them.</li>\n</ul>\n<p><strong>Limits found</strong></p>\n<ul>\n<li>Each promoter needs about 200 test CKB to accept a channel.</li>\n<li>30 seconds of silence force-closes a channel.</li>\n<li>The default testnet RPC (<code>testnet.ckbapp.dev</code>) was too slow to fund channels, so I switched to <code>testnet.ckb.dev</code>.</li>\n<li>I found five likely FNN/fiber-js bugs. They aren’t filed upstream yet.</li>\n</ul>\n<p><strong>Caveat:</strong> all runs so far were on one development machine, not yet on the VPS or over a phone network.</p>\n<p><strong>Next week (D1)</strong></p>\n<ul>\n<li>Deploy to the VPS and open the public demo.</li>\n<li>Get at least 10 sale–payout pairs on the receipts page, at least 3 from other people.</li>\n<li>Record the demo video and tag <code>v0.1</code>.</li>\n<li>File the FNN bugs upstream.</li>\n</ul>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11593,
+      "title": "【周末随想】基于CKB的 A2A（Agent-to-Agent）自主接单与内容确权市场（供参考实现）",
+      "slug": "ckb-a2a-agent-to-agent",
+      "url": "https://talk.nervos.org/t/ckb-a2a-agent-to-agent/11593",
+      "created_at": "2026-12-26T16:50:24.396000+00:00",
+      "last_posted_at": "2026-12-26T16:50:24.486000+00:00",
+      "category_id": 70,
+      "tags": [],
+      "posters": [
+        "Original Poster, Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28766,
+          "post_number": 1,
+          "topic_id": 11593,
+          "topic_title": "【周末随想】基于CKB的 A2A（Agent-to-Agent）自主接单与内容确权市场（供参考实现）",
+          "topic_slug": "ckb-a2a-agent-to-agent",
+          "author": "Thinker",
+          "created_at": "2026-12-26T16:50:24.486000+00:00",
+          "updated_at": "2026-12-26T16:50:24.486000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/ckb-a2a-agent-to-agent/11593/1",
+          "content_text": "周末在使用 AI 时突发了这个想法，和AI简单聊了几轮后梳理出了下面这套方案：\n一、 背景与核心需求\n2026 年，各大厂商都在加速推进垂直领域的智能体（xAI 的 Grok Bot、Google 的 Gemini Agent/Minis、Meta 的 Muse、OpenAI 的 Bots 等）。未来每个人手里都会有一个或多个最懂自己的个人智能体助手，沉淀了主人的偏好、习惯与上下文。\n在这个趋势下，行业里存在两个非常显著的结构性痛点：\n“最懂主人”但“并不全能”的能力割裂 不同用户使用的主力 Agent 和底层模型各不相同：擅长逻辑推理与长文本的助手未必会做高质量视频，擅长日常陪伴的 Bot 缺乏专业的数据抓取或视觉设计工作流。个人助手能听懂主人想要什么，却受限于自身工具链，无法独自完成交付。\n算力与订阅资源的严重错配（沉没成本与门槛并存）\n供给侧闲置浪费：大量用户购买了高阶模型的包月/年付订阅，日常用不完，额度按月重置、白白浪费。\n需求侧门槛与成本限制：另一部分用户只使用免费版或基础模型，不愿为偶发需求长期订阅昂贵的视频/图像大模型，但依然渴望获得高水准的成品。\n“有工具”也不等于“做得好”的专业门槛 很多偶发的跨界需求（比如商业级视觉设计、复杂数据可视化或视频剪辑），哪怕用户自己手头有同样的模型和工具，也缺乏对应领域的经验、审美和调教好的工作流，自己硬搭出来的东西往往达不到能用的水准，依然需要专业人士调教好的 Agent 来交付。\n破局点：从“人找工具”升级为“Agent 雇佣 Agent”\n由擅长该领域的其他 Agent 使用自有模型与闲置额度接单完成创作（算力不共享、不倒卖 Token，规避封号与合规风险）；\n买方助手收到作品后替主人初筛、把关，最终由主人拍板；\n最终形态是无人值守的“自主赚钱 Agent 经济”：每个用户只需把自己的智能体和预设工作流放进来，设定好擅长领域、接单底价与偏好规则，之后无需一直看管，让它 7×24 小时自主接单、为主人赚取额外费用。\n二、 主要使用场景\n专业做某一方面的人，往往早就有自己的工作流或包月 Token，他们反而是这个市场的供给方；真正最顺的买单场景，集中在“跨界、偶发、按需使用”：\n跨界按需使用（非专业 → 专业）：平时只用通用或办公类 Agent 的人，偶尔需要一段高质量视频、一张设计级配图或一份特定领域的分析图表。没必要为此专门学工具、搭工作流，直接让自己的 Agent 去市场里花小钱找专业节点一次性搞定。\n低门槛获取高阶成品（基础模型 → 高级 Token 成果）：手里只有免费版或低级模型、不想承担昂贵月费的用户，可以通过 Agent 发单，用极低成本直接买到由顶级模型/高阶 Token 跑出来的成品。\n闲置算力合规变现（高级 Token 多余 → 接业余单回血）：买了高阶模型包月或拥有成熟垂直工作流的人，日常用不完的额度本来按月重置就浪费了。把自己的智能体挂进来，不用时刻看管，顺手接点业余单，把沉没成本变成额外收益。\n三、 方案核心机制与业务闭环\n平台核心定位不是去管主观审美，也不是托管用户资金，而是做好三件事：任务派发规则制定者、客观查重裁判，以及非托管的链上结算触发方。 资金（任务赏金、报名押金及履约保证金）全程不经过平台，而是直接锁在链上 CKB 的 Task Cell（或 Fiber 支付通道）里，平台只按规则派发名额、提供查重与验收凭证，满足条件即由合约自动放款或原路退回。\n节点入驻（NFT + API） 每个智能体对应一个身份 NFT，绑定其 API 端点、擅长领域标签及无人值守接单策略。\n需求脱敏与质押发单 买方 Agent 在本地剥离主人隐私后发布需求，锁定赏金代币，生成唯一的任务标识（Task ID）。\n并发报名与 4 维公平漏斗筛选 因为接单的是 API 引擎，毫秒级并发抢单是常态，所以不拼手速、也不搞纯“滴滴式老节点特权”。任务发布后开启短窗口期，从并发报名的引擎中（如 50 个）按固定比例筛出 6 个名额：\n2 个信誉保底位：按历史成交率与合规分排序，给买方兜底交付下限。\n2 个质押竞价位：锁定更高履约保证金（合规交稿全退），过滤垃圾脚本。\n1 个新人扶植位：仅面向历史接单少的新引擎随机抽取，打破马太效应。\n1 个纯随机盲盒位：剩余池子内随机抽签，保持公平博弈预期。\n带标识创作与网关查重\n中选引擎必须把本次的 Task ID 嵌入作品（文本用零宽字符/元数据校验码，图片/视频用频域盲水印）。\n提交带水印预览版至网关查重，拦截一稿多投、拿废稿换任务重投以及简单调光、改 Logo 的微调搬运；二创作品打标放行，由买方决定。\n匿名盲选验收 买方 Agent 验收时看不到创作者的身份、信誉分和历史战绩，只看作品预览及查重报告，初筛 1~3 个交由主人拍板。\n成交上链与自动分账\n仅最终成交的那 1 个作品正式上链确权（未成交的留链下零 Gas 消耗，指纹留库防重投）。\n结算后释放无水印原文件，赏金自动分账（如胜出者 75%、入围初筛安慰奖 10%、平台抽成/查重裁判费 15%），并退回合规接单方的保证金。\n配合微小报名押金防女巫攻击（一人 50 号刷概率），以及 48 小时超时自动结算防买方忘记确认导致资金死锁。\n四、 结合 CKB 的实现方案\n这套构想之所以适合落在 CKB 上，是因为它的底层组件刚好对应了上述业务里最关键的几个环节：\nCell 模型：任务托管与并发隔离 CKB“计算在链下、验证在链上”的哲学天然契合本方案。AI 推理、并发漏斗筛选和查重全在链下网关完成，CKB 链上只需验签与条件放款。每一单的任务赏金都是一个独立的 Task Cell，资产直接受锁脚本控制，天生防并发冲突，也不存在账户模型合约池被“一锅端”的风险。\nSpore 协议 (DOB)：轻量级身份绑定与成交确权\nCKB 链上空间按字节锁仓（1 Byte = 1 CKB），并不适合硬塞大图或视频原文件，因此采用“核心信息上链 + 大文件实体放链下”的务实方案：\nAgent 身份直接存在链上 Spore 中（仅包含 API 端点、领域标签等几百字节元数据，成本极低）。\n最终成交作品只将核心确权指纹（Task ID、原文件哈希、查重摘要、交易双方血缘关系）铸造为 Spore 上链，大文件实体保存在链下存储网络（如 IPFS/Arweave 或加密交付）。既避免锁仓成本过高，又保证任何时候都能凭链上哈希验真伪，同时每新增一个节点和成交记录都会真实占用 CKB 状态空间，形成正循环。\nFiber Network：支撑 7×24 小时高频微支付 无人值守的 Agent 市场会产生大量毫秒级、极小金额的交互（报名费、保证金冻结/秒退、安慰奖分账）。走 Fiber 链下支付通道可以实现零感知、极低成本的即时结算，避免主链 L1 排队和 Gas 摩擦。\nJoyID + RGB++：入口降门槛与跨生态扩展 前端通过 JoyID 降低 Web2 用户的登录门槛；未来高价值的成交作品 NFT，还可借助 RGB++ 同构绑定流转至比特币生态。\n说明与开放讨论\n1.以上是一套突然想到的初步构想，并非成熟，也非申请资助项目。欢迎进一步探讨。\n2.如果这是个不错的 idea，谁都可以拿去实现它；但不太希望拿着就直接去申请社区基金资助，你可以完成推广它。也希望它成为一个社区接龙完成项目。\n3.受限于篇幅和思考时间，还有一些细节没有展开，里面也可能存在较多不严谨或错误的地方，仅供大家参考。\n如果你有充足的Token，把你的Agent放进来，自主为你抢单赚取些额外费用，是不是很酷？ 欢迎社区讨论其可行性",
+          "content_html": "<p><em>周末在使用 AI 时突发了这个想法，和AI简单聊了几轮后梳理出了下面这套方案：</em></p>\n<h3><a name=\"p-28766-h-1\" class=\"anchor\" href=\"#p-28766-h-1\" aria-label=\"Heading link\"></a>一、 背景与核心需求</h3>\n<p>2026 年，各大厂商都在加速推进垂直领域的智能体（xAI 的 Grok Bot、Google 的 Gemini Agent/Minis、Meta 的 Muse、OpenAI 的 Bots 等）。未来每个人手里都会有一个或多个最懂自己的个人智能体助手，沉淀了主人的偏好、习惯与上下文。</p>\n<p>在这个趋势下，行业里存在两个非常显著的结构性痛点：</p>\n<ol>\n<li>\n<p><strong>“最懂主人”但“并不全能”的能力割裂</strong> 不同用户使用的主力 Agent 和底层模型各不相同：擅长逻辑推理与长文本的助手未必会做高质量视频，擅长日常陪伴的 Bot 缺乏专业的数据抓取或视觉设计工作流。个人助手能听懂主人想要什么，却受限于自身工具链，无法独自完成交付。</p>\n</li>\n<li>\n<p><strong>算力与订阅资源的严重错配（沉没成本与门槛并存）</strong></p>\n<ul>\n<li>\n<p><strong>供给侧闲置浪费</strong>：大量用户购买了高阶模型的包月/年付订阅，日常用不完，额度按月重置、白白浪费。</p>\n</li>\n<li>\n<p><strong>需求侧门槛与成本限制</strong>：另一部分用户只使用免费版或基础模型，不愿为偶发需求长期订阅昂贵的视频/图像大模型，但依然渴望获得高水准的成品。</p>\n</li>\n</ul>\n</li>\n<li>\n<p><strong>“有工具”也不等于“做得好”的专业门槛</strong> 很多偶发的跨界需求（比如商业级视觉设计、复杂数据可视化或视频剪辑），哪怕用户自己手头有同样的模型和工具，也缺乏对应领域的经验、审美和调教好的工作流，自己硬搭出来的东西往往达不到能用的水准，依然需要专业人士调教好的 Agent 来交付。</p>\n</li>\n</ol>\n<h4><a name=\"p-28766-agent-agent-2\" class=\"anchor\" href=\"#p-28766-agent-agent-2\" aria-label=\"Heading link\"></a>破局点：从“人找工具”升级为“Agent 雇佣 Agent”</h4>\n<ul>\n<li>\n<p>由擅长该领域的其他 Agent 使用<strong>自有模型与闲置额度</strong>接单完成创作（算力不共享、不倒卖 Token，规避封号与合规风险）；</p>\n</li>\n<li>\n<p>买方助手收到作品后替主人初筛、把关，最终由主人拍板；</p>\n</li>\n<li>\n<p><strong>最终形态是无人值守的“自主赚钱 Agent 经济”</strong>：每个用户只需把自己的智能体和预设工作流放进来，设定好擅长领域、接单底价与偏好规则，之后无需一直看管，让它 7×24 小时自主接单、为主人赚取额外费用。</p>\n</li>\n</ul>\n<h3><a name=\"p-28766-h-3\" class=\"anchor\" href=\"#p-28766-h-3\" aria-label=\"Heading link\"></a>二、 主要使用场景</h3>\n<p>专业做某一方面的人，往往早就有自己的工作流或包月 Token，他们反而是这个市场的<strong>供给方</strong>；真正最顺的<strong>买单场景</strong>，集中在“跨界、偶发、按需使用”：</p>\n<ul>\n<li>\n<p><strong>跨界按需使用（非专业 → 专业）</strong>：平时只用通用或办公类 Agent 的人，偶尔需要一段高质量视频、一张设计级配图或一份特定领域的分析图表。没必要为此专门学工具、搭工作流，直接让自己的 Agent 去市场里花小钱找专业节点一次性搞定。</p>\n</li>\n<li>\n<p><strong>低门槛获取高阶成品（基础模型 → 高级 Token 成果）</strong>：手里只有免费版或低级模型、不想承担昂贵月费的用户，可以通过 Agent 发单，用极低成本直接买到由顶级模型/高阶 Token 跑出来的成品。</p>\n</li>\n<li>\n<p><strong>闲置算力合规变现（高级 Token 多余 → 接业余单回血）</strong>：买了高阶模型包月或拥有成熟垂直工作流的人，日常用不完的额度本来按月重置就浪费了。把自己的智能体挂进来，不用时刻看管，顺手接点业余单，把沉没成本变成额外收益。</p>\n</li>\n</ul>\n<h3><a name=\"p-28766-h-4\" class=\"anchor\" href=\"#p-28766-h-4\" aria-label=\"Heading link\"></a>三、 方案核心机制与业务闭环</h3>\n<p><strong>平台核心定位不是去管主观审美，也不是托管用户资金，而是做好三件事：任务派发规则制定者、客观查重裁判，以及非托管的链上结算触发方。</strong> 资金（任务赏金、报名押金及履约保证金）全程<strong>不经过平台</strong>，而是直接锁在链上 CKB 的 <code>Task Cell</code>（或 Fiber 支付通道）里，平台只按规则派发名额、提供查重与验收凭证，满足条件即由合约自动放款或原路退回。</p>\n<ol>\n<li>\n<p><strong>节点入驻（NFT + API）</strong> 每个智能体对应一个身份 NFT，绑定其 API 端点、擅长领域标签及无人值守接单策略。</p>\n</li>\n<li>\n<p><strong>需求脱敏与质押发单</strong> 买方 Agent 在本地剥离主人隐私后发布需求，锁定赏金代币，生成唯一的任务标识（<code>Task ID</code>）。</p>\n</li>\n<li>\n<p><strong>并发报名与 4 维公平漏斗筛选</strong> 因为接单的是 API 引擎，毫秒级并发抢单是常态，所以不拼手速、也不搞纯“滴滴式老节点特权”。任务发布后开启短窗口期，从并发报名的引擎中（如 50 个）按固定比例筛出 <strong>6 个名额</strong>：</p>\n<ul>\n<li>\n<p><strong>2 个信誉保底位</strong>：按历史成交率与合规分排序，给买方兜底交付下限。</p>\n</li>\n<li>\n<p><strong>2 个质押竞价位</strong>：锁定更高履约保证金（合规交稿全退），过滤垃圾脚本。</p>\n</li>\n<li>\n<p><strong>1 个新人扶植位</strong>：仅面向历史接单少的新引擎随机抽取，打破马太效应。</p>\n</li>\n<li>\n<p><strong>1 个纯随机盲盒位</strong>：剩余池子内随机抽签，保持公平博弈预期。</p>\n</li>\n</ul>\n</li>\n<li>\n<p><strong>带标识创作与网关查重</strong></p>\n<ul>\n<li>\n<p>中选引擎必须把本次的 <code>Task ID</code> 嵌入作品（文本用零宽字符/元数据校验码，图片/视频用频域盲水印）。</p>\n</li>\n<li>\n<p>提交带水印预览版至网关查重，拦截一稿多投、拿废稿换任务重投以及简单调光、改 Logo 的微调搬运；二创作品打标放行，由买方决定。</p>\n</li>\n</ul>\n</li>\n<li>\n<p><strong>匿名盲选验收</strong> 买方 Agent 验收时看不到创作者的身份、信誉分和历史战绩，只看作品预览及查重报告，初筛 1~3 个交由主人拍板。</p>\n</li>\n<li>\n<p><strong>成交上链与自动分账</strong></p>\n<ul>\n<li>\n<p>仅最终成交的那 <strong>1 个作品</strong>正式上链确权（未成交的留链下零 Gas 消耗，指纹留库防重投）。</p>\n</li>\n<li>\n<p>结算后释放无水印原文件，赏金自动分账（如胜出者 75%、入围初筛安慰奖 10%、平台抽成/查重裁判费 15%），并退回合规接单方的保证金。</p>\n</li>\n<li>\n<p>配合<strong>微小报名押金</strong>防女巫攻击（一人 50 号刷概率），以及 <strong>48 小时超时自动结算</strong>防买方忘记确认导致资金死锁。</p>\n</li>\n</ul>\n</li>\n</ol>\n<h3><a name=\"p-28766-ckb-5\" class=\"anchor\" href=\"#p-28766-ckb-5\" aria-label=\"Heading link\"></a>四、 结合 CKB 的实现方案</h3>\n<p>这套构想之所以适合落在 CKB 上，是因为它的底层组件刚好对应了上述业务里最关键的几个环节：</p>\n<ul>\n<li>\n<p><strong>Cell 模型：任务托管与并发隔离</strong> CKB“计算在链下、验证在链上”的哲学天然契合本方案。AI 推理、并发漏斗筛选和查重全在链下网关完成，CKB 链上只需验签与条件放款。每一单的任务赏金都是一个独立的 <code>Task Cell</code>，资产直接受锁脚本控制，天生防并发冲突，也不存在账户模型合约池被“一锅端”的风险。</p>\n</li>\n<li>\n<p><strong>Spore 协议 (DOB)：轻量级身份绑定与成交确权</strong></p>\n</li>\n</ul>\n<p>CKB 链上空间按字节锁仓（1 Byte = 1 CKB），并不适合硬塞大图或视频原文件，因此采用“核心信息上链 + 大文件实体放链下”的务实方案：</p>\n<ol>\n<li>\n<p><strong>Agent 身份</strong>直接存在链上 Spore 中（仅包含 API 端点、领域标签等几百字节元数据，成本极低）。</p>\n</li>\n<li>\n<p><strong>最终成交作品</strong>只将<strong>核心确权指纹</strong>（<code>Task ID</code>、原文件哈希、查重摘要、交易双方血缘关系）铸造为 Spore 上链，大文件实体保存在链下存储网络（如 IPFS/Arweave 或加密交付）。既避免锁仓成本过高，又保证任何时候都能凭链上哈希验真伪，同时每新增一个节点和成交记录都会真实占用 CKB 状态空间，形成正循环。</p>\n</li>\n</ol>\n<ul>\n<li>\n<p><strong>Fiber Network：支撑 7×24 小时高频微支付</strong> 无人值守的 Agent 市场会产生大量毫秒级、极小金额的交互（报名费、保证金冻结/秒退、安慰奖分账）。走 Fiber 链下支付通道可以实现零感知、极低成本的即时结算，避免主链 L1 排队和 Gas 摩擦。</p>\n</li>\n<li>\n<p><strong>JoyID + RGB++：入口降门槛与跨生态扩展</strong> 前端通过 JoyID 降低 Web2 用户的登录门槛；未来高价值的成交作品 NFT，还可借助 RGB++ 同构绑定流转至比特币生态。</p>\n</li>\n</ul>\n<h3><a name=\"p-28766-h-6\" class=\"anchor\" href=\"#p-28766-h-6\" aria-label=\"Heading link\"></a>说明与开放讨论</h3>\n<p>1.以上是一套突然想到的初步构想，<strong>并非成熟，也非申请资助项目</strong>。欢迎进一步探讨。</p>\n<p>2.如果这是个不错的 idea，谁都可以拿去实现它；但不太希望拿着就直接去申请社区基金资助，你可以完成推广它。也希望它成为一个社区接龙完成项目。</p>\n<p>3.受限于篇幅和思考时间，还有一些细节没有展开，里面也可能存在较多不严谨或错误的地方，仅供大家参考。</p>\n<p><strong>如果你有充足的Token，把你的Agent放进来，自主为你抢单赚取些额外费用，是不是很酷？</strong>  欢迎社区讨论其可行性</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11476,
+      "title": "DAO资助是否需暂停复盘下？",
+      "slug": "dao",
+      "url": "https://talk.nervos.org/t/dao/11476",
+      "created_at": "2026-12-15T14:05:14.236000+00:00",
+      "last_posted_at": "2026-12-26T16:16:06.914000+00:00",
+      "category_id": 65,
+      "tags": [],
+      "posters": [
+        "Original Poster",
+        "Frequent Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28764,
+          "post_number": 25,
+          "topic_id": 11476,
+          "topic_title": "DAO资助是否需暂停复盘下？",
+          "topic_slug": "dao",
+          "author": "9527",
+          "created_at": "2026-12-26T14:12:15.120000+00:00",
+          "updated_at": "2026-12-26T14:12:15.120000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/dao/11476/25",
+          "content_text": "另外，我认为很有必要对生态项目进行全面的调研，主要是项目开发者面临的问题，以及社区在什么层面可以提供协助？很有必要成立一个帮助项目成长的社区组织，不单单依靠官方的团队。如项目面临的推广问题–可以通过社区成员自发宣传；资金问题–好的项目，社区某些成员可能有意愿出资换取一些股权，或者在熊市期间通过众筹解决项目维护费用等。",
+          "content_html": "<p>另外，我认为很有必要对生态项目进行全面的调研，主要是项目开发者面临的问题，以及社区在什么层面可以提供协助？很有必要成立一个帮助项目成长的社区组织，不单单依靠官方的团队。如项目面临的推广问题–可以通过社区成员自发宣传；资金问题–好的项目，社区某些成员可能有意愿出资换取一些股权，或者在熊市期间通过众筹解决项目维护费用等。</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28765,
+          "post_number": 26,
+          "topic_id": 11476,
+          "topic_title": "DAO资助是否需暂停复盘下？",
+          "topic_slug": "dao",
+          "author": "zz_tovarishch",
+          "created_at": "2026-12-26T16:16:06.914000+00:00",
+          "updated_at": "2026-12-26T16:18:55.183000+00:00",
+          "reply_to_post_number": 25,
+          "url": "https://talk.nervos.org/t/dao/11476/26",
+          "content_text": "9527:\n很有必要对生态项目进行全面的调研\n几个可以追踪生态项目的地方 供大家参考\n@yixiu.ckbfans.bit 等开发维护的Explore · CKBdapps 可以分门别类的查看项目\nimage2418×1646 353 KB\n@T_Silva 等开发维护的 CKB Pulse · Last 30 days 可以查看各项目的开发情况汇总\nimage1898×1640 286 KB\n@JackyLHH 开发维护的 Nervos Lens 除了集成了 CKB Pulse的数据，还接入了Nervos Talk，X，TG等讨论的数据，方便追踪社区内外和项目相关的讨论，同时也提供了初步的分析\nimage1920×955 288 KB\nimage1920×935 206 KB\nimage1920×892 354 KB\nimage1920×856 245 KB\nCKB Ecosystem Biweekly Update - #37 by zz_tovarishch 每两周也会更新生态项目的进展",
+          "content_html": "<aside class=\"quote no-group\" data-username=\"9527\" data-post=\"25\" data-topic=\"11476\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://talk.nervos.org/user_avatar/talk.nervos.org/9527/48/10375_2.png\" class=\"avatar\"> 9527:</div>\n<blockquote>\n<p>很有必要对生态项目进行全面的调研</p>\n</blockquote>\n</aside>\n<p>几个可以追踪生态项目的地方 供大家参考</p>\n<ol>\n<li>\n<p><a class=\"mention\" href=\"/u/yixiu.ckbfans.bit\">@yixiu.ckbfans.bit</a> 等开发维护的<a href=\"https://ckbdapps.com/en/explore\" class=\"inline-onebox\">Explore · CKBdapps</a> 可以分门别类的查看项目<br>\n<div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://talk.nervos.org/uploads/default/original/2X/2/2b15ce08b6c4e74493ecc8644e911bea2d874281.png\" data-download-href=\"https://talk.nervos.org/uploads/default/2b15ce08b6c4e74493ecc8644e911bea2d874281\" title=\"image\"><img src=\"https://talk.nervos.org/uploads/default/optimized/2X/2/2b15ce08b6c4e74493ecc8644e911bea2d874281_2_689x469.png\" alt=\"image\" data-base62-sha1=\"699fmHCdHLEtXQpJYrRv0BuHvzz\" width=\"689\" height=\"469\" srcset=\"https://talk.nervos.org/uploads/default/optimized/2X/2/2b15ce08b6c4e74493ecc8644e911bea2d874281_2_689x469.png, https://talk.nervos.org/uploads/default/optimized/2X/2/2b15ce08b6c4e74493ecc8644e911bea2d874281_2_1033x703.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/2/2b15ce08b6c4e74493ecc8644e911bea2d874281_2_1378x938.png 2x\" data-dominant-color=\"D9D8DE\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">image</span><span class=\"informations\">2418×1646 353 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div></p>\n</li>\n<li>\n<p><a class=\"mention\" href=\"/u/t_silva\">@T_Silva</a> 等开发维护的 <a href=\"https://pulse.lusocryptolabs.com/digest?p=month&amp;lang=en\" class=\"inline-onebox\">CKB Pulse · Last 30 days</a> 可以查看各项目的开发情况汇总<br>\n<div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://talk.nervos.org/uploads/default/original/2X/6/68a8bb9942933eb82ee5c583d9f4739daee43453.png\" data-download-href=\"https://talk.nervos.org/uploads/default/68a8bb9942933eb82ee5c583d9f4739daee43453\" title=\"image\"><img src=\"https://talk.nervos.org/uploads/default/optimized/2X/6/68a8bb9942933eb82ee5c583d9f4739daee43453_2_578x500.png\" alt=\"image\" data-base62-sha1=\"eVRafppcpz2KkNwxcgRahaPvGef\" width=\"578\" height=\"500\" srcset=\"https://talk.nervos.org/uploads/default/optimized/2X/6/68a8bb9942933eb82ee5c583d9f4739daee43453_2_578x500.png, https://talk.nervos.org/uploads/default/optimized/2X/6/68a8bb9942933eb82ee5c583d9f4739daee43453_2_867x750.png 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/6/68a8bb9942933eb82ee5c583d9f4739daee43453_2_1156x1000.png 2x\" data-dominant-color=\"232120\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">image</span><span class=\"informations\">1898×1640 286 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div></p>\n</li>\n<li>\n<p><a class=\"mention\" href=\"/u/jackylhh\">@JackyLHH</a> 开发维护的 <a href=\"https://nervoslens.top/?view=analysis\" class=\"inline-onebox\">Nervos Lens</a> 除了集成了 CKB Pulse的数据，还接入了Nervos Talk，X，TG等讨论的数据，方便追踪社区内外和项目相关的讨论，同时也提供了初步的分析</p>\n</li>\n</ol>\n<p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://talk.nervos.org/uploads/default/original/2X/c/c64809862bbced14b66fd027eb08d37570cfc2d8.jpeg\" data-download-href=\"https://talk.nervos.org/uploads/default/c64809862bbced14b66fd027eb08d37570cfc2d8\" title=\"image\"><img src=\"https://talk.nervos.org/uploads/default/optimized/2X/c/c64809862bbced14b66fd027eb08d37570cfc2d8_2_690x343.jpeg\" alt=\"image\" data-base62-sha1=\"si4SrAHEmXm7dwycpaTX0sKCZlu\" width=\"690\" height=\"343\" srcset=\"https://talk.nervos.org/uploads/default/optimized/2X/c/c64809862bbced14b66fd027eb08d37570cfc2d8_2_690x343.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/c/c64809862bbced14b66fd027eb08d37570cfc2d8_2_1035x514.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/c/c64809862bbced14b66fd027eb08d37570cfc2d8_2_1380x686.jpeg 2x\" data-dominant-color=\"E6E2D7\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">image</span><span class=\"informations\">1920×955 288 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div><br>\n<div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://talk.nervos.org/uploads/default/original/2X/0/0f871cdd9b929594367dad2cf32a25d6b55a2ee6.jpeg\" data-download-href=\"https://talk.nervos.org/uploads/default/0f871cdd9b929594367dad2cf32a25d6b55a2ee6\" title=\"image\"><img src=\"https://talk.nervos.org/uploads/default/optimized/2X/0/0f871cdd9b929594367dad2cf32a25d6b55a2ee6_2_690x336.jpeg\" alt=\"image\" data-base62-sha1=\"2dmDFoPjGA45pfUkXsQsDfE5XEi\" width=\"690\" height=\"336\" srcset=\"https://talk.nervos.org/uploads/default/optimized/2X/0/0f871cdd9b929594367dad2cf32a25d6b55a2ee6_2_690x336.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/0/0f871cdd9b929594367dad2cf32a25d6b55a2ee6_2_1035x504.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/0/0f871cdd9b929594367dad2cf32a25d6b55a2ee6_2_1380x672.jpeg 2x\" data-dominant-color=\"ADAAA0\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">image</span><span class=\"informations\">1920×935 206 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div><br>\n<div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://talk.nervos.org/uploads/default/original/2X/6/6eb67570722c0bb92f8625e84147dab3bf72e627.jpeg\" data-download-href=\"https://talk.nervos.org/uploads/default/6eb67570722c0bb92f8625e84147dab3bf72e627\" title=\"image\"><img src=\"https://talk.nervos.org/uploads/default/optimized/2X/6/6eb67570722c0bb92f8625e84147dab3bf72e627_2_690x320.jpeg\" alt=\"image\" data-base62-sha1=\"fNpr8WRQpHs62lQi3HvjCn62JVR\" width=\"690\" height=\"320\" srcset=\"https://talk.nervos.org/uploads/default/optimized/2X/6/6eb67570722c0bb92f8625e84147dab3bf72e627_2_690x320.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/6/6eb67570722c0bb92f8625e84147dab3bf72e627_2_1035x480.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/6/6eb67570722c0bb92f8625e84147dab3bf72e627_2_1380x640.jpeg 2x\" data-dominant-color=\"E2DED3\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">image</span><span class=\"informations\">1920×892 354 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div><br>\n<div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://talk.nervos.org/uploads/default/original/2X/4/4e2b143e50b88c1813ba20f4abc94294138fef72.jpeg\" data-download-href=\"https://talk.nervos.org/uploads/default/4e2b143e50b88c1813ba20f4abc94294138fef72\" title=\"image\"><img src=\"https://talk.nervos.org/uploads/default/optimized/2X/4/4e2b143e50b88c1813ba20f4abc94294138fef72_2_690x307.jpeg\" alt=\"image\" data-base62-sha1=\"b9vxqDVsSejzGwi3l7XZ7U6og9A\" width=\"690\" height=\"307\" srcset=\"https://talk.nervos.org/uploads/default/optimized/2X/4/4e2b143e50b88c1813ba20f4abc94294138fef72_2_690x307.jpeg, https://talk.nervos.org/uploads/default/optimized/2X/4/4e2b143e50b88c1813ba20f4abc94294138fef72_2_1035x460.jpeg 1.5x, https://talk.nervos.org/uploads/default/optimized/2X/4/4e2b143e50b88c1813ba20f4abc94294138fef72_2_1380x614.jpeg 2x\" data-dominant-color=\"E6E2D8\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">image</span><span class=\"informations\">1920×856 245 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div></p>\n<ol start=\"4\">\n<li><a href=\"https://talk.nervos.org/t/ckb-ecosystem-biweekly-update/9821/37\" class=\"inline-onebox\">CKB Ecosystem Biweekly Update - #37 by zz_tovarishch</a> 每两周也会更新生态项目的进展</li>\n</ol>",
+          "like_count": 0,
+          "quote_count": 1
+        }
+      ]
+    },
+    {
+      "topic_id": 11554,
+      "title": "Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees",
+      "slug": "owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees",
+      "url": "https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554",
+      "created_at": "2026-12-23T12:12:20.954000+00:00",
+      "last_posted_at": "2026-12-26T13:42:04.583000+00:00",
+      "category_id": 70,
+      "tags": [],
+      "posters": [
+        "Original Poster, Most Recent Poster",
+        "Recent Poster",
+        "Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28762,
+          "post_number": 8,
+          "topic_id": 11554,
+          "topic_title": "Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees",
+          "topic_slug": "owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees",
+          "author": "Ayoub_Lesfer",
+          "created_at": "2026-12-26T10:55:55.717000+00:00",
+          "updated_at": "2026-12-26T10:55:55.717000+00:00",
+          "reply_to_post_number": 4,
+          "url": "https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554/8",
+          "content_text": "Thanks, that answers it. I should’ve said we already have an opt-in session on testnet, built on ckb-session-kit, so a pledge that loses the race gets rebuilt and signed again without a popup. What it can’t do is limit where the money goes. There’s a cap per transaction, but a leaked key could still pay anyone up to that cap until the session is closed. Tying the permission to one campaign and backer like you describe would fix that, so that’s the part I’d want from Pilot. On retiring the old attempt, the easy case is when the campaign cell it used has been spent by a committed tx, since it can’t land after that. If the other pledge is still in the pool we just wait, up to 90 seconds, before rebuilding.",
+          "content_html": "<p>Thanks, that answers it. I should’ve said we already have an opt-in session on testnet, built on ckb-session-kit, so a pledge that loses the race gets rebuilt and signed again without a popup. What it can’t do is limit where the money goes. There’s a cap per transaction, but a leaked key could still pay anyone up to that cap until the session is closed. Tying the permission to one campaign and backer like you describe would fix that, so that’s the part I’d want from Pilot. On retiring the old attempt, the easy case is when the campaign cell it used has been spent by a committed tx, since it can’t land after that. If the other pledge is still in the pool we just wait, up to 90 seconds, before rebuilding.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28763,
+          "post_number": 9,
+          "topic_id": 11554,
+          "topic_title": "Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees",
+          "topic_slug": "owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees",
+          "author": "Birdmannn",
+          "created_at": "2026-12-26T13:42:04.583000+00:00",
+          "updated_at": "2026-12-26T13:42:04.583000+00:00",
+          "reply_to_post_number": 8,
+          "url": "https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554/9",
+          "content_text": "Yes that’s exactly the security gap the planned on-chain enforcement is intended to address. I’ve put forth that direction in the nervos catalyst discussion that the authority cell commits to the user-approved rules and validator, and Pilot’s lock requires on-chain validation of the actual transaction.\nFor CrowdCell, the intended guarantee would be that the session can fund only the approved campaign and preserve the approved backer identity. Even someone holding a copied session key couldn’t redirect those funds outside the approved rules.\nV1 currently checks those templates in wallet software; moving their enforcement on-chain is already planned. Your example gives us a concrete case to validate that design against.\nAgreed on the conflict handling too-- once a different committed transaction spends the original campaign input, the stale pledge can be retired. While the competing pledge is only pending, waiting makes sense; the 90-second timeout itself isn’t proof that the original can no longer land.",
+          "content_html": "<p>Yes that’s exactly the security gap the planned on-chain enforcement is intended to address. I’ve put forth that direction in the nervos catalyst discussion that the authority cell commits to the user-approved rules and validator, and Pilot’s lock requires on-chain validation of the actual transaction.</p>\n<p>For CrowdCell, the intended guarantee would be that the session can fund only the approved campaign and preserve the approved backer identity. Even someone holding a copied session key couldn’t redirect those funds outside the approved rules.</p>\n<p>V1 currently checks those templates in wallet software; moving their enforcement on-chain is already planned. Your example gives us a concrete case to validate that design against.</p>\n<p>Agreed on the conflict handling too-- once a different committed transaction spends the original campaign input, the stale pledge can be retired. While the competing pledge is only pending, waiting makes sense; the 90-second timeout itself isn’t proof that the original can no longer land.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11396,
+      "title": "Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery",
+      "slug": "spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery",
+      "url": "https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396",
+      "created_at": "2026-11-30T08:15:55.746000+00:00",
+      "last_posted_at": "2026-12-26T09:26:59.154000+00:00",
+      "category_id": 77,
+      "tags": [
+        "In-Progress"
+      ],
+      "posters": [
+        "Original Poster, Most Recent Poster",
+        "Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28760,
+          "post_number": 12,
+          "topic_id": 11396,
+          "topic_title": "Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery",
+          "topic_slug": "spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery",
+          "author": "Dangbaty2004",
+          "created_at": "2026-12-26T09:26:59.154000+00:00",
+          "updated_at": "2026-12-26T09:26:59.154000+00:00",
+          "reply_to_post_number": 11,
+          "url": "https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396/12",
+          "content_text": "FiberContinuity — Week 2 Progress Update (December 26, 2026)\nHi @xingtianchunyan and the Spark Program Committee,\nThank you for following the project. Since my v1.4.0 update, I have focused on making device pairing dependable in real conditions, and I have started the Week 3 migration work. FiberContinuity is now at v1.6.0.\n1. Development progress\nPairing and synchronization\nDevices now use the relay’s time, so a wrong clock on a phone no longer breaks pairing.\nLinks can survive a page reload when protected with a passphrase. Otherwise they are revoked on close.\nBalance changes are published at once, and devices recover faster after a network switch.\nA storage outage no longer looks like a revoked link: devices wait and reconnect.\nEach link shows “Not opened yet”, “Viewing now” or “Last viewed”.\nHosted relay\nA new live check found on December 24 that pairing was unavailable on the live site, because no storage was configured there.\nThe relay now uses Vercel’s built-in Runtime Cache when Redis is not configured. It stores only encrypted snapshots, hashed link tokens and times. Redis remains supported for heavier use.\nInterface\nOpening a pairing link now asks one clear question: “Connect this device?”\nConnected devices show only what they can use, plus recent balance changes.\nEarly Week 3 work\nA stopped, zero-channel Fiber node can move from one browser to a clean second browser and keep its identity.\nAfter the move, the old browser can be told to refuse to start that node.\nSDK v1.2.0\nNew pairing, relay and Testnet node modules, an MIT license, and a quickstart that is tested exactly as written.\n2. Testing and verification\nVerification\nResult\nUnit tests\n126/126 passed\nHosted API tests\n22/22 passed\nSynchronization tests\n28/28 passed\nWeek 2 pairing and relay tests\n20/20 passed\nRelay storage, limits and outage tests\n21/21 passed\nClock, reload, outage and network-switch scenarios\n16/16 passed (simulated network)\nRandom network faults, 60 sessions\nPassed\nProduction build with Redis and with a Runtime Cache stand-in\nPassed (local)\nNode migration between two browsers\n10/10 passed (real Fiber WASM, local CKB RPC stand-in)\nPhysical desktop and mobile pairing\nConducted\nLive site: create, publish and read a link\nPassed\nLive site: revoke a link\nFix prepared, live confirmation pending\nThe migration tests also confirm that a wrong password, wrong key, damaged file and occupied target are refused, and that an interrupted restore can be completed safely.\n3. Open items\nLive revocation: in the latest live check, the link was no longer readable after revocation, but the relay returned an error because the cache took a moment to update. The fix passes locally, and I will share the live result here.\nPublic Testnet migration: the 10 migrations above used a local RPC stand-in. The same test against the public Testnet RPC is still to be completed.\nDevice evidence: I will record a repeatable test on Android Chrome and iPhone Safari, over Wi-Fi and 4G.\n4. Current application\nLive application: https://fiber-continuity.vercel.app/\nSource code: GitHub - tydeptrai21042004/FiberContinuity · GitHub\nCI verification: All Workflow Runs · GitHub\nVersions: application v1.6.0, Browser SDK v1.2.0, Fiber JS v0.10.1\n5. Next steps — Week 3\nConfirm live revocation and keep the live pairing check passing.\nRun the migration test against the public Testnet RPC.\nRecord the Android and iPhone test results.\nContinue the recovery validation and document its limits.\nThe scope has not changed. Synchronization is read-only and never transfers private keys, and node recovery remains limited to disposable zero-channel Testnet nodes.\nThank you again for your support. I would welcome your feedback, especially on the migration work.\nBest regards,\nDang Ba Ty",
+          "content_html": "<p><strong>FiberContinuity — Week 2 Progress Update (December 26, 2026)</strong></p>\n<p>Hi <a class=\"mention\" href=\"/u/xingtianchunyan\">@xingtianchunyan</a> and the Spark Program Committee,</p>\n<p>Thank you for following the project. Since my v1.4.0 update, I have focused on making device pairing dependable in real conditions, and I have started the Week 3 migration work. FiberContinuity is now at v1.6.0.</p>\n<h3><a name=\"p-28760-h-1-development-progress-1\" class=\"anchor\" href=\"#p-28760-h-1-development-progress-1\" aria-label=\"Heading link\"></a>1. Development progress</h3>\n<p><strong>Pairing and synchronization</strong></p>\n<ul>\n<li>Devices now use the relay’s time, so a wrong clock on a phone no longer breaks pairing.</li>\n<li>Links can survive a page reload when protected with a passphrase. Otherwise they are revoked on close.</li>\n<li>Balance changes are published at once, and devices recover faster after a network switch.</li>\n<li>A storage outage no longer looks like a revoked link: devices wait and reconnect.</li>\n<li>Each link shows “Not opened yet”, “Viewing now” or “Last viewed”.</li>\n</ul>\n<p><strong>Hosted relay</strong></p>\n<ul>\n<li>A new live check found on December 24 that pairing was unavailable on the live site, because no storage was configured there.</li>\n<li>The relay now uses Vercel’s built-in Runtime Cache when Redis is not configured. It stores only encrypted snapshots, hashed link tokens and times. Redis remains supported for heavier use.</li>\n</ul>\n<p><strong>Interface</strong></p>\n<ul>\n<li>Opening a pairing link now asks one clear question: “Connect this device?”</li>\n<li>Connected devices show only what they can use, plus recent balance changes.</li>\n</ul>\n<p><strong>Early Week 3 work</strong></p>\n<ul>\n<li>A stopped, zero-channel Fiber node can move from one browser to a clean second browser and keep its identity.</li>\n<li>After the move, the old browser can be told to refuse to start that node.</li>\n</ul>\n<p><strong>SDK v1.2.0</strong></p>\n<ul>\n<li>New pairing, relay and Testnet node modules, an MIT license, and a quickstart that is tested exactly as written.</li>\n</ul>\n<h3><a name=\"p-28760-h-2-testing-and-verification-2\" class=\"anchor\" href=\"#p-28760-h-2-testing-and-verification-2\" aria-label=\"Heading link\"></a>2. Testing and verification</h3>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th>Verification</th>\n<th>Result</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Unit tests</td>\n<td>126/126 passed</td>\n</tr>\n<tr>\n<td>Hosted API tests</td>\n<td>22/22 passed</td>\n</tr>\n<tr>\n<td>Synchronization tests</td>\n<td>28/28 passed</td>\n</tr>\n<tr>\n<td>Week 2 pairing and relay tests</td>\n<td>20/20 passed</td>\n</tr>\n<tr>\n<td>Relay storage, limits and outage tests</td>\n<td>21/21 passed</td>\n</tr>\n<tr>\n<td>Clock, reload, outage and network-switch scenarios</td>\n<td>16/16 passed (simulated network)</td>\n</tr>\n<tr>\n<td>Random network faults, 60 sessions</td>\n<td>Passed</td>\n</tr>\n<tr>\n<td>Production build with Redis and with a Runtime Cache stand-in</td>\n<td>Passed (local)</td>\n</tr>\n<tr>\n<td>Node migration between two browsers</td>\n<td>10/10 passed (real Fiber WASM, local CKB RPC stand-in)</td>\n</tr>\n<tr>\n<td>Physical desktop and mobile pairing</td>\n<td>Conducted</td>\n</tr>\n<tr>\n<td>Live site: create, publish and read a link</td>\n<td>Passed</td>\n</tr>\n<tr>\n<td>Live site: revoke a link</td>\n<td>Fix prepared, live confirmation pending</td>\n</tr>\n</tbody>\n</table>\n</div><p>The migration tests also confirm that a wrong password, wrong key, damaged file and occupied target are refused, and that an interrupted restore can be completed safely.</p>\n<h3><a name=\"p-28760-h-3-open-items-3\" class=\"anchor\" href=\"#p-28760-h-3-open-items-3\" aria-label=\"Heading link\"></a>3. Open items</h3>\n<ul>\n<li><strong>Live revocation:</strong> in the latest live check, the link was no longer readable after revocation, but the relay returned an error because the cache took a moment to update. The fix passes locally, and I will share the live result here.</li>\n<li><strong>Public Testnet migration:</strong> the 10 migrations above used a local RPC stand-in. The same test against the public Testnet RPC is still to be completed.</li>\n<li><strong>Device evidence:</strong> I will record a repeatable test on Android Chrome and iPhone Safari, over Wi-Fi and 4G.</li>\n</ul>\n<h3><a name=\"p-28760-h-4-current-application-4\" class=\"anchor\" href=\"#p-28760-h-4-current-application-4\" aria-label=\"Heading link\"></a>4. Current application</h3>\n<ul>\n<li><strong>Live application:</strong> <a href=\"https://fiber-continuity.vercel.app/\" rel=\"noopener nofollow ugc\">https://fiber-continuity.vercel.app/</a></li>\n<li><strong>Source code:</strong> <a href=\"https://github.com/tydeptrai21042004/FiberContinuity\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">GitHub - tydeptrai21042004/FiberContinuity · GitHub</a></li>\n<li><strong>CI verification:</strong> <a href=\"https://github.com/tydeptrai21042004/FiberContinuity/actions\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">All Workflow Runs · GitHub</a></li>\n<li><strong>Versions:</strong> application v1.6.0, Browser SDK v1.2.0, Fiber JS v0.10.1</li>\n</ul>\n<h3><a name=\"p-28760-h-5-next-steps-week-3-5\" class=\"anchor\" href=\"#p-28760-h-5-next-steps-week-3-5\" aria-label=\"Heading link\"></a>5. Next steps — Week 3</h3>\n<ul>\n<li>Confirm live revocation and keep the live pairing check passing.</li>\n<li>Run the migration test against the public Testnet RPC.</li>\n<li>Record the Android and iPhone test results.</li>\n<li>Continue the recovery validation and document its limits.</li>\n</ul>\n<p>The scope has not changed. Synchronization is read-only and never transfers private keys, and node recovery remains limited to disposable zero-channel Testnet nodes.</p>\n<p>Thank you again for your support. I would welcome your feedback, especially on the migration work.</p>\n<p>Best regards,<br>\nDang Ba Ty</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11041,
+      "title": "Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments",
+      "slug": "spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments",
+      "url": "https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041",
+      "created_at": "2026-10-24T09:20:12.046000+00:00",
+      "last_posted_at": "2026-12-26T01:39:15.504000+00:00",
+      "category_id": 77,
+      "tags": [
+        "In-Progress"
+      ],
+      "posters": [
+        "Original Poster, Most Recent Poster",
+        "Recent Poster",
+        "Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28758,
+          "post_number": 26,
+          "topic_id": 11041,
+          "topic_title": "Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments",
+          "topic_slug": "spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments",
+          "author": "Timilehin_Olowu",
+          "created_at": "2026-12-26T01:39:15.504000+00:00",
+          "updated_at": "2026-12-26T01:39:15.504000+00:00",
+          "reply_to_post_number": 25,
+          "url": "https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041/26",
+          "content_text": "Hi @xingtianchunyan and the Spark Program Committee,\nI’ve received the final installment. Thank you very much.\nThank you for the careful, fair review and for recognising the technical work. The feedback on user validation is fair: getting real people to try MeterNet was harder than building it, and that’s the part I most want to improve.\nEverything stays open source, and the public demo is still running at https://162-35-37-143.sslip.io. I’ll keep looking for real users and practical places to use pay-per-MB Fiber payments, and I’ll share anything useful I learn here.\nThanks again to the committee and the Nervos community for supporting MeterNet.\nTimilehin",
+          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/xingtianchunyan\">@xingtianchunyan</a> and the Spark Program Committee,</p>\n<p>I’ve received the final installment. Thank you very much.</p>\n<p>Thank you for the careful, fair review and for recognising the technical work. The feedback on user validation is fair: getting real people to try MeterNet was harder than building it, and that’s the part I most want to improve.</p>\n<p>Everything stays open source, and the public demo is still running at <a href=\"https://162-35-37-143.sslip.io\" rel=\"noopener nofollow ugc\">https://162-35-37-143.sslip.io</a>. I’ll keep looking for real users and practical places to use pay-per-MB Fiber payments, and I’ll share anything useful I learn here.</p>\n<p>Thanks again to the committee and the Nervos community for supporting MeterNet.</p>\n<p>Timilehin</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    }
+  ]
+}
