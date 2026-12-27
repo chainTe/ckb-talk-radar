@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CKB Talk Radar Daily Brief</title>
+  <link rel="canonical" href="https://chainte.github.io/ckb-talk-radar/">
+  <link rel="alternate" type="application/rss+xml" title="CKB Talk Radar RSS" href="https://chainte.github.io/ckb-talk-radar/rss.xml">
+  <meta name="description" content="Nervos Talk 最近 24 小时社区日报、活跃话题和 RSS 订阅。">
+  <style>
+    :root {
+      --bg: #f2eee6;
+      --paper: rgba(255, 251, 244, 0.78);
+      --ink: #1b160f;
+      --muted: #6a5d4b;
+      --accent: #b84d1a;
+      --accent-soft: rgba(184, 77, 26, 0.14);
+      --line: rgba(27, 22, 15, 0.12);
+      --shadow: 0 28px 60px rgba(71, 47, 22, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(184, 77, 26, 0.18), transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(33, 119, 101, 0.15), transparent 25%),
+        linear-gradient(180deg, #f8f2e8 0%, var(--bg) 100%);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(27, 22, 15, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(27, 22, 15, 0.03) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.38), transparent 78%);
+    }
+    a { color: inherit; }
+    .shell {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+      position: relative;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .hero-panel, .side-panel, .section {
+      background: var(--paper);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: var(--shadow);
+      border-radius: 28px;
+    }
+    .hero-panel {
+      padding: 34px;
+      min-height: 340px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-panel::after {
+      content: "Daily Brief";
+      position: absolute;
+      right: -12px;
+      bottom: 6px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(52px, 10vw, 120px);
+      color: rgba(27, 22, 15, 0.06);
+      letter-spacing: -0.06em;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: currentColor;
+    }
+    h1 {
+      margin: 18px 0 14px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(44px, 5vw, 76px);
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+      max-width: 8ch;
+    }
+    .lede {
+      margin: 0;
+      max-width: 54ch;
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .hero-meta span {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .side-panel {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--line);
+      min-height: 116px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stat-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 11px;
+    }
+    .stat-value {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+    }
+    .feed-box {
+      border-radius: 22px;
+      background: linear-gradient(135deg, #1d3d38, #28554c 62%, #17312c);
+      color: #f6f0e5;
+      padding: 18px 20px;
+    }
+    .feed-box p {
+      margin: 0 0 14px;
+      line-height: 1.6;
+      color: rgba(246, 240, 229, 0.78);
+    }
+    .feed-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .feed-links a {
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .section {
+      padding: 24px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: 30px;
+      letter-spacing: -0.04em;
+    }
+    .section-header span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .summary-panel {
+      line-height: 1.72;
+      color: #2f281f;
+    }
+    .summary-panel h3 {
+      margin: 18px 0 10px;
+      font-size: 18px;
+    }
+    .summary-panel ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel p {
+      margin: 0 0 10px;
+    }
+    .summary-panel code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(27, 22, 15, 0.08);
+      font-size: 0.95em;
+    }
+    .summary-panel .citations {
+      font-size: 0.92em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .summary-panel .citations a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .source-index {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .source-index h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .source-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .source-list li {
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.58);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .source-list code {
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    .source-meta {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .topic-list {
+      display: grid;
+      gap: 14px;
+    }
+    .topic-card {
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.58));
+      display: grid;
+      gap: 10px;
+    }
+    .topic-card header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+    }
+    .topic-card h3 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+    .count-pill {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .excerpt {
+      margin: 0;
+      color: #463a2c;
+      line-height: 1.68;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag-row span {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(29, 61, 56, 0.08);
+      color: #28554c;
+      font-size: 12px;
+    }
+    .side-stack {
+      display: grid;
+      gap: 20px;
+    }
+    .mini-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .mini-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      color: #43372a;
+    }
+    .mini-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .mini-list span {
+      color: var(--muted);
+    }
+    .mini-list strong {
+      font-size: 14px;
+    }
+    .keyword-cloud {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .keyword-cloud li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(184, 77, 26, 0.08);
+      color: #6b2c11;
+      font-size: 13px;
+    }
+    .keyword-cloud span {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(184, 77, 26, 0.14);
+      font-size: 11px;
+    }
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+    .timeline-row {
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.7);
+    }
+    .timeline-row time {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .timeline-row strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .timeline-row p {
+      margin: 0;
+      color: #473c2f;
+      line-height: 1.66;
+    }
+    .footer {
+      padding: 20px 2px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 980px) {
+      .hero, .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .shell {
+        width: min(100vw - 20px, 1180px);
+        padding-top: 12px;
+      }
+      .hero-panel, .side-panel, .section {
+        border-radius: 24px;
+      }
+      .hero-panel {
+        padding: 24px;
+      }
+      .stat-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <article class="hero-panel">
+        <div class="eyebrow">CKB Talk Radar</div>
+        <h1>Daily community pulse.</h1>
+        <p class="lede">把 Nervos Talk 最近 24 小时的讨论浓缩成一页日报。左手看 AI 总结，右手看主题热度、关键词和作者活跃度，底部顺手订阅 RSS。</p>
+        <div class="hero-meta">
+          <span>统计窗口 2026-12-27 05:14:28 CST - 2026-12-28 05:14:28 CST</span>
+          <span>生成时间 2026-12-28 05:14:33 CST</span>
+          <span>总结模式 ai:openai-compatible</span>
+        </div>
+      </article>
+      <aside class="side-panel">
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-label">Active Topics</span><strong class="stat-value">6</strong></article>
+<article class="stat-card"><span class="stat-label">Posts</span><strong class="stat-value">9</strong></article>
+<article class="stat-card"><span class="stat-label">Authors</span><strong class="stat-value">7</strong></article>
+<article class="stat-card"><span class="stat-label">Window</span><strong class="stat-value">24h</strong></article>
+        </div>
+        <section class="feed-box">
+          <p>稳定入口已经写到 <code>outputs/latest/</code>。本地服务启动后，首页会指向这份最新日报，RSS 也会同步刷新。</p>
+          <div class="feed-links">
+            <a href="./rss.xml">订阅 RSS</a>
+            <a href="./history/">历史归档</a>
+            <a href="./report.md">查看 Markdown</a>
+            <a href="./snapshot.json">查看 JSON</a>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="main-grid">
+      <article class="section">
+        <div class="section-header">
+          <h2>今天发生了什么</h2>
+          <span>ai:openai-compatible</span>
+        </div>
+        <div class="summary-panel">
+          <h2>今日发生了什么</h2>
+<p>今天论坛的主线是 Spark Program 两个项目的资助拨付与阶段进展：CKB Quantum Exposure Index 的首笔 20%（62,015.6 CKB）已转入项目多签钱包，项目方随后确认收到 <span class="citations">[<a href="#source-s02">S02</a>, <a href="#source-s03">S03</a>]</span>；ckb-cycle-tools 也确认收到首笔 20%（61,538.4 CKB），并发布了 12 月 21—27 日的第 1 周更新 <span class="citations">[<a href="#source-s04">S04</a>]</span>。同时，社区继续讨论 CKB 上的应用与内容：Cais 7 浏览器射击游戏开放测试至 12 月 31 日 <span class="citations">[<a href="#source-s01">S01</a>]</span>，Builder Story 第 2 期介绍 Tea 与 Quantum Purse <span class="citations">[<a href="#source-s05">S05</a>, <a href="#source-s06">S06</a>]</span>，Sorus 徽章/票券协议也在讨论共享 SMT-backed Cell 的适用场景 <span class="citations">[<a href="#source-s07">S07</a>, <a href="#source-s08">S08</a>]</span>。此外，Invisibook 发布每周进展，提到更新 ACM CCS 论文并测试多节点性能 <span class="citations">[<a href="#source-s09">S09</a>]</span>。</p>
+<h2>重点话题</h2>
+<ul>
+<li><strong>Spark Program 两个项目进入拨款与周报节奏</strong>：CKB Quantum Exposure Index 确认首笔 20% 资助已拨付 <span class="citations">[<a href="#source-s02">S02</a>]</span>，项目方回复已收到款项 <span class="citations">[<a href="#source-s03">S03</a>]</span>；ckb-cycle-tools 确认收到首笔 20%（61,538.4 CKB），并说明剩余 80% 将随工作进展或完成时支付 <span class="citations">[<a href="#source-s04">S04</a>]</span>。</li>
+<li><strong>Cais 7 开放测试临近截止</strong>：这是一个无需安装、可在电脑或手机浏览器运行的第一人称射击游戏，目前运行在 CKB 测试网上，开放测试将于 12 月 31 日 23:59 UTC 结束 <span class="citations">[<a href="#source-s01">S01</a>]</span>。</li>
+<li><strong>Builder Story 第 2 期上线并转载到论坛</strong>：本期讲述 Tea 与 Quantum Purse 的故事，提供中英文版本，并邀请社区在论坛提问交流 <span class="citations">[<a href="#source-s05">S05</a>, <a href="#source-s06">S06</a>]</span>；文中提到 Tea 最初被“把已有密码学库编译成 RISC-V 程序直接上链运行”吸引，后来答应开发抗量子钱包 <span class="citations">[<a href="#source-s06">S06</a>]</span>。</li>
+<li><strong>Sorus 讨论共享 SMT-backed Cell 的定位</strong>：有回复认为，共享 SMT-backed Cell 很适合徽章、票券、游戏成就这类大规模、低价值数字资产，并认为这对游戏场景来得正是时候 <span class="citations">[<a href="#source-s07">S07</a>]</span>；LusoCryptoLabs 回应称，高价值或需要其他脚本读取和组合的资产更适合放在独立 Cell 中，并提到 Spore <span class="citations">[<a href="#source-s08">S08</a>]</span>。</li>
+<li><strong>Invisibook 更新研究进展</strong>：本周周报提到更新 Invisibook 论文，并为 ACM CCS 论文测试多节点性能 <span class="citations">[<a href="#source-s09">S09</a>]</span>。</li>
+</ul>
+<h2>值得继续跟进</h2>
+<ul>
+<li><strong>Cais 7 测试收尾与反馈</strong>：开放测试将在 12 月 31 日结束，后续可关注玩家反馈和项目是否公布测试结果 <span class="citations">[<a href="#source-s01">S01</a>]</span>。</li>
+<li><strong>Spark Program 项目的后续里程碑</strong>：CKB Quantum Exposure Index 和 ckb-cycle-tools 都处于首笔资助后的执行阶段，后续可观察交付进展与下一阶段拨付情况 <span class="citations">[<a href="#source-s02">S02</a>, <a href="#source-s03">S03</a>, <a href="#source-s04">S04</a>]</span>。</li>
+<li><strong>Sorus 在游戏资产场景的落地方式</strong>：共享 SMT-backed Cell 与独立 Cell 的取舍仍在讨论中，后续可关注徽章、票券和游戏成就等场景如何实际采用 <span class="citations">[<a href="#source-s07">S07</a>, <a href="#source-s08">S08</a>]</span>；Invisibook 的 ACM CCS 论文与多节点性能测试结果也值得继续观察 <span class="citations">[<a href="#source-s09">S09</a>]</span>。</li>
+</ul>
+          <div class="source-index">
+            <h3>来源索引</h3>
+            <ul class="source-list"><li id="source-s01"><div><code>S01</code><a href="https://talk.nervos.org/t/cais-7-a-browser-shooter-built-on-ckb-in-open-beta-until-december-31/11595/1">Cais 7: a browser shooter built on CKB, in open beta until December 31</a></div><div class="source-meta">LusoCryptoLabs · 2026-12-28 02:37:42 CST</div><div>Cais 7 is a first-person shooter that runs in the browser, on a computer or a phone. There is nothing to install. The open beta is on now, on CKB testnet, and ends on Thursday 31 December at 23:59 UTC. Play: https://cais7.com Every week, the best player&#x27;s name is painted on a...</div></li><li id="source-s02"><div><code>S02</code><a href="https://talk.nervos.org/t/spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain/11453/6">Spark Program | CKB Quantum Exposure Index: how much CKB sits behind public keys that are already on-chain</a></div><div class="source-meta">xingtianchunyan · 2026-12-27 23:11:20 CST</div><div>Hi @ebubedev , The first installment (20%, 62,015.6 CKB) has been disbursed. The funding has been transferred to the project’s multi-signature wallet, multi-signature wallet address :...</div></li><li id="source-s03"><div><code>S03</code><a href="https://talk.nervos.org/t/spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain/11453/7">Spark Program | CKB Quantum Exposure Index: how much CKB sits behind public keys that are already on-chain</a></div><div class="source-meta">ebubedev · 2026-12-28 01:18:13 CST</div><div>payment has been recieved</div></li><li id="source-s04"><div><code>S04</code><a href="https://talk.nervos.org/t/spark-program-ckb-cycle-tools-cycle-reports-on-pull-requests-first-run-outside-my-own-repositories/11446/6">Spark Program | ckb-cycle-tools: cycle reports on pull requests, first run outside my own repositories</a></div><div class="source-meta">tun_tunn03 · 2026-12-28 01:04:49 CST</div><div>Week 1 update (21-27 Dec) Hi xingtian and the committee, First, I confirm receipt of the first installment, 20% (61,538.4 CKB), in transaction 0x15b4cabf…2be3. I understand the remaining 80% comes as the work progresses or at completion. Done this week The Action in its own...</div></li><li id="source-s05"><div><code>S05</code><a href="https://talk.nervos.org/t/builder-story-no-02-at-first-he-just-thought-it-was-cool-tea-and-quantum-purse/11594/1">Builder Story No. 02 - At First, He Just Thought It Was Cool: Tea and Quantum Purse</a></div><div class="source-meta">yixiu.ckbfans.bit · 2026-12-27 21:36:23 CST</div><div>中文版 image1600×900 116 KB Builder Story No. 02 · First published on CKBdapps: At First, He Just Thought It Was Cool: Tea and Quantum Purse . Mirrored here for discussion — Tea is on this forum as @tea , questions welcome. One word kept coming up in my conversation with Tea....</div></li><li id="source-s06"><div><code>S06</code><a href="https://talk.nervos.org/t/builder-story-no-02-at-first-he-just-thought-it-was-cool-tea-and-quantum-purse/11594/2">Builder Story No. 02 - At First, He Just Thought It Was Cool: Tea and Quantum Purse</a></div><div class="source-meta">yixiu.ckbfans.bit · 2026-12-27 21:43:49 CST</div><div>English version Builder Story No. 02 · 是来自 @tea 的故事，首发于 CKBdapps： 一开始，只是觉得很酷：Tea 与 Quantum Purse（English version）。转载到这里方便大家评论交流。 在与 Tea 的交谈中，有一个回答反复出现。 “我觉得很酷。” 刚接触 CKB 时，Tea 发现，开发者可以把已有的密码学库编译成 RISC-V 程序，直接放到链上运行。 问起当时的感受，他就是这么说的。 后来，有人问他，愿不愿意为 CKB 开发一个抗量子钱包。他几乎毫不犹豫就答应了。...</div></li><li id="source-s07"><div><code>S07</code><a href="https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587/3">Sorus: an open protocol for badges and tickets on CKB, with no CKB locked to hold them</a></div><div class="source-meta">ArthurZhang · 2026-12-27 11:47:58 CST</div><div>Cool. Using a shared SMT-backed Cell makes a lot of sense for large-scale, low-value digital assets such as badges, tickets and game achievements. This comes at a very good time, especially with gaming in mind. My original idea for bringing game equipment into channels was to...</div></li><li id="source-s08"><div><code>S08</code><a href="https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587/4">Sorus: an open protocol for badges and tickets on CKB, with no CKB locked to hold them</a></div><div class="source-meta">LusoCryptoLabs · 2026-12-27 19:04:22 CST</div><div>Thank you, this is a very useful way to look at it. I agree about Spore: an asset with high value, or one that other scripts need to read and compose with, is better in a cell of its own. Thanks also to apltang.bit for the kind words. On your two questions, this is what the...</div></li><li id="source-s09"><div><code>S09</code><a href="https://talk.nervos.org/t/dis-decentralized-privacy-order-book-appchain-based-on-ckb-l1-2026-phase-1/10015/58">[DIS] Decentralized privacy order-book appchain based on CKB L1 - 2026.phase-1</a></div><div class="source-meta">Lawliet_Chan · 2026-12-27 10:09:57 CST</div><div>Weekly Report 2026.12.27 update the invisibook paper for ACM CCS test multi-node performance of invisibook for ACM CCS paper</div></li></ul>
+          </div>
+        </div>
+      </article>
+
+      <aside class="side-stack">
+        <section class="section">
+          <div class="section-header">
+            <h2>Theme Split</h2>
+            <span>topic intent</span>
+          </div>
+          <ul class="mini-list"><li><span>技术开发</span><strong>7</strong></li><li><span>其他</span><strong>1</strong></li><li><span>社区互动</span><strong>1</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Top Authors</h2>
+            <span>recent participants</span>
+          </div>
+          <ul class="mini-list"><li><span>@LusoCryptoLabs</span><strong>2</strong></li><li><span>@yixiu.ckbfans.bit</span><strong>2</strong></li><li><span>@ebubedev</span><strong>1</strong></li><li><span>@tun_tunn03</span><strong>1</strong></li><li><span>@xingtianchunyan</span><strong>1</strong></li><li><span>@ArthurZhang</span><strong>1</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Keywords</h2>
+            <span>conversation texture</span>
+          </div>
+          <ul class="keyword-cloud"><li>tea<span>130</span></li><li>ckb<span>86</span></li><li>was<span>74</span></li><li>you<span>48</span></li><li>quantum<span>45</span></li><li>wallet<span>40</span></li><li>purse<span>34</span></li><li>had<span>33</span></li></ul>
+        </section>
+      </aside>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Active Topics</h2>
+        <span>sorted by recent post volume</span>
+      </div>
+      <div class="topic-list"><article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain/11453">Spark Program | CKB Quantum Exposure Index: how much CKB sits behind public keys that are already on-chain</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-28 01:18:13 CST</span><span>ebubedev, xingtianchunyan</span></div><p class="excerpt">Hi @ebubedev , The first installment (20%, 62,015.6 CKB) has been disbursed. The funding has been transferred to the project’s multi-signature wallet, multi-signature wallet address :...</p><div class="tag-row"><span>In-Progress</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/builder-story-no-02-at-first-he-just-thought-it-was-cool-tea-and-quantum-purse/11594">Builder Story No. 02 - At First, He Just Thought It Was Cool: Tea and Quantum Purse</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-27 21:43:49 CST</span><span>yixiu.ckbfans.bit</span></div><p class="excerpt">中文版 image1600×900 116 KB Builder Story No. 02 · First published on CKBdapps: At First, He Just Thought It Was Cool: Tea and Quantum Purse . Mirrored here for discussion — Tea is on this forum as @tea , questions welcome. One word kept coming up in my...</p><div class="tag-row"><span>Builder-Story</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587">Sorus: an open protocol for badges and tickets on CKB, with no CKB locked to hold them</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-27 19:04:22 CST</span><span>ArthurZhang, LusoCryptoLabs</span></div><p class="excerpt">Cool. Using a shared SMT-backed Cell makes a lot of sense for large-scale, low-value digital assets such as badges, tickets and game achievements. This comes at a very good time, especially with gaming in mind. My original idea for bringing game equipment...</p><div class="tag-row"><span>dapp</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/cais-7-a-browser-shooter-built-on-ckb-in-open-beta-until-december-31/11595">Cais 7: a browser shooter built on CKB, in open beta until December 31</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-28 02:37:42 CST</span><span>LusoCryptoLabs</span></div><p class="excerpt">Cais 7 is a first-person shooter that runs in the browser, on a computer or a phone. There is nothing to install. The open beta is on now, on CKB testnet, and ends on Thursday 31 December at 23:59 UTC. Play: https://cais7.com Every week, the best player&#x27;s...</p><div class="tag-row"><span>dapp</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-ckb-cycle-tools-cycle-reports-on-pull-requests-first-run-outside-my-own-repositories/11446">Spark Program | ckb-cycle-tools: cycle reports on pull requests, first run outside my own repositories</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-28 01:04:49 CST</span><span>tun_tunn03</span></div><p class="excerpt">Week 1 update (21-27 Dec) Hi xingtian and the committee, First, I confirm receipt of the first installment, 20% (61,538.4 CKB), in transaction 0x15b4cabf…2be3. I understand the remaining 80% comes as the work progresses or at completion. Done this week The...</p><div class="tag-row"><span>In-Progress</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/dis-decentralized-privacy-order-book-appchain-based-on-ckb-l1-2026-phase-1/10015">[DIS] Decentralized privacy order-book appchain based on CKB L1 - 2026.phase-1</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-27 10:09:57 CST</span><span>Lawliet_Chan</span></div><p class="excerpt">Weekly Report 2026.12.27 update the invisibook paper for ACM CCS test multi-node performance of invisibook for ACM CCS paper</p><div class="tag-row"><span>appchain</span></div></article></div>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Recent Timeline</h2>
+        <span>latest 18 posts</span>
+      </div>
+      <div class="timeline"><article class="timeline-row"><time>2026-12-28 02:37:42 CST</time><strong><a href="https://talk.nervos.org/t/cais-7-a-browser-shooter-built-on-ckb-in-open-beta-until-december-31/11595/1">Cais 7: a browser shooter built on CKB, in open beta until December 31</a> · @LusoCryptoLabs</strong><p>Cais 7 is a first-person shooter that runs in the browser, on a computer or a phone. There is nothing to install. The open beta is on now, on CKB testnet, and ends on Thursday 31 December at 23:59 UTC. Play:...</p></article>
+<article class="timeline-row"><time>2026-12-28 01:18:13 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain/11453/7">Spark Program | CKB Quantum Exposure Index: how much CKB sits behind public keys that are already on-chain</a> · @ebubedev</strong><p>payment has been recieved</p></article>
+<article class="timeline-row"><time>2026-12-28 01:04:49 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-ckb-cycle-tools-cycle-reports-on-pull-requests-first-run-outside-my-own-repositories/11446/6">Spark Program | ckb-cycle-tools: cycle reports on pull requests, first run outside my own repositories</a> · @tun_tunn03</strong><p>Week 1 update (21-27 Dec) Hi xingtian and the committee, First, I confirm receipt of the first installment, 20% (61,538.4 CKB), in transaction 0x15b4cabf…2be3. I understand the remaining 80% comes as the work...</p></article>
+<article class="timeline-row"><time>2026-12-27 23:11:20 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain/11453/6">Spark Program | CKB Quantum Exposure Index: how much CKB sits behind public keys that are already on-chain</a> · @xingtianchunyan</strong><p>Hi @ebubedev , The first installment (20%, 62,015.6 CKB) has been disbursed. The funding has been transferred to the project’s multi-signature wallet, multi-signature wallet address :...</p></article>
+<article class="timeline-row"><time>2026-12-27 21:43:49 CST</time><strong><a href="https://talk.nervos.org/t/builder-story-no-02-at-first-he-just-thought-it-was-cool-tea-and-quantum-purse/11594/2">Builder Story No. 02 - At First, He Just Thought It Was Cool: Tea and Quantum Purse</a> · @yixiu.ckbfans.bit</strong><p>English version Builder Story No. 02 · 是来自 @tea 的故事，首发于 CKBdapps： 一开始，只是觉得很酷：Tea 与 Quantum Purse（English version）。转载到这里方便大家评论交流。 在与 Tea 的交谈中，有一个回答反复出现。 “我觉得很酷。” 刚接触 CKB 时，Tea 发现，开发者可以把已有的密码学库编译成 RISC-V 程序，直接放到链上运行。...</p></article>
+<article class="timeline-row"><time>2026-12-27 21:36:23 CST</time><strong><a href="https://talk.nervos.org/t/builder-story-no-02-at-first-he-just-thought-it-was-cool-tea-and-quantum-purse/11594/1">Builder Story No. 02 - At First, He Just Thought It Was Cool: Tea and Quantum Purse</a> · @yixiu.ckbfans.bit</strong><p>中文版 image1600×900 116 KB Builder Story No. 02 · First published on CKBdapps: At First, He Just Thought It Was Cool: Tea and Quantum Purse . Mirrored here for discussion — Tea is on this forum as @tea , questions...</p></article>
+<article class="timeline-row"><time>2026-12-27 19:04:22 CST</time><strong><a href="https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587/4">Sorus: an open protocol for badges and tickets on CKB, with no CKB locked to hold them</a> · @LusoCryptoLabs</strong><p>Thank you, this is a very useful way to look at it. I agree about Spore: an asset with high value, or one that other scripts need to read and compose with, is better in a cell of its own. Thanks also to apltang.bit...</p></article>
+<article class="timeline-row"><time>2026-12-27 11:47:58 CST</time><strong><a href="https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587/3">Sorus: an open protocol for badges and tickets on CKB, with no CKB locked to hold them</a> · @ArthurZhang</strong><p>Cool. Using a shared SMT-backed Cell makes a lot of sense for large-scale, low-value digital assets such as badges, tickets and game achievements. This comes at a very good time, especially with gaming in mind. My...</p></article>
+<article class="timeline-row"><time>2026-12-27 10:09:57 CST</time><strong><a href="https://talk.nervos.org/t/dis-decentralized-privacy-order-book-appchain-based-on-ckb-l1-2026-phase-1/10015/58">[DIS] Decentralized privacy order-book appchain based on CKB L1 - 2026.phase-1</a> · @Lawliet_Chan</strong><p>Weekly Report 2026.12.27 update the invisibook paper for ACM CCS test multi-node performance of invisibook for ACM CCS paper</p></article></div>
+    </section>
+
+    <footer class="footer">
+      Built from Discourse JSON endpoints on https://talk.nervos.org.
+    </footer>
+  </main>
+</body>
+</html>

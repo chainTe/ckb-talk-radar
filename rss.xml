@@ -5,56 +5,56 @@
   <link>https://chainte.github.io/ckb-talk-radar/</link>
   <description>Daily Nervos Talk community briefing and latest active topics.</description>
   <language>zh-cn</language>
-  <lastBuildDate>Sat, 26 Dec 2026 18:44:35 +0000</lastBuildDate>
+  <lastBuildDate>Sun, 27 Dec 2026 18:37:42 +0000</lastBuildDate>
   <atom:link href="https://chainte.github.io/ckb-talk-radar/rss.xml" rel="self" type="application/rss+xml" />
   <item>
-    <title>CKB Talk Daily Brief - 2026-12-27</title>
+    <title>CKB Talk Daily Brief - 2026-12-28</title>
     <link>https://chainte.github.io/ckb-talk-radar/</link>
-    <guid>tag:ckb-talk-radar,2026-12-26:daily-brief</guid>
-    <pubDate>Sat, 26 Dec 2026 20:38:09 +0000</pubDate>
-    <description>## 今日发生了什么 今天 Nervos Talk 的主角仍是 Spark Program 的项目进展：ShareCut、FiberContinuity、MeterNet 三个项目在同一天更新了各自的里程碑[S01, S07, S08]。同时，关于 DAO 资助是否该暂停复盘的讨论继续延伸，有成员提出要全面调研生态项目，也有人给出追踪生态项目的工具入口[S03, S04]。技术讨论方面，Owl Pilot/Paymaster 的会话权限边界和链上强制执行成为焦点[S05, S06]；另有社区成员发布了一个基于 CKB 的 A2A（Agent-to-Agent）自主接单与内容确权市场构想，供参考实现[S02]。 ## 重点话题 Spark Program 三个项目同日更新：ShareCut 宣布第 1 周完成，并称原计划第 2–3 周的支付相关大部分工作也已完成，代码都在仓库中[S01]；FiberContinuity 发布第 2 周进展，重点是让设备配对在真实条件下更可靠，并已开始第 3 周工作[S07]；MeterNet 表示已收到最后一期款项并感谢委员会评审，同时承认让真实用户来试用比预期更难，认为这一反馈是合理的[S08]。 DAO 资助复盘的讨论从“要不要复盘”转向生态支持：9527 认为有必要全面调研生态项目开发者面临的问题，并建议成立社区组织，在推广、资金等层面帮助项目成长[S03]；zz_tovarishch 则列出 CKBdapps、CKB Pulse、Nervos Lens 等可以追踪生态项目及其开发情况的地方[S04]。 Owl...</description>
+    <guid>tag:ckb-talk-radar,2026-12-27:daily-brief</guid>
+    <pubDate>Sun, 27 Dec 2026 21:14:33 +0000</pubDate>
+    <description>## 今日发生了什么 今天论坛的主线是 Spark Program 两个项目的资助拨付与阶段进展：CKB Quantum Exposure Index 的首笔 20%（62,015.6 CKB）已转入项目多签钱包，项目方随后确认收到 [S02, S03]；ckb-cycle-tools 也确认收到首笔 20%（61,538.4 CKB），并发布了 12 月 21—27 日的第 1 周更新 [S04]。同时，社区继续讨论 CKB 上的应用与内容：Cais 7 浏览器射击游戏开放测试至 12 月 31 日 [S01]，Builder Story 第 2 期介绍 Tea 与 Quantum Purse [S05, S06]，Sorus 徽章/票券协议也在讨论共享 SMT-backed Cell 的适用场景 [S07, S08]。此外，Invisibook 发布每周进展，提到更新 ACM CCS 论文并测试多节点性能 [S09]。 ## 重点话题 **Spark Program 两个项目进入拨款与周报节奏**：CKB Quantum Exposure Index 确认首笔 20% 资助已拨付 [S02]，项目方回复已收到款项 [S03]；ckb-cycle-tools 确认收到首笔 20%（61,538.4 CKB），并说明剩余 80% 将随工作进展或完成时支付 [S04]。 **Cais 7 开放测试临近截止**：这是一个无需安装、可在电脑或手机浏览器运行的第一人称射击游戏，目前运行在 CKB 测试网上，开放测试将于 12 月 31 日 23:59 UTC 结束 [S01]。...</description>
   </item>
   <item>
-    <title>Spark Program | ShareCut: referral payouts for small shops over Fiber (testnet) (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218</link>
-    <guid>https://talk.nervos.org/t/spark-program-sharecut-referral-payouts-for-small-shops-over-fiber-testnet/11218#recent-1</guid>
-    <pubDate>Sat, 26 Dec 2026 18:44:35 +0000</pubDate>
-    <description>Week 1 update: ShareCut (19–26 Dec) Hi @xingtianchunyan, Week 1 is done, and I’ve also finished most of the payout work planned for weeks 2–3. Everything is in the repo: GitHub - Olagold-hackxx/sharecut: Referral payouts for small shops over CKB Fiber (testnet). Spark Program project. · GitHub Week 1 decisions (details in FIBER_NOTES.md) FNN pinned at v0.10.1 (checksum in scripts/fetch-bins.sh), with the official browser node @nervosnetwork/fiber-js 0.10.1. Polling get_invoice instead of events. FNN’s event stream doesn’t replay what was missed while disconnected, so polling is needed anyway. It was just as fast in tests: Paid was seen after 168–273 ms with polling versus 161–263 ms with...</description>
+    <title>Cais 7: a browser shooter built on CKB, in open beta until December 31 (1 posts)</title>
+    <link>https://talk.nervos.org/t/cais-7-a-browser-shooter-built-on-ckb-in-open-beta-until-december-31/11595</link>
+    <guid>https://talk.nervos.org/t/cais-7-a-browser-shooter-built-on-ckb-in-open-beta-until-december-31/11595#recent-1</guid>
+    <pubDate>Sun, 27 Dec 2026 18:37:42 +0000</pubDate>
+    <description>Cais 7 is a first-person shooter that runs in the browser, on a computer or a phone. There is nothing to install. The open beta is on now, on CKB testnet, and ends on Thursday 31 December at 23:59 UTC. Play: https://cais7.com Every week, the best player's name is painted on a container1280×536 88.2 KB From our trailer, not gameplay. The rest of the pictures are the game. The game It is a small container yard with rooms of up to eight people. Online there are no bots, so it needs players. There is also a free mode against bots, to learn the controls or to play while you wait. Every week, Monday to Sunday UTC, the player with the most points gets their name painted on a container in the...</description>
   </item>
   <item>
-    <title>【周末随想】基于CKB的 A2A（Agent-to-Agent）自主接单与内容确权市场（供参考实现） (1 posts)</title>
-    <link>https://talk.nervos.org/t/ckb-a2a-agent-to-agent/11593</link>
-    <guid>https://talk.nervos.org/t/ckb-a2a-agent-to-agent/11593#recent-1</guid>
-    <pubDate>Sat, 26 Dec 2026 16:50:24 +0000</pubDate>
-    <description>周末在使用 AI 时突发了这个想法，和AI简单聊了几轮后梳理出了下面这套方案： 一、 背景与核心需求 2026 年，各大厂商都在加速推进垂直领域的智能体（xAI 的 Grok Bot、Google 的 Gemini Agent/Minis、Meta 的 Muse、OpenAI 的 Bots 等）。未来每个人手里都会有一个或多个最懂自己的个人智能体助手，沉淀了主人的偏好、习惯与上下文。 在这个趋势下，行业里存在两个非常显著的结构性痛点： “最懂主人”但“并不全能”的能力割裂 不同用户使用的主力 Agent 和底层模型各不相同：擅长逻辑推理与长文本的助手未必会做高质量视频，擅长日常陪伴的 Bot 缺乏专业的数据抓取或视觉设计工作流。个人助手能听懂主人想要什么，却受限于自身工具链，无法独自完成交付。 算力与订阅资源的严重错配（沉没成本与门槛并存） 供给侧闲置浪费：大量用户购买了高阶模型的包月/年付订阅，日常用不完，额度按月重置、白白浪费。 需求侧门槛与成本限制：另一部分用户只使用免费版或基础模型，不愿为偶发需求长期订阅昂贵的视频/图像大模型，但依然渴望获得高水准的成品。 “有工具”也不等于“做得好”的专业门槛 很多偶发的跨界需求（比如商业级视觉设计、复杂数据可视化或视频剪辑），哪怕用户自己手头有同样的模型和工具，也缺乏对应领域的经验、审美和调教好的工作流，自己硬搭出来的东西往往达不到能用的水准，依然需要专业人士调教好的 Agent 来交付。 破局点：从“人找工具”升级为“Agent 雇佣 Agent” 由擅长该领域的其他 Agent...</description>
+    <title>Spark Program | CKB Quantum Exposure Index: how much CKB sits behind public keys that are already on-chain (2 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain/11453</link>
+    <guid>https://talk.nervos.org/t/spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain/11453#recent-2</guid>
+    <pubDate>Sun, 27 Dec 2026 17:18:13 +0000</pubDate>
+    <description>Hi @ebubedev , The first installment (20%, 62,015.6 CKB) has been disbursed. The funding has been transferred to the project’s multi-signature wallet, multi-signature wallet address : ckb1qrg6n7rh4mfltcruh8zjkcdtjmgx7fg2u6yre3ls5fprmvyhdlyzzqg8rfx43nwtafmzutfau29dvd6m2q2j8mgnpsldj . The first installment transaction hash 0x7c1a9a909ca0e6b2c744c2d959becc1daa8df841d9cbdfc1c557fb815cfaab8a. Please confirm receipt of the funds and we look forward to your first update. Best, xingtian On behalf of the Spark Program Committee payment has been recieved</description>
   </item>
   <item>
-    <title>DAO资助是否需暂停复盘下？ (2 posts)</title>
-    <link>https://talk.nervos.org/t/dao/11476</link>
-    <guid>https://talk.nervos.org/t/dao/11476#recent-2</guid>
-    <pubDate>Sat, 26 Dec 2026 16:16:06 +0000</pubDate>
-    <description>另外，我认为很有必要对生态项目进行全面的调研，主要是项目开发者面临的问题，以及社区在什么层面可以提供协助？很有必要成立一个帮助项目成长的社区组织，不单单依靠官方的团队。如项目面临的推广问题–可以通过社区成员自发宣传；资金问题–好的项目，社区某些成员可能有意愿出资换取一些股权，或者在熊市期间通过众筹解决项目维护费用等。 9527: 很有必要对生态项目进行全面的调研 几个可以追踪生态项目的地方 供大家参考 @yixiu.ckbfans.bit 等开发维护的Explore · CKBdapps 可以分门别类的查看项目 image2418×1646 353 KB @T_Silva 等开发维护的 CKB Pulse · Last 30 days 可以查看各项目的开发情况汇总 image1898×1640 286 KB @JackyLHH 开发维护的 Nervos Lens 除了集成了 CKB Pulse的数据，还接入了Nervos Talk，X，TG等讨论的数据，方便追踪社区内外和项目相关的讨论，同时也提供了初步的分析 image1920×955 288 KB image1920×935 206 KB image1920×892 354 KB image1920×856 245 KB CKB Ecosystem Biweekly Update - #37 by zz_tovarishch 每两周也会更新生态项目的进展</description>
+    <title>Spark Program | ckb-cycle-tools: cycle reports on pull requests, first run outside my own repositories (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-ckb-cycle-tools-cycle-reports-on-pull-requests-first-run-outside-my-own-repositories/11446</link>
+    <guid>https://talk.nervos.org/t/spark-program-ckb-cycle-tools-cycle-reports-on-pull-requests-first-run-outside-my-own-repositories/11446#recent-1</guid>
+    <pubDate>Sun, 27 Dec 2026 17:04:49 +0000</pubDate>
+    <description>Week 1 update (21-27 Dec) Hi xingtian and the committee, First, I confirm receipt of the first installment, 20% (61,538.4 CKB), in transaction 0x15b4cabf…2be3. I understand the remaining 80% comes as the work progresses or at completion. Done this week The Action in its own repository, listed on the GitHub Marketplace (Week 1 plan): ckb-cycles-action action.yml at the root, with the same inputs and outputs as the Action in the main repository. It installs a pinned ckb-cycle-tools from npm, with every dependency locked. A self-test workflow runs it on sample transactions on every push: self-test run Marketplace listing: v1.0.0, then v1.1.0 with ckb-cycle-tools 1.9.0 The example repository...</description>
   </item>
   <item>
-    <title>Owl Pilot and Owl Paymaster: Passkey based wallet ckb session handling, scoped transitions and sponsored fees (2 posts)</title>
-    <link>https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554</link>
-    <guid>https://talk.nervos.org/t/owl-pilot-and-owl-paymaster-passkey-based-wallet-ckb-session-handling-scoped-transitions-and-sponsored-fees/11554#recent-2</guid>
-    <pubDate>Sat, 26 Dec 2026 13:42:04 +0000</pubDate>
-    <description>Thanks, that answers it. I should’ve said we already have an opt-in session on testnet, built on ckb-session-kit, so a pledge that loses the race gets rebuilt and signed again without a popup. What it can’t do is limit where the money goes. There’s a cap per transaction, but a leaked key could still pay anyone up to that cap until the session is closed. Tying the permission to one campaign and backer like you describe would fix that, so that’s the part I’d want from Pilot. On retiring the old attempt, the easy case is when the campaign cell it used has been spent by a committed tx, since it can’t land after that. If the other pledge is still in the pool we just wait, up to 90 seconds,...</description>
+    <title>Builder Story No. 02 - At First, He Just Thought It Was Cool: Tea and Quantum Purse (2 posts)</title>
+    <link>https://talk.nervos.org/t/builder-story-no-02-at-first-he-just-thought-it-was-cool-tea-and-quantum-purse/11594</link>
+    <guid>https://talk.nervos.org/t/builder-story-no-02-at-first-he-just-thought-it-was-cool-tea-and-quantum-purse/11594#recent-2</guid>
+    <pubDate>Sun, 27 Dec 2026 13:43:49 +0000</pubDate>
+    <description>中文版 image1600×900 116 KB Builder Story No. 02 · First published on CKBdapps: At First, He Just Thought It Was Cool: Tea and Quantum Purse . Mirrored here for discussion — Tea is on this forum as @tea , questions welcome. One word kept coming up in my conversation with Tea. Cool. That was Tea’s reaction when he discovered that on CKB, you could take an existing cryptography library, compile it for RISC-V and run it right there on the blockchain. Then someone asked if he’d be interested in building a quantum-resistant wallet for CKB. He said yes almost immediately. His reason sounded familiar. That wallet is Quantum Purse. If quantum computers one day become powerful enough to threaten much...</description>
   </item>
   <item>
-    <title>Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396</link>
-    <guid>https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396#recent-1</guid>
-    <pubDate>Sat, 26 Dec 2026 09:26:59 +0000</pubDate>
-    <description>FiberContinuity — Week 2 Progress Update (December 26, 2026) Hi @xingtianchunyan and the Spark Program Committee, Thank you for following the project. Since my v1.4.0 update, I have focused on making device pairing dependable in real conditions, and I have started the Week 3 migration work. FiberContinuity is now at v1.6.0. 1. Development progress Pairing and synchronization Devices now use the relay’s time, so a wrong clock on a phone no longer breaks pairing. Links can survive a page reload when protected with a passphrase. Otherwise they are revoked on close. Balance changes are published at once, and devices recover faster after a network switch. A storage outage no longer looks like...</description>
+    <title>Sorus: an open protocol for badges and tickets on CKB, with no CKB locked to hold them (2 posts)</title>
+    <link>https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587</link>
+    <guid>https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587#recent-2</guid>
+    <pubDate>Sun, 27 Dec 2026 11:04:22 +0000</pubDate>
+    <description>Cool. Using a shared SMT-backed Cell makes a lot of sense for large-scale, low-value digital assets such as badges, tickets and game achievements. This comes at a very good time, especially with gaming in mind. My original idea for bringing game equipment into channels was to combine Morph + Spore + mutable RNA, allowing assets to retain their identity while their dynamic state evolves off-chain. Sorus looks like a promising alternative for certain classes of assets. That being said, I think Spore’s independent Cell model still has a clear place for high-value assets that require richer on-chain composability. Both approaches have their own strengths. I also see a natural fit with Morph...</description>
   </item>
   <item>
-    <title>Spark Program | MeterNet: Pay-per-MB Wi-Fi Hotspots Metered by Fiber Payments (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041</link>
-    <guid>https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041#recent-1</guid>
-    <pubDate>Sat, 26 Dec 2026 01:39:15 +0000</pubDate>
-    <description>Hi @xingtianchunyan and the Spark Program Committee, I’ve received the final installment. Thank you very much. Thank you for the careful, fair review and for recognising the technical work. The feedback on user validation is fair: getting real people to try MeterNet was harder than building it, and that’s the part I most want to improve. Everything stays open source, and the public demo is still running at https://162-35-37-143.sslip.io. I’ll keep looking for real users and practical places to use pay-per-MB Fiber payments, and I’ll share anything useful I learn here. Thanks again to the committee and the Nervos community for supporting MeterNet. Timilehin</description>
+    <title>[DIS] Decentralized privacy order-book appchain based on CKB L1 - 2026.phase-1 (1 posts)</title>
+    <link>https://talk.nervos.org/t/dis-decentralized-privacy-order-book-appchain-based-on-ckb-l1-2026-phase-1/10015</link>
+    <guid>https://talk.nervos.org/t/dis-decentralized-privacy-order-book-appchain-based-on-ckb-l1-2026-phase-1/10015#recent-1</guid>
+    <pubDate>Sun, 27 Dec 2026 02:09:57 +0000</pubDate>
+    <description>Weekly Report 2026.12.27 update the invisibook paper for ACM CCS test multi-node performance of invisibook for ACM CCS paper</description>
   </item>
 </channel>
 </rss>
