@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CKB Talk Radar Daily Brief</title>
+  <link rel="canonical" href="https://chainte.github.io/ckb-talk-radar/">
+  <link rel="alternate" type="application/rss+xml" title="CKB Talk Radar RSS" href="https://chainte.github.io/ckb-talk-radar/rss.xml">
+  <meta name="description" content="Nervos Talk 最近 24 小时社区日报、活跃话题和 RSS 订阅。">
+  <style>
+    :root {
+      --bg: #f2eee6;
+      --paper: rgba(255, 251, 244, 0.78);
+      --ink: #1b160f;
+      --muted: #6a5d4b;
+      --accent: #b84d1a;
+      --accent-soft: rgba(184, 77, 26, 0.14);
+      --line: rgba(27, 22, 15, 0.12);
+      --shadow: 0 28px 60px rgba(71, 47, 22, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(184, 77, 26, 0.18), transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(33, 119, 101, 0.15), transparent 25%),
+        linear-gradient(180deg, #f8f2e8 0%, var(--bg) 100%);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(27, 22, 15, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(27, 22, 15, 0.03) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.38), transparent 78%);
+    }
+    a { color: inherit; }
+    .shell {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+      position: relative;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .hero-panel, .side-panel, .section {
+      background: var(--paper);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: var(--shadow);
+      border-radius: 28px;
+    }
+    .hero-panel {
+      padding: 34px;
+      min-height: 340px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-panel::after {
+      content: "Daily Brief";
+      position: absolute;
+      right: -12px;
+      bottom: 6px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(52px, 10vw, 120px);
+      color: rgba(27, 22, 15, 0.06);
+      letter-spacing: -0.06em;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: currentColor;
+    }
+    h1 {
+      margin: 18px 0 14px;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(44px, 5vw, 76px);
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+      max-width: 8ch;
+    }
+    .lede {
+      margin: 0;
+      max-width: 54ch;
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .hero-meta span {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .side-panel {
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--line);
+      min-height: 116px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stat-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 11px;
+    }
+    .stat-value {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+    }
+    .feed-box {
+      border-radius: 22px;
+      background: linear-gradient(135deg, #1d3d38, #28554c 62%, #17312c);
+      color: #f6f0e5;
+      padding: 18px 20px;
+    }
+    .feed-box p {
+      margin: 0 0 14px;
+      line-height: 1.6;
+      color: rgba(246, 240, 229, 0.78);
+    }
+    .feed-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .feed-links a {
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .section {
+      padding: 24px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: 30px;
+      letter-spacing: -0.04em;
+    }
+    .section-header span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .summary-panel {
+      line-height: 1.72;
+      color: #2f281f;
+    }
+    .summary-panel h3 {
+      margin: 18px 0 10px;
+      font-size: 18px;
+    }
+    .summary-panel ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .summary-panel p {
+      margin: 0 0 10px;
+    }
+    .summary-panel code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(27, 22, 15, 0.08);
+      font-size: 0.95em;
+    }
+    .summary-panel .citations {
+      font-size: 0.92em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .summary-panel .citations a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .source-index {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .source-index h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .source-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .source-list li {
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.58);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .source-list code {
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    .source-meta {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .topic-list {
+      display: grid;
+      gap: 14px;
+    }
+    .topic-card {
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.58));
+      display: grid;
+      gap: 10px;
+    }
+    .topic-card header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+    }
+    .topic-card h3 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+    .count-pill {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .excerpt {
+      margin: 0;
+      color: #463a2c;
+      line-height: 1.68;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag-row span {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(29, 61, 56, 0.08);
+      color: #28554c;
+      font-size: 12px;
+    }
+    .side-stack {
+      display: grid;
+      gap: 20px;
+    }
+    .mini-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .mini-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      color: #43372a;
+    }
+    .mini-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .mini-list span {
+      color: var(--muted);
+    }
+    .mini-list strong {
+      font-size: 14px;
+    }
+    .keyword-cloud {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .keyword-cloud li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(184, 77, 26, 0.08);
+      color: #6b2c11;
+      font-size: 13px;
+    }
+    .keyword-cloud span {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(184, 77, 26, 0.14);
+      font-size: 11px;
+    }
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+    .timeline-row {
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.7);
+    }
+    .timeline-row time {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .timeline-row strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .timeline-row p {
+      margin: 0;
+      color: #473c2f;
+      line-height: 1.66;
+    }
+    .footer {
+      padding: 20px 2px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 980px) {
+      .hero, .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .shell {
+        width: min(100vw - 20px, 1180px);
+        padding-top: 12px;
+      }
+      .hero-panel, .side-panel, .section {
+        border-radius: 24px;
+      }
+      .hero-panel {
+        padding: 24px;
+      }
+      .stat-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <article class="hero-panel">
+        <div class="eyebrow">CKB Talk Radar</div>
+        <h1>Daily community pulse.</h1>
+        <p class="lede">把 Nervos Talk 最近 24 小时的讨论浓缩成一页日报。左手看 AI 总结，右手看主题热度、关键词和作者活跃度，底部顺手订阅 RSS。</p>
+        <div class="hero-meta">
+          <span>统计窗口 2026-12-29 06:34:14 CST - 2026-12-30 06:34:14 CST</span>
+          <span>生成时间 2026-12-30 06:34:26 CST</span>
+          <span>总结模式 ai:openai-compatible</span>
+        </div>
+      </article>
+      <aside class="side-panel">
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-label">Active Topics</span><strong class="stat-value">10</strong></article>
+<article class="stat-card"><span class="stat-label">Posts</span><strong class="stat-value">18</strong></article>
+<article class="stat-card"><span class="stat-label">Authors</span><strong class="stat-value">15</strong></article>
+<article class="stat-card"><span class="stat-label">Window</span><strong class="stat-value">24h</strong></article>
+        </div>
+        <section class="feed-box">
+          <p>稳定入口已经写到 <code>outputs/latest/</code>。本地服务启动后，首页会指向这份最新日报，RSS 也会同步刷新。</p>
+          <div class="feed-links">
+            <a href="./rss.xml">订阅 RSS</a>
+            <a href="./history/">历史归档</a>
+            <a href="./report.md">查看 Markdown</a>
+            <a href="./snapshot.json">查看 JSON</a>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="main-grid">
+      <article class="section">
+        <div class="section-header">
+          <h2>今天发生了什么</h2>
+          <span>ai:openai-compatible</span>
+        </div>
+        <div class="summary-panel">
+          <h2>今日发生了什么</h2>
+<p>今天论坛最集中的讨论是 Fiber Network 产品黑客松回顾：Lotus 以 NCC 开发者关系协调员身份发帖，社区回复里提到 239 份提交，认为这对 CKB 走向真实采用是积极信号。<span class="citations">[<a href="#source-s03">S03</a>, <a href="#source-s05">S05</a>]</span> 围绕黑客松项目，Hourfast 表示测试网会开放到评审阶段，Trycove 提出做导览试用，也有成员希望 1 月 Fiber 活动配套社区测试。<span class="citations">[<a href="#source-s06">S06</a>, <a href="#source-s08">S08</a>]</span> 其他讨论包括 DiCoBa 把东非社区银行储户引入 CKB/Fiber 的提案，以及主网启动“赞助锁”和国库资金机制的争论。<span class="citations">[<a href="#source-s02">S02</a>, <a href="#source-s10">S10</a>, <a href="#source-s09">S09</a>]</span></p>
+<h2>重点话题</h2>
+<ul>
+<li>Fiber 黑客松回顾帖继续升温：Lotus 介绍自己加入 NCC 后的角色并汇总赛事，社区对 239 份提交反应积极；Hourfast 宣布测试网开放到评审，Trycove 想安排导览试用。<span class="citations">[<a href="#source-s03">S03</a>, <a href="#source-s05">S05</a>, <a href="#source-s06">S06</a>, <a href="#source-s08">S08</a>]</span></li>
+<li>DiCoBa 新提案：面向东非 VICOBA 社区银行储户，提出把他们带上 CKB 和 Fiber Network。<span class="citations">[<a href="#source-s02">S02</a>]</span></li>
+<li>主网启动“赞助锁”构想：RetricSu 提议由社区成员借出大额 CKB Cell 帮开发者部署合约，到期自动归还；Thinker 追问赞助者退出时如何不影响应用内用户资产，并担心激励不足；Ayoub 说 CrowdCell 五个合约在测试网锁定约 142k CKB，合约引用方式会影响方案。<span class="citations">[<a href="#source-s10">S10</a>, <a href="#source-s11">S11</a>, <a href="#source-s12">S12</a>]</span></li>
+<li>国库机制软投票：mitch 发帖希望了解社区对“一次性提案”与“固定期限循环资助”的偏好。<span class="citations">[<a href="#source-s09">S09</a>]</span></li>
+<li>多个项目更新：Trycove 推进无需测试者自备钱包的公开体验；CellCat 提交 Spark Program M4 结项材料；WOOV v0.2.5 发布手机备份/多开方案；Sorus 讨论用 Finality Receipt 作为领取输入，并已在本地节点试通徽章发放路径。<span class="citations">[<a href="#source-s13">S13</a>, <a href="#source-s17">S17</a>, <a href="#source-s18">S18</a>, <a href="#source-s14">S14</a>, <a href="#source-s15">S15</a>]</span></li>
+</ul>
+<h2>值得继续跟进</h2>
+<ul>
+<li>赞助锁的退出与激励设计：赞助者撤出时如何保护应用内用户资产、如何给支持者回报，仍是待解问题。<span class="citations">[<a href="#source-s11">S11</a>, <a href="#source-s12">S12</a>]</span></li>
+<li>Fiber 黑客松项目的真实使用转化：Hourfast 测试网评审、Trycove 导览试用和 1 月 Fiber 活动能否形成社区测试闭环，值得观察。<span class="citations">[<a href="#source-s06">S06</a>, <a href="#source-s08">S08</a>, <a href="#source-s13">S13</a>]</span></li>
+<li>DiCoBa 的落地细节：目前材料主要是场景介绍，后续如何接入 CKB/Fiber、如何服务 VICOBA 储户尚未在今日帖子中展开。<span class="citations">[<a href="#source-s02">S02</a>]</span></li>
+</ul>
+          <div class="source-index">
+            <h3>来源索引</h3>
+            <ul class="source-list"><li id="source-s01"><div><code>S01</code><a href="https://talk.nervos.org/t/spark-program-nncbn-nervos-network-community-boot-nodes/10653/33">Spark Program | NNCBN - Nervos Network Community Boot Nodes</a></div><div class="source-meta">NNCBN · 2026-12-30 02:08:36 CST</div><div>December 29, 2026, Fourteenth Weekly Report Running CKB 0.211.0 Running CKB Strela v3-39-26 edit: When funds are distributed, please send them to this new address: ckb1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqdcdlnfkmv33rc3fn62a6c0q4t3c7f3ccgahr8s6</div></li><li id="source-s02"><div><code>S02</code><a href="https://talk.nervos.org/t/introducing-dicoba-bringing-millions-of-community-bank-savers-onto-nervos-ckb-and-the-fiber-network/11605/1">Introducing DiCoBa: Bringing Millions of Community Bank Savers onto Nervos CKB and the Fiber Network</a></div><div class="source-meta">baclaire · 2026-12-30 01:18:58 CST</div><div>image1365×720 46.9 KB Across East Africa, grassroots finance does not wait for commercial bank branches. Every week, millions of traders, market vendors, teachers, and families pool capital and issue micro-loans through Village Community Banks (VICOBAs)—member-owned groups of...</div></li><li id="source-s03"><div><code>S03</code><a href="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600/1">Show Me the Use Case: Fiber Network Product Hackathon Roundup</a></div><div class="source-meta">Lotus_Lu777 · 2026-12-29 13:08:25 CST</div><div>Hi everyone! I’m Lotus, and I’ve recently joined Nervos Community Catalyst (NCC) as Developer Relations Coordinator. With an academic background in AI and experience in product management and software development, my interests lie in product innovation, go-to-market strategies...</div></li><li id="source-s04"><div><code>S04</code><a href="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600/2">Show Me the Use Case: Fiber Network Product Hackathon Roundup</a></div><div class="source-meta">truthixify · 2026-12-29 13:42:41 CST</div><div>Builders go brrrrrrrrrrr</div></li><li id="source-s05"><div><code>S05</code><a href="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600/3">Show Me the Use Case: Fiber Network Product Hackathon Roundup</a></div><div class="source-meta">Ophiuchus · 2026-12-29 16:12:33 CST</div><div>239 submissions is really encouraging ! Great work by everyone involved 2027 could be the year CKB starts turning its technological advances into real-world adoption. Exciting times ahead</div></li><li id="source-s06"><div><code>S06</code><a href="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600/4">Show Me the Use Case: Fiber Network Product Hackathon Roundup</a></div><div class="source-meta">0xgenzero · 2026-12-29 23:33:21 CST</div><div>Thanks for the roundup, Lotus! Hourfast will stay live on testnet through judging at hourfast.tech, so anyone can book a test shift and check the receipts themselves. Looking forward to the January Fiber campaign. A community testing campaign would really help. We already...</div></li><li id="source-s07"><div><code>S07</code><a href="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600/5">Show Me the Use Case: Fiber Network Product Hackathon Roundup</a></div><div class="source-meta">Gifted · 2026-12-29 23:49:31 CST</div><div>Great. Let’s have it</div></li><li id="source-s08"><div><code>S08</code><a href="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600/6">Show Me the Use Case: Fiber Network Product Hackathon Roundup</a></div><div class="source-meta">Ticoworld · 2026-12-30 01:09:05 CST</div><div>I’d love to bring Hourfast onto Trycove for a guided trial. We could start with the shift booking and payment verification experience, then collect feedback from people trying it for the first time. Is there a particular flow you’d like us to focus on?</div></li><li id="source-s09"><div><code>S09</code><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/25">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a></div><div class="source-meta">mitch · 2026-12-30 00:15:08 CST</div><div>I hope the holidays are going well for everyone! I know many of you are spending time with friends and family, however I would like to get a pulse on what’s everyone’s feeling on this topic. Below is a soft poll to understand the community’s preferred outcome on this debate,...</div></li><li id="source-s10"><div><code>S10</code><a href="https://talk.nervos.org/t/idea-a-sponsor-lock-for-the-mainnet-launch/11599/1">Idea: a sponsor Lock for the mainnet launch?</a></div><div class="source-meta">RetricSu · 2026-12-29 11:17:09 CST</div><div>测试网项目越来越多了，按照一定比例来算，肯定能产生一部分想要、值得上主网的项目。目前我能观察到一个项目上主网的几个障碍： 合约需要审计——可以通过社区内成员的测试、ai agent 的多层review，一定程度上缓解这个问题 部署合约需要比较多的 CKB 第二个问题是否可以提供类似的产品来解决： 提供一个 lock ，专门让对项目感兴趣的成员赞助借出一个大额的 CKB Cell，专门提供给开发者来部署合约，之后按照固定的时间到期后自动把 cell...</div></li><li id="source-s11"><div><code>S11</code><a href="https://talk.nervos.org/t/idea-a-sponsor-lock-for-the-mainnet-launch/11599/2">Idea: a sponsor Lock for the mainnet launch?</a></div><div class="source-meta">Thinker · 2026-12-29 15:23:20 CST</div><div>这个构想很酷，这个租借大额Cell 其实很像早期股票的雏形。 往后演进的话，如果项目跑起来了，社区里肯定会有人想继续支持、有人想退出，完全可以顺着做一套退出机制，同时对质押 CKB 支持协议/应用的收益，按一定比例分给予回报。不过同时这里也有个疑问，如果有人想撤出自己借出的 Cell，但应用里当时还有其他用户的资产在里面，这一块该怎么解决？总不能因为单个赞助者退出，就把合约空间抽走、影响里面普通用户的资产。 另外还有个激励上的顾虑。没有压力和动力，感觉是很难把一个项目做好的。如果一个项目前期靠 DAO...</div></li><li id="source-s12"><div><code>S12</code><a href="https://talk.nervos.org/t/idea-a-sponsor-lock-for-the-mainnet-launch/11599/3">Idea: a sponsor Lock for the mainnet launch?</a></div><div class="source-meta">Ayoub_Lesfer · 2026-12-30 00:05:23 CST</div><div>I like this, we’ll hit the same thing with CrowdCell. Our five contracts lock about 142k CKB on testnet, and mainnet would be about the same. On Thinker’s question, I think it depends on how the app references its contracts. Ours go by data hash, so if the code cells were...</div></li><li id="source-s13"><div><code>S13</code><a href="https://talk.nervos.org/t/introducing-trycove-what-happens-after-a-ckb-project-ships/11425/7">Introducing Trycove: What happens after a CKB project ships?</a></div><div class="source-meta">Ticoworld · 2026-12-29 22:23:56 CST</div><div>Trycove progress update | December 29 In my previous update, I shared the results of controlled experiments involving CrowdCell and QuotaCell. Since then, I’ve been working on making these experiences publicly accessible without requiring testers to prepare their own wallets...</div></li><li id="source-s14"><div><code>S14</code><a href="https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587/5">Sorus: an open protocol for badges and tickets on CKB, with no CKB locked to hold them</a></div><div class="source-meta">ArthurZhang · 2026-12-29 13:13:17 CST</div><div>Morph currently consumes the state cell on close, but we could leave behind a small Finality Receipt that commits to the outcome. I’d use it as an input to the Sorus claim tx so we can reclaim the capacity once the badge is issued. That way, shard contention won’t hold up...</div></li><li id="source-s15"><div><code>S15</code><a href="https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587/6">Sorus: an open protocol for badges and tickets on CKB, with no CKB locked to hold them</a></div><div class="source-meta">LusoCryptoLabs · 2026-12-29 20:42:03 CST</div><div>Yes, the receipt as an input fits, and the badge can be issued right there. I tried it today on a local node, with a stand-in for Morph’s close. A Sorus collection can name an issuer, and the issuer can be a lock. So the receipts sit under one small lock, which is the issuer...</div></li><li id="source-s16"><div><code>S16</code><a href="https://talk.nervos.org/t/what-you-can-build-with-sorus-in-a-few-lines/11602/1">What you can build with Sorus, in a few lines</a></div><div class="source-meta">LusoCryptoLabs · 2026-12-29 20:41:57 CST</div><div>import { Sorus } from &#x27;ckb-sorus&#x27; const sorus = Sorus.testnet() const made = await sorus.create(signer, { name: &#x27;My first meetup&#x27;, max: 100, issue: [ana, joao] }).send() That is a collection on testnet, with a badge for Ana and one for João. A JoyID or a Cellula Wallet is...</div></li><li id="source-s17"><div><code>S17</code><a href="https://talk.nervos.org/t/spark-program-cellcat-ckb/11308/23">Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫</a></div><div class="source-meta">cool007zqw · 2026-12-29 12:55:31 CST</div><div>Hi @xingtianchunyan and the Spark Program Committee, 以下是 CellCat 最终交付与结项验收报告（M4：开源交付、独立赎回工具、链上对账与演示视频）： 1. 开源代码仓库与可复现部署/测试 GitHub 开源仓库： GitHub - cool007zqw/cellcat: CellCat — Fully on-chain genetic cat game on Nervos CKB (CCC / JoyID + Rust RISC-V contracts) · GitHub （分支：main）...</div></li><li id="source-s18"><div><code>S18</code><a href="https://talk.nervos.org/t/one-off-quantum-resistant-wallet-ckb-woov/11527/3">One-off quantum-resistant wallet：做了个 CKB 抗量子一次性钱包 WOOV，聊聊原理、体验与防多开思考</a></div><div class="source-meta">RetricSu · 2026-12-29 11:00:35 CST</div><div>v0.2.5 版本已发布。我在这个版本里实现了下上面提到的使用手机去解决备份/多开的产品问题。感兴趣的朋友可以试用下，提提意见。 产品相当于是两个一起用，一个桌面端（主app），一个手机端（备份/多开的安全保证，可以视为弱化版的 2FA） image1098×642 64.5 KB image1194×844 93.8 KB 而且经过一些交流，我现在的感觉是，wots+虽然还是stateful的抗量子，但因为它足够简单，还是很有机会从产品上去把需要管理的状态，很好地帮用户解决cover掉这部分成本。woov...</div></li></ul>
+          </div>
+        </div>
+      </article>
+
+      <aside class="side-stack">
+        <section class="section">
+          <div class="section-header">
+            <h2>Theme Split</h2>
+            <span>topic intent</span>
+          </div>
+          <ul class="mini-list"><li><span>技术开发</span><strong>13</strong></li><li><span>生态进展</span><strong>2</strong></li><li><span>其他</span><strong>2</strong></li><li><span>社区互动</span><strong>1</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Top Authors</h2>
+            <span>recent participants</span>
+          </div>
+          <ul class="mini-list"><li><span>@Ticoworld</span><strong>2</strong></li><li><span>@LusoCryptoLabs</span><strong>2</strong></li><li><span>@RetricSu</span><strong>2</strong></li><li><span>@NNCBN</span><strong>1</strong></li><li><span>@baclaire</span><strong>1</strong></li><li><span>@mitch</span><strong>1</strong></li></ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <h2>Keywords</h2>
+            <span>conversation texture</span>
+          </div>
+          <ul class="keyword-cloud"><li>fiber<span>100</span></li><li>platform<span>88</span></li><li>ckb<span>75</span></li><li>payment<span>71</span></li><li>through<span>54</span></li><li>payments<span>49</span></li><li>application<span>40</span></li><li>digital<span>36</span></li></ul>
+        </section>
+      </aside>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Active Topics</h2>
+        <span>sorted by recent post volume</span>
+      </div>
+      <div class="topic-list"><article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600">Show Me the Use Case: Fiber Network Product Hackathon Roundup</a></h3><span class="count-pill">6 posts</span></header><div class="meta-line"><span>Latest 2026-12-30 01:09:05 CST</span><span>0xgenzero, Gifted, Lotus_Lu777, Ophiuchus, Ticoworld, truthixify</span></div><p class="excerpt">Hi everyone! I’m Lotus, and I’ve recently joined Nervos Community Catalyst (NCC) as Developer Relations Coordinator. With an academic background in AI and experience in product management and software development, my interests lie in product innovation, go-...</p><div class="tag-row"><span>CKB</span><span>Hackathon</span><span>appchain</span><span>fiber</span><span>lang-en</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/idea-a-sponsor-lock-for-the-mainnet-launch/11599">Idea: a sponsor Lock for the mainnet launch?</a></h3><span class="count-pill">3 posts</span></header><div class="meta-line"><span>Latest 2026-12-30 00:05:23 CST</span><span>Ayoub_Lesfer, RetricSu, Thinker</span></div><p class="excerpt">测试网项目越来越多了，按照一定比例来算，肯定能产生一部分想要、值得上主网的项目。目前我能观察到一个项目上主网的几个障碍： 合约需要审计——可以通过社区内成员的测试、ai agent 的多层review，一定程度上缓解这个问题 部署合约需要比较多的 CKB 第二个问题是否可以提供类似的产品来解决： 提供一个 lock ，专门让对项目感兴趣的成员赞助借出一个大额的 CKB Cell，专门提供给开发者来部署合约，之后按照固定的时间到期后自动把 cell...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587">Sorus: an open protocol for badges and tickets on CKB, with no CKB locked to hold them</a></h3><span class="count-pill">2 posts</span></header><div class="meta-line"><span>Latest 2026-12-29 20:42:03 CST</span><span>ArthurZhang, LusoCryptoLabs</span></div><p class="excerpt">Morph currently consumes the state cell on close, but we could leave behind a small Finality Receipt that commits to the outcome. I’d use it as an input to the Sorus claim tx so we can reclaim the capacity once the badge is issued. That way, shard...</p><div class="tag-row"><span>dapp</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-nncbn-nervos-network-community-boot-nodes/10653">Spark Program | NNCBN - Nervos Network Community Boot Nodes</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-30 02:08:36 CST</span><span>NNCBN</span></div><p class="excerpt">December 29, 2026, Fourteenth Weekly Report Running CKB 0.211.0 Running CKB Strela v3-39-26 edit: When funds are distributed, please send them to this new address:...</p><div class="tag-row"><span>In-Progress</span><span>Node</span><span>Spark-Program</span><span>bootnode</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/introducing-dicoba-bringing-millions-of-community-bank-savers-onto-nervos-ckb-and-the-fiber-network/11605">Introducing DiCoBa: Bringing Millions of Community Bank Savers onto Nervos CKB and the Fiber Network</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-30 01:18:58 CST</span><span>baclaire</span></div><p class="excerpt">image1365×720 46.9 KB Across East Africa, grassroots finance does not wait for commercial bank branches. Every week, millions of traders, market vendors, teachers, and families pool capital and issue micro-loans through Village Community Banks...</p><div class="tag-row"><span>CKB</span><span>CKB-VM</span><span>Grant</span><span>Nervos-项目动态</span><span>Spark-Program</span><span>dapp</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-30 00:15:08 CST</span><span>mitch</span></div><p class="excerpt">I hope the holidays are going well for everyone! I know many of you are spending time with friends and family, however I would like to get a pulse on what’s everyone’s feeling on this topic. Below is a soft poll to understand the community’s preferred...</p><div class="tag-row"><span>governance</span><span>lang-en</span><span>treasury</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/introducing-trycove-what-happens-after-a-ckb-project-ships/11425">Introducing Trycove: What happens after a CKB project ships?</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-29 22:23:56 CST</span><span>Ticoworld</span></div><p class="excerpt">Trycove progress update | December 29 In my previous update, I shared the results of controlled experiments involving CrowdCell and QuotaCell. Since then, I’ve been working on making these experiences publicly accessible without requiring testers to prepare...</p><div class="tag-row"><span>CKB</span><span>QA</span><span>dapp</span><span>lang-en</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/what-you-can-build-with-sorus-in-a-few-lines/11602">What you can build with Sorus, in a few lines</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-29 20:41:57 CST</span><span>LusoCryptoLabs</span></div><p class="excerpt">import { Sorus } from &#x27;ckb-sorus&#x27; const sorus = Sorus.testnet() const made = await sorus.create(signer, { name: &#x27;My first meetup&#x27;, max: 100, issue: [ana, joao] }).send() That is a collection on testnet, with a badge for Ana and one for João. A JoyID or a...</p><div class="tag-row"><span>untagged</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/spark-program-cellcat-ckb/11308">Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-29 12:55:31 CST</span><span>cool007zqw</span></div><p class="excerpt">Hi @xingtianchunyan and the Spark Program Committee, 以下是 CellCat 最终交付与结项验收报告（M4：开源交付、独立赎回工具、链上对账与演示视频）： 1. 开源代码仓库与可复现部署/测试 GitHub 开源仓库： GitHub - cool007zqw/cellcat: CellCat — Fully on-chain genetic cat game on Nervos CKB (CCC / JoyID + Rust RISC-V...</p><div class="tag-row"><span>In-Progress</span><span>Spark-Program</span></div></article>
+<article class="topic-card"><header><h3><a href="https://talk.nervos.org/t/one-off-quantum-resistant-wallet-ckb-woov/11527">One-off quantum-resistant wallet：做了个 CKB 抗量子一次性钱包 WOOV，聊聊原理、体验与防多开思考</a></h3><span class="count-pill">1 posts</span></header><div class="meta-line"><span>Latest 2026-12-29 11:00:35 CST</span><span>RetricSu</span></div><p class="excerpt">v0.2.5 版本已发布。我在这个版本里实现了下上面提到的使用手机去解决备份/多开的产品问题。感兴趣的朋友可以试用下，提提意见。 产品相当于是两个一起用，一个桌面端（主app），一个手机端（备份/多开的安全保证，可以视为弱化版的 2FA） image1098×642 64.5 KB image1194×844 93.8 KB 而且经过一些交流，我现在的感觉是，wots+虽然还是stateful的抗量子，但因为它足够简单，还是很有机会从产品上去把需要管理的状态，很好地帮用户解决cover掉这部分成本。woov...</p><div class="tag-row"><span>untagged</span></div></article></div>
+    </section>
+
+    <section class="section" style="margin-top:20px;">
+      <div class="section-header">
+        <h2>Recent Timeline</h2>
+        <span>latest 18 posts</span>
+      </div>
+      <div class="timeline"><article class="timeline-row"><time>2026-12-30 02:08:36 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-nncbn-nervos-network-community-boot-nodes/10653/33">Spark Program | NNCBN - Nervos Network Community Boot Nodes</a> · @NNCBN</strong><p>December 29, 2026, Fourteenth Weekly Report Running CKB 0.211.0 Running CKB Strela v3-39-26 edit: When funds are distributed, please send them to this new address:...</p></article>
+<article class="timeline-row"><time>2026-12-30 01:18:58 CST</time><strong><a href="https://talk.nervos.org/t/introducing-dicoba-bringing-millions-of-community-bank-savers-onto-nervos-ckb-and-the-fiber-network/11605/1">Introducing DiCoBa: Bringing Millions of Community Bank Savers onto Nervos CKB and the Fiber Network</a> · @baclaire</strong><p>image1365×720 46.9 KB Across East Africa, grassroots finance does not wait for commercial bank branches. Every week, millions of traders, market vendors, teachers, and families pool capital and issue micro-loans...</p></article>
+<article class="timeline-row"><time>2026-12-30 01:09:05 CST</time><strong><a href="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600/6">Show Me the Use Case: Fiber Network Product Hackathon Roundup</a> · @Ticoworld</strong><p>I’d love to bring Hourfast onto Trycove for a guided trial. We could start with the shift booking and payment verification experience, then collect feedback from people trying it for the first time. Is there a...</p></article>
+<article class="timeline-row"><time>2026-12-30 00:15:08 CST</time><strong><a href="https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/25">On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding</a> · @mitch</strong><p>I hope the holidays are going well for everyone! I know many of you are spending time with friends and family, however I would like to get a pulse on what’s everyone’s feeling on this topic. Below is a soft poll to...</p></article>
+<article class="timeline-row"><time>2026-12-30 00:05:23 CST</time><strong><a href="https://talk.nervos.org/t/idea-a-sponsor-lock-for-the-mainnet-launch/11599/3">Idea: a sponsor Lock for the mainnet launch?</a> · @Ayoub_Lesfer</strong><p>I like this, we’ll hit the same thing with CrowdCell. Our five contracts lock about 142k CKB on testnet, and mainnet would be about the same. On Thinker’s question, I think it depends on how the app references its...</p></article>
+<article class="timeline-row"><time>2026-12-29 23:49:31 CST</time><strong><a href="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600/5">Show Me the Use Case: Fiber Network Product Hackathon Roundup</a> · @Gifted</strong><p>Great. Let’s have it</p></article>
+<article class="timeline-row"><time>2026-12-29 23:33:21 CST</time><strong><a href="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600/4">Show Me the Use Case: Fiber Network Product Hackathon Roundup</a> · @0xgenzero</strong><p>Thanks for the roundup, Lotus! Hourfast will stay live on testnet through judging at hourfast.tech, so anyone can book a test shift and check the receipts themselves. Looking forward to the January Fiber campaign. A...</p></article>
+<article class="timeline-row"><time>2026-12-29 22:23:56 CST</time><strong><a href="https://talk.nervos.org/t/introducing-trycove-what-happens-after-a-ckb-project-ships/11425/7">Introducing Trycove: What happens after a CKB project ships?</a> · @Ticoworld</strong><p>Trycove progress update | December 29 In my previous update, I shared the results of controlled experiments involving CrowdCell and QuotaCell. Since then, I’ve been working on making these experiences publicly...</p></article>
+<article class="timeline-row"><time>2026-12-29 20:42:03 CST</time><strong><a href="https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587/6">Sorus: an open protocol for badges and tickets on CKB, with no CKB locked to hold them</a> · @LusoCryptoLabs</strong><p>Yes, the receipt as an input fits, and the badge can be issued right there. I tried it today on a local node, with a stand-in for Morph’s close. A Sorus collection can name an issuer, and the issuer can be a lock. So...</p></article>
+<article class="timeline-row"><time>2026-12-29 20:41:57 CST</time><strong><a href="https://talk.nervos.org/t/what-you-can-build-with-sorus-in-a-few-lines/11602/1">What you can build with Sorus, in a few lines</a> · @LusoCryptoLabs</strong><p>import { Sorus } from &#x27;ckb-sorus&#x27; const sorus = Sorus.testnet() const made = await sorus.create(signer, { name: &#x27;My first meetup&#x27;, max: 100, issue: [ana, joao] }).send() That is a collection on testnet, with a badge...</p></article>
+<article class="timeline-row"><time>2026-12-29 16:12:33 CST</time><strong><a href="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600/3">Show Me the Use Case: Fiber Network Product Hackathon Roundup</a> · @Ophiuchus</strong><p>239 submissions is really encouraging ! Great work by everyone involved 2027 could be the year CKB starts turning its technological advances into real-world adoption. Exciting times ahead</p></article>
+<article class="timeline-row"><time>2026-12-29 15:23:20 CST</time><strong><a href="https://talk.nervos.org/t/idea-a-sponsor-lock-for-the-mainnet-launch/11599/2">Idea: a sponsor Lock for the mainnet launch?</a> · @Thinker</strong><p>这个构想很酷，这个租借大额Cell 其实很像早期股票的雏形。 往后演进的话，如果项目跑起来了，社区里肯定会有人想继续支持、有人想退出，完全可以顺着做一套退出机制，同时对质押 CKB 支持协议/应用的收益，按一定比例分给予回报。不过同时这里也有个疑问，如果有人想撤出自己借出的 Cell，但应用里当时还有其他用户的资产在里面，这一块该怎么解决？总不能因为单个赞助者退出，就把合约空间抽走、影响里面普通用户的资产。...</p></article>
+<article class="timeline-row"><time>2026-12-29 13:42:41 CST</time><strong><a href="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600/2">Show Me the Use Case: Fiber Network Product Hackathon Roundup</a> · @truthixify</strong><p>Builders go brrrrrrrrrrr</p></article>
+<article class="timeline-row"><time>2026-12-29 13:13:17 CST</time><strong><a href="https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587/5">Sorus: an open protocol for badges and tickets on CKB, with no CKB locked to hold them</a> · @ArthurZhang</strong><p>Morph currently consumes the state cell on close, but we could leave behind a small Finality Receipt that commits to the outcome. I’d use it as an input to the Sorus claim tx so we can reclaim the capacity once the...</p></article>
+<article class="timeline-row"><time>2026-12-29 13:08:25 CST</time><strong><a href="https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600/1">Show Me the Use Case: Fiber Network Product Hackathon Roundup</a> · @Lotus_Lu777</strong><p>Hi everyone! I’m Lotus, and I’ve recently joined Nervos Community Catalyst (NCC) as Developer Relations Coordinator. With an academic background in AI and experience in product management and software development, my...</p></article>
+<article class="timeline-row"><time>2026-12-29 12:55:31 CST</time><strong><a href="https://talk.nervos.org/t/spark-program-cellcat-ckb/11308/23">Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫</a> · @cool007zqw</strong><p>Hi @xingtianchunyan and the Spark Program Committee, 以下是 CellCat 最终交付与结项验收报告（M4：开源交付、独立赎回工具、链上对账与演示视频）： 1. 开源代码仓库与可复现部署/测试 GitHub 开源仓库： GitHub - cool007zqw/cellcat: CellCat — Fully on-chain genetic cat game on Nervos...</p></article>
+<article class="timeline-row"><time>2026-12-29 11:17:09 CST</time><strong><a href="https://talk.nervos.org/t/idea-a-sponsor-lock-for-the-mainnet-launch/11599/1">Idea: a sponsor Lock for the mainnet launch?</a> · @RetricSu</strong><p>测试网项目越来越多了，按照一定比例来算，肯定能产生一部分想要、值得上主网的项目。目前我能观察到一个项目上主网的几个障碍： 合约需要审计——可以通过社区内成员的测试、ai agent 的多层review，一定程度上缓解这个问题 部署合约需要比较多的 CKB 第二个问题是否可以提供类似的产品来解决： 提供一个 lock ，专门让对项目感兴趣的成员赞助借出一个大额的 CKB...</p></article>
+<article class="timeline-row"><time>2026-12-29 11:00:35 CST</time><strong><a href="https://talk.nervos.org/t/one-off-quantum-resistant-wallet-ckb-woov/11527/3">One-off quantum-resistant wallet：做了个 CKB 抗量子一次性钱包 WOOV，聊聊原理、体验与防多开思考</a> · @RetricSu</strong><p>v0.2.5 版本已发布。我在这个版本里实现了下上面提到的使用手机去解决备份/多开的产品问题。感兴趣的朋友可以试用下，提提意见。 产品相当于是两个一起用，一个桌面端（主app），一个手机端（备份/多开的安全保证，可以视为弱化版的 2FA） image1098×642 64.5 KB image1194×844 93.8 KB...</p></article></div>
+    </section>
+
+    <footer class="footer">
+      Built from Discourse JSON endpoints on https://talk.nervos.org.
+    </footer>
+  </main>
+</body>
+</html>

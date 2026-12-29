@@ -5,56 +5,84 @@
   <link>https://chainte.github.io/ckb-talk-radar/</link>
   <description>Daily Nervos Talk community briefing and latest active topics.</description>
   <language>zh-cn</language>
-  <lastBuildDate>Sun, 27 Dec 2026 18:37:42 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 29 Dec 2026 18:08:36 +0000</lastBuildDate>
   <atom:link href="https://chainte.github.io/ckb-talk-radar/rss.xml" rel="self" type="application/rss+xml" />
   <item>
-    <title>CKB Talk Daily Brief - 2026-12-28</title>
+    <title>CKB Talk Daily Brief - 2026-12-30</title>
     <link>https://chainte.github.io/ckb-talk-radar/</link>
-    <guid>tag:ckb-talk-radar,2026-12-27:daily-brief</guid>
-    <pubDate>Sun, 27 Dec 2026 21:14:33 +0000</pubDate>
-    <description>## 今日发生了什么 今天论坛的主线是 Spark Program 两个项目的资助拨付与阶段进展：CKB Quantum Exposure Index 的首笔 20%（62,015.6 CKB）已转入项目多签钱包，项目方随后确认收到 [S02, S03]；ckb-cycle-tools 也确认收到首笔 20%（61,538.4 CKB），并发布了 12 月 21—27 日的第 1 周更新 [S04]。同时，社区继续讨论 CKB 上的应用与内容：Cais 7 浏览器射击游戏开放测试至 12 月 31 日 [S01]，Builder Story 第 2 期介绍 Tea 与 Quantum Purse [S05, S06]，Sorus 徽章/票券协议也在讨论共享 SMT-backed Cell 的适用场景 [S07, S08]。此外，Invisibook 发布每周进展，提到更新 ACM CCS 论文并测试多节点性能 [S09]。 ## 重点话题 **Spark Program 两个项目进入拨款与周报节奏**：CKB Quantum Exposure Index 确认首笔 20% 资助已拨付 [S02]，项目方回复已收到款项 [S03]；ckb-cycle-tools 确认收到首笔 20%（61,538.4 CKB），并说明剩余 80% 将随工作进展或完成时支付 [S04]。 **Cais 7 开放测试临近截止**：这是一个无需安装、可在电脑或手机浏览器运行的第一人称射击游戏，目前运行在 CKB 测试网上，开放测试将于 12 月 31 日 23:59 UTC 结束 [S01]。...</description>
+    <guid>tag:ckb-talk-radar,2026-12-29:daily-brief</guid>
+    <pubDate>Tue, 29 Dec 2026 22:34:26 +0000</pubDate>
+    <description>## 今日发生了什么 今天论坛最集中的讨论是 Fiber Network 产品黑客松回顾：Lotus 以 NCC 开发者关系协调员身份发帖，社区回复里提到 239 份提交，认为这对 CKB 走向真实采用是积极信号。[S03, S05] 围绕黑客松项目，Hourfast 表示测试网会开放到评审阶段，Trycove 提出做导览试用，也有成员希望 1 月 Fiber 活动配套社区测试。[S06, S08] 其他讨论包括 DiCoBa 把东非社区银行储户引入 CKB/Fiber 的提案，以及主网启动“赞助锁”和国库资金机制的争论。[S02, S10, S09] ## 重点话题 Fiber 黑客松回顾帖继续升温：Lotus 介绍自己加入 NCC 后的角色并汇总赛事，社区对 239 份提交反应积极；Hourfast 宣布测试网开放到评审，Trycove 想安排导览试用。[S03, S05, S06, S08] DiCoBa 新提案：面向东非 VICOBA 社区银行储户，提出把他们带上 CKB 和 Fiber Network。[S02] 主网启动“赞助锁”构想：RetricSu 提议由社区成员借出大额 CKB Cell 帮开发者部署合约，到期自动归还；Thinker 追问赞助者退出时如何不影响应用内用户资产，并担心激励不足；Ayoub 说 CrowdCell 五个合约在测试网锁定约 142k CKB，合约引用方式会影响方案。[S10, S11, S12] 国库机制软投票：mitch 发帖希望了解社区对“一次性提案”与“固定期限循环资助”的偏好。[S09] 多个项目更新：Trycove...</description>
   </item>
   <item>
-    <title>Cais 7: a browser shooter built on CKB, in open beta until December 31 (1 posts)</title>
-    <link>https://talk.nervos.org/t/cais-7-a-browser-shooter-built-on-ckb-in-open-beta-until-december-31/11595</link>
-    <guid>https://talk.nervos.org/t/cais-7-a-browser-shooter-built-on-ckb-in-open-beta-until-december-31/11595#recent-1</guid>
-    <pubDate>Sun, 27 Dec 2026 18:37:42 +0000</pubDate>
-    <description>Cais 7 is a first-person shooter that runs in the browser, on a computer or a phone. There is nothing to install. The open beta is on now, on CKB testnet, and ends on Thursday 31 December at 23:59 UTC. Play: https://cais7.com Every week, the best player's name is painted on a container1280×536 88.2 KB From our trailer, not gameplay. The rest of the pictures are the game. The game It is a small container yard with rooms of up to eight people. Online there are no bots, so it needs players. There is also a free mode against bots, to learn the controls or to play while you wait. Every week, Monday to Sunday UTC, the player with the most points gets their name painted on a container in the...</description>
+    <title>Spark Program | NNCBN - Nervos Network Community Boot Nodes (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-nncbn-nervos-network-community-boot-nodes/10653</link>
+    <guid>https://talk.nervos.org/t/spark-program-nncbn-nervos-network-community-boot-nodes/10653#recent-1</guid>
+    <pubDate>Tue, 29 Dec 2026 18:08:36 +0000</pubDate>
+    <description>December 29, 2026, Fourteenth Weekly Report Running CKB 0.211.0 Running CKB Strela v3-39-26 edit: When funds are distributed, please send them to this new address: ckb1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqdcdlnfkmv33rc3fn62a6c0q4t3c7f3ccgahr8s6</description>
   </item>
   <item>
-    <title>Spark Program | CKB Quantum Exposure Index: how much CKB sits behind public keys that are already on-chain (2 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain/11453</link>
-    <guid>https://talk.nervos.org/t/spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain/11453#recent-2</guid>
-    <pubDate>Sun, 27 Dec 2026 17:18:13 +0000</pubDate>
-    <description>Hi @ebubedev , The first installment (20%, 62,015.6 CKB) has been disbursed. The funding has been transferred to the project’s multi-signature wallet, multi-signature wallet address : ckb1qrg6n7rh4mfltcruh8zjkcdtjmgx7fg2u6yre3ls5fprmvyhdlyzzqg8rfx43nwtafmzutfau29dvd6m2q2j8mgnpsldj . The first installment transaction hash 0x7c1a9a909ca0e6b2c744c2d959becc1daa8df841d9cbdfc1c557fb815cfaab8a. Please confirm receipt of the funds and we look forward to your first update. Best, xingtian On behalf of the Spark Program Committee payment has been recieved</description>
+    <title>Introducing DiCoBa: Bringing Millions of Community Bank Savers onto Nervos CKB and the Fiber Network (1 posts)</title>
+    <link>https://talk.nervos.org/t/introducing-dicoba-bringing-millions-of-community-bank-savers-onto-nervos-ckb-and-the-fiber-network/11605</link>
+    <guid>https://talk.nervos.org/t/introducing-dicoba-bringing-millions-of-community-bank-savers-onto-nervos-ckb-and-the-fiber-network/11605#recent-1</guid>
+    <pubDate>Tue, 29 Dec 2026 17:18:58 +0000</pubDate>
+    <description>image1365×720 46.9 KB Across East Africa, grassroots finance does not wait for commercial bank branches. Every week, millions of traders, market vendors, teachers, and families pool capital and issue micro-loans through Village Community Banks (VICOBAs)—member-owned groups of 15 to 50 neighbors governed by shared bylaws and social accountability. Yet the infrastructure underneath these community banks remains trapped between two fragile extremes. Thousands of groups still rely on three-padlock metal cash boxes and paper passbooks vulnerable to burglary and arithmetic drift, while groups that digitize typically hand custody to a single treasurer’s mobile-money SIM card or a closed telecom...</description>
   </item>
   <item>
-    <title>Spark Program | ckb-cycle-tools: cycle reports on pull requests, first run outside my own repositories (1 posts)</title>
-    <link>https://talk.nervos.org/t/spark-program-ckb-cycle-tools-cycle-reports-on-pull-requests-first-run-outside-my-own-repositories/11446</link>
-    <guid>https://talk.nervos.org/t/spark-program-ckb-cycle-tools-cycle-reports-on-pull-requests-first-run-outside-my-own-repositories/11446#recent-1</guid>
-    <pubDate>Sun, 27 Dec 2026 17:04:49 +0000</pubDate>
-    <description>Week 1 update (21-27 Dec) Hi xingtian and the committee, First, I confirm receipt of the first installment, 20% (61,538.4 CKB), in transaction 0x15b4cabf…2be3. I understand the remaining 80% comes as the work progresses or at completion. Done this week The Action in its own repository, listed on the GitHub Marketplace (Week 1 plan): ckb-cycles-action action.yml at the root, with the same inputs and outputs as the Action in the main repository. It installs a pinned ckb-cycle-tools from npm, with every dependency locked. A self-test workflow runs it on sample transactions on every push: self-test run Marketplace listing: v1.0.0, then v1.1.0 with ckb-cycle-tools 1.9.0 The example repository...</description>
+    <title>Show Me the Use Case: Fiber Network Product Hackathon Roundup (6 posts)</title>
+    <link>https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600</link>
+    <guid>https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600#recent-6</guid>
+    <pubDate>Tue, 29 Dec 2026 17:09:05 +0000</pubDate>
+    <description>Hi everyone! I’m Lotus, and I’ve recently joined Nervos Community Catalyst (NCC) as Developer Relations Coordinator. With an academic background in AI and experience in product management and software development, my interests lie in product innovation, go-to-market strategies and early-stage project growth. Joining NCC in the middle of a hackathon of this scale and helping with its organisation was a great introduction to the CKB ecosystem. It gave me the opportunity to get to know our builders, engage with the community and see first-hand how developers are supported across the ecosystem. Seeing so many passionate and creative developers actively building, even in the current market...</description>
   </item>
   <item>
-    <title>Builder Story No. 02 - At First, He Just Thought It Was Cool: Tea and Quantum Purse (2 posts)</title>
-    <link>https://talk.nervos.org/t/builder-story-no-02-at-first-he-just-thought-it-was-cool-tea-and-quantum-purse/11594</link>
-    <guid>https://talk.nervos.org/t/builder-story-no-02-at-first-he-just-thought-it-was-cool-tea-and-quantum-purse/11594#recent-2</guid>
-    <pubDate>Sun, 27 Dec 2026 13:43:49 +0000</pubDate>
-    <description>中文版 image1600×900 116 KB Builder Story No. 02 · First published on CKBdapps: At First, He Just Thought It Was Cool: Tea and Quantum Purse . Mirrored here for discussion — Tea is on this forum as @tea , questions welcome. One word kept coming up in my conversation with Tea. Cool. That was Tea’s reaction when he discovered that on CKB, you could take an existing cryptography library, compile it for RISC-V and run it right there on the blockchain. Then someone asked if he’d be interested in building a quantum-resistant wallet for CKB. He said yes almost immediately. His reason sounded familiar. That wallet is Quantum Purse. If quantum computers one day become powerful enough to threaten much...</description>
+    <title>On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding (1 posts)</title>
+    <link>https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489</link>
+    <guid>https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489#recent-1</guid>
+    <pubDate>Tue, 29 Dec 2026 16:15:08 +0000</pubDate>
+    <description>I hope the holidays are going well for everyone! I know many of you are spending time with friends and family, however I would like to get a pulse on what’s everyone’s feeling on this topic. Below is a soft poll to understand the community’s preferred outcome on this debate, including those who have not yet taken the time to comment. This is not a binding vote, rather only for making it easy to signal your preference. Which mechanism should the Treasury adopt for launch? One-Off Proposals Fixed-Term Recurring Funding 0 voters</description>
+  </item>
+  <item>
+    <title>Idea: a sponsor Lock for the mainnet launch? (3 posts)</title>
+    <link>https://talk.nervos.org/t/idea-a-sponsor-lock-for-the-mainnet-launch/11599</link>
+    <guid>https://talk.nervos.org/t/idea-a-sponsor-lock-for-the-mainnet-launch/11599#recent-3</guid>
+    <pubDate>Tue, 29 Dec 2026 16:05:23 +0000</pubDate>
+    <description>测试网项目越来越多了，按照一定比例来算，肯定能产生一部分想要、值得上主网的项目。目前我能观察到一个项目上主网的几个障碍： 合约需要审计——可以通过社区内成员的测试、ai agent 的多层review，一定程度上缓解这个问题 部署合约需要比较多的 CKB 第二个问题是否可以提供类似的产品来解决： 提供一个 lock ，专门让对项目感兴趣的成员赞助借出一个大额的 CKB Cell，专门提供给开发者来部署合约，之后按照固定的时间到期后自动把 cell 回收。这个时间点可以视为公测阶段，假设的场景是：过了一定期限，没人用，产品验证失败，结束这个项目，收回部署的cell；项目成功了，有用户在使用，有一定的使用前景，开发者自己掏钱或者申请到融资/赞助去部署合约，对项目方来说这样也更可控。公测期间也可以尝试激烈用户。 进一步想，为了让社区愿意租界大额 Cell，这个 lock 的逻辑也可以写成需要收取一定的费用才租借出去，比如开发者需要先支付500 CKB才能租到一个大 Cell 来部署合约，这样降低大家往主网上做生产级项目的门槛。 这个构想很酷，这个租借大额Cell 其实很像早期股票的雏形。 往后演进的话，如果项目跑起来了，社区里肯定会有人想继续支持、有人想退出，完全可以顺着做一套退出机制，同时对质押 CKB 支持协议/应用的收益，按一定比例分给予回报。不过同时这里也有个疑问，如果有人想撤出自己借出的 Cell，但应用里当时还有其他用户的资产在里面，这一块该怎么解决？总不能因为单个赞助者退出，就把合约空间抽走、影响里面普通用户的资产。...</description>
+  </item>
+  <item>
+    <title>Introducing Trycove: What happens after a CKB project ships? (1 posts)</title>
+    <link>https://talk.nervos.org/t/introducing-trycove-what-happens-after-a-ckb-project-ships/11425</link>
+    <guid>https://talk.nervos.org/t/introducing-trycove-what-happens-after-a-ckb-project-ships/11425#recent-1</guid>
+    <pubDate>Tue, 29 Dec 2026 14:23:56 +0000</pubDate>
+    <description>Trycove progress update | December 29 In my previous update, I shared the results of controlled experiments involving CrowdCell and QuotaCell. Since then, I’ve been working on making these experiences publicly accessible without requiring testers to prepare their own wallets or obtain testnet CKB. Prepared testnet access is now live through two different integration paths: QuotaCell: Complete a delegated Pocket payment within a single browser tab. CrowdCell: Connect a prepared wallet through Khie and create a real crowdfunding campaign on Pudge using the existing CrowdCell application, without changes to its code. Both experiences require no Trycove account, wallet installation or faucet...</description>
   </item>
   <item>
     <title>Sorus: an open protocol for badges and tickets on CKB, with no CKB locked to hold them (2 posts)</title>
     <link>https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587</link>
     <guid>https://talk.nervos.org/t/sorus-an-open-protocol-for-badges-and-tickets-on-ckb-with-no-ckb-locked-to-hold-them/11587#recent-2</guid>
-    <pubDate>Sun, 27 Dec 2026 11:04:22 +0000</pubDate>
-    <description>Cool. Using a shared SMT-backed Cell makes a lot of sense for large-scale, low-value digital assets such as badges, tickets and game achievements. This comes at a very good time, especially with gaming in mind. My original idea for bringing game equipment into channels was to combine Morph + Spore + mutable RNA, allowing assets to retain their identity while their dynamic state evolves off-chain. Sorus looks like a promising alternative for certain classes of assets. That being said, I think Spore’s independent Cell model still has a clear place for high-value assets that require richer on-chain composability. Both approaches have their own strengths. I also see a natural fit with Morph...</description>
+    <pubDate>Tue, 29 Dec 2026 12:42:03 +0000</pubDate>
+    <description>Morph currently consumes the state cell on close, but we could leave behind a small Finality Receipt that commits to the outcome. I’d use it as an input to the Sorus claim tx so we can reclaim the capacity once the badge is issued. That way, shard contention won’t hold up channel settlement. I think your two-player devnet experiment makes sense. I’d probably start with a single predefined achievement badge. BTW, I’ve been thinking about end-of-season rewards in a sandbox MMORPG. A single Sorus shard could potentially hold millions of achievement badges across an entire season. We could issue them in batches, with players needing no CKB to hold them. Yes, the receipt as an input fits, and...</description>
   </item>
   <item>
-    <title>[DIS] Decentralized privacy order-book appchain based on CKB L1 - 2026.phase-1 (1 posts)</title>
-    <link>https://talk.nervos.org/t/dis-decentralized-privacy-order-book-appchain-based-on-ckb-l1-2026-phase-1/10015</link>
-    <guid>https://talk.nervos.org/t/dis-decentralized-privacy-order-book-appchain-based-on-ckb-l1-2026-phase-1/10015#recent-1</guid>
-    <pubDate>Sun, 27 Dec 2026 02:09:57 +0000</pubDate>
-    <description>Weekly Report 2026.12.27 update the invisibook paper for ACM CCS test multi-node performance of invisibook for ACM CCS paper</description>
+    <title>What you can build with Sorus, in a few lines (1 posts)</title>
+    <link>https://talk.nervos.org/t/what-you-can-build-with-sorus-in-a-few-lines/11602</link>
+    <guid>https://talk.nervos.org/t/what-you-can-build-with-sorus-in-a-few-lines/11602#recent-1</guid>
+    <pubDate>Tue, 29 Dec 2026 12:41:57 +0000</pubDate>
+    <description>import { Sorus } from 'ckb-sorus' const sorus = Sorus.testnet() const made = await sorus.create(signer, { name: 'My first meetup', max: 100, issue: [ana, joao] }).send() That is a collection on testnet, with a badge for Ana and one for João. A JoyID or a Cellula Wallet is enough to own one, with no CKB in it. signer is any CCC signer with a little test CKB from the faucet. Some things to make with it, each a page of code to copy: A ticket and its door: cancel it, move it to somebody else, and let each one in once. A certificate for a watch: it goes to the next owner when the watch is sold. A diploma: change one word of the document and the check fails. Pieces to collect, one at each...</description>
+  </item>
+  <item>
+    <title>Spark Program 申请 | CellCat（暖暖猫舍）：能熔回 CKB 的链上基因猫 (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-cellcat-ckb/11308</link>
+    <guid>https://talk.nervos.org/t/spark-program-cellcat-ckb/11308#recent-1</guid>
+    <pubDate>Tue, 29 Dec 2026 04:55:31 +0000</pubDate>
+    <description>Hi @xingtianchunyan and the Spark Program Committee, 以下是 CellCat 最终交付与结项验收报告（M4：开源交付、独立赎回工具、链上对账与演示视频）： 1. 开源代码仓库与可复现部署/测试 GitHub 开源仓库： GitHub - cool007zqw/cellcat: CellCat — Fully on-chain genetic cat game on Nervos CKB (CCC / JoyID + Rust RISC-V contracts) · GitHub （分支：main） 公网在线体验（CKB Testnet）：https://cellcat.xyz 部署与运行文档： 项目说明与快速验证：README.md 架构与测试说明：docs/ARCHITECTURE.md 生产服务器部署清单：deploy/README.md 自动化测试验证（全部通过）： npm run test:all：11/11 套件全通过（包含 lint、test:core 20/20、test:ccc 3/3、test:public-beta 4/4、test:listings 6/6、test:beta 20/20、test:store、test:config 15 条向量、test:pedigree、parity:check 82 条基因向量、cargo test） npm run test:ui:ccc：Playwright 真实浏览器 CCC 钱包接入与签名登录 E2E 冒烟通过（0 console/page...</description>
+  </item>
+  <item>
+    <title>One-off quantum-resistant wallet：做了个 CKB 抗量子一次性钱包 WOOV，聊聊原理、体验与防多开思考 (1 posts)</title>
+    <link>https://talk.nervos.org/t/one-off-quantum-resistant-wallet-ckb-woov/11527</link>
+    <guid>https://talk.nervos.org/t/one-off-quantum-resistant-wallet-ckb-woov/11527#recent-1</guid>
+    <pubDate>Tue, 29 Dec 2026 03:00:35 +0000</pubDate>
+    <description>v0.2.5 版本已发布。我在这个版本里实现了下上面提到的使用手机去解决备份/多开的产品问题。感兴趣的朋友可以试用下，提提意见。 产品相当于是两个一起用，一个桌面端（主app），一个手机端（备份/多开的安全保证，可以视为弱化版的 2FA） image1098×642 64.5 KB image1194×844 93.8 KB 而且经过一些交流，我现在的感觉是，wots+虽然还是stateful的抗量子，但因为它足够简单，还是很有机会从产品上去把需要管理的状态，很好地帮用户解决cover掉这部分成本。woov 产品的定位应该是一次性的金库，说它是钱包可能不太对。从产品定位的角度来看，woov 要做的 bet 应该是： 在后抗量子时代，在大签名+通用产品方案之外，仍然需要一些签名更小+使用场景更窄的方案 有一些用户倾向于去使用更简单的、自己能理解的产品（woov桌面端只有5m大小，合约和原理相比于shrincs这种stateful/stateless双切换的方案来看也更简单） 有一些用户的资产不需要频繁交互，他们寻找的是类似金库而不是钱包的产品</description>
   </item>
 </channel>
 </rss>
