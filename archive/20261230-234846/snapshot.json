@@ -1,0 +1,383 @@
+{
+  "base_url": "https://talk.nervos.org",
+  "generated_at": "2026-12-30T23:48:53.348122+00:00",
+  "since": "2026-12-29T23:48:46.882779+00:00",
+  "until": "2026-12-30T23:48:46.882779+00:00",
+  "window_hours": 24,
+  "topics": [
+    {
+      "topic_id": 11089,
+      "title": "[DIS] Cellula on Fiber: a wallet, a checkout and an AI agent on a public mainnet LSP",
+      "slug": "dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp",
+      "url": "https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089",
+      "created_at": "2026-11-02T03:01:28.937000+00:00",
+      "last_posted_at": "2026-12-30T17:24:19.993000+00:00",
+      "category_id": 65,
+      "tags": [
+        "CKB",
+        "Grant",
+        "Nervos-项目动态",
+        "dapp",
+        "fiber",
+        "lang-en",
+        "lang-zh"
+      ],
+      "posters": [
+        "Original Poster, Most Recent Poster",
+        "Frequent Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28840,
+          "post_number": 36,
+          "topic_id": 11089,
+          "topic_title": "[DIS] Cellula on Fiber: a wallet, a checkout and an AI agent on a public mainnet LSP",
+          "topic_slug": "dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp",
+          "author": "LusoCryptoLabs",
+          "created_at": "2026-12-30T17:24:19.993000+00:00",
+          "updated_at": "2026-12-30T17:24:19.993000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089/36",
+          "content_text": "Monthly report 1: the wallet we are about to open\nWhat if your wallet was getting ready for quantum computers before they arrive, and still opened with your face?\nThat is what we spent December building. It is running on testnet, and it comes to mainnet by 19 January.\nYour face for the small things. You decide how much.\nA post-quantum key for the big ones. Yours from the day you make the wallet.\nAnd one more piece. We are keeping that one for opening day.\nNucleus, our mainnet LSP\nIts first public channel is open, with the Fiber team’s Tokyo node: 500 CKB from us, 250 from them (transaction).\nWe updated it on 25 and 30 December, the second time after Fiber’s v0.11.0-rc3.\nIt was up 99.99% of the time from 16 to 30 December, by the server’s own log: about one minute down over four restarts.\nUse\nNucleus opens to wallets together with the wallet, so independent users, repeat payments and recovery tests are counted from then.\nNext\nThe wallet on mainnet, web and Android, with a recorded walkthrough and its transactions. By 19 January. Follow it on the roadmap.",
+          "content_html": "<p><strong>Monthly report 1: the wallet we are about to open</strong></p>\n<p>What if your wallet was getting ready for quantum computers before they arrive, and still opened with your face?</p>\n<p>That is what we spent December building. It is running on testnet, and it comes to mainnet by 19 January.</p>\n<ul>\n<li><strong>Your face for the small things.</strong> You decide how much.</li>\n<li><strong>A post-quantum key for the big ones.</strong> Yours from the day you make the wallet.</li>\n<li><strong>And one more piece.</strong> We are keeping that one for opening day.</li>\n</ul>\n<p><strong>Nucleus, our mainnet LSP</strong></p>\n<ul>\n<li>Its first public channel is open, with the Fiber team’s Tokyo node: 500 CKB from us, 250 from them (<a href=\"https://explorer.nervos.org/transaction/0xe4b9d1384de6b7b468b6cabedbd05522b9afa4b0b20681202f12334c8898056d\" rel=\"noopener nofollow ugc\">transaction</a>).</li>\n<li>We updated it on 25 and 30 December, the second time after Fiber’s v0.11.0-rc3.</li>\n<li>It was up 99.99% of the time from 16 to 30 December, by the server’s own log: about one minute down over four restarts.</li>\n</ul>\n<p><strong>Use</strong></p>\n<p>Nucleus opens to wallets together with the wallet, so independent users, repeat payments and recovery tests are counted from then.</p>\n<p><strong>Next</strong></p>\n<p>The wallet on mainnet, web and Android, with a recorded walkthrough and its transactions. By 19 January. Follow it on the <a href=\"https://roadmap.cellula.id\" rel=\"noopener nofollow ugc\">roadmap</a>.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11489,
+      "title": "On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding",
+      "slug": "on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding",
+      "url": "https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489",
+      "created_at": "2026-12-17T14:52:47.329000+00:00",
+      "last_posted_at": "2026-12-30T16:16:30.037000+00:00",
+      "category_id": 71,
+      "tags": [
+        "governance",
+        "lang-en",
+        "treasury"
+      ],
+      "posters": [
+        "Original Poster, Most Recent Poster",
+        "Frequent Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28826,
+          "post_number": 26,
+          "topic_id": 11489,
+          "topic_title": "On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding",
+          "topic_slug": "on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding",
+          "author": "NervosGrid",
+          "created_at": "2026-12-30T05:19:18.039000+00:00",
+          "updated_at": "2026-12-30T05:19:18.039000+00:00",
+          "reply_to_post_number": 25,
+          "url": "https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/26",
+          "content_text": "Thanks, Mitch. I appreciate the rationale for keeping the Treasury layer simple and allowing downstream programs to experiment.\nBefore expressing a preference between the two launch options, I’d find it helpful to distinguish four questions:\nWhat public needs should the Treasury serve?\nWho should have the authority to allocate funds?\nHow long should that authority last?\nUnder what conditions should payments be made?\nFor example, a public infrastructure service could be funded through a one-off budget with periodic payments based on verified performance, or through a recurring allocation to a downstream program.\nBoth approaches could serve the same public purpose, but they distribute decision-making power and accountability differently.\nI’m particularly interested in what happens when a funding term ends. If a program is not renewed, how would outstanding obligations be honored? Could new participants or competing programs gain access to funding without relying on the approval of existing recipients?\nUnder each approach, who would be responsible for verifying that the funded work has actually been delivered, and what corrective measures would be available if commitments are not met?\nCould we compare the two launch options against a few concrete public needs, including how each would handle access, accountability, and the replacement of existing programs?",
+          "content_html": "<p>Thanks, Mitch. I appreciate the rationale for keeping the Treasury layer simple and allowing downstream programs to experiment.</p>\n<p>Before expressing a preference between the two launch options, I’d find it helpful to distinguish four questions:</p>\n<ul>\n<li>What public needs should the Treasury serve?</li>\n<li>Who should have the authority to allocate funds?</li>\n<li>How long should that authority last?</li>\n<li>Under what conditions should payments be made?</li>\n</ul>\n<p>For example, a public infrastructure service could be funded through a one-off budget with periodic payments based on verified performance, or through a recurring allocation to a downstream program.</p>\n<p>Both approaches could serve the same public purpose, but they distribute decision-making power and accountability differently.</p>\n<p>I’m particularly interested in what happens when a funding term ends. If a program is not renewed, how would outstanding obligations be honored? Could new participants or competing programs gain access to funding without relying on the approval of existing recipients?</p>\n<p>Under each approach, <strong>who would be responsible for verifying that the funded work has actually been delivered</strong>, and <strong>what corrective measures would be available if commitments are not met</strong>?</p>\n<p>Could we compare the two launch options against a few concrete public needs, including how each would handle access, accountability, and the replacement of existing programs?</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28839,
+          "post_number": 27,
+          "topic_id": 11489,
+          "topic_title": "On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding",
+          "topic_slug": "on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding",
+          "author": "mitch",
+          "created_at": "2026-12-30T16:16:30.037000+00:00",
+          "updated_at": "2026-12-30T16:16:30.037000+00:00",
+          "reply_to_post_number": 26,
+          "url": "https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/27",
+          "content_text": "Thanks @NervosGrid, great questions. I don’t think myself or CKBA should dictate the answers at this stage. The Treasury is meant to be governed by the community and Nervos DAO depositors, so it’s better we work through these together. As I mentioned earlier, We can build guidelines as a community, and voters should use those and their own judgement. I’ll give you my takes on how I see each mechanism handling your questions, along with some options.\n1. What public needs should the Treasury serve?\nThe starting point we have is the Nervos Network positioning paper:\nThe treasury fund will be used to fund ongoing research and development of the protocol, as well as building the ecosystem of the Nervos Network. The use of the treasury funds will be open, transparent and on-chain for everyone to see.\nBeyond that, I don’t think it’s my place to decide what counts as a legitimate public need. I’d like us to have that discussion instead of assuming the answer now. Here’s some examples of what kinds of “public needs” each mechanism could service:\nOne-off proposals: building an app or infrastructure service with fixed deliverables, a research project, or an ecosystem growth initiative. Fixed funding, has a definition of done.\nRecurring funding: an ecosystem funding program, core network development, an R&D team, a marketing program, or a startup incubator.\n2. Who has the authority to allocate funds, and for how long?\nOne-off proposals: Voters hold the authority, and it isn’t time-boxed. They decide on each proposal directly.\nRecurring funding: Voters keep that authority but delegate part of it to recipients, who then decide how to spend or distribute their share. The hard reset I mentioned sets the maximum length of that delegation. Voters could also reduce or remove a recipient mid-term.\nNew or competing programs wouldn’t need approval from existing recipients. Anyone could propose a new distribution, and voters would decide.\nThe only “admin” role in the current design is the veto, which can cancel a proposal. It isn’t an allocation role. I would be cautious in defining more authoritative bodies at this stage.\n3. Under what conditions should payments be made?\nWith recurring funding, the condition at the Treasury level is simple: a recipient in the current distribution receives its share as issuance comes in. Any conditions on individual projects would be set by the downstream program.\nWith one-off proposals, this would need more thought. The current technical design has no way to handle milestones or installments. There is however plenty of examples to learn from:\nThe Community Fund DAO’s staged payments rule caps the first payment at 20% or $10,000 for larger budgets, with later payments tied to progress.\nFiberNuts split a $6,000 grant into installments, each converted to CKB at the time of payment.\nOn KeyMe, the committee held the first payment after the vote passed until the project’s public record was corrected.\nSpark’s CKB Quantum Exposure Index got 20% at launch, with the rest available during the work or at completion.\nOn MeterNet, Spark asked for more evidence before an interim payment and later approved partial completion for less than the full grant.\nAll of these rely on a committee. Bringing that to the Treasury would take extra technical design and a body of reviewers, or a reviewer defined case by case for each proposal that needs installments. Without new technical work, the funds would likely go to a multisig held by those reviewers, so voters would be trusting them with custody.\nOne-off proposals are also limited to the funds available at the time. If a proposal needs $100k in CKB and the Treasury holds $50k, the proposer would have to wait, split the request into smaller proposals that add governance overhead, or we’d need some system of IOUs against future issuance. It also could bring into the Treasury’s scope the spectre of reconciling CKB price fluctuations which has haunted a few proposals and meta-governance topics.\n4. Who verifies delivery, and what if commitments aren’t met?\nThis is undecided and a sizable topic of its own, here’s a few options:\nA review body: @Thinker suggested CKBA or a body of representatives that sets rules and scores programs. The process and terms would still need defining.\nVoters: Leave due diligence to voters, who can reject proposals, decline future ones, or cut a recurring recipient.\nEach proposal defines its own: The proposer explains how accountability works. Is payment upfront, milestone-based or retroactive? If there’s a review committee, who is on it and why would they do the work? Voters then decide whether they’re comfortable with it.\nSomething we haven’t thought of yet.\nAdmittedly, letting proposers choose has a risk, since they could pick lenient oversight.\nLeaving the due dilligence purely to voters is not my favourite option either for many reason, but it is an option.\nThere’s no clawback mechanism, and I don’t think building one is a good idea. The main corrective measure is withholding future funding or reducing/ending an allocation to a recurring recipient.\n5. What happens when a term ends?\nIn my view, proposals shouldn’t promise work they can’t finish with the funds they’ve been given. For a recurring recipient, that means keeping commitments within its term and planning for the fact that its share or the value of CKB can change, this might include setting aside its own reserve funding.\nWhat every proposal could include\nWhichever mechanism we choose, I think it would help to ask every proposal for some basic information. These are just my own ideas:\nWho receives the funding\nHow funds are distributed, if the recipient is itself an allocator\nExpected outcomes or deliverables\nHow often updates are posted and where they’re published\nConditions for ending the funding\nDisclosure of any other addresses the CKB will be moved to\nSo in short, some of your questions are already covered in the above explanations and others I don’t believe its my place to tell you what they are, rather they need to be decided by the community. If you have a preference I’d love to hear it!",
+          "content_html": "<p>Thanks <a class=\"mention\" href=\"/u/nervosgrid\">@NervosGrid</a>, great questions. I don’t think myself or CKBA should dictate the answers at this stage. The Treasury is meant to be governed by the community and Nervos DAO depositors, so it’s better we work through these together. As I <a href=\"https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/24\">mentioned earlier</a>, We can build guidelines as a community, and voters should use those and their own judgement. I’ll give you my takes on how I see each mechanism handling your questions, along with some options.</p>\n<h3><a name=\"p-28839-h-1-what-public-needs-should-the-treasury-serve-1\" class=\"anchor\" href=\"#p-28839-h-1-what-public-needs-should-the-treasury-serve-1\" aria-label=\"Heading link\"></a>1. What public needs should the Treasury serve?</h3>\n<p>The starting point we have is the <a href=\"https://nervosnetwork.github.io/rfcs/rfcs/0001-positioning/0001-positioning.html#46-treasury\" rel=\"noopener nofollow ugc\">Nervos Network positioning paper</a>:</p>\n<blockquote>\n<p>The treasury fund will be used to fund ongoing research and development of the protocol, as well as building the ecosystem of the Nervos Network. The use of the treasury funds will be open, transparent and on-chain for everyone to see.</p>\n</blockquote>\n<p>Beyond that, I don’t think it’s my place to decide what counts as a legitimate public need. I’d like us to have that discussion instead of assuming the answer now. Here’s some examples of what kinds of “public needs” each mechanism could service:</p>\n<ul>\n<li><strong>One-off proposals:</strong> building an app or infrastructure service with fixed deliverables, a research project, or an ecosystem growth initiative. Fixed funding, has a definition of done.</li>\n<li><strong>Recurring funding:</strong> an ecosystem funding program, core network development, an R&amp;D team, a marketing program, or a startup incubator.</li>\n</ul>\n<h3><a name=\"p-28839-h-2-who-has-the-authority-to-allocate-funds-and-for-how-long-2\" class=\"anchor\" href=\"#p-28839-h-2-who-has-the-authority-to-allocate-funds-and-for-how-long-2\" aria-label=\"Heading link\"></a>2. Who has the authority to allocate funds, and for how long?</h3>\n<ul>\n<li><strong>One-off proposals:</strong> Voters hold the authority, and it isn’t time-boxed. They decide on each proposal directly.</li>\n<li><strong>Recurring funding:</strong> Voters keep that authority but delegate part of it to recipients, who then decide how to spend or distribute their share. The<a href=\"https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489#p-28395-fixed-terms-and-programmed-resets-10\"> hard reset I mentioned</a> sets the maximum length of that delegation. Voters could also reduce or remove a recipient mid-term.</li>\n</ul>\n<p>New or competing programs wouldn’t need approval from existing recipients. Anyone could propose a new distribution, and voters would decide.</p>\n<p>The only “admin” role in the current design is the <a href=\"https://github.com/nervosnetwork/ckb-treasury-lab/blob/dacfa08cab96c918d5dc364376bd82f8969981d3/solution1/docs/proposal-type-script-spec.md#veto\" rel=\"noopener nofollow ugc\">veto</a>, which can cancel a proposal. It isn’t an allocation role. I would be cautious in defining more authoritative bodies at this stage.</p>\n<h3><a name=\"p-28839-h-3-under-what-conditions-should-payments-be-made-3\" class=\"anchor\" href=\"#p-28839-h-3-under-what-conditions-should-payments-be-made-3\" aria-label=\"Heading link\"></a>3. Under what conditions should payments be made?</h3>\n<p>With recurring funding, the condition at the Treasury level is simple: a recipient in the current distribution receives its share as issuance comes in. Any conditions on individual projects would be set by the downstream program.</p>\n<p>With one-off proposals, this would need more thought. The current technical design has no way to handle milestones or installments. There is however plenty of examples to learn from:</p>\n<ul>\n<li>The Community Fund DAO’s <a href=\"https://talk.nervos.org/t/dis-meta-rule-change-implement-staged-payments-for-proposals-with-a-budget-exceeding-10-000-10000/7251\">staged payments rule</a> caps the first payment at 20% or $10,000 for larger budgets, with later payments tied to progress.</li>\n<li><a href=\"https://talk.nervos.org/t/dis-fibernuts-reliable-cashu-over-fiber-payments-with-hosted-lsp-onboarding/11051/16\">FiberNuts</a> split a $6,000 grant into installments, each converted to CKB at the time of payment.</li>\n<li>On <a href=\"https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258/27\">KeyMe</a>, the committee held the first payment after the vote passed until the project’s public record was corrected.</li>\n<li>Spark’s <a href=\"https://talk.nervos.org/t/spark-program-ckb-quantum-exposure-index-how-much-ckb-sits-behind-public-keys-that-are-already-on-chain/11453/4\">CKB Quantum Exposure Index</a> got 20% at launch, with the rest available during the work or at completion.</li>\n<li>On <a href=\"https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041/24\">MeterNet</a>, Spark asked for more evidence before an interim payment and later approved partial completion for less than the full grant.</li>\n</ul>\n<p>All of these rely on a committee. Bringing that to the Treasury would take extra technical design and a body of reviewers, or a reviewer defined case by case for each proposal that needs installments. Without new technical work, the funds would likely go to a multisig held by those reviewers, so voters would be trusting them with custody.</p>\n<p>One-off proposals are also limited to the funds available at the time. If a proposal needs $100k in CKB and the Treasury holds $50k, the proposer would have to wait, split the request into smaller proposals that add governance overhead, or we’d need some system of IOUs against future issuance.  It also could bring into the Treasury’s scope the spectre of reconciling CKB price fluctuations which has haunted a few proposals and meta-governance topics.</p>\n<h3><a name=\"p-28839-h-4-who-verifies-delivery-and-what-if-commitments-arent-met-4\" class=\"anchor\" href=\"#p-28839-h-4-who-verifies-delivery-and-what-if-commitments-arent-met-4\" aria-label=\"Heading link\"></a>4. Who verifies delivery, and what if commitments aren’t met?</h3>\n<p>This is undecided and a sizable topic of its own, here’s a few options:</p>\n<ul>\n<li><strong>A review body:</strong> <a href=\"https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489/23\">@Thinker suggested</a> CKBA or a body of representatives that sets rules and scores programs. The process and terms would still need defining.</li>\n<li><strong>Voters:</strong> Leave due diligence to voters, who can reject proposals, decline future ones, or cut a recurring recipient.</li>\n<li><strong>Each proposal defines its own:</strong> The proposer explains how accountability works. Is payment upfront, milestone-based or retroactive? If there’s a review committee, who is on it and why would they do the work? Voters then decide whether they’re comfortable with it.</li>\n<li><strong>Something we haven’t thought of yet.</strong></li>\n</ul>\n<p>Admittedly, letting proposers choose has a risk, since they could pick lenient oversight.</p>\n<p>Leaving the due dilligence purely to voters is not my favourite option either for many reason, but it is an option.</p>\n<p>There’s no clawback mechanism, and I don’t think building one is a good idea. The main corrective measure is withholding future funding or reducing/ending an allocation to a recurring recipient.</p>\n<h3><a name=\"p-28839-h-5-what-happens-when-a-term-ends-5\" class=\"anchor\" href=\"#p-28839-h-5-what-happens-when-a-term-ends-5\" aria-label=\"Heading link\"></a>5. What happens when a term ends?</h3>\n<p>In my view, proposals shouldn’t promise work they can’t finish with the funds they’ve been given. For a recurring recipient, that means keeping commitments within its term and planning for the fact that its share or the value of CKB can change, this might include setting aside its own reserve funding.</p>\n<p><strong>What every proposal could include</strong></p>\n<p>Whichever mechanism we choose, I think it would help to ask every proposal for some basic information. These are just my own ideas:</p>\n<ul>\n<li>Who receives the funding</li>\n<li>How funds are distributed, if the recipient is itself an allocator</li>\n<li>Expected outcomes or deliverables</li>\n<li>How often updates are posted and where they’re published</li>\n<li>Conditions for ending the funding</li>\n<li>Disclosure of any other addresses the CKB will be moved to</li>\n</ul>\n<hr>\n<p>So in short, some of your questions are already covered in the above explanations and others I don’t believe its my place to tell you what they are, rather they need to be decided by the community. If you have a preference I’d love to hear it!</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11605,
+      "title": "Introducing DiCoBa: Bringing Millions of Community Bank Savers onto Nervos CKB and the Fiber Network",
+      "slug": "introducing-dicoba-bringing-millions-of-community-bank-savers-onto-nervos-ckb-and-the-fiber-network",
+      "url": "https://talk.nervos.org/t/introducing-dicoba-bringing-millions-of-community-bank-savers-onto-nervos-ckb-and-the-fiber-network/11605",
+      "created_at": "2026-12-29T17:18:57.961000+00:00",
+      "last_posted_at": "2026-12-30T11:59:36.050000+00:00",
+      "category_id": 70,
+      "tags": [
+        "CKB",
+        "CKB-VM",
+        "Grant",
+        "Nervos-项目动态",
+        "Spark-Program",
+        "dapp",
+        "fiber"
+      ],
+      "posters": [
+        "Original Poster, Most Recent Poster",
+        "Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28822,
+          "post_number": 2,
+          "topic_id": 11605,
+          "topic_title": "Introducing DiCoBa: Bringing Millions of Community Bank Savers onto Nervos CKB and the Fiber Network",
+          "topic_slug": "introducing-dicoba-bringing-millions-of-community-bank-savers-onto-nervos-ckb-and-the-fiber-network",
+          "author": "ArthurZhang",
+          "created_at": "2026-12-30T00:15:06.743000+00:00",
+          "updated_at": "2026-12-30T00:15:06.743000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/introducing-dicoba-bringing-millions-of-community-bank-savers-onto-nervos-ckb-and-the-fiber-network/11605/2",
+          "content_text": "GREAT IDEA.\n@baclaire But I was reading about a VICOBA in Tanzania where you can borrow up to 3x what you’ve saved if four other members agree to back you.\nWhy not let members pledge part of their shares against someone else’s loan? You’d still have the entire loan collateralised at the group level. I’d imagine being able to borrow more than you’ve saved is a big part of why people join a VICOBA in the first place. Otherwise, particularly in continuous mode, I’d probably just withdraw my money.\nAlso, what if the operator keeps sending heartbeats every 14 days but refuses to process my withdrawal? How do I ever get to day 21? I think members should be able to start that clock themselves.\nBTW we already have channel factories in Morph, which I think would be a pretty good fit here. If you’re up for it, @Ticoworld and I would be happy to work with you on the integration.",
+          "content_html": "<p>GREAT IDEA.</p>\n<p><a class=\"mention\" href=\"/u/baclaire\">@baclaire</a> But I was reading about a VICOBA in Tanzania where you can borrow up to 3x what you’ve saved if four other members agree to back you.</p>\n<p>Why not let members pledge part of their shares against someone else’s loan? You’d still have the entire loan collateralised at the group level. I’d imagine being able to borrow more than you’ve saved is a big part of why people join a VICOBA in the first place. Otherwise, particularly in continuous mode, I’d probably just withdraw my money.</p>\n<p>Also, what if the operator keeps sending heartbeats every 14 days but refuses to process my withdrawal? How do I ever get to day 21? I think members should be able to start that clock themselves.</p>\n<p>BTW we already have channel factories in Morph, which I think would be a pretty good fit here. If you’re up for it, <a class=\"mention\" href=\"/u/ticoworld\">@Ticoworld</a> and I would be happy to work with you on the integration.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28837,
+          "post_number": 3,
+          "topic_id": 11605,
+          "topic_title": "Introducing DiCoBa: Bringing Millions of Community Bank Savers onto Nervos CKB and the Fiber Network",
+          "topic_slug": "introducing-dicoba-bringing-millions-of-community-bank-savers-onto-nervos-ckb-and-the-fiber-network",
+          "author": "baclaire",
+          "created_at": "2026-12-30T11:58:15.355000+00:00",
+          "updated_at": "2026-12-30T11:58:15.355000+00:00",
+          "reply_to_post_number": 2,
+          "url": "https://talk.nervos.org/t/introducing-dicoba-bringing-millions-of-community-bank-savers-onto-nervos-ckb-and-the-fiber-network/11605/3",
+          "content_text": "Hello @ArthurZhang , thank you for your thoughtful response and contribution to DiCoBa.\nIn traditional VICOBA groups, members have to know one another physically and show up for scheduled in-person meetings. Whenever a member fails to repay a loan, it creates real chaos, social friction, and painful losses for the rest of the group.\nWhen I first started, I wanted to digitize VICOBA exactly as it operates today. Very quickly, though, I realized that copying the traditional model onto an app would make no real difference compared to the VICOBA platforms that already exist, the same default and trust breakdowns would remain. That pushed me to design something cryptographically enforceable and far more secure: a community bank where loans are either repaid or deterministically settled against locked collateral, without the group losing its savings.\nYour suggestion, allowing members to pledge part of their own shares to sponsor a borrower, fits that model remarkably well. It preserves the 3x borrowing power that makes DiCoBa attractive in the first place while keeping the loan fully collateralized inside the group. I am going to add peer share co-pledging as our second collateral mechanism alongside borrower self-collateralization, since everything is cryptographically signed and Nervos CKB’s programmable architecture supports multi-party state constraints more cleanly than other chains out there.",
+          "content_html": "<p>Hello <a class=\"mention\" href=\"/u/arthurzhang\">@ArthurZhang</a>  , thank you for your thoughtful response and contribution to DiCoBa.</p>\n<p>In traditional VICOBA groups, members have to know one another physically and show up for scheduled in-person meetings. Whenever a member fails to repay a loan, it creates real chaos, social friction, and painful losses for the rest of the group.</p>\n<p>When I first started, I wanted to digitize VICOBA exactly as it operates today. Very quickly, though, I realized that copying the traditional model onto an app would make no real difference compared to the VICOBA platforms that already exist, the same default and trust breakdowns would remain. That pushed me to design something cryptographically enforceable and far more secure: a community bank where loans are either repaid or deterministically settled against locked collateral, without the group losing its savings.</p>\n<p>Your suggestion, allowing members to pledge part of their own shares to sponsor a borrower, fits that model remarkably well. It preserves the 3x borrowing power that makes DiCoBa attractive in the first place while keeping the loan fully collateralized inside the group. I am going to add peer share co-pledging as our second collateral mechanism alongside borrower self-collateralization, since everything is cryptographically signed and Nervos CKB’s programmable architecture supports multi-party state constraints more cleanly than other chains out there.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28838,
+          "post_number": 4,
+          "topic_id": 11605,
+          "topic_title": "Introducing DiCoBa: Bringing Millions of Community Bank Savers onto Nervos CKB and the Fiber Network",
+          "topic_slug": "introducing-dicoba-bringing-millions-of-community-bank-savers-onto-nervos-ckb-and-the-fiber-network",
+          "author": "baclaire",
+          "created_at": "2026-12-30T11:59:36.050000+00:00",
+          "updated_at": "2026-12-30T11:59:36.050000+00:00",
+          "reply_to_post_number": 2,
+          "url": "https://talk.nervos.org/t/introducing-dicoba-bringing-millions-of-community-bank-savers-onto-nervos-ckb-and-the-fiber-network/11605/4",
+          "content_text": "ArthurZhang:\nAlso, what if the operator keeps sending heartbeats every 14 days but refuses to process my withdrawal? How do I ever get to day 21? I think members should be able to start that clock themselves.\nI am looking into this, Thank you @ArthurZhang",
+          "content_html": "<aside class=\"quote no-group\" data-username=\"ArthurZhang\" data-post=\"2\" data-topic=\"11605\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://talk.nervos.org/user_avatar/talk.nervos.org/arthurzhang/48/11070_2.png\" class=\"avatar\"> ArthurZhang:</div>\n<blockquote>\n<p>Also, what if the operator keeps sending heartbeats every 14 days but refuses to process my withdrawal? How do I ever get to day 21? I think members should be able to start that clock themselves.</p>\n</blockquote>\n</aside>\n<p>I am looking into this, Thank you <a class=\"mention\" href=\"/u/arthurzhang\">@ArthurZhang</a></p>",
+          "like_count": 0,
+          "quote_count": 1
+        }
+      ]
+    },
+    {
+      "topic_id": 11611,
+      "title": "Request for Trust Level 1 on Nervos Talk",
+      "slug": "request-for-trust-level-1-on-nervos-talk",
+      "url": "https://talk.nervos.org/t/request-for-trust-level-1-on-nervos-talk/11611",
+      "created_at": "2026-12-30T08:14:55.128000+00:00",
+      "last_posted_at": "2026-12-30T10:50:47.279000+00:00",
+      "category_id": 68,
+      "tags": [],
+      "posters": [
+        "Original Poster",
+        "Recent Poster",
+        "Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28831,
+          "post_number": 1,
+          "topic_id": 11611,
+          "topic_title": "Request for Trust Level 1 on Nervos Talk",
+          "topic_slug": "request-for-trust-level-1-on-nervos-talk",
+          "author": "NervosGrid",
+          "created_at": "2026-12-30T08:14:55.198000+00:00",
+          "updated_at": "2026-12-30T08:14:55.198000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/request-for-trust-level-1-on-nervos-talk/11611/1",
+          "content_text": "Hi, my Nervos Grid account can already create new topics, but I’m currently unable to include external links or upload images. I’m preparing a discussion paper on the CKB treasury with source references and diagrams. Could you please help enable the normal permissions needed to include links and images, or let me know how to qualify for them under the forum rules? Thank you.",
+          "content_html": "<p>Hi, my Nervos Grid account can already create new topics, but I’m currently unable to include external links or upload images. I’m preparing a discussion paper on the CKB treasury with source references and diagrams. Could you please help enable the normal permissions needed to include links and images, or let me know how to qualify for them under the forum rules? Thank you.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28832,
+          "post_number": 2,
+          "topic_id": 11611,
+          "topic_title": "Request for Trust Level 1 on Nervos Talk",
+          "topic_slug": "request-for-trust-level-1-on-nervos-talk",
+          "author": "JackyLHH",
+          "created_at": "2026-12-30T08:43:45.937000+00:00",
+          "updated_at": "2026-12-30T08:43:45.937000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/request-for-trust-level-1-on-nervos-talk/11611/2",
+          "content_text": "Hi @NervosGrid , you can reach Trust Level 1 automatically by reading discussions on the forum while logged in.\nThe following table outlines the requirements:\nRequirement\nDiscourse Default\nNervos Talk\nDifferent topics visited\n5\nUnconfirmed\nPosts read (including replies)\n30\n10 (confirmed)\nTotal reading time\n10 minutes\nUnconfirmed\nNervos Talk has customized some of the default settings. I’d recommend visiting at least 5 different topics, reading at least 10 posts, and spending at least 10 minutes actively reading.\nNo posting, replying, or liking is required. If you’re still at Trust Level 0 after that, pls let me know. I will manually adjust for you. Thank you.",
+          "content_html": "<p>Hi <a class=\"mention\" href=\"/u/nervosgrid\">@NervosGrid</a>  , you can reach Trust Level 1 automatically by reading discussions on the forum while logged in.</p>\n<p>The following table outlines the requirements:</p>\n<div class=\"md-table\">\n<table>\n<thead>\n<tr>\n<th><strong>Requirement</strong></th>\n<th><strong>Discourse Default</strong></th>\n<th><strong>Nervos Talk</strong></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Different topics visited</td>\n<td>5</td>\n<td>Unconfirmed</td>\n</tr>\n<tr>\n<td>Posts read (including replies)</td>\n<td>30</td>\n<td>10 (confirmed)</td>\n</tr>\n<tr>\n<td>Total reading time</td>\n<td>10 minutes</td>\n<td>Unconfirmed</td>\n</tr>\n</tbody>\n</table>\n</div><p>Nervos Talk has customized some of the default settings. I’d recommend <strong>visiting at least 5 different topics, reading at least 10 posts, and spending at least 10 minutes actively reading.</strong></p>\n<p>No posting, replying, or liking is required. If you’re still at Trust Level 0 after that, pls let me know. I will manually adjust for you. Thank you.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28834,
+          "post_number": 3,
+          "topic_id": 11611,
+          "topic_title": "Request for Trust Level 1 on Nervos Talk",
+          "topic_slug": "request-for-trust-level-1-on-nervos-talk",
+          "author": "Data.cell",
+          "created_at": "2026-12-30T10:48:14.783000+00:00",
+          "updated_at": "2026-12-30T10:48:19.737000+00:00",
+          "reply_to_post_number": 2,
+          "url": "https://talk.nervos.org/t/request-for-trust-level-1-on-nervos-talk/11611/3",
+          "content_text": "(post deleted by author)",
+          "content_html": "<p>(post deleted by author)</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28835,
+          "post_number": 4,
+          "topic_id": 11611,
+          "topic_title": "Request for Trust Level 1 on Nervos Talk",
+          "topic_slug": "request-for-trust-level-1-on-nervos-talk",
+          "author": "NervosGrid",
+          "created_at": "2026-12-30T10:48:40.390000+00:00",
+          "updated_at": "2026-12-30T10:48:40.390000+00:00",
+          "reply_to_post_number": 2,
+          "url": "https://talk.nervos.org/t/request-for-trust-level-1-on-nervos-talk/11611/4",
+          "content_text": "Hi Jacky, thank you for your help. I’ve now visited 15 topics, read 103 posts, and spent 16 minutes reading, but my account is still at Trust Level 0. Could you please help upgrade it to Trust Level 1? Thank you!",
+          "content_html": "<p>Hi Jacky, thank you for your help. I’ve now visited 15 topics, read 103 posts, and spent 16 minutes reading, but my account is still at Trust Level 0. Could you please help upgrade it to Trust Level 1? Thank you!</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28836,
+          "post_number": 5,
+          "topic_id": 11611,
+          "topic_title": "Request for Trust Level 1 on Nervos Talk",
+          "topic_slug": "request-for-trust-level-1-on-nervos-talk",
+          "author": "JackyLHH",
+          "created_at": "2026-12-30T10:50:47.279000+00:00",
+          "updated_at": "2026-12-30T10:50:47.279000+00:00",
+          "reply_to_post_number": 4,
+          "url": "https://talk.nervos.org/t/request-for-trust-level-1-on-nervos-talk/11611/5",
+          "content_text": "@NervosGrid done, thanks.",
+          "content_html": "<p><a class=\"mention\" href=\"/u/nervosgrid\">@NervosGrid</a>  done, thanks.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11268,
+      "title": "CKB Pulse today: a new look, lessons from real fixes, and CKB inside your tools",
+      "slug": "ckb-pulse-today-a-new-look-lessons-from-real-fixes-and-ckb-inside-your-tools",
+      "url": "https://talk.nervos.org/t/ckb-pulse-today-a-new-look-lessons-from-real-fixes-and-ckb-inside-your-tools/11268",
+      "created_at": "2026-11-19T22:26:36.319000+00:00",
+      "last_posted_at": "2026-12-30T09:47:01.095000+00:00",
+      "category_id": 70,
+      "tags": [],
+      "posters": [
+        "Original Poster, Most Recent Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28823,
+          "post_number": 7,
+          "topic_id": 11268,
+          "topic_title": "CKB Pulse today: a new look, lessons from real fixes, and CKB inside your tools",
+          "topic_slug": "ckb-pulse-today-a-new-look-lessons-from-real-fixes-and-ckb-inside-your-tools",
+          "author": "LusoCryptoLabs",
+          "created_at": "2026-12-30T03:08:07.466000+00:00",
+          "updated_at": "2026-12-30T03:08:07.466000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/ckb-pulse-today-a-new-look-lessons-from-real-fixes-and-ckb-inside-your-tools/11268/7",
+          "content_text": "CKB Pulse: what is new since this post\nAn account, if you want one. You can now log in with GitHub and link a CKB wallet: CKB Pulse · Account. It shows the free CKB of that wallet on the testnet and your badges, and only you see that page. Pulse asks GitHub for no permission. To link a wallet you sign a message, which is free and never goes to the chain. You can delete your data at any time. The rest of Pulse still works without an account.\nYour year on CKB, as a badge. From 8 to 31 January you can ask for your 2026 as a badge in your own wallet: commits, active weeks, month by month, and since when you build on CKB. It costs you nothing. It is on the testnet for now, so it can be reset, and it uses Sorus, our open protocol. The badge is public and cannot be hidden later: since GitHub logins are public too, anyone can find out that the wallet is yours. If you do not want that, link a wallet you keep only for this.\nSince 19 November, also:\nYour year without an account: type a GitHub login at CKB Pulse · Your 2026 on CKB. In 2026 so far: 43,750 commits by 507 people in 630 projects, our own included.\nLessons from real fixes: from 198 to 514, now from 144 projects. CKB Pulse · What CKB learned\nTwo CKB projects side by side: CKB Pulse · Compare\nThe week on this forum, next to the week on GitHub: CKB Pulse · The forum this week\nA page for each project, 464 today: All projects · CKB Pulse\nWhat Pulse costs to run: CKB Pulse · Support Pulse\nPulse still shows who builds, not who uses: on-chain usage is not in it.\nWhat would you like to see in your account? And if a number in your year looks wrong, tell us before 8 January, because the numbers of a badge do not change after you ask for it.",
+          "content_html": "<p><strong>CKB Pulse: what is new since this post</strong></p>\n<p><strong>An account, if you want one.</strong> You can now log in with GitHub and link a CKB wallet: <a href=\"https://pulse.lusocryptolabs.com/account\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">CKB Pulse · Account</a>. It shows the free CKB of that wallet on the testnet and your badges, and only you see that page. Pulse asks GitHub for no permission. To link a wallet you sign a message, which is free and never goes to the chain. You can delete your data at any time. The rest of Pulse still works without an account.</p>\n<p><strong>Your year on CKB, as a badge.</strong> From 8 to 31 January you can ask for your 2026 as a badge in your own wallet: commits, active weeks, month by month, and since when you build on CKB. It costs you nothing. It is on the testnet for now, so it can be reset, and it uses <a href=\"https://github.com/LusoCryptoLabs/sorus\" rel=\"noopener nofollow ugc\">Sorus</a>, our open protocol. The badge is public and cannot be hidden later: since GitHub logins are public too, anyone can find out that the wallet is yours. If you do not want that, link a wallet you keep only for this.</p>\n<p><strong>Since 19 November, also:</strong></p>\n<ul>\n<li><strong>Your year without an account:</strong> type a GitHub login at <a href=\"https://pulse.lusocryptolabs.com/wrapped\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">CKB Pulse · Your 2026 on CKB</a>. In 2026 so far: 43,750 commits by 507 people in 630 projects, our own included.</li>\n<li><strong>Lessons from real fixes:</strong> from 198 to 514, now from 144 projects. <a href=\"https://pulse.lusocryptolabs.com/learned\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">CKB Pulse · What CKB learned</a></li>\n<li><strong>Two CKB projects side by side:</strong> <a href=\"https://pulse.lusocryptolabs.com/compare\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">CKB Pulse · Compare</a></li>\n<li><strong>The week on this forum</strong>, next to the week on GitHub: <a href=\"https://pulse.lusocryptolabs.com/forum\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">CKB Pulse · The forum this week</a></li>\n<li><strong>A page for each project</strong>, 464 today: <a href=\"https://pulse.lusocryptolabs.com/projects\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">All projects · CKB Pulse</a></li>\n<li><strong>What Pulse costs to run:</strong> <a href=\"https://pulse.lusocryptolabs.com/support\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">CKB Pulse · Support Pulse</a></li>\n</ul>\n<p>Pulse still shows who builds, not who uses: on-chain usage is not in it.</p>\n<p>What would you like to see in your account? And if a number in your year looks wrong, tell us before 8 January, because the numbers of a badge do not change after you ask for it.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28824,
+          "post_number": 8,
+          "topic_id": 11268,
+          "topic_title": "CKB Pulse today: a new look, lessons from real fixes, and CKB inside your tools",
+          "topic_slug": "ckb-pulse-today-a-new-look-lessons-from-real-fixes-and-ckb-inside-your-tools",
+          "author": "longdevbf",
+          "created_at": "2026-12-30T03:52:06.538000+00:00",
+          "updated_at": "2026-12-30T03:52:06.538000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/ckb-pulse-today-a-new-look-lessons-from-real-fixes-and-ckb-inside-your-tools/11268/8",
+          "content_text": "Do private contributions on GitHub count toward the ranking on your product?",
+          "content_html": "<p>Do private contributions on GitHub count toward the ranking on your product?</p>",
+          "like_count": 0,
+          "quote_count": 0
+        },
+        {
+          "post_id": 28833,
+          "post_number": 9,
+          "topic_id": 11268,
+          "topic_title": "CKB Pulse today: a new look, lessons from real fixes, and CKB inside your tools",
+          "topic_slug": "ckb-pulse-today-a-new-look-lessons-from-real-fixes-and-ckb-inside-your-tools",
+          "author": "LusoCryptoLabs",
+          "created_at": "2026-12-30T09:47:01.095000+00:00",
+          "updated_at": "2026-12-30T09:47:01.095000+00:00",
+          "reply_to_post_number": 8,
+          "url": "https://talk.nervos.org/t/ckb-pulse-today-a-new-look-lessons-from-real-fixes-and-ckb-inside-your-tools/11268/9",
+          "content_text": "No. Pulse only counts work in public repositories, and only in the CKB projects it follows. Private repositories never show, not even as a number, and one that turns private leaves the page within hours.\nThe same goes for the year badge: it only counts public CKB work.\nYour public work on CKB already shows on Pulse. If a public CKB project of yours is missing, tell us here and we will look at it.",
+          "content_html": "<p>No. Pulse only counts work in public repositories, and only in the CKB projects it follows. Private repositories never show, not even as a number, and one that turns private leaves the page within hours.</p>\n<p>The same goes for the year badge: it only counts public CKB work.</p>\n<p>Your public work on CKB already shows on Pulse. If a public CKB project of yours is missing, tell us here and we will look at it.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    },
+    {
+      "topic_id": 11600,
+      "title": "Show Me the Use Case: Fiber Network Product Hackathon Roundup",
+      "slug": "show-me-the-use-case-fiber-network-product-hackathon-roundup",
+      "url": "https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600",
+      "created_at": "2026-12-29T05:08:25.528000+00:00",
+      "last_posted_at": "2026-12-30T07:17:43.685000+00:00",
+      "category_id": 70,
+      "tags": [
+        "CKB",
+        "Hackathon",
+        "appchain",
+        "fiber",
+        "lang-en"
+      ],
+      "posters": [
+        "Original Poster",
+        "Frequent Poster",
+        "Frequent Poster",
+        "Recent Poster",
+        "Most Recent Poster"
+      ],
+      "recent_posts": [
+        {
+          "post_id": 28829,
+          "post_number": 7,
+          "topic_id": 11600,
+          "topic_title": "Show Me the Use Case: Fiber Network Product Hackathon Roundup",
+          "topic_slug": "show-me-the-use-case-fiber-network-product-hackathon-roundup",
+          "author": "Trung_Do",
+          "created_at": "2026-12-30T07:17:43.685000+00:00",
+          "updated_at": "2026-12-30T07:17:43.685000+00:00",
+          "reply_to_post_number": null,
+          "url": "https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600/7",
+          "content_text": "Great roundup, Lotus! Excited to see which of these projects get people coming back after the hackathon.",
+          "content_html": "<p>Great roundup, Lotus! Excited to see which of these projects get people coming back after the hackathon.</p>",
+          "like_count": 0,
+          "quote_count": 0
+        }
+      ]
+    }
+  ]
+}

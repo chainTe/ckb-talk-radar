@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>CKB Talk Radar Daily Brief</title>
+  <link>https://chainte.github.io/ckb-talk-radar/</link>
+  <description>Daily Nervos Talk community briefing and latest active topics.</description>
+  <language>zh-cn</language>
+  <lastBuildDate>Wed, 30 Dec 2026 17:24:19 +0000</lastBuildDate>
+  <atom:link href="https://chainte.github.io/ckb-talk-radar/rss.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>CKB Talk Daily Brief - 2026-12-31</title>
+    <link>https://chainte.github.io/ckb-talk-radar/</link>
+    <guid>tag:ckb-talk-radar,2026-12-30:daily-brief</guid>
+    <pubDate>Wed, 30 Dec 2026 23:48:53 +0000</pubDate>
+    <description>## 今日发生了什么 今天 Nervos Talk 的讨论主要集中在链上资金库机制、DiCoBa 社区银行方案，以及 CKB Pulse 和 Cellula 的项目进展上 [S01, S02, S04, S12]。资金库讨论中，mitch 强调应由社区和 Nervos DAO 存款人共同决定，而不是由他或 CKBA 定答案 [S03]；NervosGrid 则提出先厘清公共需求等四个问题，再在两种启动选项之间表达偏好 [S02]。DiCoBa 线程里，ArthurZhang 提出让成员用部分股份为他人贷款担保的思路 [S04]，baclaire 则回应传统 VICOBA 依赖线下熟人关系的痛点，并讨论提款时钟应由成员自己启动 [S05, S06]。此外，Cellula 发布月度进展，称钱包在测试网运行、计划 1 月 19 日上主网 [S01]；CKB Pulse 新增 GitHub 登录和 CKB 钱包关联 [S12]。 ## 重点话题 **链上资金库机制辩论继续**：NervosGrid 提出应先区分四个问题，再判断一次性提案与定期 recurring 资助两种启动选项 [S02]。mitch 回应称，现阶段不应由他或 CKBA 替社区定答案，资金库应由社区和 Nervos DAO 存款人治理 [S03]。 **DiCoBa 讨论社区银行的风控与提款设计**：ArthurZhang 建议成员可质押部分股份，为其他成员的贷款做担保，并提到坦桑尼亚 VICOBA 中“四人背书可借到存款 3 倍”的做法 [S04]。baclaire 指出传统 VICOBA...</description>
+  </item>
+  <item>
+    <title>[DIS] Cellula on Fiber: a wallet, a checkout and an AI agent on a public mainnet LSP (1 posts)</title>
+    <link>https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089</link>
+    <guid>https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089#recent-1</guid>
+    <pubDate>Wed, 30 Dec 2026 17:24:19 +0000</pubDate>
+    <description>Monthly report 1: the wallet we are about to open What if your wallet was getting ready for quantum computers before they arrive, and still opened with your face? That is what we spent December building. It is running on testnet, and it comes to mainnet by 19 January. Your face for the small things. You decide how much. A post-quantum key for the big ones. Yours from the day you make the wallet. And one more piece. We are keeping that one for opening day. Nucleus, our mainnet LSP Its first public channel is open, with the Fiber team’s Tokyo node: 500 CKB from us, 250 from them (transaction). We updated it on 25 and 30 December, the second time after Fiber’s v0.11.0-rc3. It was up 99.99%...</description>
+  </item>
+  <item>
+    <title>On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding (2 posts)</title>
+    <link>https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489</link>
+    <guid>https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489#recent-2</guid>
+    <pubDate>Wed, 30 Dec 2026 16:16:30 +0000</pubDate>
+    <description>Thanks, Mitch. I appreciate the rationale for keeping the Treasury layer simple and allowing downstream programs to experiment. Before expressing a preference between the two launch options, I’d find it helpful to distinguish four questions: What public needs should the Treasury serve? Who should have the authority to allocate funds? How long should that authority last? Under what conditions should payments be made? For example, a public infrastructure service could be funded through a one-off budget with periodic payments based on verified performance, or through a recurring allocation to a downstream program. Both approaches could serve the same public purpose, but they distribute...</description>
+  </item>
+  <item>
+    <title>Introducing DiCoBa: Bringing Millions of Community Bank Savers onto Nervos CKB and the Fiber Network (3 posts)</title>
+    <link>https://talk.nervos.org/t/introducing-dicoba-bringing-millions-of-community-bank-savers-onto-nervos-ckb-and-the-fiber-network/11605</link>
+    <guid>https://talk.nervos.org/t/introducing-dicoba-bringing-millions-of-community-bank-savers-onto-nervos-ckb-and-the-fiber-network/11605#recent-3</guid>
+    <pubDate>Wed, 30 Dec 2026 11:59:36 +0000</pubDate>
+    <description>GREAT IDEA. @baclaire But I was reading about a VICOBA in Tanzania where you can borrow up to 3x what you’ve saved if four other members agree to back you. Why not let members pledge part of their shares against someone else’s loan? You’d still have the entire loan collateralised at the group level. I’d imagine being able to borrow more than you’ve saved is a big part of why people join a VICOBA in the first place. Otherwise, particularly in continuous mode, I’d probably just withdraw my money. Also, what if the operator keeps sending heartbeats every 14 days but refuses to process my withdrawal? How do I ever get to day 21? I think members should be able to start that clock themselves....</description>
+  </item>
+  <item>
+    <title>Request for Trust Level 1 on Nervos Talk (5 posts)</title>
+    <link>https://talk.nervos.org/t/request-for-trust-level-1-on-nervos-talk/11611</link>
+    <guid>https://talk.nervos.org/t/request-for-trust-level-1-on-nervos-talk/11611#recent-5</guid>
+    <pubDate>Wed, 30 Dec 2026 10:50:47 +0000</pubDate>
+    <description>Hi, my Nervos Grid account can already create new topics, but I’m currently unable to include external links or upload images. I’m preparing a discussion paper on the CKB treasury with source references and diagrams. Could you please help enable the normal permissions needed to include links and images, or let me know how to qualify for them under the forum rules? Thank you. Hi @NervosGrid , you can reach Trust Level 1 automatically by reading discussions on the forum while logged in. The following table outlines the requirements: Requirement Discourse Default Nervos Talk Different topics visited 5 Unconfirmed Posts read (including replies) 30 10 (confirmed) Total reading time 10 minutes...</description>
+  </item>
+  <item>
+    <title>CKB Pulse today: a new look, lessons from real fixes, and CKB inside your tools (3 posts)</title>
+    <link>https://talk.nervos.org/t/ckb-pulse-today-a-new-look-lessons-from-real-fixes-and-ckb-inside-your-tools/11268</link>
+    <guid>https://talk.nervos.org/t/ckb-pulse-today-a-new-look-lessons-from-real-fixes-and-ckb-inside-your-tools/11268#recent-3</guid>
+    <pubDate>Wed, 30 Dec 2026 09:47:01 +0000</pubDate>
+    <description>CKB Pulse: what is new since this post An account, if you want one. You can now log in with GitHub and link a CKB wallet: CKB Pulse · Account. It shows the free CKB of that wallet on the testnet and your badges, and only you see that page. Pulse asks GitHub for no permission. To link a wallet you sign a message, which is free and never goes to the chain. You can delete your data at any time. The rest of Pulse still works without an account. Your year on CKB, as a badge. From 8 to 31 January you can ask for your 2026 as a badge in your own wallet: commits, active weeks, month by month, and since when you build on CKB. It costs you nothing. It is on the testnet for now, so it can be reset,...</description>
+  </item>
+  <item>
+    <title>Show Me the Use Case: Fiber Network Product Hackathon Roundup (1 posts)</title>
+    <link>https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600</link>
+    <guid>https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600#recent-1</guid>
+    <pubDate>Wed, 30 Dec 2026 07:17:43 +0000</pubDate>
+    <description>Great roundup, Lotus! Excited to see which of these projects get people coming back after the hackathon.</description>
+  </item>
+</channel>
+</rss>
