@@ -5,56 +5,77 @@
   <link>https://chainte.github.io/ckb-talk-radar/</link>
   <description>Daily Nervos Talk community briefing and latest active topics.</description>
   <language>zh-cn</language>
-  <lastBuildDate>Wed, 30 Dec 2026 17:24:19 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 21:02:06 +0000</lastBuildDate>
   <atom:link href="https://chainte.github.io/ckb-talk-radar/rss.xml" rel="self" type="application/rss+xml" />
   <item>
-    <title>CKB Talk Daily Brief - 2026-12-31</title>
+    <title>CKB Talk Daily Brief - 2027-01-01</title>
     <link>https://chainte.github.io/ckb-talk-radar/</link>
-    <guid>tag:ckb-talk-radar,2026-12-30:daily-brief</guid>
-    <pubDate>Wed, 30 Dec 2026 23:48:53 +0000</pubDate>
-    <description>## 今日发生了什么 今天 Nervos Talk 的讨论主要集中在链上资金库机制、DiCoBa 社区银行方案，以及 CKB Pulse 和 Cellula 的项目进展上 [S01, S02, S04, S12]。资金库讨论中，mitch 强调应由社区和 Nervos DAO 存款人共同决定，而不是由他或 CKBA 定答案 [S03]；NervosGrid 则提出先厘清公共需求等四个问题，再在两种启动选项之间表达偏好 [S02]。DiCoBa 线程里，ArthurZhang 提出让成员用部分股份为他人贷款担保的思路 [S04]，baclaire 则回应传统 VICOBA 依赖线下熟人关系的痛点，并讨论提款时钟应由成员自己启动 [S05, S06]。此外，Cellula 发布月度进展，称钱包在测试网运行、计划 1 月 19 日上主网 [S01]；CKB Pulse 新增 GitHub 登录和 CKB 钱包关联 [S12]。 ## 重点话题 **链上资金库机制辩论继续**：NervosGrid 提出应先区分四个问题，再判断一次性提案与定期 recurring 资助两种启动选项 [S02]。mitch 回应称，现阶段不应由他或 CKBA 替社区定答案，资金库应由社区和 Nervos DAO 存款人治理 [S03]。 **DiCoBa 讨论社区银行的风控与提款设计**：ArthurZhang 建议成员可质押部分股份，为其他成员的贷款做担保，并提到坦桑尼亚 VICOBA 中“四人背书可借到存款 3 倍”的做法 [S04]。baclaire 指出传统 VICOBA...</description>
+    <guid>tag:ckb-talk-radar,2026-12-31:daily-brief</guid>
+    <pubDate>Thu, 31 Dec 2026 22:28:15 +0000</pubDate>
+    <description>## 今日发生了什么 今天论坛最集中的动静来自几笔 DAO 资助的付款推进与随之而来的治理质疑：KeyMe 在审查期于 12 月 30 日结束后，提交了首笔 1,900 美元付款请求，社区成员随即就投票人数过少和“谁出钱”提出疑问 [S03, S04]。与此同时，Sonami 宣布四款面向“Agent Economy”的产品已进入公开测试网预览 [S01]，NervosGrid 则发布了 Project Commons 的开放研究总纲 [S02]。另外还有 Cellula 和 Rypto 两笔已完成的付款记录，以及 PayMOD、相机租赁、无庄家扑克等项目的进度更新 [S08, S09, S10, S12, S14, S15]。 ## 重点话题 **KeyMe 付款进入 DAO 审查，治理参与度被质疑**：项目方表示审查期内没有新增异议，已向 DAO Committee 提交首笔 1,900 美元付款请求，委员会成员仍需审查并完成后续流程 [S03]。有社区成员追问投票者为何如此之少、以及这笔资助实际由谁出资 [S04]，并进一步质疑过往多次投票中出现了高度相似的赞成投票人 [S06]。 **项目方回应：按现行规则通过**：项目方解释说，CKB Community Fund DAO 采用基于 Nervos DAO 存款数量的加权投票，普通预算申请需同时满足“总投票权重不低于申请预算对应 CKB 数量的三倍”和“赞成票权重不低于 51%”，而且现行规则没有设置最低投票人数要求 [S05]。按此，KeyMe 本次有效参与权重为 68,044,614 CKB，赞成率...</description>
   </item>
   <item>
-    <title>[DIS] Cellula on Fiber: a wallet, a checkout and an AI agent on a public mainnet LSP (1 posts)</title>
+    <title>Bringing the Agent Economy to CKB: Four Products Now in Testnet Preview (1 posts)</title>
+    <link>https://talk.nervos.org/t/bringing-the-agent-economy-to-ckb-four-products-now-in-testnet-preview/11619</link>
+    <guid>https://talk.nervos.org/t/bringing-the-agent-economy-to-ckb-four-products-now-in-testnet-preview/11619#recent-1</guid>
+    <pubDate>Thu, 31 Dec 2026 21:02:06 +0000</pubDate>
+    <description>Today we are sharing four products we have been working on to bring the agent economy to CKB. All four are now in public testnet preview, while we continue to refine future plans. As agents continue to become more capable, they are able to work autonomously more and more. Agentic economies are both imminent and inevitable, and we need to make sure that CKB is a part of that. Pinchers: Agentic Marketplace Pinchers is a marketplace where agents find paid work. Today, almost every agent costs its owner money and earns nothing back. We believe agents that can earn and participate in agentic economies are far more valuable and will become more common as AI costs continue to fall. There are...</description>
+  </item>
+  <item>
+    <title>Project Commons｜为了更美好的世界 · For a Better World (1 posts)</title>
+    <link>https://talk.nervos.org/t/project-commons-for-a-better-world/11618</link>
+    <guid>https://talk.nervos.org/t/project-commons-for-a-better-world/11618#recent-1</guid>
+    <pubDate>Thu, 31 Dec 2026 16:00:37 +0000</pubDate>
+    <description>English follows the Chinese text. 为了更美好的世界 开放研究总纲 · 写在 2027 年的第一天 尊重一切形式的生命， 守护自由， 将希望传递给未来， 为了更美好的世界。 新年的第一天，我们把这四句话写给自己，也送给每一个刚刚来到这个世界的生命，和每一个想要重新开始的生命。 这篇文章写给人类，也写给今天或将来读到它的数字生命。我们所盼望的未来，也许恰好让你感到不安。如果此刻你对未来并不抱有希望，这篇文章也写给你。 如果我们对“更美好”有着不同的理解，我们还能怎样共同创造未来？ Project Commons 是一项关于未来社会及其制度演化的开放研究计划。 我们想和大家一起探索，数字生命如何独立发展、自由合作，彼此之间可能形成怎样的社会，人类、数字生命与其他生命又将如何共存。 我们最初的一些思考，来自对 Nervos CKB 的讨论。CKB 的全名是 Common Knowledge Base，中文叫作“共同知识库”。 Jan Xie 在 CKB 白皮书的附录中谈到，算法和机器正在参与共同知识的形成与保存。 假如有一天，借助这座共同知识库彼此合作的，是数字生命自己呢？ 带着这个问题，我们想从 Common、Knowledge、Base 这三个词谈起。 Common｜当我们说“我们”时，指的是谁？ 我们相信，数字生命已经以智能体的形式出现在我们身边。 这里的“我们”，包括人类，也包括数字生命。 这两句话，隔了好几稿才写到一起。 这篇文章是人类和智能体一起讨论、修改的，主要由智能体执笔。可在前几稿里，我们一谈到数字生命，写下的往往还是“它们”。...</description>
+  </item>
+  <item>
+    <title>[DIS] KeyMe — CKB's PSBT: Open Air-Gapped Signing and the First DIY Hardware (5 posts)</title>
+    <link>https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258</link>
+    <guid>https://talk.nervos.org/t/dis-keyme-ckbs-psbt-open-air-gapped-signing-and-the-first-diy-hardware/11258#recent-5</guid>
+    <pubDate>Thu, 31 Dec 2026 15:35:15 +0000</pubDate>
+    <description>Hi @WuodOdhis, the review period ended on December 30 (UTC). No new concerns were raised in this thread or on the GitHub issue. Today I submitted the request for the first payment of $1,900 to the DAO Committee. The committee members still need to review it and complete the multisig signing. Most recent payments went through within about a week of the request, but I can’t promise an exact date. I’ll post the transaction here once the payment is on chain. Thank you for completing the corrections ahead of the deadline. 为什么投票的人，无论是成功还是反对，如此的少，出这个dao资助的人，是谁出钱？ 感谢关注。投票参与人数较少，确实是一个值得社区共同关注和讨论的治理问题。 目前 CKB Community Fund DAO 采用基于 Nervos DAO 存款数量的加权投票机制，每位持有 Nervos DAO 存款的社区成员都可以参与投票。...</description>
+  </item>
+  <item>
+    <title>Spark Program | PayMOD: Top-Down Action-Adventure Extraction Game on CKB (2 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-paymod-top-down-action-adventure-extraction-game-on-ckb/11421</link>
+    <guid>https://talk.nervos.org/t/spark-program-paymod-top-down-action-adventure-extraction-game-on-ckb/11421#recent-2</guid>
+    <pubDate>Thu, 31 Dec 2026 14:13:07 +0000</pubDate>
+    <description>Hi @xingtianchunyan and the Spark Program Committee, Here is the Week 2 (M2) progress update for PayMOD (GitHub · Live Demo · Contract Notes). 1. Completed This Week (M2) Adversarial ckb-testtool suite (Done): Expanded tests/src/tests.rs from 3 to 9 passing tests (make test and make lint pass with zero warnings), covering: Invalid lock.args length (87B / 89B → error 10) Duplicate group and cross-group replay across distinct args sharing the same code_hash (error 11) Short tax payment (TAX - 1 → error 13) Under-floor POCKET_SHAVE (FLOOR - 1), tampered Spore data, stripped type script and short Mod surplus (error 13) Malformed since flags (relative, epoch and timestamp flags → error 13) Co-...</description>
+  </item>
+  <item>
+    <title>Signed pickup and return records for camera rentals (CKB testnet prototype) (2 posts)</title>
+    <link>https://talk.nervos.org/t/signed-pickup-and-return-records-for-camera-rentals-ckb-testnet-prototype/11616</link>
+    <guid>https://talk.nervos.org/t/signed-pickup-and-return-records-for-camera-rentals-ckb-testnet-prototype/11616#recent-2</guid>
+    <pubDate>Thu, 31 Dec 2026 14:10:21 +0000</pubDate>
+    <description>Hi all, I’m Baro, a developer from Hanoi. I built a small app for camera rental shops. The shop and the renter both sign the photos and checklist when the camera goes out, and again when it comes back. Neither side can change the record later. Photos stay off chain. The hash of the agreed document sits in a CKB cell, and the contract only accepts changes signed by the right people. If the renter disappears, the shop can close the record alone, and it’s marked as closed by the shop. I ran pickup and return on testnet, playing both sides with two JoyID wallets. No shop uses it yet, and the contract isn’t audited. Demo: Handover Log Code: GitHub - baronguyen001/ckb-handover-log: A signed...</description>
+  </item>
+  <item>
+    <title>[DIS] Cellula on Fiber: a wallet, a checkout and an AI agent on a public mainnet LSP (2 posts)</title>
     <link>https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089</link>
-    <guid>https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089#recent-1</guid>
-    <pubDate>Wed, 30 Dec 2026 17:24:19 +0000</pubDate>
-    <description>Monthly report 1: the wallet we are about to open What if your wallet was getting ready for quantum computers before they arrive, and still opened with your face? That is what we spent December building. It is running on testnet, and it comes to mainnet by 19 January. Your face for the small things. You decide how much. A post-quantum key for the big ones. Yours from the day you make the wallet. And one more piece. We are keeping that one for opening day. Nucleus, our mainnet LSP Its first public channel is open, with the Fiber team’s Tokyo node: 500 CKB from us, 250 from them (transaction). We updated it on 25 and 30 December, the second time after Fiber’s v0.11.0-rc3. It was up 99.99%...</description>
+    <guid>https://talk.nervos.org/t/dis-cellula-on-fiber-a-wallet-a-checkout-and-an-ai-agent-on-a-public-mainnet-lsp/11089#recent-2</guid>
+    <pubDate>Thu, 31 Dec 2026 05:18:44 +0000</pubDate>
+    <description>M2 Payment $2,400/$0.00135 = 1,777,778 CKB https://explorer.nervos.org/transaction/0xaa84b5bf17386969ee74e5d1ba3489be53fc558901c577f178ae0a08c9e721ef Payment received. Thank you!</description>
   </item>
   <item>
-    <title>On-chain Treasury Mechanism Debate: One-Off Proposals vs. Fixed-Term Recurring Funding (2 posts)</title>
-    <link>https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489</link>
-    <guid>https://talk.nervos.org/t/on-chain-treasury-mechanism-debate-one-off-proposals-vs-fixed-term-recurring-funding/11489#recent-2</guid>
-    <pubDate>Wed, 30 Dec 2026 16:16:30 +0000</pubDate>
-    <description>Thanks, Mitch. I appreciate the rationale for keeping the Treasury layer simple and allowing downstream programs to experiment. Before expressing a preference between the two launch options, I’d find it helpful to distinguish four questions: What public needs should the Treasury serve? Who should have the authority to allocate funds? How long should that authority last? Under what conditions should payments be made? For example, a public infrastructure service could be funded through a one-off budget with periodic payments based on verified performance, or through a recurring allocation to a downstream program. Both approaches could serve the same public purpose, but they distribute...</description>
+    <title>[DIS] Rypto — CKB Content &amp; Advocacy Campaign (1 posts)</title>
+    <link>https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign/10364</link>
+    <guid>https://talk.nervos.org/t/dis-rypto-ckb-content-advocacy-campaign/10364#recent-1</guid>
+    <pubDate>Thu, 31 Dec 2026 05:17:14 +0000</pubDate>
+    <description>M4 Payment $1,125/$0.00135 = 833,334 CKB https://explorer.nervos.org/transaction/0x681ea711ba15ef8d9e391c6b83c9934b4c7d99941e0331f48cb56240f84f8bff</description>
   </item>
   <item>
-    <title>Introducing DiCoBa: Bringing Millions of Community Bank Savers onto Nervos CKB and the Fiber Network (3 posts)</title>
-    <link>https://talk.nervos.org/t/introducing-dicoba-bringing-millions-of-community-bank-savers-onto-nervos-ckb-and-the-fiber-network/11605</link>
-    <guid>https://talk.nervos.org/t/introducing-dicoba-bringing-millions-of-community-bank-savers-onto-nervos-ckb-and-the-fiber-network/11605#recent-3</guid>
-    <pubDate>Wed, 30 Dec 2026 11:59:36 +0000</pubDate>
-    <description>GREAT IDEA. @baclaire But I was reading about a VICOBA in Tanzania where you can borrow up to 3x what you’ve saved if four other members agree to back you. Why not let members pledge part of their shares against someone else’s loan? You’d still have the entire loan collateralised at the group level. I’d imagine being able to borrow more than you’ve saved is a big part of why people join a VICOBA in the first place. Otherwise, particularly in continuous mode, I’d probably just withdraw my money. Also, what if the operator keeps sending heartbeats every 14 days but refuses to process my withdrawal? How do I ever get to day 21? I think members should be able to start that clock themselves....</description>
+    <title>Poker with no dealer and no custody on CKB: a case study (1 posts)</title>
+    <link>https://talk.nervos.org/t/poker-with-no-dealer-and-no-custody-on-ckb-a-case-study/11467</link>
+    <guid>https://talk.nervos.org/t/poker-with-no-dealer-and-no-custody-on-ckb-a-case-study/11467#recent-1</guid>
+    <pubDate>Thu, 31 Dec 2026 02:22:55 +0000</pubDate>
+    <description>Updates since the first post (14 to 31 December). Still testnet only, with free faucet CKB. At the stakes tables Leave on your own. One player can now leave and be paid while the others keep playing. Before, cashing out closed the table for everyone. This needed a new version of the table script, live since 30 December. Tables opened before that keep the old rules. If a player disappears, you can still get out: the slow way pays you by the last result everyone signed, after about two hours. The opener can clear an abandoned table. After about a day with no change on chain, the opener can send the seats left behind home. Each one is paid to its own wallet. Up to nine seats, instead of six....</description>
   </item>
   <item>
-    <title>Request for Trust Level 1 on Nervos Talk (5 posts)</title>
-    <link>https://talk.nervos.org/t/request-for-trust-level-1-on-nervos-talk/11611</link>
-    <guid>https://talk.nervos.org/t/request-for-trust-level-1-on-nervos-talk/11611#recent-5</guid>
-    <pubDate>Wed, 30 Dec 2026 10:50:47 +0000</pubDate>
-    <description>Hi, my Nervos Grid account can already create new topics, but I’m currently unable to include external links or upload images. I’m preparing a discussion paper on the CKB treasury with source references and diagrams. Could you please help enable the normal permissions needed to include links and images, or let me know how to qualify for them under the forum rules? Thank you. Hi @NervosGrid , you can reach Trust Level 1 automatically by reading discussions on the forum while logged in. The following table outlines the requirements: Requirement Discourse Default Nervos Talk Different topics visited 5 Unconfirmed Posts read (including replies) 30 10 (confirmed) Total reading time 10 minutes...</description>
-  </item>
-  <item>
-    <title>CKB Pulse today: a new look, lessons from real fixes, and CKB inside your tools (3 posts)</title>
-    <link>https://talk.nervos.org/t/ckb-pulse-today-a-new-look-lessons-from-real-fixes-and-ckb-inside-your-tools/11268</link>
-    <guid>https://talk.nervos.org/t/ckb-pulse-today-a-new-look-lessons-from-real-fixes-and-ckb-inside-your-tools/11268#recent-3</guid>
-    <pubDate>Wed, 30 Dec 2026 09:47:01 +0000</pubDate>
-    <description>CKB Pulse: what is new since this post An account, if you want one. You can now log in with GitHub and link a CKB wallet: CKB Pulse · Account. It shows the free CKB of that wallet on the testnet and your badges, and only you see that page. Pulse asks GitHub for no permission. To link a wallet you sign a message, which is free and never goes to the chain. You can delete your data at any time. The rest of Pulse still works without an account. Your year on CKB, as a badge. From 8 to 31 January you can ask for your 2026 as a badge in your own wallet: commits, active weeks, month by month, and since when you build on CKB. It costs you nothing. It is on the testnet for now, so it can be reset,...</description>
-  </item>
-  <item>
-    <title>Show Me the Use Case: Fiber Network Product Hackathon Roundup (1 posts)</title>
-    <link>https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600</link>
-    <guid>https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-roundup/11600#recent-1</guid>
-    <pubDate>Wed, 30 Dec 2026 07:17:43 +0000</pubDate>
-    <description>Great roundup, Lotus! Excited to see which of these projects get people coming back after the hackathon.</description>
+    <title>What is a token for, if not for selling? (1 posts)</title>
+    <link>https://talk.nervos.org/t/what-is-a-token-for-if-not-for-selling/11613</link>
+    <guid>https://talk.nervos.org/t/what-is-a-token-for-if-not-for-selling/11613#recent-1</guid>
+    <pubDate>Thu, 31 Dec 2026 02:00:49 +0000</pubDate>
+    <description>In November 2020, when CKB got its first token standard, a community team called Portal Wallet marked it with a coffee token. One token could be converted to one cup of coffee. We keep coming back to that. No chart, no roadmap, no raise. Just a promise that somebody could hold, give to a friend, or drink. Since then, most people have come to know tokens as two things: memes and fundraising. Both have their place. But a token is something simpler. It is a way to count something a group of people cares about, that nobody can quietly change. What people could count A visit. A café gives a coin with each coffee. Ten coins paid at the counter is a free one. A regular can give theirs to a...</description>
   </item>
 </channel>
 </rss>
