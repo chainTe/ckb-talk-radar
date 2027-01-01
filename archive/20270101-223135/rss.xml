@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>CKB Talk Radar Daily Brief</title>
+  <link>https://chainte.github.io/ckb-talk-radar/</link>
+  <description>Daily Nervos Talk community briefing and latest active topics.</description>
+  <language>zh-cn</language>
+  <lastBuildDate>Fri, 01 Jan 2027 18:05:18 +0000</lastBuildDate>
+  <atom:link href="https://chainte.github.io/ckb-talk-radar/rss.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>CKB Talk Daily Brief - 2027-01-02</title>
+    <link>https://chainte.github.io/ckb-talk-radar/</link>
+    <guid>tag:ckb-talk-radar,2027-01-01:daily-brief</guid>
+    <pubDate>Fri, 01 Jan 2027 22:31:40 +0000</pubDate>
+    <description>## 今日发生了什么 从帖子时间看，最近一天的讨论主要集中在 1 月 1 日，内容覆盖 Spark 项目进度、CKB 应用、合约审计和构建优化等方向 [S01, S02, S04, S05, S06, S07, S09]。当天最集中的动作是多个项目发布阶段性更新：FiberContinuity 给出第 3 周进度，Scryve 说明上线近半年后的打赏规则变化，Nervos All-Stars 则放出了面向 Sorus 的第一页模板 [S01, S07, S09]。新上线的 CKB 全链农场游戏「垄上」也引起讨论，评论焦点落在 Web3 激励是否必要 [S02, S03]。整体看，今天论坛有实质更新，但仍以项目方发帖和少量反馈为主 [S01, S02, S03, S04, S05, S06, S07, S09, S10]。 ## 重点话题 Spark Program 下 FiberContinuity 发布第 3 周进度：版本到 v1.6.1（SDK v1.2.1），CI run #55 在 Node 22 和 Node 24 上全部任务通过 [S01]。另一条 Spark Program 帖子中，ckb-cycle-tools 收到反馈，肯定进展的同时提醒：在社区广泛采用前，需要确认不同环境和依赖版本下 cycle 比较的可靠性 [S04]。 新项目「垄上」是一款运行在 CKB 上的全链农场游戏，包含 3D 小镇、开垦土地、播种收获、串门偷菜、养狗和宠物探险等玩法 [S02]。评论认为激励是 Web3 与 Web2...</description>
+  </item>
+  <item>
+    <title>Spark Program | FiberContinuity — Real-Time Multi-Device Fiber Wallet Continuity, Backup and Recovery (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396</link>
+    <guid>https://talk.nervos.org/t/spark-program-fibercontinuity-real-time-multi-device-fiber-wallet-continuity-backup-and-recovery/11396#recent-1</guid>
+    <pubDate>Fri, 01 Jan 2027 18:05:18 +0000</pubDate>
+    <description>FiberContinuity: Week 3 Progress Update Hi @xingtianchunyan and the Spark Program Committee, Here is the status of the four Week 3 items. FiberContinuity is now at v1.6.1 (SDK v1.2.1), and CI run #55 (738e3c0) passed across all jobs (Node 22 and Node 24: 25/25 test files, 128/128 tests). Item Status Live pairing and revocation Confirmed on the live site on January 1 UTC (10/10 steps passed in CI run #55, including revocation and post-revoke rejection checks) Migration with the public Testnet RPC Passed in CI across three engines: Chromium (10/10 in v1.6.0, run 52305424630; hosted disposable Testnet recovery also passed in run #55), Firefox (3/3 in run #55), and WebKit (3/3 in run #55)...</description>
+  </item>
+  <item>
+    <title>垄上（Ridge）｜一款运行在 CKB 上的全链农场游戏，一起建设属于我们的链上小镇 (2 posts)</title>
+    <link>https://talk.nervos.org/t/ridge-ckb/11623</link>
+    <guid>https://talk.nervos.org/t/ridge-ckb/11623#recent-2</guid>
+    <pubDate>Fri, 01 Jan 2027 17:29:54 +0000</pubDate>
+    <description>大家好，最近做了一款基于 CKB 的全链农场游戏，取名叫「垄上」。 做这个项目的初衷很简单，我希望持有 CKB 的人，除了持有之外，还能有更多参与生态的方式，能够使用手中的 CKB，和其他人一起做一些有趣的事情，共同建设一些东西。 于是就有了这个链上小镇。 image1440×900 330 KB 关于垄上 玩法类似于大家以前玩过的 QQ 农场，不过这一次，整个游戏运行在 CKB 上。 每个玩家都可以拥有自己的农场，所有人的农场共同组成一座 3D 小镇。 开垦土地、播种、收获、扩建农场 串门、偷菜、帮助邻居打理农场 养狗、宠物探险、收集图鉴 动态昼夜与天气系统，天气会实际影响收成 每日订单、集市交易、好友赠种 全服共同建设小镇 一个人种田，一群人造镇 这是我目前最想做好的部分。 我希望大家种植不仅仅是为了赚取更多的游戏金币、升级自己的农场，还能通过自己的劳动改变整个小镇。 玩家可以通过种植、完成订单获得印章，并将印章贡献给小镇，推动整个小镇的发展。 image1440×900 284 KB 目前设计了六个建设阶段： 修复风车：解锁七日天气预报 建设引水渠：降低作物缺水概率 建设水磨：减少虫害 建设农研所：提高应季作物产量 建设温室钟楼：抵消恶劣天气带来的额外风险 培育世界树：解锁全镇星辉景观 所有建设进度都记录在链上，建设成果由整个小镇的居民共享，包括未来加入的新玩家。 希望有一天，当我们再次打开游戏时，能看到一座由大家从零开始、慢慢建设起来的繁荣小镇。 CKB 的 Cell 模型非常适合这类游戏。 每座农场都是一个独立的 Cell。 整个小镇拥有一个公共的 Town...</description>
+  </item>
+  <item>
+    <title>Spark Program | ckb-cycle-tools: cycle reports on pull requests, first run outside my own repositories (1 posts)</title>
+    <link>https://talk.nervos.org/t/spark-program-ckb-cycle-tools-cycle-reports-on-pull-requests-first-run-outside-my-own-repositories/11446</link>
+    <guid>https://talk.nervos.org/t/spark-program-ckb-cycle-tools-cycle-reports-on-pull-requests-first-run-outside-my-own-repositories/11446#recent-1</guid>
+    <pubDate>Fri, 01 Jan 2027 16:44:14 +0000</pubDate>
+    <description>Great progress, Tung! However, I think there are a few aspects worth considering before this tool can be widely adopted by the CKB developer community. First, how reliable are the cycle comparisons across different environments and dependency versions? Since cycle measurements can be affected by changes in the build environment, compiler versions, or toolchain configurations, reproducibility will be important to ensure that reported regressions actually come from code changes. Second, the 5% regression threshold is a reasonable starting point, but I wonder whether a fixed threshold is appropriate for every contract and transaction. Small changes in cycle counts might be significant for...</description>
+  </item>
+  <item>
+    <title>iCKB Contracts Revisited: Old Code, New Audit (1 posts)</title>
+    <link>https://talk.nervos.org/t/ickb-contracts-revisited-old-code-new-audit/10225</link>
+    <guid>https://talk.nervos.org/t/ickb-contracts-revisited-old-code-new-audit/10225#recent-1</guid>
+    <pubDate>Fri, 01 Jan 2027 14:12:23 +0000</pubDate>
+    <description>New AI model, new powers unlocked!! The older ones weren’t smart enough to dig into the contracts properly, this one is. So I went back to a question that kept nagging me: Can we prove that the contracts are safe, instead of just testing them? For the core rules, yes!! No matter how many transactions happen, there is never more iCKB than the deposits behind it: Always backed: tests try many cases, a proof covers them all. It’s written in Lean 4, on a model of the contracts. So I also compared the model with the real ones, 258,052 runs: not a single difference!! Source and chain match: the chain runs machine code, not the source. So I used the Z3 solver to check that both follow the same...</description>
+  </item>
+  <item>
+    <title>Same Rust scripts, about 30% fewer bytes: a build recipe and what it cost us to trust it (1 posts)</title>
+    <link>https://talk.nervos.org/t/same-rust-scripts-about-30-fewer-bytes-a-build-recipe-and-what-it-cost-us-to-trust-it/11620</link>
+    <guid>https://talk.nervos.org/t/same-rust-scripts-about-30-fewer-bytes-a-build-recipe-and-what-it-cost-us-to-trust-it/11620#recent-1</guid>
+    <pubDate>Fri, 01 Jan 2027 01:22:46 +0000</pubDate>
+    <description>Every byte of a script on chain locks 1 CKB for as long as its code cell exists. We took two scripts that were already built for size (opt-level = "z", LTO, one codegen unit, stripped) and changed only how they are built. No line of the source changed. Every byte of the two scripts drawn as a dot: 113,872 bytes now, and 48,272 that are gone1600×900 624 KB In short Two scripts went from 162,144 to 113,872 bytes. Publishing them locks 114,166 CKB instead of 162,438. About half of the saving needs only stable Rust. The other half needs a pinned nightly and an option that is still unstable. A smaller binary is a new binary, so we ran all the checks again on its exact bytes. It is on testnet....</description>
+  </item>
+  <item>
+    <title>Scryve is live - Publish long-form essays with certified authorship and permanent archiving (1 posts)</title>
+    <link>https://talk.nervos.org/t/scryve-is-live-publish-long-form-essays-with-certified-authorship-and-permanent-archiving/10467</link>
+    <guid>https://talk.nervos.org/t/scryve-is-live-publish-long-form-essays-with-certified-authorship-and-permanent-archiving/10467#recent-1</guid>
+    <pubDate>Fri, 01 Jan 2027 01:11:26 +0000</pubDate>
+    <description>Happy new year. It has been almost six months since Scryve opened, so here is what changed for the people who write and read there. Authors now keep all of a tip. In July we said 92%. Since November it is 100%, in CKB, ETH or BTC, and it goes from the reader’s wallet straight to the author’s. Scryve no longer holds money for anyone. The old Scryve balance is closed, and so is paying to unlock or collect a single article. If you still have a balance, you can withdraw it. The editor got most of our time. You can go back to an earlier version of an article, see it as readers will before you publish, and add notes, tips and warnings to the text. It also works with the keyboard alone. Long...</description>
+  </item>
+  <item>
+    <title>Nervos All-Stars: an open call to build something together (2 posts)</title>
+    <link>https://talk.nervos.org/t/nervos-all-stars-an-open-call-to-build-something-together/11518</link>
+    <guid>https://talk.nervos.org/t/nervos-all-stars-an-open-call-to-build-something-together/11518#recent-2</guid>
+    <pubDate>Fri, 01 Jan 2027 00:38:39 +0000</pubDate>
+    <description>Thank you Arthur, and sorry for the slow answer. You are right, and I would rather start small. The poll has five votes: four for composability, one for a security baseline. Composability as a whole is too big for a first step, so here is one piece of it, small enough to finish: One page per project that says how to build on it. What its cells look like, which script guards them, what another app may read or change, and what breaks if it gets that wrong. The same few questions for everyone, so two projects can be compared side by side. I can write the first one, for Sorus, and post it here. If one more person does the same for their project, we will see what is missing, and whether a...</description>
+  </item>
+  <item>
+    <title>Bringing the Agent Economy to CKB: Four Products Now in Testnet Preview (1 posts)</title>
+    <link>https://talk.nervos.org/t/bringing-the-agent-economy-to-ckb-four-products-now-in-testnet-preview/11619</link>
+    <guid>https://talk.nervos.org/t/bringing-the-agent-economy-to-ckb-four-products-now-in-testnet-preview/11619#recent-1</guid>
+    <pubDate>Thu, 31 Dec 2026 22:45:29 +0000</pubDate>
+    <description>Congratulations on the four previews. Beakn’s plain API and the approval step in Shidō both make sense to us. Two places where our work could fit: ARSC. It already takes a signed message to prove a .bit or an ENS name. A .cell name could be one more signal, proven the same way: it costs CKB to register, and its owner and expiry date can be checked on chain. The resolver is open source, and we are happy to answer questions about it. Beakn. We would like to submit two tools: cellula-agent: an agent’s own Fiber balance. It pays APIs that answer HTTP 402, within limits the owner sets, and waits for approval above an amount. cellula-mcp: lets an agent look up a .cell name before it pays, or...</description>
+  </item>
+</channel>
+</rss>
